@@ -4439,6 +4439,11 @@
           "author_login": "HAIS review",
           "timestamp": "2026-11-26T08:57:00Z",
           "body": "2026-11-26: FRED oficial DGS2/DGS10: observaciones 2026-11-20 y 2026-11-23 = 4,63 % / 4,92 %; 2026-11-24 = 4,63 % / 4,91 %, actualización 2026-11-25 15:16 CST, próxima 2026-11-27. https://fred.stlouisfed.org/series/DGS2 y https://fred.stlouisfed.org/series/DGS10 . Preview Cloudflare del HEAD f4af8d9 confirmada el 23/11: https://github.com/hypenosys/hypenosys.github.io/pull/482#issuecomment-6942545748 . No acredita deploy dev ni gateway; PR draft no fusionable, consulta de runs PR sin resultados. Working 30%, PAPER-only, sin cierres."
+        },
+        {
+          "author_login": "HAIS review",
+          "timestamp": "2026-11-29T08:34:26Z",
+          "body": "2026-11-29: FRED oficial DGS2=4,61 % y DGS10=4,85 %, observación 2026-11-25, publicación 2026-11-27 15:16 CST, próxima 2026-11-30. https://fred.stlouisfed.org/series/DGS2 y https://fred.stlouisfed.org/series/DGS10 . Evidencia del proveedor, no del gateway. Forgejo confirma develop HAIS 2e6f7f8c y web 13e2b674, rama PR #482 8a1bc43; GitHub Actions sin runs PR recuperados para ese HEAD, Forgejo CI error interno. Sin HTTP verificable de dev. PAPER exclusivamente; Working 30%, sin cierres."
         }
       ],
       "change_log": [],
