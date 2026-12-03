@@ -2452,13 +2452,13 @@
       "organizationId": "hais",
       "repository": "hypenosys/HAIS",
       "title": "Investigar la recepción autorizada de señales de Investing",
-      "descripcion": "Confirmar si la fuente mencionada es Investing.com y determinar cómo recibir sus señales con un método disponible y autorizado. No asumir que exista una API o que los datos se puedan usar sin restricciones.",
+      "descripcion": "Confirmar si la fuente mencionada es Investing.com y determinar cómo recibir sus señales con un método disponible y autorizado. No asumir que exista una API o que los datos se puedan usar sin restricciones. Decisión de Alex (03/12/2026): entrada manual para PAPER; no se selecciona ni conecta un proveedor de señales externas en este alcance.",
       "tema_principal": "Pre-producción",
       "prioridad": "Major",
-      "estado": "Pending",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "research",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
         "dot:paco",
         "dot:boinabot"
@@ -2476,17 +2476,17 @@
         {
           "id": 900026001,
           "text": "Confirmar proveedor y canal con el usuario",
-          "done": false
+          "done": true
         },
         {
           "id": 900026002,
           "text": "Comprobar disponibilidad, permisos y datos de una señal",
-          "done": false
+          "done": true
         },
         {
           "id": 900026003,
           "text": "Documentar contrato y limitaciones sin secretos",
-          "done": false
+          "done": true
         }
       ],
       "external_links": [],
@@ -2510,6 +2510,16 @@
           "author_login": "dot:boinabot",
           "timestamp": "2026-12-03T19:17:59.090Z",
           "body": "#900026 · Evidencia documental de #900026002/#900026003. Comprobación 2026-12-03, solo lectura: documentación pública oficial, sin sesión, datos de mercado copiados, pruebas de entrega ni llamadas autenticadas. Entregable: esta nota versionada, sin PR de código.\n\n• API y widgets: Investing.com declara que no ofrece API pública por sus acuerdos con proveedores; documenta widgets para visualización. No encontré un webhook, feed de señales o contrato de entrega para HAIS en las fuentes consultadas. Un widget no acredita derechos de extracción/almacenamiento. Fuente: https://pro.investing-support.com/hc/en-us/articles/4408847632017-Do-You-Offer-API-Access-at-Investing-com\n• Alertas de instrumento: su ayuda confirma correo y push para umbral de precio, cambio porcentual, resultados y volumen. Indica cobertura de clases (acciones, índices, materias primas, divisas y bonos), no cobertura contractual de un instrumento concreto. No documenta que la alerta emita el resumen técnico Compra/Venta/Neutral ni un esquema de entrega con identificador estable, hora de observación y latencia garantizada. Una alerta personal por umbral no equivale a una señal técnica ni autoriza su ingestión. Fuente: https://www.investing-support.com/hc/en-us/articles/360003987437-How-to-Create-an-Instrument-Alert-on-Investing-com\n• Resumen técnico: la documentación describe indicadores, medias, categorías de señal y marcos temporales. Soporte informa actualización habitual de la tabla de 0,5–2 min en instrumentos principales, hasta 20 min en otros: frecuencia de tabla, no retraso de mercado, entrega o SLA. No verificados para el instrumento HAIS: cobertura exacta, proveedor de la cotización, hora UTC de observación, retraso extremo a extremo y correspondencia con el CFD. Fuentes: https://www.investing-support.com/hc/en-us/articles/115003809349-How-Often-Does-the-Technical-Table-Refresh-on-Investing-com y https://www.investing.com/technical/\n• Permisos: los términos públicos restringen extracción automatizada, copia, almacenamiento y uso de información de mercado en aplicaciones o servicios sin el consentimiento aplicable. PAPER no implica licencia; no se acredita un permiso por tener una suscripción, recibir un correo o ver un widget. Fuentes: https://cdn.investing.com/about-us/terms_and_conditions_es.html (restricciones de uso y §14) y https://www.investing.com/about-us/\n• Propuesta de contrato interno (no es un esquema del proveedor): proveedor/canal, ID canónico y tipo/mercado del instrumento, tipo de evento (umbral o señal técnica), sentido original normalizado, marco si aplica, observed_at UTC y received_at UTC separados, ID estable o deduplicación reproducible, y referencia al permiso/restricción de retención. Ejemplo estrictamente SYNTHETIC, no recibido: SYNTH-001 | TECHNICAL_SUMMARY | NEUTRAL | 15m | 2026-01-01T10:00:00Z | SYNTHETIC. No es recomendación ni activa órdenes. Si falta hora de observación no sustituirla por la de recepción; la política de frescura sigue por acordar.\n\nResultado: no se acredita canal automatizable autorizado ni muestra real. Haopeng confirma si Investing.com es el proveedor pretendido y el instrumento, y aporta/autoriza verificar por escrito el canal, derechos de ingestión y retención, muestra legítima y condiciones de entrega, o elige otra fuente con licencia explícita. Paco revisa el tramo documental; no avanzar la fase ni desbloquear #900027. Sin contacto a terceros, integración, claves, compras, órdenes, merge ni despliegue."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:30:00Z",
+          "body": "QA documental de Paco: contrastada la entrega de BoinaBot con ayuda oficial de Investing.com (sin API pública; alertas personales por umbral/cambio/resultados/volumen; frecuencia de actualización de la tabla técnica no equivale a latencia ni a contrato de entrega). Se acepta la documentación del contrato provisional y sus límites, no una integración. HaoPeng, vía BoinaBot: confirmar si se admite entrada manual PAPER provisional o si existe fuente/canal autorizado; en este último caso, identificar instrumento, canal y referencia del permiso, sin secretos. #900027 permanece bloqueada; no se consultó proveedor ni se activó ingestión."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:31:00Z",
+          "body": "Decisión confirmada por Alex: entrada manual de señales en PAPER. Se cierra la decisión de canal para este piloto al haberse comprobado que no se acredita un canal automatizado de Investing y documentado el contrato y sus límites. Los criterios de una futura integración externa siguen pendientes y quedan fuera de este cierre. No se autorizaron scraping, claves, proveedor de precios, órdenes ni despliegue. #900027 queda disponible solo para contrato y validación de entrada manual."
         }
       ],
       "change_log": [
@@ -2558,7 +2568,7 @@
       "organizationId": "hais",
       "repository": "hypenosys/HAIS",
       "title": "Recibir y validar señales de entrada",
-      "descripcion": "Implementar una entrada de señales PAPER desacoplada del proveedor confirmado, con un adaptador real solo cuando esté disponible y autorizado. Permitir fixtures identificadas como simuladas durante el desarrollo.",
+      "descripcion": "Implementar una entrada de señales PAPER desacoplada del proveedor confirmado, con un adaptador real solo cuando esté disponible y autorizado. Permitir fixtures identificadas como simuladas durante el desarrollo. Alcance actual aprobado por Alex: señales de entrada manual en PAPER, sin adaptador externo. La integración externa original queda fuera de este tramo hasta decisión posterior.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
       "estado": "Pending",
@@ -2580,7 +2590,7 @@
         "900011",
         "900026"
       ],
-      "acceptance_criteria": "- Una señal aceptada conserva instrumento, sentido, origen, hora y un identificador reproducible.\n- Se rechazan o registran señales duplicadas, incompletas y caducadas según la política acordada, sin iniciar una compra.\n- Los tests ejercitan señales válidas y rechazadas; si se usa un fixture se identifica como simulado y no se presenta como integración real.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real.",
+      "acceptance_criteria": "- Una señal aceptada conserva instrumento, sentido, origen, hora y un identificador reproducible.\n- Se rechazan o registran señales duplicadas, incompletas y caducadas según la política acordada, sin iniciar una compra.\n- Los tests ejercitan señales válidas y rechazadas; si se usa un fixture se identifica como simulado y no se presenta como integración real.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real.\n- Tramo manual PAPER: origen MANUAL explícito, instrumento declarado, sentido, hora de observación y de recepción, e identificador reproducible. Validar entradas inválidas, duplicadas y caducadas con datos sintéticos; parametrizar la política de frescura sin elegir un umbral de negocio no aprobado. La señal no dispara órdenes, ni se presenta como dato de proveedor.",
       "subtasks": [
         {
           "id": 900027001,
@@ -2619,6 +2629,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot prepara contrato, pruebas de deduplicación, caducidad y rechazo PAPER con fixtures mínimas identificadas; PR aislada cuando proceda. Haopeng conserva aprobación del proveedor/adaptador real. #900026 sigue pendiente: no declarar integración ni ejecutar compras; no avanzar fase hasta dependencias y revisión de Paco."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:31:00Z",
+          "body": "Siguiente prioridad de BoinaBot: implementar/probar en hypenosys/HAIS develop el contrato de entrada manual PAPER, con pruebas offline y PR aislado. Mantener a HaoPeng como responsable del instrumento y política PAPER; no añadir proveedor, automatización de compras, acceso a bróker, claves o despliegue. Pendiente/Backlog hasta que BoinaBot la tome; entregar en QA con evidencia y PR."
         }
       ],
       "change_log": [
