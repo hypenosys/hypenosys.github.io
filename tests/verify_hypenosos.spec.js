@@ -106,7 +106,7 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   }));
   await page.route('https://github.com/**/*.png', route => route.abort());
   await page.goto(origin + '/kanban-dots-fixture');
-  for (const module of ['dashboard-config', 'dashboard-kanban', 'dashboard-modals', 'dashboard-ui']) {
+  for (const module of ['github-api', 'dashboard-config', 'dashboard-kanban', 'dashboard-modals', 'dashboard-ui']) {
     await page.addScriptTag({ url: origin + '/assets/javascript/' + module + '.js' });
   }
   await page.evaluate(() => {
@@ -183,14 +183,14 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   await filters.getByRole('button', { name: /Limpiar todo/ }).click();
   await expect(page.locator('#card-502, #card-503')).toHaveCount(2);
 
-  for (const [workspace, count] of [['hais', 2], ['personal', 0], ['the-machine', 0]]) {
+  for (const [workspace, count] of [['hais', 2], ['personal', 0], ['the-machine', 2]]) {
     await page.evaluate(scope => {
       window.fixtureWorkspace = scope;
       populateMemberSelects();
       renderMemberToggles();
       renderKanbanFilters();
     }, workspace);
-    await expect(selector.locator('input[value^="dot:"]')).toHaveCount(count);
+    await expect(selector.locator('input[value^="dot:"]')).toHaveCount(workspace === 'the-machine' ? 0 : count);
     await expect(filters.getByRole('button', { name: /^(BoinaBot|Paco)$/ })).toHaveCount(count);
     await expect(top.getByRole('button', { name: /^🤖(BoinaBot|Paco)$/ })).toHaveCount(count);
     if (workspace === 'hais') {
@@ -199,6 +199,25 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     }
     await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
   }
+  await page.evaluate(() => {
+    window.fixtureWorkspace = 'the-machine';
+    const issue = { number: 601, state: 'open', title: 'Revisión documental',
+      labels: [{ name: 'dot:paco' }, { name: 'dot:boinabot-extra' }], assignees: [{ login: 'Axlfc' }] };
+    currentTasks = [mapGitHubIssueToTask(issue, 'the-machine', 'hypenosys/the_machine', null),
+      mapGitHubIssueToTask({ ...issue, number: 602, title: 'Sin ruta de revisión', labels: [] },
+        'the-machine', 'hypenosys/the_machine', null)];
+    window.fixtureMappedAssignees = currentTasks[0].asignados;
+    window.fixtureOtherRepoAssignees = mapGitHubIssueToTask(issue, 'the-machine', 'hypenosys/HAIS', null).asignados;
+    window.fixtureOtherWorkspaceAssignees = mapGitHubIssueToTask(issue, 'hais', 'hypenosys/the_machine', null).asignados;
+    renderDashboard();
+  });
+  expect(await page.evaluate(() => window.fixtureMappedAssignees)).toEqual(['axlfc', 'dot:paco']);
+  expect(await page.evaluate(() => window.fixtureOtherRepoAssignees)).toEqual(['axlfc']);
+  expect(await page.evaluate(() => window.fixtureOtherWorkspaceAssignees)).toEqual(['axlfc']);
+  await top.getByRole('button', { name: '🤖Paco', exact: true }).click();
+  await expect(page.locator('#card-601')).toBeVisible();
+  await expect(page.locator('#card-602')).toHaveCount(0);
+  await top.getByRole('button', { name: /Todos/ }).click();
   await page.evaluate(() => {
     window.fixtureWorkspace = 'hypenosys';
     populateMemberSelects({ source: { read_only: true }, asignados: [] });
