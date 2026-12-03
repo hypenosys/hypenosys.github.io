@@ -95,8 +95,8 @@ test('THE MACHINE Organization Hub shows canonical read-only TC/GitHub links, wi
 test('Kanban assigns and filters task-only Dots without turning them into human roles', async ({ page }) => {
   const origin = 'http://localhost:4000';
   await page.route(origin + '/kanban-dots-fixture', route => route.fulfill({
-    contentType: 'text/html',
-    body: '<div id="kanban-filter-container"><div id="kanban-filter-bar"></div></div>' +
+    contentType: 'text/html; charset=utf-8',
+    body: '<!doctype html><meta charset="utf-8"><div id="kanban-filter-container"><div id="kanban-filter-bar"></div></div>' +
       '<select id="task-resolver-input"></select><select id="task-detector-input"></select>' +
       '<div id="task-asignados-container"></div><div id="assignment-modal">' +
       '<div id="assignment-list"></div><button id="assignment-save-btn">Guardar asignación</button></div>' +
