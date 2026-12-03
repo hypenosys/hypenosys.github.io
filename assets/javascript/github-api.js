@@ -231,6 +231,15 @@ function mapGitHubIssueToTask(issue, workspaceId, repository, workItem) {
     const issueNumber = Number(issue.number);
     const body = String(issue.body || '');
     const labels = getGitHubIssueLabels(issue);
+    const assignees = (issue.assignees || [])
+        .map(function(assignee) { return String(assignee && assignee.login || '').toLowerCase(); })
+        .filter(Boolean);
+    // Exact issue labels are read-only task routing, never GitHub memberships or role grants.
+    if (workspaceId === 'the-machine' && repository.toLowerCase() === 'hypenosys/the_machine') {
+        for (const id of ['dot:paco', 'dot:boinabot']) {
+            if (labels.includes(id)) assignees.push(id);
+        }
+    }
     const safeIssueUrl = 'https://github.com/' + repository + '/issues/' + issueNumber;
     const issueIsClosed = String(issue.state || 'open').toLowerCase() === 'closed';
     const hasWorkItem = !!workItem;
@@ -252,9 +261,7 @@ function mapGitHubIssueToTask(issue, workspaceId, repository, workItem) {
         tema_principal: 'Governance / Evidence',
         milestone: 'Issue #' + issueNumber,
         seccion: 'The Machine · GitHub Issues',
-        asignados: (issue.assignees || [])
-            .map(function(assignee) { return String(assignee && assignee.login || '').toLowerCase(); })
-            .filter(Boolean),
+        asignados: Array.from(new Set(assignees)),
         tags: Array.from(new Set(labels.concat(hasWorkItem ? [itemKey] : []))),
         subtasks: [],
         acceptance_criteria: 'La evidencia y el estado canónicos permanecen en GitHub Issue #' + issueNumber + '.',
@@ -379,6 +386,46 @@ async function assertTaskWorkspaceWritable(workspaceId) {
     }
 }
 
+ 
+// Narrow write exception: only the two routing labels on a canonical THE MACHINE issue.
+async function setTheMachineIssueDots(issueNumber, previousDotIds, selectedDotIds) {
+    const allowed = ['dot:paco', 'dot:boinabot'];
+    const validSelection = ids => Array.isArray(ids) && ids.every(id => allowed.includes(id));
+    if (getActiveWorkspace() !== 'the-machine'
+        || !Number.isSafeInteger(issueNumber) || issueNumber <= 0
+        || !validSelection(previousDotIds) || !validSelection(selectedDotIds)) {
+        throw new Error('Selección de Dots inválida para THE MACHINE.');
+    }
+    const source = await getExternalTaskSource('the-machine');
+    if (!source?.readOnly || source.repository !== 'hypenosys/the_machine') {
+        throw new Error('No se pudo verificar el repositorio canónico de THE MACHINE.');
+    }
+    if (!getAuthToken()) throw new Error('Se requiere una sesión de GitHub con permiso para etiquetar Issues.');
+    const issueUrl = GITHUB_API_BASE + '/repos/hypenosys/the_machine/issues/' + issueNumber;
+    const headers = { ...getHeaders(), 'Content-Type': 'application/json' };
+    const issueResponse = await fetch(issueUrl, { headers });
+    if (!issueResponse.ok) throw new Error('No se pudo leer el Issue (HTTP ' + issueResponse.status + ').');
+    const issue = await issueResponse.json();
+    if (issue.pull_request || issue.state !== 'open' || issue.number !== issueNumber) {
+        throw new Error('Solo se pueden etiquetar Issues abiertos de THE MACHINE.');
+    }
+
+    const current = getGitHubIssueLabels(issue);
+    const add = allowed.filter(id => selectedDotIds.includes(id) && !previousDotIds.includes(id) && !current.includes(id));
+    const remove = allowed.filter(id => previousDotIds.includes(id) && !selectedDotIds.includes(id) && current.includes(id));
+    if (add.length) {
+        const response = await fetch(issueUrl + '/labels', {
+            method: 'POST', headers, body: JSON.stringify({ labels: add })
+        });
+        if (!response.ok) throw new Error('GitHub no permitió añadir etiquetas (HTTP ' + response.status + ').');
+    }
+    for (const id of remove) {
+        const response = await fetch(issueUrl + '/labels/' + encodeURIComponent(id), { method: 'DELETE', headers });
+        if (!response.ok && response.status !== 404) {
+            throw new Error('No se pudo quitar ' + id + ' (HTTP ' + response.status + '). Revisa el Issue antes de reintentar.');
+        }
+    }
+}
 
 async function fetchTasksWithDualRead(workspaceId = getActiveWorkspace(), isArchive = false, forceRemote = false) {
     if (workspaceId === 'personal') {
@@ -1759,6 +1806,7 @@ window.githubApi = Object.assign(window.githubApi, {
     createTask,
     updateTaskStatus,
     updateTask,
+    setTheMachineIssueDots,
     archiveTask,
     restoreTask,
     updateBudget,
