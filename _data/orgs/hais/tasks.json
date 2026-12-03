@@ -3332,8 +3332,8 @@
       "descripcion": "Implementar en dev.hypenosys.com/hais/operar/ panel de cotizaciones sintéticas editables, gráficos, efectivo, cartera PAPER, compras/ventas simuladas, validaciones y registro local; mantener claramente separados valores ficticios de telemetría del backend. Integrar el mismo terminal en la portada /hais/ para operar y consultar saldo, posiciones e historial sin cambiar de página; conservar la cartera local existente del mismo origen.",
       "tema_principal": "HAIS · interfaz web",
       "prioridad": "Major",
-      "estado": "In Review",
-      "completitud": 0.85,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "feature",
       "resuelto_por": "",
       "asignados": [
@@ -3380,6 +3380,14 @@
         {
           "label": "Commit implementación",
           "url": "https://github.com/hypenosys/hypenosys.github.io/commit/205f88fd82272cb167e0f4189d1194da6d178235"
+        },
+        {
+          "label": "QA PAPER: Jekyll y Playwright (PR #491)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/47121432393/job/144306208227"
+        },
+        {
+          "label": "Despliegue dev verificado · #606",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/47121851333"
         }
       ],
       "comments": [
@@ -3394,8 +3402,16 @@
           "body": "Solicitud del usuario: simulación visible desde la portada HAIS. Integración embebida del terminal existente, sin dataset nuevo ni cartera compartida ficticia. Pendiente CI y verificación del despliegue."
         }
       ],
-      "change_log": [],
-      "comentario": "PAPER exclusivamente: no hay órdenes reales ni cartera persistida en HAIS API.",
+      "change_log": [
+        {
+          "author_login": "Paco (dot)",
+          "timestamp": "2026-12-03T14:14:37.333Z",
+          "field": "estado",
+          "old_value": "In Review",
+          "new_value": "OK"
+        }
+      ],
+      "comentario": "PAPER exclusivamente: no hay órdenes reales ni cartera persistida en HAIS API.\n\nValidación Paco (dot), 2026-12-03: comprobadas las cuatro rutas HTTPS en dev. Parada de compras PAPER deshabilitó el botón, persistió al recargar y se reflejó en el terminal integrado de /hais/; restaurada al terminar. No se registraron operaciones reales ni de prueba en dev. En CI aislada, Jekyll y Playwright cubrieron compra/venta simuladas, P/L, confirmación, persistencia, exportación, reinicio y ausencia de POST de órdenes. Gateway sin conexión en el navegador; compatible con el alcance local PAPER, no validado como integración.",
       "estimated_hours": null,
       "story_points": null,
       "milestone": "M1",
@@ -5537,5 +5553,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-03T13:57:26.462Z"
+  "last_updated": "2026-12-03T14:14:37.333Z"
 }
