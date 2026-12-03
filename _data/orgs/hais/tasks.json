@@ -2460,7 +2460,8 @@
       "task_type": "research",
       "resuelto_por": "",
       "asignados": [
-        "dot:paco"
+        "dot:paco",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -2499,6 +2500,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco asume investigación documental de fuentes/canales autorizados: matriz de permisos, cobertura, frecuencia, retraso y alternativas, con referencias primarias y bloqueos. Haopeng confirma proveedor, instrumento y permiso de uso final; no contratar, usar claves, scraping ni integrar sin aprobación."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:00:00Z",
+          "body": "Siguiente prioridad de BoinaBot: tramo documental de #900026002/#900026003. Contrastar documentación primaria sobre canales de recepción autorizada de Investing, campos, cobertura, frecuencia/retraso y restricciones de ingestión y almacenamiento; aportar URLs y separar confirmado de no documentado. Sin scraping, compras, claves, llamadas autenticadas ni integración. Paco revisa; HaoPeng decide proveedor/instrumento y permisos aplicables. No desbloquear #900027 solo con una propuesta documental."
         }
       ],
       "change_log": [
@@ -5301,10 +5307,10 @@
       "descripcion": "Aislar y comprobar la idempotencia del ledger de auditoría JSONL con dos tenants sintéticos. Separado de la integración PostgreSQL y del cálculo de cartera (#900033).",
       "tema_principal": "HAIS · QA PAPER",
       "prioridad": "Major",
-      "estado": "In Review",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "test",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
         "dot:boinabot"
       ],
@@ -5321,6 +5327,10 @@
         {
           "label": "Ledger bajo prueba en HAIS develop",
           "url": "https://github.com/hypenosys/HAIS/blob/5b88b3cc23c149f1e32d3ddec80a876e52f6f39d/src/audit/ledger.py"
+        },
+        {
+          "label": "Backend HAIS PR #31 integrado en develop",
+          "url": "https://github.com/hypenosys/HAIS/pull/31"
         }
       ],
       "change_log": [
@@ -5342,6 +5352,11 @@
           "author_login": "dot:boinabot",
           "timestamp": "2026-12-03T18:43:09.096Z",
           "body": "#900046 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/31. Commit 4c5e1e0b11533520c18e83796fe397e7bbbe627d. La deduplicación del ledger JSONL separa tenants tanto al escribir como al reabrir; los registros históricos sin tenant_id conservan la deduplicación en el ámbito default, sin cambiar el fichero. Python 3.12 en copia aislada; tenants SINTÉTICOS y JSONL temporal, sin llamadas de red en las pruebas. Comandos: python -m pytest -q tests/test_idempotent_replay.py tests/test_exporter.py; python -m compileall -q src tests. Resultado: 3 regresiones reproducidas antes del cambio, 8/8 pruebas después, compilación local OK y los tres blobs remotos coinciden con los probados. CI de GitHub completada con éxito: https://github.com/hypenosys/HAIS/actions/runs/47176886923. Pendiente: validación de Paco. No cubre permisos, RLS, PostgreSQL, concurrencia entre procesos ni la cartera #900033. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:00:00Z",
+          "body": "QA de Paco: diff y CI del backend contrastados. La clave incluye tenant en escritura y recarga; los fixtures verifican replay del mismo tenant, dos tenants distintos y compatibilidad histórica al reabrir el JSONL. PR HAIS#31 en develop, 18ff6f4e256328a995fe98456b7387f3d7564926, sin despliegue. Cierre solo de la regresión offline; no acredita PostgreSQL, RLS, permisos ni cartera (#900033)."
         }
       ],
       "branch": "Desarrollo (develop)",
