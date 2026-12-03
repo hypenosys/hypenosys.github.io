@@ -37,9 +37,24 @@ function getQuickKanbanDots() {
     }));
 }
 
+function isTheMachineDotRoutingTask(task) {
+    return window.githubApi?.getActiveWorkspace?.() === 'the-machine'
+        && task?.organizationId === 'the-machine'
+        && task?.source?.provider === 'github-issues'
+        && task.source.repository === 'hypenosys/the_machine'
+        && task.source.read_only === true
+        && Number.isSafeInteger(task.source.issue_number) && task.source.issue_number > 0;
+}
+
 function getKanbanAssigneeOptions(task = null) {
     const people = Object.entries(MEMBER_MAPPING).map(([id, label]) => ({ id, label, isDot: false }));
     const workspaceId = window.githubApi?.getActiveWorkspace?.();
+    if (isTheMachineDotRoutingTask(task)) {
+        return [
+            ...people.map(person => ({ ...person, disabled: true })),
+            ...getKanbanDots(workspaceId).map(dot => ({ ...dot, isDot: true }))
+        ];
+    }
     const dots = workspaceId === 'the-machine' || task?.isRemote || task?.source?.read_only
         ? [] : getKanbanDots(workspaceId);
     return [...people, ...dots.map(dot => ({ ...dot, isDot: true }))];
