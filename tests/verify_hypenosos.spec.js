@@ -105,11 +105,11 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
       '<select id="task-resolver-input"></select><select id="task-detector-input"></select>' +
       '<div id="task-asignados-container"></div><div id="assignment-modal">' +
       '<div id="assignment-list"></div><button id="assignment-save-btn">Guardar asignación</button></div>' +
-      '<div id="kanban-board"></div>'
+      '<div id="create-task-modal"><input id="task-id-input"></div><div id="kanban-board"></div>'
   }));
   await page.route('https://github.com/**/*.png', route => route.abort());
   await page.goto(origin + '/kanban-dots-fixture');
-  for (const module of ['dashboard-config', 'dashboard-kanban', 'dashboard-modals', 'dashboard-ui']) {
+  for (const module of ['dashboard-config', 'dashboard-kanban', 'dashboard-tasks', 'dashboard-modals', 'dashboard-ui']) {
     await page.addScriptTag({ url: origin + '/assets/javascript/' + module + '.js' });
   }
   await page.evaluate(() => {
@@ -215,6 +215,24 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     'the-machine', 'hypenosys/the_machine', null);
   expect([...mapped.asignados]).toEqual(['axlfc', 'dot:paco']);
   expect(mapped.source.read_only).toBe(true);
+  const apiCalls = [];
+  ctx.fetch = async (url, opts = {}) => {
+    apiCalls.push([url, opts.method || 'GET', opts.body ? JSON.parse(opts.body) : null]);
+    return { ok: true, json: async () => ({ ...issue, labels: [...issue.labels, { name: 'keep-me' }] }) };
+  };
+  ctx.localStorage.getItem = key => key === 'gh_access_token' ? 'test-token-only' : null;
+  runInContext(`getActiveWorkspace = () => 'the-machine';
+    getExternalTaskSource = async () => ({readOnly:true, repository:'hypenosys/the_machine'});`, ctx);
+  const setDots = runInContext('setTheMachineIssueDots', ctx);
+  await setDots(601, ['dot:paco'], ['dot:boinabot']);
+  const issueUrl = 'https://api.github.com/repos/hypenosys/the_machine/issues/601';
+  expect(apiCalls).toEqual([
+    [issueUrl, 'GET', null],
+    [issueUrl + '/labels', 'POST', { labels: ['dot:boinabot'] }],
+    [issueUrl + '/labels/dot%3Apaco', 'DELETE', null]
+  ]);
+  await expect(setDots(601, ['dot:paco'], ['keep-me'])).rejects.toThrow('Selección de Dots inválida');
+  expect(apiCalls).toHaveLength(3);
   expect([...mapIssue(issue, 'the-machine', 'hypenosys/HAIS', null).asignados]).toEqual(['axlfc']);
   expect([...mapIssue(issue, 'hais', 'hypenosys/the_machine', null).asignados]).toEqual(['axlfc']);
   await page.evaluate(tasks => {
@@ -226,6 +244,20 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   await expect(page.locator('#card-601')).toBeVisible();
   await expect(page.locator('#card-602')).toHaveCount(0);
   await top.getByRole('button', { name: /Todos/ }).click();
+  await page.evaluate(() => {
+    populateMemberSelects(currentTasks[0]);
+    document.getElementById('task-id-input').value = '601';
+    window.githubApi.setTheMachineIssueDots = async (id, previous, selected) => {
+      window.fixtureIssueLabels = {id, previous, selected};
+    };
+    window.githubApi.updateTask = async () => { throw new Error('writes local tasks'); };
+  });
+  await expect(selector.getByRole('checkbox', { name: 'Axel', exact: true })).toBeDisabled();
+  await expect(selector.getByRole('checkbox', { name: 'Paco · Dot' })).toBeChecked();
+  await selector.getByRole('checkbox', { name: 'Paco · Dot' }).uncheck();
+  await selector.getByRole('checkbox', { name: 'BoinaBot · Dot' }).check();
+  await page.evaluate(() => handleCreateTask());
+  expect(await page.evaluate(() => window.fixtureIssueLabels)).toEqual({id: 601, previous: ['dot:paco'], selected: ['dot:boinabot']});
   await page.evaluate(() => {
     window.fixtureWorkspace = 'hypenosys';
     populateMemberSelects({ source: { read_only: true }, asignados: [] });
