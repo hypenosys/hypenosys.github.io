@@ -91,3 +91,94 @@ test('THE MACHINE Organization Hub shows canonical read-only TC/GitHub links, wi
   await expect(page.getByText('Espejo pendiente de verificación')).toBeVisible();
   await expect(page.getByText('Estado de TC en vivo: no consultado desde este panel', { exact: false })).toBeVisible();
 });
+
+test('Kanban assigns and filters task-only Dots without turning them into human roles', async ({ page }) => {
+  const origin = 'http://localhost:4000';
+  await page.route(origin + '/kanban-dots-fixture', route => route.fulfill({
+    contentType: 'text/html; charset=utf-8',
+    body: '<!doctype html><meta charset="utf-8"><style>.hidden{display:none}</style>' +
+      '<div id="kanban-filter-container" data-initialized="true"><div id="kanban-filter-bar"></div></div>' +
+      '<select id="task-resolver-input"></select><select id="task-detector-input"></select>' +
+      '<div id="task-asignados-container"></div><div id="assignment-modal">' +
+      '<div id="assignment-list"></div><button id="assignment-save-btn">Guardar asignación</button></div>' +
+      '<div id="kanban-board"></div>'
+  }));
+  await page.route('https://github.com/**/*.png', route => route.abort());
+  await page.goto(origin + '/kanban-dots-fixture');
+  for (const module of ['dashboard-config', 'dashboard-kanban', 'dashboard-modals', 'dashboard-ui']) {
+    await page.addScriptTag({ url: origin + '/assets/javascript/' + module + '.js' });
+  }
+  await page.evaluate(() => {
+    window.fixtureWorkspace = 'hypenosys';
+    currentTasks = [
+      { id: 501, title: 'Tarea compartida', estado: 'Pending', asignados: ['axlfc', 'previous-assignee'] },
+      { id: 502, title: 'Tarea solo humana', estado: 'Pending', asignados: ['axlfc'] },
+      { id: 503, title: 'Paco es texto, no una asignación', estado: 'Pending', asignados: [], resuelto_por: 'Paco' }
+    ];
+    window.githubApi = {
+      getActiveWorkspace: () => window.fixtureWorkspace,
+      updateTask: async (id, patch) => {
+        Object.assign(currentTasks.find(task => task.id === id), patch);
+        window.fixtureSaved = { id, patch };
+      }
+    };
+    window.kanbanUI = {
+      expandedCards: new Set(),
+      renderCard: task => '<article><p>' + task.title + '</p></article>'
+    };
+    window.showToast = () => {};
+    window.renderDashboard = () => { renderKanbanFilters(); renderKanbanBoard(); };
+    window.refreshDashboardData = async () => window.renderDashboard();
+    populateMemberSelects(currentTasks[0]);
+    renderDashboard();
+  });
+
+  const selector = page.locator('#task-asignados-container');
+  await expect(selector.getByRole('checkbox', { name: 'BoinaBot · Dot' })).toHaveValue('dot:boinabot');
+  await expect(selector.getByRole('checkbox', { name: 'Paco · Dot' })).toHaveValue('dot:paco');
+  await expect(selector.getByRole('checkbox', { name: 'Axel', exact: true })).toBeChecked();
+  for (const id of ['task-resolver-input', 'task-detector-input']) {
+    await expect(page.locator('#' + id + ' option', { hasText: /Paco|BoinaBot/ })).toHaveCount(0);
+  }
+
+  await selector.getByRole('checkbox', { name: 'BoinaBot · Dot' }).check();
+  expect(await page.evaluate(() => readKanbanAssignees(document.getElementById('task-asignados-container'), currentTasks[0])))
+    .toEqual(['axlfc', 'dot:boinabot', 'previous-assignee']);
+
+  await page.evaluate(() => openAssignmentModal(501));
+  const quick = page.locator('#assignment-list');
+  await quick.getByRole('checkbox', { name: 'BoinaBot · Dot' }).check();
+  await quick.getByRole('checkbox', { name: 'Paco · Dot' }).check();
+  await expect(quick.locator('img[src*="dot:"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Guardar asignación' }).click();
+  await expect.poll(() => page.evaluate(() => window.fixtureSaved)).toEqual({
+    id: 501, patch: { asignados: ['axlfc', 'dot:boinabot', 'dot:paco', 'previous-assignee'] }
+  });
+  await expect(page.locator('#card-501')).toContainText('BoinaBot · Dot');
+  await expect(page.locator('#card-501')).toContainText('Paco · Dot');
+  await page.evaluate(() => openAssignmentModal(501));
+  await expect(quick.getByRole('checkbox', { name: 'Paco · Dot' })).toBeChecked();
+
+  const filters = page.locator('#kanban-filter-bar');
+  await filters.getByRole('button', { name: 'Paco', exact: true }).click();
+  await expect(filters.getByRole('button', { name: 'Paco', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#card-501')).toBeVisible();
+  await expect(page.locator('#card-502, #card-503')).toHaveCount(0);
+  await filters.getByRole('button', { name: /Limpiar todo/ }).click();
+  await expect(page.locator('#card-502, #card-503')).toHaveCount(2);
+
+  for (const [workspace, count] of [['hais', 2], ['personal', 0], ['the-machine', 0]]) {
+    await page.evaluate(scope => {
+      window.fixtureWorkspace = scope;
+      populateMemberSelects();
+      renderKanbanFilters();
+    }, workspace);
+    await expect(selector.locator('input[value^="dot:"]')).toHaveCount(count);
+    await expect(filters.getByRole('button', { name: /^(BoinaBot|Paco)$/ })).toHaveCount(count);
+  }
+  await page.evaluate(() => {
+    window.fixtureWorkspace = 'hypenosys';
+    populateMemberSelects({ source: { read_only: true }, asignados: [] });
+  });
+  await expect(selector.locator('input[value^="dot:"]')).toHaveCount(0);
+});

@@ -106,7 +106,7 @@ function openEditTaskModal(taskId) {
     if (!task) return;
 
     switchTaskModalTab('info');
-    populateMemberSelects();
+    populateMemberSelects(task);
     populateRepoSelect();
     document.getElementById('task-modal-title').textContent = `Editar Tarea #${taskId}`;
     document.getElementById('task-id-input').value = taskId;
@@ -195,7 +195,8 @@ async function handleCreateTask() {
   const completion = parseFloat(document.getElementById('task-completion-input').value) || 0;
   const resolver = document.getElementById('task-resolver-input').value || null;
   const detector = document.getElementById('task-detector-input').value || 'Unassigned';
-  const asignados = Array.from(document.querySelectorAll('#task-asignados-container input[name="asignados"]:checked')).map(cb => cb.value);
+  const task = taskId ? currentTasks.find(item => sameTaskId(item.id, taskId)) : null;
+  const asignados = readKanbanAssignees(document.getElementById('task-asignados-container'), task);
   const emailResponsable = document.getElementById('task-email-responsable-input').value || null;
   const emailsAsignados = (document.getElementById('task-emails-asignados-input').value || '').split(',').map(e => e.trim()).filter(e => e);
 

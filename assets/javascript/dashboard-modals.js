@@ -219,26 +219,15 @@ function openAssignmentModal(taskId) {
     const list = document.getElementById('assignment-list');
     list.innerHTML = '';
 
-    Object.entries(MEMBER_MAPPING).forEach(([handle, name]) => {
-        const item = document.createElement('div');
-        item.className = 'flex items-center justify-between p-3 bg-slate-950 border border-slate-800 rounded-xl hover:border-emerald-500/50 transition-all';
-        const isChecked = (task.asignados || []).includes(handle);
-
-        item.innerHTML = `
-            <div class="flex items-center gap-3">
-                <img src="https://github.com/${handle}.png" class="w-8 h-8 rounded-full border border-slate-800">
-                <span class="text-sm font-bold text-slate-200">${name}</span>
-            </div>
-            <input type="checkbox" value="${handle}" ${isChecked ? 'checked' : ''} class="w-5 h-5 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 bg-slate-900">
-        `;
-        list.appendChild(item);
+    getKanbanAssigneeOptions(task).forEach(option => {
+        list.appendChild(createKanbanAssigneeControl(option, task.asignados, true));
     });
 
     const modal = document.getElementById('assignment-modal');
     modal.classList.remove('hidden');
 
     document.getElementById('assignment-save-btn').onclick = async () => {
-        const selected = Array.from(list.querySelectorAll('input:checked')).map(cb => cb.value);
+        const selected = readKanbanAssignees(list, task);
         showToast(UI_STRINGS.saving, 'info');
         modal.classList.add('hidden');
         try {
@@ -287,7 +276,41 @@ function populateRepoSelect() {
     }
 }
 
-function populateMemberSelects() {
+function createKanbanAssigneeControl({ id, label, isDot }, selected, cardStyle = false) {
+    const row = document.createElement('label');
+    row.className = cardStyle
+        ? 'flex items-center justify-between gap-2 p-3 bg-slate-950 border border-slate-800 rounded-xl'
+        : 'flex items-center gap-2 bg-slate-900 px-2 py-1 rounded border border-slate-800 cursor-pointer hover:bg-slate-800';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.name = 'asignados';
+    box.value = id;
+    box.checked = Array.isArray(selected) && selected.includes(id);
+    box.className = 'rounded border-slate-700 text-emerald-500 focus:ring-emerald-500';
+
+    const text = document.createElement('span');
+    text.className = cardStyle ? 'text-sm font-bold text-slate-200' : 'text-[10px] font-bold';
+    text.textContent = isDot ? label + ' · Dot' : label;
+
+    if (cardStyle) {
+        const identity = document.createElement('span');
+        identity.className = 'flex items-center gap-3';
+        if (!isDot) {
+            const avatar = document.createElement('img');
+            avatar.src = 'https://github.com/' + encodeURIComponent(id) + '.png';
+            avatar.alt = '';
+            avatar.className = 'w-8 h-8 rounded-full border border-slate-800';
+            identity.appendChild(avatar);
+        }
+        identity.appendChild(text);
+        row.append(identity, box);
+    } else {
+        row.append(box, text);
+    }
+    return row;
+}
+
+function populateMemberSelects(task = null) {
     const resolverSelect = document.getElementById('task-resolver-input');
     const detectorSelect = document.getElementById('task-detector-input');
     const asignadosContainer = document.getElementById('task-asignados-container');
@@ -300,13 +323,7 @@ function populateMemberSelects() {
     detectorSelect.innerHTML = options;
 
     asignadosContainer.innerHTML = '';
-    Object.entries(MEMBER_MAPPING).forEach(([handle, name]) => {
-        const label = document.createElement('label');
-        label.className = 'flex items-center gap-2 bg-slate-900 px-2 py-1 rounded border border-slate-800 cursor-pointer hover:bg-slate-800 transition-colors';
-        label.innerHTML = `
-            <input type="checkbox" name="asignados" value="${handle}" class="rounded border-slate-700 text-emerald-500 focus:ring-emerald-500">
-            <span class="text-[10px] font-bold">${name}</span>
-        `;
-        asignadosContainer.appendChild(label);
+    getKanbanAssigneeOptions(task).forEach(option => {
+        asignadosContainer.appendChild(createKanbanAssigneeControl(option, task?.asignados));
     });
 }

@@ -120,6 +120,20 @@ function buildTaskCard(task) {
     return card;
   }
 
+  const dots = getKanbanDots().filter(dot => Array.isArray(task.asignados) && task.asignados.includes(dot.id));
+  if (dots.length) {
+    const labels = document.createElement('div');
+    labels.className = 'flex flex-wrap gap-1 px-2 pb-2';
+    labels.setAttribute('aria-label', 'Dots asignados');
+    for (const dot of dots) {
+      const badge = document.createElement('span');
+      badge.className = 'rounded border border-indigo-700 bg-indigo-950 px-2 py-0.5 text-xs text-indigo-200';
+      badge.textContent = dot.label + ' · Dot';
+      labels.appendChild(badge);
+    }
+    cardEl.appendChild(labels);
+  }
+
   // An unresolved dependency is a visual and semantic state, not a faded
   // whole-card opacity that makes text and focus indicators inaccessible.
   const done = new Set(['OK', 'DONE', 'COMPLETED', 'FIXED', 'CLOSED', 'RESOLVED']);
