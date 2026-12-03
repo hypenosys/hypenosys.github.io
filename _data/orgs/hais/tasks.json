@@ -2662,7 +2662,7 @@
       "descripcion": "Elegir y conectar una fuente de precios adecuada para las acciones del alcance acordado; puede ser distinta de la fuente de señales. Registrar las limitaciones de retraso y cobertura.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
-      "estado": "Working",
+      "estado": "In Review",
       "completitud": 0,
       "task_type": "feature",
       "resuelto_por": "",
@@ -2735,6 +2735,11 @@
           "author_login": "dot:paco",
           "timestamp": "2026-12-03T16:30:00Z",
           "body": "QA de Paco: el archivo de hypenosys/HAIS develop mantiene el blob a41b804; contrastado con la prueba local de BoinaBot. En el retorno de caché no se revalida la edad de observación y al reemplazar la instantánea no se compara la hora por instrumento. Correctivo único para BoinaBot: PR aislado a develop en hypenosys/HAIS, con regresiones offline para caducidad durante TTL, retroceso tras recarga y recuperación con dato válido posterior. Mantener el comportamiento OBSERVE/PAPER seguro sin aprobar umbrales o fuentes para el consumidor PAPER por cuenta propia. HaoPeng conserva la decisión de alcance/fuente y política de frescura PAPER; Axel solo interviene más adelante si hace falta smoke autenticado. No se verificó ejecución en staging, no merge/deploy del backend desde el monitor."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:13:43.364Z",
+          "body": "#900028 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/29. Commit ff839c80b5350fedb735c94b629e524f4e3c7822. El adaptador OBSERVE revalida la fecha también dentro del TTL y no sustituye una observación por otra anterior del mismo instrumento. Un refresco fallido no sirve como respaldo un dato caducado y una observación posterior válida recupera el servicio. Sin cambiar los límites del observatorio ni decidir umbrales, instrumento o proveedor del consumidor PAPER. Pruebas en copia local aislada, Python 3, reloj y datos SINTÉTICOS sin red: PYTHONPATH=src python3 -m unittest discover -s tests -p test_market_freshness.py -v. Confirmado: 3 regresiones reproducen el fallo previo, 4/4 checks pasan con el correctivo, compileall correcto y blobs remotos coinciden con los ensayados. Queda por validar: CI de GitHub (en curso), revisión de Paco y, fuera del correctivo, fuente/instrumento y política de frescura PAPER a decidir por Haopeng; sin prueba de staging, claves, brokers ni órdenes. Sin merge ni deploy."
         }
       ],
       "change_log": [
@@ -2751,6 +2756,13 @@
           "field": "acceptance_criteria",
           "old_value": "- Cada observación identifica instrumento, precio, fuente y hora; la cobertura y la latencia de la fuente se documentan.\n- Precios ausentes, inválidos, atrasados o fuera de orden se detectan y se tratan según la regla acordada, sin usarlos como datos actuales.\n- Las pruebas cubren disponibilidad, huecos y recuperación; los precios de prueba están identificados como sintéticos.",
           "new_value": "- Cada observación identifica instrumento, precio, fuente y hora; la cobertura y la latencia de la fuente se documentan.\n- Precios ausentes, inválidos, atrasados o fuera de orden se detectan y se tratan según la regla acordada, sin usarlos como datos actuales.\n- Las pruebas cubren disponibilidad, huecos y recuperación; los precios de prueba están identificados como sintéticos.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:13:43.364Z",
+          "field": "estado",
+          "old_value": "Working",
+          "new_value": "In Review"
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
