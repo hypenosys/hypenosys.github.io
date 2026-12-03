@@ -18,12 +18,18 @@ const KANBAN_DOTS = Object.freeze([
 ]);
 
 function getKanbanDots(workspaceId = window.githubApi?.getActiveWorkspace?.()) {
-    return workspaceId === 'hypenosys' || workspaceId === 'hais' ? KANBAN_DOTS : [];
+    return ['hypenosys', 'hais', 'the-machine'].includes(workspaceId) ? KANBAN_DOTS : [];
 }
 
 function getQuickKanbanDots() {
     const workspaceId = window.githubApi?.getActiveWorkspace?.();
     const dots = getKanbanDots(workspaceId);
+    if (workspaceId === 'the-machine') {
+        return dots.map(dot => ({
+            ...dot,
+            quickRole: dot.id === 'dot:paco' ? 'Revisión documental' : 'Preparación documental'
+        }));
+    }
     if (workspaceId !== 'hais') return dots;
     return dots.map(dot => ({
         ...dot,
@@ -33,7 +39,9 @@ function getQuickKanbanDots() {
 
 function getKanbanAssigneeOptions(task = null) {
     const people = Object.entries(MEMBER_MAPPING).map(([id, label]) => ({ id, label, isDot: false }));
-    const dots = task?.isRemote || task?.source?.read_only ? [] : getKanbanDots();
+    const workspaceId = window.githubApi?.getActiveWorkspace?.();
+    const dots = workspaceId === 'the-machine' || task?.isRemote || task?.source?.read_only
+        ? [] : getKanbanDots(workspaceId);
     return [...people, ...dots.map(dot => ({ ...dot, isDot: true }))];
 }
 
