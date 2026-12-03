@@ -2744,7 +2744,7 @@
         {
           "author_login": "dot:paco",
           "timestamp": "2026-12-03T17:30:00Z",
-          "body": "QA de Paco sobre PR hypenosys/HAIS#29, head ff839c80: revisados el diff de markets.py y las cuatro pruebas offline. El retorno de caché comprueba la edad real y la publicación no acepta retroceso de fecha por símbolo; los tests cubren caducidad durante TTL, retroceso y recuperación, vencimiento de FRED y fallo sin fallback. Verificado CI 47159864087: pytest y compileall OK. Aprobado en alcance técnico OBSERVE/offline solamente; pendiente autorización de integración al develop del repo backend. #900028 se mantiene en QA: HaoPeng debe confirmar por BoinaBot el instrumento, la fuente autorizada y política de frescura del consumidor PAPER. No se verificó staging, gateway, permisos del proveedor ni conexión con brokers."
+          "body": "QA de Paco sobre PR hypenosys/HAIS#29, head ff839c80: revisados el diff de markets.py y las cuatro pruebas offline. El retorno de caché comprueba la edad real y la publicación no acepta retroceso de fecha por símbolo; los tests cubren caducidad durante TTL, retroceso y recuperación, vencimiento de FRED y fallo sin fallback. Verificado CI 47159864087: pytest y compileall OK. Aprobado en alcance técnico OBSERVE/offline solamente; integrado con aprobación explícita de Alex al develop del repo backend (b3cde9ed0f8fb2c557a6a41dea888a9629360fcf), sin despliegue. #900028 se mantiene en QA: HaoPeng debe confirmar por BoinaBot el instrumento, la fuente autorizada y política de frescura del consumidor PAPER. No se verificó staging, gateway, permisos del proveedor ni conexión con brokers."
         }
       ],
       "change_log": [
