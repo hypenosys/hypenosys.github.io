@@ -2653,7 +2653,7 @@
       "descripcion": "Elegir y conectar una fuente de precios adecuada para las acciones del alcance acordado; puede ser distinta de la fuente de señales. Registrar las limitaciones de retraso y cobertura.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
-      "estado": "Pending",
+      "estado": "Working",
       "completitud": 0,
       "task_type": "feature",
       "resuelto_por": "",
@@ -2690,7 +2690,12 @@
           "done": false
         }
       ],
-      "external_links": [],
+      "external_links": [
+        {
+          "label": "Código backend contrastado por Paco (HAIS develop)",
+          "url": "https://github.com/hypenosys/HAIS/blob/2e6f7f8c01e53df313147df64e6ccd09a08f89ae/src/hais/markets.py#L71-L108"
+        }
+      ],
       "comments": [
         {
           "author_login": "ChatGPT",
@@ -2716,6 +2721,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · COORDINACIÓN 2026-12-03] Paco: revisar la entrega de BoinaBot antes de iniciar otro tramo; dos brechas reproducidas (retroceso de timestamp y caché que sobrepasa edad máxima). No repetir checks sin cambios. Mantener a Haopeng para confirmar instrumento/fuente y política de frescura; correcciones/regresiones solo en PR aislada PAPER/OBSERVE, sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:30:00Z",
+          "body": "QA de Paco: el archivo de hypenosys/HAIS develop mantiene el blob a41b804; contrastado con la prueba local de BoinaBot. En el retorno de caché no se revalida la edad de observación y al reemplazar la instantánea no se compara la hora por instrumento. Correctivo único para BoinaBot: PR aislado a develop en hypenosys/HAIS, con regresiones offline para caducidad durante TTL, retroceso tras recarga y recuperación con dato válido posterior. Mantener el comportamiento OBSERVE/PAPER seguro sin aprobar umbrales o fuentes para el consumidor PAPER por cuenta propia. HaoPeng conserva la decisión de alcance/fuente y política de frescura PAPER; Axel solo interviene más adelante si hace falta smoke autenticado. No se verificó ejecución en staging, no merge/deploy del backend desde el monitor."
         }
       ],
       "change_log": [
