@@ -1,4 +1,7 @@
 const { test, expect } = require('@playwright/test');
+const { readFileSync } = require('node:fs');
+const { createContext, runInContext } = require('node:vm');
+const { resolve } = require('node:path');
 
 const fakeRepoApi = `
 window.githubApi = {
@@ -106,7 +109,7 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   }));
   await page.route('https://github.com/**/*.png', route => route.abort());
   await page.goto(origin + '/kanban-dots-fixture');
-  for (const module of ['github-api', 'dashboard-config', 'dashboard-kanban', 'dashboard-modals', 'dashboard-ui']) {
+  for (const module of ['dashboard-config', 'dashboard-kanban', 'dashboard-modals', 'dashboard-ui']) {
     await page.addScriptTag({ url: origin + '/assets/javascript/' + module + '.js' });
   }
   await page.evaluate(() => {
@@ -199,21 +202,26 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     }
     await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
   }
-  await page.evaluate(() => {
+  // Evaluate the source mapper independently of the mocked browser connector.
+  const storage = { getItem: () => null };
+  const ctx = createContext({ window: {}, localStorage: storage, sessionStorage: storage,
+    console: { log: () => {}, warn: () => {}, error: () => {} } });
+  runInContext(readFileSync(resolve(__dirname, '../assets/javascript/github-api.js'), 'utf8'), ctx);
+  const mapIssue = runInContext('mapGitHubIssueToTask', ctx);
+  const issue = { number: 601, state: 'open', title: 'Revisión documental',
+    labels: [{ name: 'dot:paco' }, { name: 'dot:boinabot-extra' }], assignees: [{ login: 'Axlfc' }] };
+  const mapped = mapIssue(issue, 'the-machine', 'hypenosys/the_machine', null);
+  const unlabelled = mapIssue({ ...issue, number: 602, title: 'Sin ruta de revisión', labels: [] },
+    'the-machine', 'hypenosys/the_machine', null);
+  expect([...mapped.asignados]).toEqual(['axlfc', 'dot:paco']);
+  expect(mapped.source.read_only).toBe(true);
+  expect([...mapIssue(issue, 'the-machine', 'hypenosys/HAIS', null).asignados]).toEqual(['axlfc']);
+  expect([...mapIssue(issue, 'hais', 'hypenosys/the_machine', null).asignados]).toEqual(['axlfc']);
+  await page.evaluate(tasks => {
     window.fixtureWorkspace = 'the-machine';
-    const issue = { number: 601, state: 'open', title: 'Revisión documental',
-      labels: [{ name: 'dot:paco' }, { name: 'dot:boinabot-extra' }], assignees: [{ login: 'Axlfc' }] };
-    currentTasks = [mapGitHubIssueToTask(issue, 'the-machine', 'hypenosys/the_machine', null),
-      mapGitHubIssueToTask({ ...issue, number: 602, title: 'Sin ruta de revisión', labels: [] },
-        'the-machine', 'hypenosys/the_machine', null)];
-    window.fixtureMappedAssignees = currentTasks[0].asignados;
-    window.fixtureOtherRepoAssignees = mapGitHubIssueToTask(issue, 'the-machine', 'hypenosys/HAIS', null).asignados;
-    window.fixtureOtherWorkspaceAssignees = mapGitHubIssueToTask(issue, 'hais', 'hypenosys/the_machine', null).asignados;
+    currentTasks = tasks;
     renderDashboard();
-  });
-  expect(await page.evaluate(() => window.fixtureMappedAssignees)).toEqual(['axlfc', 'dot:paco']);
-  expect(await page.evaluate(() => window.fixtureOtherRepoAssignees)).toEqual(['axlfc']);
-  expect(await page.evaluate(() => window.fixtureOtherWorkspaceAssignees)).toEqual(['axlfc']);
+  }, [mapped, unlabelled]);
   await top.getByRole('button', { name: '🤖Paco', exact: true }).click();
   await expect(page.locator('#card-601')).toBeVisible();
   await expect(page.locator('#card-602')).toHaveCount(0);
