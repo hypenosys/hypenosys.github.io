@@ -5303,7 +5303,7 @@
       "prioridad": "Major",
       "estado": "Pending",
       "completitud": 0,
-      "task_type": "bug",
+      "task_type": "test",
       "resuelto_por": "",
       "asignados": [
         "dot:boinabot"
