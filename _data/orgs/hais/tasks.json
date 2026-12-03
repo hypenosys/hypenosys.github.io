@@ -3338,7 +3338,8 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -3507,7 +3508,8 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -3584,7 +3586,9 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot",
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -4924,9 +4928,47 @@
       "assignee_proposed": "human",
       "updated_at": "2026-11-06T16:34:37.189Z",
       "blocked_reason": "Repositorio privado con master/develop sin protección, checks no obligatorios y rulesets no disponibles (GitHub HTTP 403). Requiere decisión del propietario sobre plan/permisos y verificación de reglas."
+    },
+    {
+      "id": 900045,
+      "integration_key": "hais-paco-supervision-cola-dots",
+      "organizationId": "hais",
+      "repository": "hypenosys/hypenosys.github.io",
+      "title": "[HAIS] Supervisar QA y mantener lista la cola PAPER de BoinaBot",
+      "descripcion": "Paco supervisa, verifica evidencias contra criterios y mueve fases; BoinaBot ejecuta y devuelve PR, pruebas, resultados y bloqueos, sin cerrar tarjetas por su cuenta. Prioridad inicial: revisar #900036; BoinaBot verifica fuentes de solo lectura #900039 y prepara #900038, que sigue bloqueada por #900036. Sin LIVE, pedidos reales, credenciales, despliegues manuales ni cambios de infraestructura.",
+      "tema_principal": "QA / Testing",
+      "seccion": "HAIS · coordinación",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "estado": "Working",
+      "completitud": 0,
+      "task_type": "feature",
+      "detectado_por": "",
+      "resuelto_por": "",
+      "asignados": [
+        "dot:paco"
+      ],
+      "fecha": "2026-12-03",
+      "tags": [
+        "hais",
+        "paper",
+        "qa",
+        "dots"
+      ],
+      "external_links": [
+        {
+          "label": "Tablero HAIS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/_data/orgs/hais/tasks.json"
+        }
+      ],
+      "acceptance_criteria": "Revisar la cola de BoinaBot y mantener al menos una tarea PAPER o de solo lectura sin bloqueo. Mover cada tarea solo con evidencia verificable, respetar dependencias y no marcar OK por una prueba offline cuando falte la comprobación real requerida.",
+      "comments": [],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": []
     }
   ],
-  "last_updated_by": "HAIS review",
+  "last_updated_by": "Paco (dot)",
   "_audit_log": [
     {
       "action": "HAIS daily review 2026-11-10: FRED regression PR #25 merged with successful CI; record develop deploy, FRED DGS2 and gateway limitations",
@@ -5490,5 +5532,5 @@
       ]
     }
   ],
-  "last_updated": "2026-11-13T08:54:38Z"
+  "last_updated": "2026-12-03T13:57:26.462Z"
 }

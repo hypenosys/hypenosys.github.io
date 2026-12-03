@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Kanban y despliegues dev:** en HAIS, Paco supervisa y BoinaBot ejecuta en filtros de asignación, sin cambiar permisos. Editar tareas, sus archivos o las estadísticas del tablero ya no inicia el workflow de Pages dev.
+
 - **Kanban de Hypenosys:** la barra rápida muestra 🤖BoinaBot y 🤖Paco junto a los miembros. Las píldoras filtran solo por asignación, sin cambiar perfiles ni permisos.
 
 ### Security

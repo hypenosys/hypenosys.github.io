@@ -159,7 +159,7 @@ function renderMemberToggles() {
     membersList.push({ member, handle, filterValue: member });
   }
   for (const dot of getQuickKanbanDots()) {
-    membersList.push({ member: '🤖' + dot.label, handle: dot.id, filterValue: dot.id, isDot: true });
+    membersList.push({ member: '🤖' + dot.label, handle: dot.id, filterValue: dot.id, isDot: true, quickRole: dot.quickRole });
   }
 
   // Render temporal para medir anchos reales en el DOM
@@ -244,9 +244,10 @@ function renderMemberToggles() {
       ? `${baseClasses} ${mobileClasses} ${desktopClasses} bg-emerald-500 text-slate-950`
       : `${baseClasses} ${mobileClasses} ${desktopClasses} text-slate-400 hover:text-white hover:bg-slate-800`;
 
+    if (item.isDot && item.quickRole) btn.setAttribute('aria-description', item.quickRole);
     if (window.matchMedia('(hover: hover)').matches) {
       const isExternal = ['silmaril464', 'lachicadelaboina', 'spongebob3bray'].includes(item.handle);
-      btn.title = item.isDot ? 'Dot · solo tareas asignadas' : `${item.handle} — ${isExternal ? 'colaborador externo' : 'miembro del equipo'}`;
+      btn.title = item.isDot ? (item.quickRole || 'Dot · solo tareas asignadas') : `${item.handle} — ${isExternal ? 'colaborador externo' : 'miembro del equipo'}`;
     }
 
     btn.addEventListener('click', () => {
