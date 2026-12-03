@@ -11,6 +11,31 @@ const MEMBER_MAPPING = {
     'lachicadelaboina': 'Laura',
     'spongebob3bray': 'Bray'
 };
+// Task routing only. These IDs are not GitHub logins, team profiles or workspace memberships.
+const KANBAN_DOTS = Object.freeze([
+    Object.freeze({ id: 'dot:boinabot', label: 'BoinaBot' }),
+    Object.freeze({ id: 'dot:paco', label: 'Paco' })
+]);
+
+function getKanbanDots(workspaceId = window.githubApi?.getActiveWorkspace?.()) {
+    return workspaceId === 'hypenosys' || workspaceId === 'hais' ? KANBAN_DOTS : [];
+}
+
+function getKanbanAssigneeOptions(task = null) {
+    const people = Object.entries(MEMBER_MAPPING).map(([id, label]) => ({ id, label, isDot: false }));
+    const dots = task?.isRemote || task?.source?.read_only ? [] : getKanbanDots();
+    return [...people, ...dots.map(dot => ({ ...dot, isDot: true }))];
+}
+
+function readKanbanAssignees(container, task = null) {
+    const boxes = Array.from(container.querySelectorAll('input[type="checkbox"]'));
+    const rendered = new Set(boxes.map(box => box.value));
+    const previous = Array.isArray(task?.asignados) ? task.asignados : [];
+    // Editing a task must not silently discard existing assignees hidden in this workspace.
+    const retained = previous.filter(id => !rendered.has(id));
+    return [...new Set([...boxes.filter(box => box.checked).map(box => box.value), ...retained])];
+}
+
 const STAGES = ['Concepto / GDD', 'Pre-producción', 'Tools / Automation', 'Arte / Assets', 'Programación / Engine', 'QA / Testing', 'Build / Deploy', 'Post-launch'];
 const REFRESH_INTERVAL_MS = 30000; // 30 seconds
 
@@ -60,6 +85,7 @@ let activeStageFilter = null;
 let kanbanFilters = {
     tags: [],
     members: [],
+    agents: [],
     repos: [],
     states: [],
     milestones: [],
@@ -157,6 +183,15 @@ function getFilteredTasks(tasks) {
              kanbanFilters.members.includes(t.apoyo) ||
              (t.asignados && t.asignados.some(h => handles.includes(h)));
     });
+  }
+
+  // Dots are filtered by assignment ID, never by the human author/resolver fields.
+  if (kanbanFilters.agents?.length) {
+    const activeAgents = getKanbanDots().filter(dot => kanbanFilters.agents.includes(dot.id));
+    if (activeAgents.length) {
+      filtered = filtered.filter(task => Array.isArray(task.asignados)
+        && activeAgents.some(dot => task.asignados.includes(dot.id)));
+    }
   }
 
   // 3. Repos (OR)

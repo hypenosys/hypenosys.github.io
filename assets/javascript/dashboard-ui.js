@@ -521,6 +521,7 @@ function scrollToTask(id) {
   kanbanFilters = {
     tags: [],
     members: [],
+    agents: [],
     repos: [],
     states: [],
     milestones: [],
@@ -930,7 +931,7 @@ function toggleKanbanFilters() {
     const badge = document.getElementById('active-filters-count');
 
     const isCollapsed = container.style.maxHeight === '0px' || container.style.maxHeight === '' || container.classList.contains('max-h-0');
-    const totalActive = kanbanFilters.tags.length + kanbanFilters.members.length + kanbanFilters.repos.length + kanbanFilters.states.length +
+    const totalActive = kanbanFilters.tags.length + kanbanFilters.members.length + (kanbanFilters.agents?.length || 0) + kanbanFilters.repos.length + kanbanFilters.states.length +
                         kanbanFilters.milestones.length + kanbanFilters.themes.length + kanbanFilters.priorities.length + kanbanFilters.sections.length;
 
     if (isCollapsed) {
@@ -1050,7 +1051,7 @@ function renderKanbanFilters() {
     const label = document.getElementById('kanban-filters-label');
     const badge = document.getElementById('active-filters-count');
 
-    const totalActive = kanbanFilters.tags.length + kanbanFilters.members.length + kanbanFilters.repos.length + kanbanFilters.states.length +
+    const totalActive = kanbanFilters.tags.length + kanbanFilters.members.length + (kanbanFilters.agents?.length || 0) + kanbanFilters.repos.length + kanbanFilters.states.length +
                         kanbanFilters.milestones.length + kanbanFilters.themes.length + kanbanFilters.priorities.length + (kanbanFilters.orgs ? kanbanFilters.orgs.length : 0);
     const isCollapsed = filterContainer.style.maxHeight === '0px' || filterContainer.classList.contains('max-h-0');
 
@@ -1159,6 +1160,22 @@ function renderKanbanFilters() {
     });
     container.appendChild(membersRow.row);
 
+    const dots = getKanbanDots();
+    if (dots.length) {
+        const dotsRow = createRow('Dots', 'fa-solid fa-robot');
+        dots.forEach(dot => {
+            const active = (kanbanFilters.agents || []).includes(dot.id);
+            const pill = createPill(dot.label, active, () => {
+                const agents = kanbanFilters.agents || [];
+                kanbanFilters.agents = active ? agents.filter(id => id !== dot.id) : [...agents, dot.id];
+                renderDashboard();
+            });
+            pill.setAttribute('aria-pressed', String(active));
+            dotsRow.content.appendChild(pill);
+        });
+        container.appendChild(dotsRow.row);
+    }
+
     // Fila 3: Repos
     const reposRow = createRow('Repos', 'fa-solid fa-code-fork');
     sortedRepos.forEach(repo => {
@@ -1263,7 +1280,7 @@ function renderKanbanFilters() {
     clearBtn.className = 'text-[10px] font-black text-slate-500 hover:text-red-400 uppercase tracking-widest transition-all flex items-center gap-2 px-3 py-2 bg-slate-950 rounded-lg border border-slate-800 hover:border-red-900/50';
     clearBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Limpiar todo';
     clearBtn.onclick = () => {
-        kanbanFilters = { tags: [], members: [], repos: [], states: [], milestones: [], themes: [], priorities: [], sections: [], orgs: [] };
+        kanbanFilters = { tags: [], members: [], agents: [], repos: [], states: [], milestones: [], themes: [], priorities: [], sections: [], orgs: [] };
         renderDashboard();
     };
     lastRowWrapper.appendChild(clearBtn);
@@ -1385,6 +1402,7 @@ window.switchWorkspace = async (ws) => {
     kanbanFilters = {
         tags: [],
         members: [],
+        agents: [],
         repos: [],
         states: [],
         milestones: [],
