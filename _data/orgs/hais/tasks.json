@@ -5335,6 +5335,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · COORDINACIÓN 2026-12-03] Cola coordinada por Paco: prioridad 1 revisar #900028 y #900039 (ya entregadas); prioridad 2 ejecutar/revisar #900029 y después #900033 si sus dependencias y alcance están confirmados; una tarea de ejecución de BoinaBot a la vez. #900027, #900034 y #900035 son cola futura bloqueada por sus dependencias, sin cambio de fase. Paco puede avanzar #900015, #900026, #900040, #900041 y #900043 en solo lectura, y preparar #900024 sin declarar GO. #900031/#900032/#900037/#900042/#900044 y despliegues, secretos, permisos, contratos, gasto y decisiones de inversión permanecen bajo autoridad humana; PAPER exclusivo. Entregar URL de PR/commit/CI y bloqueos; no merge automático ni cierre sin criterios."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T20:06:27Z",
+          "body": "TRASPASO / HOLD del tramo técnico ejecutable, confirmado por Alex 03/12/2026. Backend hypenosys/HAIS develop 17439394509278c0a4dfa477e21576191fc56f1d con CI verde: correctivos #29 precios OBSERVE, #30 métrica PAPER, #31 idempotencia JSONL por tenant y #32 contrato de señales manuales. Kanban #900026/#900027/#900029/#900036/#900038/#900046 OK en su alcance. No quedan PR técnicos del tramo por integrar; el PR histórico #9 no pertenece al tramo. BoinaBot: no abrir nuevas tareas, ramas ni PR; no merge/deploy/SSH; espera nueva prioridad de Alex via Paco. Paco solo sigue este traspaso. NO es GO del piloto: HaoPeng debe confirmar rama/commit de migraciones (#900012) y si se usan precios sintéticos en primera demo o una fuente autorizada con instrumento y frescura (#900028); Axel confirma diseño y destino aislado de staging (#900020/#900021). Falta probar en staging señal manual → simulación → reinicio → recuperación verificable de cartera y auditoría (#900033/#900035/#900024). Sin staging validado, master, LIVE ni producción."
         }
       ],
       "change_log": [],
