@@ -144,7 +144,9 @@ function getFilteredTasks(tasks) {
   let filtered = tasks;
 
   // Legacy Filter (Header toggles)
-  if (activeFilter) {
+  if (getKanbanDots().some(dot => dot.id === activeFilter)) {
+    filtered = filtered.filter(task => Array.isArray(task.asignados) && task.asignados.includes(activeFilter));
+  } else if (activeFilter && !KANBAN_DOTS.some(dot => dot.id === activeFilter)) {
     const activeHandle = Object.keys(MEMBER_MAPPING).find(key => MEMBER_MAPPING[key] === activeFilter);
     filtered = filtered.filter(t =>
       t.resuelto_por === activeFilter ||

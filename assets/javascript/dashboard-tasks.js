@@ -64,7 +64,7 @@ function openCreateTaskModal() {
   document.getElementById('task-status-input').value = 'Pending';
   document.getElementById('task-completion-input').value = '0';
   document.getElementById('task-resolver-input').value = '';
-  document.getElementById('task-detector-input').value = activeFilter || '';
+  document.getElementById('task-detector-input').value = KANBAN_DOTS.some(dot => dot.id === activeFilter) ? '' : (activeFilter || '');
   document.getElementById('task-email-responsable-input').value = '';
   document.getElementById('task-emails-asignados-input').value = '';
 

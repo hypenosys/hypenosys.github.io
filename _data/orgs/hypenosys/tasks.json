@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-11-07T13:00:00.000Z",
+  "last_updated": "2026-12-03T13:46:39.210Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -5810,6 +5810,82 @@
           "new_value": "Created in IRC hybrid plan"
         }
       ]
+    },
+    {
+      "id": 114,
+      "integration_key": "kanban-dot-quick-filters",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "ver": true,
+      "fecha": "2026-12-03",
+      "tema_principal": "QA / Testing",
+      "seccion": "Dashboard",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "bug",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "dot:paco"
+      ],
+      "comments": [],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": [],
+      "title": "[Kanban] Verificar los filtros rápidos de Paco y BoinaBot en dev",
+      "descripcion": "Comprobar el resultado del cambio de la barra superior en la organización Hypenosys, con los dos Dots junto a los miembros.",
+      "estado": "In Review",
+      "completitud": 70,
+      "tags": [
+        "kanban",
+        "qa",
+        "dots"
+      ],
+      "external_links": [
+        {
+          "label": "Perfiles asignables de origen",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/489"
+        }
+      ],
+      "acceptance_criteria": "Los botones 🤖BoinaBot y 🤖Paco aparecen junto a los miembros y filtran solo por sus IDs de asignación. Todos restablece la vista. Verificar con sesión autorizada en dev, sin alterar los roles humanos."
+    },
+    {
+      "id": 115,
+      "integration_key": "web-header-escape-keyboard-486",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "ver": true,
+      "fecha": "2026-12-03",
+      "tema_principal": "QA / Testing",
+      "seccion": "Dashboard",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "bug",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "dot:paco"
+      ],
+      "comments": [],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": [],
+      "title": "[Accesibilidad] Cerrar el menú público con Escape y devolver el foco",
+      "descripcion": "Integrar en un lote el ajuste de teclado posterior al PR #486. La prueba de eventos y el contrato estático pasaron; queda comprobar el comportamiento en navegador real.",
+      "estado": "Pending",
+      "completitud": 0,
+      "tags": [
+        "web",
+        "accesibilidad",
+        "teclado"
+      ],
+      "external_links": [
+        {
+          "label": "PR de la auditoría web",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/486"
+        }
+      ],
+      "acceptance_criteria": "Escape cierra el desplegable de escritorio y devuelve foco al botón. Enter y Tab conservan navegación, sin regresiones en móvil. Verificar en navegador antes de fusionar en un lote."
     }
   ],
   "_audit_log": [
@@ -5869,5 +5945,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "THE MACHINE phase-0 read-only bridge"
+  "last_updated_by": "Paco (dot)"
 }
