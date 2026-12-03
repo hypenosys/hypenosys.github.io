@@ -799,7 +799,7 @@
       "descripcion": "Implementar PostgreSQL de simulación para series, estrategias, órdenes PAPER, fills, posiciones y auditoría; migraciones Alembic adelante/atrás y constraints tenant_id/idempotency_key.",
       "tema_principal": "HAIS-001 / product",
       "prioridad": "High",
-      "estado": "OK",
+      "estado": "In Review",
       "completitud": 0,
       "task_type": "feature",
       "resuelto_por": "",
@@ -859,6 +859,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Haopeng implementa migraciones PostgreSQL/Alembic, tenant_id, idempotency_key y rollback verificable. Coordinar con Axel seguridad y backups antes de staging. Responsable(s): haopengwang123. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:30:00Z",
+          "body": "QA Paco: feature/hais-012 contiene configuración Alembic, tres migraciones, modelos y tests; diverge de develop. Alembic no figura en develop 5b88b3cc y no hay PR localizado desde esa rama. HaoPeng: confirmar desde BoinaBot el repo/rama/SHA canónico para una propuesta a develop y el alcance de pruebas en PostgreSQL desechable. Revisar upgrade/downgrade y tenant en local/CI; sin SSH, staging ni bases reales."
         }
       ],
       "change_log": [],
@@ -3272,6 +3277,11 @@
           "author_login": "dot:boinabot",
           "timestamp": "2026-12-03T18:21:25.168Z",
           "body": "#900033 · Primer tramo QA técnico / no entregable de cartera aún. Base hypenosys/HAIS develop 5b88b3cc23c149f1e32d3ddec80a876e52f6f39d: https://github.com/hypenosys/HAIS/blob/5b88b3cc23c149f1e32d3ddec80a876e52f6f39d/src/audit/ledger.py y src/audit/event_schema.py; hashes cotejados con el código probado. Prueba local Python 3 (python-ulid del proyecto), ledger JSONL en directorio temporal con 2 tenants SINTÉTICOS, sin red/credenciales/BD real. Conforme: el replay de una decisión ya registrada no duplica el evento incluso al reabrir el fichero; la exportación filtrada separa eventos almacenados con claves distintas (un filtro, no prueba de autenticación ni RLS). Brecha reproducida: la deduplicación del ledger JSONL no incluye tenant_id; descarta eventos distintos de tenants diferentes al coincidir la clave, también tras reabrir. No se ha certificado saldo, posiciones, costes, P&L ni persistencia PostgreSQL. Aunque #900012 está OK en tablero, sus migraciones Alembic y modelos se localizaron en feature/hais-012 (9aa820e6e2229f6e057d05e7727222283036fe6e), no en develop 5b88b3cc23c149f1e32d3ddec80a876e52f6f39d; la API de develop declara orders_persisted=false. #900018 sí tiene auditoría integrada, pero no es un ledger de cartera. Bloqueo de integración: Haopeng/Axel deben confirmar revisión de esquema canónica disponible para desarrollar contra develop y un PostgreSQL desechable local/CI (no había Docker/psql/initdb disponible aquí). Próximo paso seguro: regresión aislada para idempotencia por tenant sin tocar permisos, coordinar revisión de su contrato con Paco/Axel y comprobar replay/P&L con datos sintéticos una vez haya esquema/entorno. No paso a QA ni cambio fase; no abro PR de integración, merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:30:00Z",
+          "body": "La integración de cartera sigue pendiente hasta #900012: falta esquema canónico integrado y verificado en develop. La regresión del libro de auditoría JSONL se separa a #900046 y no depende de usar un PostgreSQL real ni de desbloquear toda la cartera."
         }
       ],
       "change_log": [
@@ -5282,6 +5292,49 @@
       "change_log": [],
       "blocks": [],
       "blocked_by": []
+    },
+    {
+      "id": 900046,
+      "organizationId": "hais",
+      "repository": "hypenosys/HAIS",
+      "title": "Regresión offline de deduplicación del ledger PAPER por tenant",
+      "descripcion": "Aislar y comprobar la idempotencia del ledger de auditoría JSONL con dos tenants sintéticos. Separado de la integración PostgreSQL y del cálculo de cartera (#900033).",
+      "tema_principal": "HAIS · QA PAPER",
+      "prioridad": "Major",
+      "estado": "Pending",
+      "completitud": 0,
+      "task_type": "bug",
+      "resuelto_por": "",
+      "asignados": [
+        "dot:boinabot"
+      ],
+      "tags": [
+        "hais",
+        "qa",
+        "paper",
+        "ledger"
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": "Una repetición del mismo evento en el mismo tenant sigue siendo idempotente. Dos eventos válidos de tenants sintéticos distintos no se descartan entre sí y el comportamiento se conserva al reabrir el fichero. Evidencia con fixtures sintéticas y almacenamiento temporal; propuesta aislada a develop si hace falta corregir código. No cambiar permisos, RLS o PostgreSQL, no usar red, cuentas reales o servidores.",
+      "subtasks": [],
+      "external_links": [
+        {
+          "label": "Ledger bajo prueba en HAIS develop",
+          "url": "https://github.com/hypenosys/HAIS/blob/5b88b3cc23c149f1e32d3ddec80a876e52f6f39d/src/audit/ledger.py"
+        }
+      ],
+      "change_log": [],
+      "comments": [
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:30:00Z",
+          "body": "BoinaBot puede ejecutar esta única prioridad offline mientras #900033 espera el esquema. Al entregar, incluir PR o evidencia y pasar a QA para Paco, sin merge ni deploy."
+        }
+      ],
+      "branch": "Desarrollo (develop)",
+      "fecha": "2026-12-03",
+      "ver": true,
+      "detectado_por": "Paco"
     }
   ],
   "last_updated_by": "ChatGPT",
