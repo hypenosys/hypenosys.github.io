@@ -5301,7 +5301,7 @@
       "descripcion": "Aislar y comprobar la idempotencia del ledger de auditoría JSONL con dos tenants sintéticos. Separado de la integración PostgreSQL y del cálculo de cartera (#900033).",
       "tema_principal": "HAIS · QA PAPER",
       "prioridad": "Major",
-      "estado": "Pending",
+      "estado": "In Review",
       "completitud": 0,
       "task_type": "test",
       "resuelto_por": "",
@@ -5323,12 +5323,25 @@
           "url": "https://github.com/hypenosys/HAIS/blob/5b88b3cc23c149f1e32d3ddec80a876e52f6f39d/src/audit/ledger.py"
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T18:43:09.096Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "In Review"
+        }
+      ],
       "comments": [
         {
           "author_login": "dot:paco",
           "timestamp": "2026-12-03T18:30:00Z",
           "body": "BoinaBot puede ejecutar esta única prioridad offline mientras #900033 espera el esquema. Al entregar, incluir PR o evidencia y pasar a QA para Paco, sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T18:43:09.096Z",
+          "body": "#900046 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/31. Commit 4c5e1e0b11533520c18e83796fe397e7bbbe627d. La deduplicación del ledger JSONL separa tenants tanto al escribir como al reabrir; los registros históricos sin tenant_id conservan la deduplicación en el ámbito default, sin cambiar el fichero. Python 3.12 en copia aislada; tenants SINTÉTICOS y JSONL temporal, sin llamadas de red en las pruebas. Comandos: python -m pytest -q tests/test_idempotent_replay.py tests/test_exporter.py; python -m compileall -q src tests. Resultado: 3 regresiones reproducidas antes del cambio, 8/8 pruebas después, compilación local OK y los tres blobs remotos coinciden con los probados. Pendiente: CI de la PR y validación de Paco. No cubre permisos, RLS, PostgreSQL, concurrencia entre procesos ni la cartera #900033. Sin merge ni deploy."
         }
       ],
       "branch": "Desarrollo (develop)",
