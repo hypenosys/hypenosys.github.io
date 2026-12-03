@@ -51,6 +51,8 @@ jobs:
         run: |
           test -f _site/hais/operar/index.html
           test -f _site/hais/index.html
+          test -f _site/hais/estado/index.html
+          test -f _site/hais/demo/index.html
           test -f _site/control/mission/index.html
           test -f _site/control/task-flow/index.html
 
