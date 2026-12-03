@@ -231,6 +231,15 @@ function mapGitHubIssueToTask(issue, workspaceId, repository, workItem) {
     const issueNumber = Number(issue.number);
     const body = String(issue.body || '');
     const labels = getGitHubIssueLabels(issue);
+    const assignees = (issue.assignees || [])
+        .map(function(assignee) { return String(assignee && assignee.login || '').toLowerCase(); })
+        .filter(Boolean);
+    // Exact issue labels are read-only task routing, never GitHub memberships or role grants.
+    if (workspaceId === 'the-machine' && repository.toLowerCase() === 'hypenosys/the_machine') {
+        for (const id of ['dot:paco', 'dot:boinabot']) {
+            if (labels.includes(id)) assignees.push(id);
+        }
+    }
     const safeIssueUrl = 'https://github.com/' + repository + '/issues/' + issueNumber;
     const issueIsClosed = String(issue.state || 'open').toLowerCase() === 'closed';
     const hasWorkItem = !!workItem;
@@ -252,9 +261,7 @@ function mapGitHubIssueToTask(issue, workspaceId, repository, workItem) {
         tema_principal: 'Governance / Evidence',
         milestone: 'Issue #' + issueNumber,
         seccion: 'The Machine · GitHub Issues',
-        asignados: (issue.assignees || [])
-            .map(function(assignee) { return String(assignee && assignee.login || '').toLowerCase(); })
-            .filter(Boolean),
+        asignados: Array.from(new Set(assignees)),
         tags: Array.from(new Set(labels.concat(hasWorkItem ? [itemKey] : []))),
         subtasks: [],
         acceptance_criteria: 'La evidencia y el estado canónicos permanecen en GitHub Issue #' + issueNumber + '.',
