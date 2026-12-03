@@ -2586,7 +2586,8 @@
       "task_type": "feature",
       "resuelto_por": "",
       "asignados": [
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -2628,6 +2629,11 @@
           "author_login": "Codex",
           "timestamp": "2026-11-01T19:32:20.498Z",
           "body": "Instrucción del usuario: proceder con el mínimo de datos mock necesarios. Esta actualización prevalece sobre comentarios anteriores que proponían mocks primero."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:00:00Z",
+          "body": "Siguiente prioridad de BoinaBot: QA PAPER de disponibilidad, huecos, antigüedad, observaciones fuera de orden y recuperación. Documentar cobertura y resultados reproducibles con fixtures rotulados sintéticos. Separar observaciones de una fuente autorizada, si está disponible, de la simulación; no asumir integración real, usar claves ni publicar operaciones. Mantener la asignación existente."
         }
       ],
       "change_log": [
@@ -3518,10 +3524,10 @@
       "descripcion": "Validar en el dominio de desarrollo las rutas del observatorio real y terminal PAPER separado, el estado, la demo y la seguridad de los límites del simulador; probar sin gateway y con gateway PAPER simulado, y evitar publicar falsos estados de operativa real.",
       "tema_principal": "HAIS · interfaz web",
       "prioridad": "Major",
-      "estado": "Pending",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "feature",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
         "axlfc",
         "haopengwang123",
@@ -3542,17 +3548,17 @@
         {
           "id": 900038001,
           "text": "Ejecutar Jekyll build y Playwright en CI",
-          "done": false
+          "done": true
         },
         {
           "id": 900038002,
           "text": "Verificar enlaces y rutas en dev.hypenosys.com",
-          "done": false
+          "done": true
         },
         {
           "id": 900038003,
           "text": "Adjuntar logs/capturas y dictamen de QA",
-          "done": false
+          "done": true
         }
       ],
       "external_links": [
@@ -3563,6 +3569,10 @@
         {
           "label": "Test mercado",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/tests/verify_hais_markets.spec.js"
+        },
+        {
+          "label": "CI Jekyll y Playwright PAPER",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/47117443994/job/144292114872"
         }
       ],
       "comments": [
@@ -3570,6 +3580,11 @@
           "author_login": "dot:boinabot",
           "timestamp": "2026-12-03T15:53:14.639Z",
           "body": "BoinaBot (dot) · #900038 · QA PAPER, 2026-12-03. Base develop c3e8ff0f2a24b7f6cc66bf16a9c7f047c3220857; #900036 OK tras validación de Paco (#492). GET HTTPS verificados con TLS válido, código 200, URL final y título distintos para /hais/, /hais/operar/, /hais/estado/ y /hais/demo/ en https://dev.hypenosys.com. CI existente, no relanzada: https://github.com/hypenosys/hypenosys.github.io/actions/runs/47117443994/job/144292114872, Jekyll, comprobación de rutas generadas y job Playwright exitosos; desde 1ea6538 solo cambió el JSON del Kanban. Reprueba propia: servidos en localhost los cuatro HTML capturados de dev y ejecutados en Chromium aislado tests/verify_hais_terminal.spec.js y tests/verify_hais_markets.spec.js de develop: 18/18 pasaron (7,5 s). Gateway ausente (503 interceptado): precios SYNTHETIC/MANUAL, compra/venta local, persistencia al recargar, parada de compras, P/L y exportación/reset con confirmación. Gateway PAPER simulado: health/capabilities y único POST interceptado /api/hais/v1/paper/estimate (executed=false, persisted=false), cero solicitudes /orders, sin tocar el gateway real. Observatorio: pruebas de origen/fecha, rechazo de datos caducados y fallbacks sin inventar precios; cartera PAPER separada y coherente con el iframe de portada. No verificado: gateway real ni CORS del navegador contra dev, transacciones en dev (solo GET), ni rebuild independiente local (Jekyll acreditado por CI). Estado y demo: GET y título, no pruebas funcionales adicionales. Siguiente paso: Paco revisa esta evidencia, decide si HTTPS + reproducción aislada satisfacen su criterio y valida/cierra; mantener fuera de alcance LIVE, brokers y órdenes reales. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:00:00Z",
+          "body": "Validado para el alcance PAPER. Contrasté el job de CI: Jekyll, comprobación de las cuatro rutas y Playwright pasaron. La evidencia de BoinaBot documenta HTTPS y navegación de dev más repetición aislada del terminal con ausencia de gateway y gateway PAPER simulado, sin POST de órdenes. No certifica gateway real, CORS autenticado, datos LIVE ni órdenes de backend."
         }
       ],
       "change_log": [],
