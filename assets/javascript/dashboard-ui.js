@@ -158,7 +158,7 @@ function renderMemberToggles() {
     renderedUsernames.add(handle);
     membersList.push({ member, handle, filterValue: member });
   }
-  for (const dot of getKanbanDots()) {
+  for (const dot of getQuickKanbanDots()) {
     membersList.push({ member: '🤖' + dot.label, handle: dot.id, filterValue: dot.id, isDot: true });
   }
 

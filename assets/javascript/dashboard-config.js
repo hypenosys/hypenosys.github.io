@@ -21,6 +21,11 @@ function getKanbanDots(workspaceId = window.githubApi?.getActiveWorkspace?.()) {
     return workspaceId === 'hypenosys' || workspaceId === 'hais' ? KANBAN_DOTS : [];
 }
 
+function getQuickKanbanDots() {
+    const workspaceId = window.githubApi?.getActiveWorkspace?.();
+    return workspaceId === 'hypenosys' ? getKanbanDots(workspaceId) : [];
+}
+
 function getKanbanAssigneeOptions(task = null) {
     const people = Object.entries(MEMBER_MAPPING).map(([id, label]) => ({ id, label, isDot: false }));
     const dots = task?.isRemote || task?.source?.read_only ? [] : getKanbanDots();
@@ -144,7 +149,7 @@ function getFilteredTasks(tasks) {
   let filtered = tasks;
 
   // Legacy Filter (Header toggles)
-  if (getKanbanDots().some(dot => dot.id === activeFilter)) {
+  if (getQuickKanbanDots().some(dot => dot.id === activeFilter)) {
     filtered = filtered.filter(task => Array.isArray(task.asignados) && task.asignados.includes(activeFilter));
   } else if (activeFilter && !KANBAN_DOTS.some(dot => dot.id === activeFilter)) {
     const activeHandle = Object.keys(MEMBER_MAPPING).find(key => MEMBER_MAPPING[key] === activeFilter);

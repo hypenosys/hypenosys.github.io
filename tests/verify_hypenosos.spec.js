@@ -192,7 +192,7 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     }, workspace);
     await expect(selector.locator('input[value^="dot:"]')).toHaveCount(count);
     await expect(filters.getByRole('button', { name: /^(BoinaBot|Paco)$/ })).toHaveCount(count);
-    await expect(top.getByRole('button', { name: /^🤖(BoinaBot|Paco)$/ })).toHaveCount(count);
+    await expect(top.getByRole('button', { name: /^🤖(BoinaBot|Paco)$/ })).toHaveCount(0);
     await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
   }
   await page.evaluate(() => {
