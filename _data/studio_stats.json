@@ -1,46 +1,120 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-11-06T21:33:29.472Z",
+  "computed_at": "2026-12-03T16:30:25.285Z",
   "last_computed_milestone": "M1",
   "global": {
-    "total_tasks": 63,
-    "total_ok": 63,
+    "total_tasks": 48,
+    "total_ok": 2,
     "total_ko": 0,
-    "total_uncertain": 0,
-    "total_obsolete": 0,
-    "fixed_found_ratio": 1.125,
-    "verified_ratio": 1
+    "total_uncertain": 8,
+    "total_obsolete": 10,
+    "fixed_found_ratio": 0.0351,
+    "verified_ratio": 0.0345
   },
   "group": {
     "velocity_trend": {
-      "2026-W38": 0,
-      "2026-W39": 0,
-      "2026-W40": 0,
-      "2026-W41": 0,
       "2026-W42": 0,
       "2026-W43": 0,
       "2026-W44": 0,
-      "2026-W45": 0
+      "2026-W45": 0,
+      "2026-W46": 0,
+      "2026-W47": 0,
+      "2026-W48": 0,
+      "2026-W49": 0
     },
-    "bug_rate": 0,
-    "blocker_health": 0,
-    "tag_heatmap": {},
-    "milestone_tasks_remaining": 0,
+    "bug_rate": 0.1087,
+    "blocker_health": 21,
+    "tag_heatmap": {
+      "brainstorm": 1,
+      "chore": 5,
+      "design": 2,
+      "docs": 2,
+      "topper": 1,
+      "testing": 1,
+      "devops": 3,
+      "api": 3,
+      "feature": 8,
+      "infraestructura": 1,
+      "jules-panel": 1,
+      "neural-chat": 1,
+      "svn": 1,
+      "bug": 3,
+      "security": 2,
+      "Infraestructura": 1,
+      "chat": 1,
+      "matrix": 1,
+      "master": 10,
+      "Art": 1,
+      "logo": 1,
+      "ecosystem-v2": 12,
+      "roadmap": 12,
+      "epic": 20,
+      "foundation": 1,
+      "m0": 2,
+      "mission": 1,
+      "m1": 3,
+      "flow": 1,
+      "approvals": 1,
+      "agents": 1,
+      "m2": 2,
+      "knowledge": 1,
+      "m3": 3,
+      "org": 1,
+      "sandbox": 1,
+      "m4": 2,
+      "observatory": 1,
+      "tcbridge": 1,
+      "qa": 2,
+      "continuity-2026": 8,
+      "cog-jules-forgejo": 8,
+      "p0": 2,
+      "jules-sunset-export": 1,
+      "jules-readonly-adapter": 1,
+      "p1": 3,
+      "cog-agent-runner": 1,
+      "secure-write-gateway": 1,
+      "forgejo-mirror-backup": 1,
+      "p2": 2,
+      "forgejo-single-writer-failover": 1,
+      "forgejo-ci-hosting": 1,
+      "p3": 1,
+      "continuity-drills": 1,
+      "interoperability": 4,
+      "tc": 4,
+      "hypenosys": 4,
+      "irc": 4,
+      "identity-ledger": 4,
+      "tc-auth-guards": 1,
+      "unified-identity": 1,
+      "tc-durable-ledger": 1,
+      "matrix-irc-project-bridge": 1,
+      "irc-hybrid": 2,
+      "cloudflare": 2,
+      "zimaboard2": 2,
+      "irc-real-views": 1,
+      "irc-zimaboard-cloudflare": 1,
+      "kanban": 1,
+      "dots": 1,
+      "web": 1,
+      "accesibilidad": 1,
+      "teclado": 1
+    },
+    "milestone_tasks_remaining": 11,
     "hall_of_fame_winners": {
       "mvp": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 13.600000000000001
+        "value": 6.800000000000001
       },
       "bug_slayer": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 12
+        "value": 6
       },
       "unblocker": {
         "handle": "topperh4rley",
         "name": "Alex",
-        "value": 16
+        "value": 4
       },
       "velocity_king": {
         "handle": "dkdidac-design",
@@ -50,7 +124,7 @@
       "researcher": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 2
+        "value": 1
       },
       "art_lead": {
         "handle": "axlfc",
@@ -60,34 +134,34 @@
       "collaborator": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 2
+        "value": 1
       }
     },
     "leaderboard": {
       "axlfc": {
         "member_name": "Axel",
-        "mvp_points": 13.600000000000001,
-        "bugs_solved": 12,
-        "unblocked_count": 12,
-        "velocity": 3.5625,
-        "research_solved": 2,
+        "mvp_points": 6.800000000000001,
+        "bugs_solved": 6,
+        "unblocked_count": 3,
+        "velocity": 3.515151515151515,
+        "research_solved": 1,
         "art_tasks": 0,
-        "comments_left": 2
+        "comments_left": 1
       },
       "topperh4rley": {
         "member_name": "Alex",
-        "mvp_points": 13.000000000000002,
-        "bugs_solved": 7,
-        "unblocked_count": 16,
-        "velocity": 3.5686274509803924,
-        "research_solved": 2,
+        "mvp_points": 6.5,
+        "bugs_solved": 3,
+        "unblocked_count": 4,
+        "velocity": 3.6,
+        "research_solved": 1,
         "art_tasks": 0,
         "comments_left": 0
       },
       "dkdidac-design": {
         "member_name": "Dídac",
-        "mvp_points": 1.2,
-        "bugs_solved": 8,
+        "mvp_points": 0.6000000000000001,
+        "bugs_solved": 4,
         "unblocked_count": 0,
         "velocity": 5.25,
         "research_solved": 0,
@@ -96,17 +170,17 @@
       },
       "javi26031994-a11y": {
         "member_name": "Javi",
-        "mvp_points": 2.2,
+        "mvp_points": 1.1,
         "bugs_solved": 0,
         "unblocked_count": 0,
         "velocity": 3.3333333333333335,
-        "research_solved": 2,
+        "research_solved": 1,
         "art_tasks": 0,
         "comments_left": 0
       },
       "mitxel2022": {
         "member_name": "Mitxel",
-        "mvp_points": 1.2,
+        "mvp_points": 0.6000000000000001,
         "bugs_solved": 0,
         "unblocked_count": 0,
         "velocity": 2,
@@ -120,244 +194,244 @@
     "axlfc": {
       "member_name": "Axel",
       "completed": {
-        "all_time": 93,
-        "milestone": 64,
+        "all_time": 48,
+        "milestone": 33,
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W38": 0,
-        "2026-W39": 0,
-        "2026-W40": 0,
-        "2026-W41": 0,
         "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
-        "2026-W45": 0
+        "2026-W45": 0,
+        "2026-W46": 0,
+        "2026-W47": 0,
+        "2026-W48": 0,
+        "2026-W49": 0
       },
       "type_breakdown": {
-        "feature": 61,
-        "chore": 16,
-        "bug": 12,
-        "research": 4
+        "feature": 32,
+        "chore": 8,
+        "bug": 6,
+        "research": 2
       },
       "rama_breakdown": {
-        "PRO": 30,
-        "chore/upgrade-ue-5.7.4": 4,
-        "feature/kanban-jules-link": 2,
-        "feature/mobile-github-ops": 2,
-        "feature/dashboard-tag-filter": 2,
-        "master": 35,
-        "feature/n8n-providers-nim-agent": 2,
-        "chore/scripts-svn-sync": 2,
-        "feature/dashboard-chat-icon": 2,
-        "feature/kanban-repo-names": 2,
-        "feature/ollama-proxy-relay": 2,
-        "chore/consolidate-scripts": 2,
-        "chore/decommission-old-panels": 2,
-        "feature/dashboard-error-boundaries": 2,
-        "develop": 2
+        "master": 19,
+        "PRO": 15,
+        "chore/upgrade-ue-5.7.4": 2,
+        "feature/kanban-jules-link": 1,
+        "feature/mobile-github-ops": 1,
+        "feature/dashboard-tag-filter": 1,
+        "feature/n8n-providers-nim-agent": 1,
+        "chore/scripts-svn-sync": 1,
+        "feature/dashboard-chat-icon": 1,
+        "feature/kanban-repo-names": 1,
+        "feature/ollama-proxy-relay": 1,
+        "chore/consolidate-scripts": 1,
+        "chore/decommission-old-panels": 1,
+        "feature/dashboard-error-boundaries": 1,
+        "develop": 1
       },
       "tag_frequency": {
-        "chore": 12,
-        "devops": 8,
-        "git": 4,
-        "jules": 4,
-        "infraestructura": 2,
-        "UX/UI": 2,
-        "bug": 4,
-        "hard": 2,
-        "Infraestructura": 2,
-        "api": 12,
-        "feature": 12,
-        "ux": 14,
-        "frontend": 10,
-        "docs": 4,
-        "research": 2,
-        "n8n": 2,
-        "backend": 2,
-        "security": 2,
-        "refactor": 4,
-        "stability": 2,
-        "menú": 2,
-        "ux/ui": 2
+        "chore": 6,
+        "devops": 4,
+        "git": 2,
+        "jules": 2,
+        "infraestructura": 1,
+        "UX/UI": 1,
+        "bug": 2,
+        "hard": 1,
+        "Infraestructura": 1,
+        "api": 6,
+        "feature": 6,
+        "ux": 7,
+        "frontend": 5,
+        "docs": 2,
+        "research": 1,
+        "n8n": 1,
+        "backend": 1,
+        "security": 1,
+        "refactor": 2,
+        "stability": 1,
+        "menú": 1,
+        "ux/ui": 1
       },
       "avg_completion_speed": {
         "days": 0.5,
         "estimated_start": true
       },
-      "dependency_impact": 20,
-      "comment_activity": 2,
+      "dependency_impact": 6,
+      "comment_activity": 1,
       "volatility": {
-        "reopens": 6,
-        "reprioritizations": 54
+        "reopens": 5,
+        "reprioritizations": 35
       },
       "workload": {
-        "active_tasks": 0,
-        "story_points": 0
+        "active_tasks": 25,
+        "story_points": 36
       }
     },
     "topperh4rley": {
       "member_name": "Alex",
       "completed": {
-        "all_time": 69,
-        "milestone": 51,
+        "all_time": 34,
+        "milestone": 25,
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W38": 0,
-        "2026-W39": 0,
-        "2026-W40": 0,
-        "2026-W41": 0,
         "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
-        "2026-W45": 0
+        "2026-W45": 0,
+        "2026-W46": 0,
+        "2026-W47": 0,
+        "2026-W48": 0,
+        "2026-W49": 0
       },
       "type_breakdown": {
-        "feature": 46,
-        "chore": 12,
-        "bug": 7,
-        "research": 4
+        "feature": 23,
+        "chore": 6,
+        "bug": 3,
+        "research": 2
       },
       "rama_breakdown": {
-        "PRO": 32,
-        "chore/upgrade-ue-5.7.4": 4,
-        "feature/repo-labels-ui": 2,
-        "feature/kanban-jules-link": 2,
-        "feature/mobile-github-ops": 2,
-        "fix/jules-neural-mobile-markdown": 2,
-        "feature/dashboard-tag-filter": 2,
-        "master": 13,
-        "feature/n8n-providers-nim-agent": 2,
-        "chore/scripts-svn-sync": 2,
-        "feature/dashboard-chat-icon": 2,
-        "feature/kanban-repo-names": 2,
-        "feature/dashboard-error-boundaries": 2
+        "PRO": 16,
+        "chore/upgrade-ue-5.7.4": 2,
+        "feature/repo-labels-ui": 1,
+        "feature/kanban-jules-link": 1,
+        "feature/mobile-github-ops": 1,
+        "fix/jules-neural-mobile-markdown": 1,
+        "feature/dashboard-tag-filter": 1,
+        "master": 6,
+        "feature/n8n-providers-nim-agent": 1,
+        "chore/scripts-svn-sync": 1,
+        "feature/dashboard-chat-icon": 1,
+        "feature/kanban-repo-names": 1,
+        "feature/dashboard-error-boundaries": 1
       },
       "tag_frequency": {
-        "chore": 10,
-        "devops": 8,
-        "git": 4,
-        "onboarding": 2,
-        "jules": 4,
-        "UX/UI": 6,
-        "feature": 14,
-        "frontend": 14,
-        "ux": 18,
-        "bug": 6,
-        "hard": 2,
-        "Infraestructura": 2,
-        "api": 10,
-        "docs": 4,
-        "research": 2,
-        "n8n": 2,
-        "stability": 2
+        "chore": 5,
+        "devops": 4,
+        "git": 2,
+        "onboarding": 1,
+        "jules": 2,
+        "UX/UI": 3,
+        "feature": 7,
+        "frontend": 7,
+        "ux": 9,
+        "bug": 3,
+        "hard": 1,
+        "Infraestructura": 1,
+        "api": 5,
+        "docs": 2,
+        "research": 1,
+        "n8n": 1,
+        "stability": 1
       },
       "avg_completion_speed": {
         "days": 0.5,
         "estimated_start": true
       },
-      "dependency_impact": 24,
+      "dependency_impact": 7,
       "comment_activity": 0,
       "volatility": {
-        "reopens": 8,
-        "reprioritizations": 52
+        "reopens": 5,
+        "reprioritizations": 31
       },
       "workload": {
-        "active_tasks": 0,
-        "story_points": 0
+        "active_tasks": 6,
+        "story_points": 13
       }
     },
     "dkdidac-design": {
       "member_name": "Dídac",
       "completed": {
-        "all_time": 22,
-        "milestone": 16,
+        "all_time": 11,
+        "milestone": 8,
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W38": 0,
-        "2026-W39": 0,
-        "2026-W40": 0,
-        "2026-W41": 0,
         "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
-        "2026-W45": 0
+        "2026-W45": 0,
+        "2026-W46": 0,
+        "2026-W47": 0,
+        "2026-W48": 0,
+        "2026-W49": 0
       },
       "type_breakdown": {
-        "feature": 8,
-        "chore": 6,
-        "bug": 8
+        "feature": 4,
+        "chore": 3,
+        "bug": 4
       },
       "rama_breakdown": {
-        "feature/dashboard-core-setup": 2,
-        "PRO": 8,
-        "fix/jules-neural-mobile-markdown": 2,
-        "master": 10
+        "feature/dashboard-core-setup": 1,
+        "PRO": 4,
+        "fix/jules-neural-mobile-markdown": 1,
+        "master": 5
       },
       "tag_frequency": {
-        "devops": 2,
-        "feature": 4,
-        "frontend": 4,
-        "chore": 4,
-        "onboarding": 2,
-        "UX/UI": 2,
-        "bug": 4,
-        "ux": 4,
-        "docs": 2,
-        "api": 2,
-        "n8n": 2
+        "devops": 1,
+        "feature": 2,
+        "frontend": 2,
+        "chore": 2,
+        "onboarding": 1,
+        "UX/UI": 1,
+        "bug": 2,
+        "ux": 2,
+        "docs": 1,
+        "api": 1,
+        "n8n": 1
       },
       "avg_completion_speed": {
         "days": 0.5,
         "estimated_start": true
       },
-      "dependency_impact": 4,
+      "dependency_impact": 1,
       "comment_activity": 0,
       "volatility": {
         "reopens": 0,
-        "reprioritizations": 20
+        "reprioritizations": 13
       },
       "workload": {
-        "active_tasks": 0,
-        "story_points": 0
+        "active_tasks": 3,
+        "story_points": 4
       }
     },
     "javi26031994-a11y": {
       "member_name": "Javi",
       "completed": {
-        "all_time": 12,
-        "milestone": 12,
+        "all_time": 6,
+        "milestone": 6,
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W38": 0,
-        "2026-W39": 0,
-        "2026-W40": 0,
-        "2026-W41": 0,
         "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
-        "2026-W45": 0
+        "2026-W45": 0,
+        "2026-W46": 0,
+        "2026-W47": 0,
+        "2026-W48": 0,
+        "2026-W49": 0
       },
       "type_breakdown": {
-        "feature": 6,
-        "chore": 4,
-        "research": 2
+        "feature": 3,
+        "chore": 2,
+        "research": 1
       },
       "rama_breakdown": {
-        "feature/dashboard-core-setup": 2,
-        "PRO": 6,
-        "master": 4
+        "feature/dashboard-core-setup": 1,
+        "PRO": 3,
+        "master": 2
       },
       "tag_frequency": {
-        "devops": 2,
-        "feature": 2,
-        "frontend": 2,
-        "chore": 4,
-        "onboarding": 2,
-        "docs": 4
+        "devops": 1,
+        "feature": 1,
+        "frontend": 1,
+        "chore": 2,
+        "onboarding": 1,
+        "docs": 2
       },
       "avg_completion_speed": {
         "days": 0.5,
@@ -367,45 +441,45 @@
       "comment_activity": 0,
       "volatility": {
         "reopens": 0,
-        "reprioritizations": 8
+        "reprioritizations": 5
       },
       "workload": {
-        "active_tasks": 0,
-        "story_points": 0
+        "active_tasks": 1,
+        "story_points": 5
       }
     },
     "mitxel2022": {
       "member_name": "Mitxel",
       "completed": {
-        "all_time": 6,
-        "milestone": 4,
+        "all_time": 4,
+        "milestone": 2,
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W38": 0,
-        "2026-W39": 0,
-        "2026-W40": 0,
-        "2026-W41": 0,
         "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
-        "2026-W45": 0
+        "2026-W45": 0,
+        "2026-W46": 0,
+        "2026-W47": 0,
+        "2026-W48": 0,
+        "2026-W49": 0
       },
       "type_breakdown": {
-        "feature": 4,
-        "chore": 2
+        "feature": 3,
+        "chore": 1
       },
       "rama_breakdown": {
-        "feature/dashboard-core-setup": 2,
-        "PRO": 2,
-        "master": 2
+        "master": 2,
+        "feature/dashboard-core-setup": 1,
+        "PRO": 1
       },
       "tag_frequency": {
-        "devops": 2,
-        "feature": 2,
-        "frontend": 2,
-        "chore": 2,
-        "onboarding": 2
+        "devops": 1,
+        "feature": 1,
+        "frontend": 1,
+        "chore": 1,
+        "onboarding": 1
       },
       "avg_completion_speed": {
         "days": 0.5,
@@ -414,12 +488,12 @@
       "dependency_impact": 0,
       "comment_activity": 0,
       "volatility": {
-        "reopens": 0,
+        "reopens": 1,
         "reprioritizations": 4
       },
       "workload": {
-        "active_tasks": 0,
-        "story_points": 0
+        "active_tasks": 5,
+        "story_points": 7
       }
     }
   },
@@ -429,17 +503,17 @@
         "mvp": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 13.600000000000001
+          "value": 6.800000000000001
         },
         "bug_slayer": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 12
+          "value": 6
         },
         "unblocker": {
           "handle": "topperh4rley",
           "name": "Alex",
-          "value": 16
+          "value": 4
         },
         "velocity_king": {
           "handle": "dkdidac-design",
@@ -449,7 +523,7 @@
         "researcher": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 2
+          "value": 1
         },
         "art_lead": {
           "handle": "axlfc",
@@ -459,34 +533,34 @@
         "collaborator": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 2
+          "value": 1
         }
       },
       "leaderboard": {
         "axlfc": {
           "member_name": "Axel",
-          "mvp_points": 13.600000000000001,
-          "bugs_solved": 12,
-          "unblocked_count": 12,
-          "velocity": 3.5625,
-          "research_solved": 2,
+          "mvp_points": 6.800000000000001,
+          "bugs_solved": 6,
+          "unblocked_count": 3,
+          "velocity": 3.515151515151515,
+          "research_solved": 1,
           "art_tasks": 0,
-          "comments_left": 2
+          "comments_left": 1
         },
         "topperh4rley": {
           "member_name": "Alex",
-          "mvp_points": 13.000000000000002,
-          "bugs_solved": 7,
-          "unblocked_count": 16,
-          "velocity": 3.5686274509803924,
-          "research_solved": 2,
+          "mvp_points": 6.5,
+          "bugs_solved": 3,
+          "unblocked_count": 4,
+          "velocity": 3.6,
+          "research_solved": 1,
           "art_tasks": 0,
           "comments_left": 0
         },
         "dkdidac-design": {
           "member_name": "Dídac",
-          "mvp_points": 1.2,
-          "bugs_solved": 8,
+          "mvp_points": 0.6000000000000001,
+          "bugs_solved": 4,
           "unblocked_count": 0,
           "velocity": 5.25,
           "research_solved": 0,
@@ -495,17 +569,17 @@
         },
         "javi26031994-a11y": {
           "member_name": "Javi",
-          "mvp_points": 2.2,
+          "mvp_points": 1.1,
           "bugs_solved": 0,
           "unblocked_count": 0,
           "velocity": 3.3333333333333335,
-          "research_solved": 2,
+          "research_solved": 1,
           "art_tasks": 0,
           "comments_left": 0
         },
         "mitxel2022": {
           "member_name": "Mitxel",
-          "mvp_points": 1.2,
+          "mvp_points": 0.6000000000000001,
           "bugs_solved": 0,
           "unblocked_count": 0,
           "velocity": 2,
@@ -520,8 +594,8 @@
   "_audit_log": [
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
-      "user": "haopengwang123",
-      "timestamp": "2026-11-06T21:33:30.232Z"
+      "user": "Axlfc",
+      "timestamp": "2026-12-03T16:30:26.294Z"
     }
   ]
 }
