@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - develop
+    # The signed-in Kanban reads current tasks from GitHub; public Jekyll snapshots update on the next build.
+    paths-ignore:
+      - '_data/orgs/*/tasks.json'
+      - '_data/orgs/*/tasks_archive.json'
+      - '_data/dashboard_tasks.json'
+      - '_data/dashboard_tasks_archive.json'
+      - '_data/studio_stats.json'
   workflow_dispatch:
 
 permissions:

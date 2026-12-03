@@ -23,7 +23,12 @@ function getKanbanDots(workspaceId = window.githubApi?.getActiveWorkspace?.()) {
 
 function getQuickKanbanDots() {
     const workspaceId = window.githubApi?.getActiveWorkspace?.();
-    return workspaceId === 'hypenosys' ? getKanbanDots(workspaceId) : [];
+    const dots = getKanbanDots(workspaceId);
+    if (workspaceId !== 'hais') return dots;
+    return dots.map(dot => ({
+        ...dot,
+        quickRole: dot.id === 'dot:paco' ? 'Supervisión y validación' : 'Ejecución de tareas'
+    }));
 }
 
 function getKanbanAssigneeOptions(task = null) {
