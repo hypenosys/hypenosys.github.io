@@ -231,7 +231,9 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     [issueUrl + '/labels', 'POST', { labels: ['dot:boinabot'] }],
     [issueUrl + '/labels/dot%3Apaco', 'DELETE', null]
   ]);
-  await expect(setDots(601, ['dot:paco'], ['keep-me'])).rejects.toThrow('Selección de Dots inválida');
+  const invalidSelection = await setDots(601, ['dot:paco'], ['keep-me'])
+    .then(() => null, err => err.message);
+  expect(invalidSelection).toContain('Selección de Dots inválida');
   expect(apiCalls).toHaveLength(3);
   expect([...mapIssue(issue, 'the-machine', 'hypenosys/HAIS', null).asignados]).toEqual(['axlfc']);
   expect([...mapIssue(issue, 'hais', 'hypenosys/the_machine', null).asignados]).toEqual(['axlfc']);
