@@ -231,7 +231,11 @@ function openAssignmentModal(taskId) {
         showToast(UI_STRINGS.saving, 'info');
         modal.classList.add('hidden');
         try {
-            await window.githubApi.updateTask(taskId, { asignados: selected });
+            if (isTheMachineDotRoutingTask(task)) {
+                await saveTheMachineDotRouting(task, selected);
+            } else {
+                await window.githubApi.updateTask(taskId, { asignados: selected });
+            }
             showToast(`Asignados actualizados para #${taskId}`, 'success');
             await refreshDashboardData();
         } catch (err) {
@@ -276,7 +280,7 @@ function populateRepoSelect() {
     }
 }
 
-function createKanbanAssigneeControl({ id, label, isDot }, selected, cardStyle = false) {
+function createKanbanAssigneeControl({ id, label, isDot, disabled = false }, selected, cardStyle = false) {
     const row = document.createElement('label');
     row.className = cardStyle
         ? 'flex items-center justify-between gap-2 p-3 bg-slate-950 border border-slate-800 rounded-xl'
@@ -286,6 +290,7 @@ function createKanbanAssigneeControl({ id, label, isDot }, selected, cardStyle =
     box.name = 'asignados';
     box.value = id;
     box.checked = Array.isArray(selected) && selected.includes(id);
+    box.disabled = disabled;
     box.className = 'rounded border-slate-700 text-emerald-500 focus:ring-emerald-500';
 
     const text = document.createElement('span');
@@ -323,6 +328,12 @@ function populateMemberSelects(task = null) {
     detectorSelect.innerHTML = options;
 
     asignadosContainer.innerHTML = '';
+    if (isTheMachineDotRoutingTask(task)) {
+        const hint = document.createElement('p');
+        hint.className = 'w-full text-xs text-slate-400';
+        hint.textContent = 'Aquí solo se guardan las etiquetas de Paco y BoinaBot en el Issue original. Los demás campos y los responsables de GitHub no cambian.';
+        asignadosContainer.appendChild(hint);
+    }
     getKanbanAssigneeOptions(task).forEach(option => {
         asignadosContainer.appendChild(createKanbanAssigneeControl(option, task?.asignados));
     });
