@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Los filtros leen etiquetas exactas de los Issues canónicos; no añaden miembros, roles ni escritura.
+- **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Se filtran y editan solo sus etiquetas exactas en los Issues canónicos, sin cambiar otros campos, miembros ni permisos.
 
 - **Kanban y despliegues dev:** en HAIS, Paco supervisa y BoinaBot ejecuta en filtros de asignación, sin cambiar permisos. Editar tareas, sus archivos o las estadísticas del tablero ya no inicia el workflow de Pages dev.
 
