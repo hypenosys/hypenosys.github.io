@@ -1839,7 +1839,7 @@
       "descripcion": "Diseñar despliegue aislado HAIS: red privada entre servicios, reverse proxy autenticado, variables secretas inyectadas, Postgres persistente, límites CPU/RAM y política de backup. Entornos dev/staging separados.",
       "tema_principal": "HAIS-001 / deployment",
       "prioridad": "High",
-      "estado": "Pending",
+      "estado": "Working",
       "completitud": 0,
       "task_type": "design",
       "resuelto_por": "",
@@ -1892,6 +1892,10 @@
         {
           "label": "OWASP — modelado de amenazas",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+        },
+        {
+          "label": "Backend HAIS: revisión exacta usada en smoke local",
+          "url": "https://github.com/hypenosys/HAIS/tree/2e6f7f8c01e53df313147df64e6ccd09a08f89ae"
         }
       ],
       "comments": [
@@ -1899,6 +1903,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Axel define staging aislado, reverse proxy autenticado, red privada, políticas de secretos, backup y límites CPU/RAM; entregar plan reproducible y esquema de amenazas para HAIS. Responsable(s): axlfc. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:47:22Z",
+          "body": "Paco, prueba local de apoyo a Axel (#900020), no aprobación de infraestructura. Se recuperaron los módulos de hypenosys/HAIS develop 2e6f7f8 y se verificaron los hashes de los blobs. Uvicorn en loopback: GET /health y /v1/capabilities 200, LIVE/bróker/persistencia desactivados; POST /v1/paper/estimate sintético 200 sin ejecutar ni persistir; modo LIVE rechazado con 403. Sin credenciales, SSH ni servidores de Alex. No se ejecutó Docker Compose ni se acreditó staging, red privada, auth, secretos o backups. Siguiente paso: documentar el diseño aislado, validar Compose en un runner local/CI con Docker y confirmar con Axel el host antes de cualquier intervención de staging. No habilita #900021."
         }
       ],
       "change_log": [],
