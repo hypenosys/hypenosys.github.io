@@ -2794,7 +2794,7 @@
       "descripcion": "Calcular sobre series temporales la velocidad de cambio y la pérdida de impulso que alimentarán la regla de salida acordada; los indicadores y sus umbrales quedan sujetos a la definición de estrategia.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
-      "estado": "Pending",
+      "estado": "In Review",
       "completitud": 0,
       "task_type": "feature",
       "resuelto_por": "",
@@ -2841,6 +2841,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot asume implementación/propuesta de PR y pruebas deterministas del cálculo de impulso sin lookahead, con parámetros configurables, huecos y trazabilidad. No elegir umbrales de inversión ni asumirlos aprobados: Haopeng confirma reglas y Paco valida evidencia. No órdenes ni despliegue. Candidata a siguiente trabajo offline tras revisión de #900028."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:52:08.981Z",
+          "body": "#900029 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/30. Commit 98a5706c8f40ac6f15b5845e75852c191112c0f5. Hallazgo entregado: función aislada de impulso en dos ventanas adyacentes (% por minuto y cambio en puntos porcentuales/minuto) sin usar cierres futuros ni disponibles tarde, con intervalo y ventana explícitos, rechazo de duplicados e inválidos y sin rellenar huecos. La traza conserva cierres, origen, parámetros y fechas. Test local aislado Python 3 con fixtures SINTÉTICOS sin red: PYTHONPATH=src python3 -m unittest discover -s tests -p test_momentum.py -v; 8/8 pasan (subida, desaceleración, lateralidad/caída, huecos, no lookahead y recuperación por disponibilidad posterior, trazabilidad, configuración e inválidos). compileall correcto; archivos remotos idénticos a los probados. CI de GitHub no confirmada aún. Queda verificar revisión de Paco; no se ha conectado fuente real, certificado staging ni integrado la regla de salida. Haopeng conserva decisiones de parámetros/umbrales de estrategia. Sin merge ni deploy."
         }
       ],
       "change_log": [
@@ -2861,6 +2866,13 @@
           "new_value": [
             "dot:boinabot"
           ]
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:52:08.981Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "In Review"
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
