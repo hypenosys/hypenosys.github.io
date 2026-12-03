@@ -97,6 +97,7 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   await page.route(origin + '/kanban-dots-fixture', route => route.fulfill({
     contentType: 'text/html; charset=utf-8',
     body: '<!doctype html><meta charset="utf-8"><style>.hidden{display:none}</style>' +
+      '<div id="member-filters-bar" style="width: 2400px"><div id="member-filters"></div></div>' +
       '<div id="kanban-filter-container" data-initialized="true"><div id="kanban-filter-bar"></div></div>' +
       '<select id="task-resolver-input"></select><select id="task-detector-input"></select>' +
       '<div id="task-asignados-container"></div><div id="assignment-modal">' +
@@ -113,7 +114,9 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     currentTasks = [
       { id: 501, title: 'Tarea compartida', estado: 'Pending', asignados: ['axlfc', 'previous-assignee'] },
       { id: 502, title: 'Tarea solo humana', estado: 'Pending', asignados: ['axlfc'] },
-      { id: 503, title: 'Paco es texto, no una asignación', estado: 'Pending', asignados: [], resuelto_por: 'Paco' }
+      { id: 503, title: 'Paco es texto, no una asignación', estado: 'Pending', asignados: [], resuelto_por: 'Paco' },
+      { id: 504, title: 'Solo BoinaBot', estado: 'Pending', asignados: ['dot:boinabot'] },
+      { id: 505, title: 'Solo Paco', estado: 'Pending', asignados: ['dot:paco'] }
     ];
     window.githubApi = {
       getActiveWorkspace: () => window.fixtureWorkspace,
@@ -127,7 +130,7 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
       renderCard: task => '<article><p>' + task.title + '</p></article>'
     };
     window.showToast = () => {};
-    window.renderDashboard = () => { renderKanbanFilters(); renderKanbanBoard(); };
+    window.renderDashboard = () => { renderMemberToggles(); renderKanbanFilters(); renderKanbanBoard(); };
     window.refreshDashboardData = async () => window.renderDashboard();
     populateMemberSelects(currentTasks[0]);
     renderDashboard();
@@ -159,6 +162,19 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   await page.evaluate(() => openAssignmentModal(501));
   await expect(quick.getByRole('checkbox', { name: 'Paco · Dot' })).toBeChecked();
 
+  const top = page.locator('#member-filters');
+  await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
+  for (const name of ['🤖Paco', '🤖BoinaBot']) {
+    await top.getByRole('button', { name, exact: true }).click();
+    await expect(top.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#card-501')).toBeVisible();
+    const [own, other] = name === '🤖Paco' ? [505, 504] : [504, 505];
+    await expect(page.locator(`#card-${own}`)).toBeVisible();
+    await expect(page.locator(`#card-502, #card-503, #card-${other}`)).toHaveCount(0);
+    await top.getByRole('button', { name: /Todos/ }).click();
+    await expect(page.locator('#card-502, #card-503')).toHaveCount(2);
+  }
+
   const filters = page.locator('#kanban-filter-bar');
   await filters.getByRole('button', { name: 'Paco', exact: true }).click();
   await expect(filters.getByRole('button', { name: 'Paco', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -171,10 +187,13 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
     await page.evaluate(scope => {
       window.fixtureWorkspace = scope;
       populateMemberSelects();
+      renderMemberToggles();
       renderKanbanFilters();
     }, workspace);
     await expect(selector.locator('input[value^="dot:"]')).toHaveCount(count);
     await expect(filters.getByRole('button', { name: /^(BoinaBot|Paco)$/ })).toHaveCount(count);
+    await expect(top.getByRole('button', { name: /^🤖(BoinaBot|Paco)$/ })).toHaveCount(0);
+    await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
   }
   await page.evaluate(() => {
     window.fixtureWorkspace = 'hypenosys';

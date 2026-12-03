@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Kanban de Hypenosys:** la barra rápida muestra 🤖BoinaBot y 🤖Paco junto a los miembros. Las píldoras filtran solo por asignación, sin cambiar perfiles ni permisos.
+
 ### Security
 - **Cloudflare Pages static headers (2026-11-18):** Add nosniff and strict-origin-when-cross-origin; Pages Functions, CSP and HSTS require separate verification.
 

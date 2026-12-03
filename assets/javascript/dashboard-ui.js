@@ -156,7 +156,10 @@ function renderMemberToggles() {
     const handle = Object.keys(MEMBER_MAPPING).find(key => MEMBER_MAPPING[key] === member) || member.toLowerCase();
     if (renderedUsernames.has(handle)) continue;
     renderedUsernames.add(handle);
-    membersList.push({ member, handle });
+    membersList.push({ member, handle, filterValue: member });
+  }
+  for (const dot of getQuickKanbanDots()) {
+    membersList.push({ member: '🤖' + dot.label, handle: dot.id, filterValue: dot.id, isDot: true });
   }
 
   // Render temporal para medir anchos reales en el DOM
@@ -164,6 +167,8 @@ function renderMemberToggles() {
 
   const allBtn = document.createElement('button');
   allBtn.textContent = '👥 Todos';
+  allBtn.type = 'button';
+  allBtn.setAttribute('aria-pressed', String(activeFilter === null && activeStageFilter === null));
   allBtn.className = (activeFilter === null && activeStageFilter === null)
     ? `${baseClasses} ${mobileClasses} ${desktopClasses} bg-emerald-500 text-slate-950`
     : `${baseClasses} ${mobileClasses} ${desktopClasses} text-slate-400 hover:text-white hover:bg-slate-800`;
@@ -232,17 +237,20 @@ function renderMemberToggles() {
   for (const item of currentItems) {
     const btn = document.createElement('button');
     btn.textContent = item.member;
-    btn.className = activeFilter === item.member
+    btn.type = 'button';
+    const selected = activeFilter === item.filterValue;
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.className = selected
       ? `${baseClasses} ${mobileClasses} ${desktopClasses} bg-emerald-500 text-slate-950`
       : `${baseClasses} ${mobileClasses} ${desktopClasses} text-slate-400 hover:text-white hover:bg-slate-800`;
 
     if (window.matchMedia('(hover: hover)').matches) {
       const isExternal = ['silmaril464', 'lachicadelaboina', 'spongebob3bray'].includes(item.handle);
-      btn.title = `${item.handle} — ${isExternal ? 'colaborador externo' : 'miembro del equipo'}`;
+      btn.title = item.isDot ? 'Dot · solo tareas asignadas' : `${item.handle} — ${isExternal ? 'colaborador externo' : 'miembro del equipo'}`;
     }
 
     btn.addEventListener('click', () => {
-      activeFilter = (activeFilter === item.member) ? null : item.member;
+      activeFilter = selected ? null : item.filterValue;
       renderDashboard();
     });
     container.appendChild(btn);
