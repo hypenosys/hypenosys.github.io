@@ -4449,6 +4449,11 @@
           "author_login": "HAIS review",
           "timestamp": "2026-12-01T08:33:28Z",
           "body": "2026-12-01: FRED oficial DGS2=4,69 % y DGS10=4,94 %, observación 2026-11-27, publicación 2026-11-30 15:16/15:17 CST, próxima 2026-12-01. https://fred.stlouisfed.org/series/DGS2 y https://fred.stlouisfed.org/series/DGS10 . Solo proveedor, no gateway. PR #482 draft, mergeable=false, base e780be4, HEAD a13d18d; consulta de runs PR vacía, no acredita CI. Sin HTTP verificable de dev. PAPER exclusivamente; Working 30%, sin cierres."
+        },
+        {
+          "author_login": "HAIS review",
+          "timestamp": "2026-12-03T08:45:38Z",
+          "body": "2026-12-03: FRED oficial DGS2/DGS10: observaciones 2026-11-30 y 2026-12-01 = 4,74 % / 4,93 % y 4,84 % / 5,06 %, respectivamente. Última publicación 2026-12-02 15:17/15:16 CST; próxima 2026-12-03. https://fred.stlouisfed.org/series/DGS2 y https://fred.stlouisfed.org/series/DGS10 . Solo proveedor, no gateway. Comparaciones directas GitHub confirman develop HAIS 2e6f7f8c y web 13e2b674 sin cambios; PR #482 sigue draft, mergeable=false, base informada e780be4 discrepante, HEAD 02a4985. Consulta CI push de ese HEAD vacía, no acredita CI. Sin HTTP verificable de dev. PAPER exclusivamente; Working 30%, sin cierres."
         }
       ],
       "change_log": [],
