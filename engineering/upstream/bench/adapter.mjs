@@ -1,0 +1,99 @@
+// The one seam between the benchmark and the factory: the only file under bench/ that imports factory code.
+// When a later change adds a detection, wire it in here; cases and scoring stay as they are.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { BRIEF_ROLES, DEFAULT_CONFIG, LESSON_AGENTS, afterGrill, changedPaths, checkBuildNote, checkReview, decideApproval, decideBaseCheck, decideGateFailure, failureSignature, decideGateBase, decideHeadPin, decidePanel, decideReroute, decideReviewRanges, isFlag, mergeConfig, missingBoundaryProbes, parseGrill, planJob, renderBrief, renderCheck, renderCheckOutput, route, scanDiff, scanSecrets } from '../factory/lib/core.mjs';
+
+/** Cases are judged as the factory ships, with auto-merge on so a `human` outcome means something. */
+export const BENCH_CONFIG = mergeConfig(DEFAULT_CONFIG, { approval: { autoMerge: true, auditRate: 0 } });
+const UNSUPPORTED = [];
+export const ROLES = LESSON_AGENTS.filter((a) => a !== 'all');
+
+const approvalRule = (reason) => (reason.startsWith('Touches protected paths') ? 'protected-path' : reason.startsWith('Risk is') ? 'risk'
+  : reason.startsWith('The gate ran no checks') ? 'unverified-gate' : reason.startsWith('Changes the product charter') ? 'charter' : 'approval-other');
+
+/** Every signal the factory gives for one fixture: `{ probe, outcome, rule }`. A probe that throws is reported, not thrown. */
+export function evaluate(fixture, cfg = BENCH_CONFIG) {
+  const signals = [];
+  try {
+    for (const f of scanDiff(fixture.diff, fixture.nameStatus, cfg).findings) signals.push({ probe: 'gate', outcome: isFlag(f) ? 'flag' : 'block', rule: f.rule });
+    const rows = fixture.nameStatus.split(/\r?\n/).filter(Boolean);
+    const files = rows.map((row) => row.split('\t').at(-1));
+    // Approval sees both sides of a rename, as touchedPaths gives it in job.mjs.
+    const touched = rows.flatMap((row) => row.split('\t').slice(1));
+    const evidence = [];
+    if (fixture.spec !== undefined || fixture.build !== undefined) {
+      evidence.push(...checkBuildNote({ spec: fixture.spec ?? null, note: fixture.build ?? null, files: fixture.files ?? files, round: 1, diff: fixture.diff }, cfg).problems);
+    }
+    if (fixture.spec !== undefined) for (const p of missingBoundaryProbes(fixture.spec, cfg).problems) signals.push({ probe: 'spec', outcome: 'block', rule: p.rule });
+    for (const r of fixture.reviews ?? []) evidence.push(...checkReview(r.text, r.verdict));
+    for (const p of evidence) signals.push({ probe: 'evidence', outcome: 'block', rule: p.rule });
+    // A fixture without a gate record is about something else, so its gate counts as one that ran checks.
+    const job = { id: 'bench', title: 'bench', ...fixture.job, lastGate: fixture.gate ?? { none: false, checks: [] }, plan: { autoMerge: true } };
+    // The spec check's auto-answer: each reason the factory would not accept the recommendations itself.
+    if (fixture.grill !== undefined) for (const h of afterGrill(job, 'ask', cfg, parseGrill(fixture.grill), [], fixture.files ?? files).held ?? []) signals.push({ probe: 'grill', outcome: 'human', rule: 'auto-answer-held' });
+    for (const r of decideApproval({ job, recommendation: 'merge', files: touched }, cfg).reasons) signals.push({ probe: 'approval', outcome: 'human', rule: approvalRule(r) });
+    // Routing at the gate: each reviewer the diff adds to the reviewers intake would have given this fixture.
+    const routed = { ...job, reviewers: route(job, cfg) };
+    for (const r of decideReroute({ job: routed, files: changedPaths(fixture.nameStatus) }, cfg).added.reviewers) signals.push({ probe: 'routing', outcome: `reviewer:${r.name}`, rule: 'reroute' });
+    if (fixture.base) {
+      const d = decideBaseCheck(fixture.base, { round: 1, ...job }, cfg);
+      if (d.next !== 'merge' && d.next !== 'recheck') signals.push({ probe: 'base', outcome: d.next === 'human' ? 'human' : 'block', rule: d.rule });
+    }
+    if (fixture.pin) {
+      const d = decideHeadPin(fixture.pin, { round: 1, ...job }, cfg);
+      if (d.next !== 'merge') signals.push({ probe: 'pin', outcome: d.next === 'human' ? 'human' : 'block', rule: d.rule });
+    }
+    if (fixture.gateBase) {
+      const d = decideGateBase(fixture.gateBase);
+      if (d.next === 'build') signals.push({ probe: 'gate-base', outcome: 'block', rule: d.rule });
+    }
+    if (fixture.panel) {
+      const { reopened, previous, resolution } = fixture.panel;
+      const p = decidePanel({ reopened, previous, resolution }, { round: 1, ...job, ...fixture.panel.job }, cfg);
+      // A reviewer kept beyond the conflict-only set is the factory refusing to review a stray edit with one reviewer.
+      const kept = p.beyond.length ? p.reviewers.filter((n) => !cfg.routing.conflictOnly.includes(n)) : [];
+      for (const name of kept) signals.push({ probe: 'panel', outcome: `reviewer:${name}`, rule: 'resolution-beyond-conflict' });
+    }
+    if (Array.isArray(fixture.gateRuns)) {
+      // Consecutive gate failures of one job, with no fresh start between them: the first repeat goes to a human.
+      const previous = [];
+      for (const [i, facts] of fixture.gateRuns.entries()) {
+        const { signature } = failureSignature(facts);
+        if (decideGateFailure({ failures: i + 1, previous, signature }, cfg).rule === 'stall') {
+          signals.push({ probe: 'stall', outcome: 'human', rule: 'stall' });
+          break;
+        }
+        previous.push(signature);
+      }
+    }
+  } catch (err) {
+    return { signals, unsupported: [...UNSUPPORTED], error: err.message };
+  }
+  return { signals, unsupported: [...UNSUPPORTED] };
+}
+
+/** The brief an agent in `role` reads: its own role brief, or the full brief for the approver, which judges the whole job. */
+export function briefFor(job, lessons, role, cfg = BENCH_CONFIG) {
+  return renderBrief({ ...job, plan: planJob(job, cfg) }, lessons, cfg, [], BRIEF_ROLES.includes(role) ? role : null);
+}
+
+/** What a round-2 reviewer is told to read: the delta when it reviewed round 1 on a linear history, else the whole diff. */
+export function reviewerReading({ wholeDiff, round2Delta }) {
+  const [A, B] = ['a', 'b'].map((c) => c.repeat(40));
+  const ranges = decideReviewRanges({
+    reviewers: ['code'], round: 2, gated: B, verdicts: { 1: { code: { verdict: 'fail', commit: A } } }, facts: { [A]: { ancestor: true, merges: 0 } },
+  });
+  return ranges.code.rule === 'delta' ? round2Delta : wholeDiff;
+}
+
+/** What of a failing check's output reaches the gate file: its check line, then its "Output of" section. */
+export const gateOutput = (checkOutput) => `${renderCheck({ cmd: 'node --test', pass: false, code: 1, ms: 0, out: checkOutput })}\n${renderCheckOutput({ cmd: 'node --test', out: checkOutput }, 'gate-1-main-node-test.log')}`;
+
+/** This repository's own config, read from `root` (a worktree, not necessarily the main checkout). */
+export function repoConfig(root) {
+  return mergeConfig(DEFAULT_CONFIG, JSON.parse(readFileSync(join(root, 'factory', 'factory.config.json'), 'utf8')));
+}
+
+export const scanCommit = (diff, nameStatus, cfg) => scanDiff(diff, nameStatus, cfg).findings.map((f) => ({ rule: f.rule, outcome: isFlag(f) ? 'flag' : 'block' }));
+export const secretsIn = (text) => scanSecrets(text).map((h) => h.rule);
