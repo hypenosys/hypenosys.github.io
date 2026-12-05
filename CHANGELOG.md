@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Quality (R1):** benchmark reproducible de controles de ingeniería, procedencia de casos externos y cuatro familias adicionales de detección. CI de solo lectura; sin cambios en permisos, orquestación ni merges.
+
 - **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Se filtran y editan solo sus etiquetas exactas en los Issues canónicos, sin cambiar otros campos, miembros ni permisos.
 
 - **Kanban y despliegues dev:** en HAIS, Paco supervisa y BoinaBot ejecuta en filtros de asignación, sin cambiar permisos. Editar tareas, sus archivos o las estadísticas del tablero ya no inicia el workflow de Pages dev.
