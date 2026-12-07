@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Quality (R2):** observación de diffs reales vinculada a commits, informes saneados por regla, muestra histórica first-parent y detección semántica de cambios de dependencias. Sin bloqueos por hallazgos ni autorización de merges.
+
 - **Engineering Quality (R1):** benchmark reproducible de controles de ingeniería, procedencia de casos externos y cuatro familias adicionales de detección. CI de solo lectura; sin cambios en permisos, orquestación ni merges.
 
 - **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Se filtran y editan solo sus etiquetas exactas en los Issues canónicos, sin cambiar otros campos, miembros ni permisos.

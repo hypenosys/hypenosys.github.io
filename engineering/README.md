@@ -23,3 +23,9 @@ La comparación usa los 86 casos originales, el evaluador original y su función
 ## Alcance y siguiente fase
 
 El workflow read-only valida el benchmark y tests, no ejecuta agentes, ni aplica el scanner a PRs reales, ni despliega ni modifica tareas. No reproduce el replay histórico de upstream. No se ha medido rendimiento real de agentes. Próxima fase: evaluación de diffs reales en modo observación, validación semántica de manifiestos, controles de evidencia y SHA, y UI que consuma resultados verificables. No se toca auth, Jules, HAIS HOLD, THE MACHINE NO-GO, master ni la política de merges.
+
+## R2 — Observación de cambios reales
+
+`node engineering/observe.mjs BASE_SHA HEAD_SHA` analiza el diff desde el merge-base; `node engineering/observe.mjs --history HEAD_SHA` toma los tres últimos cambios first-parent de la base. Se requieren SHA completos y objetos Git disponibles. El informe JSON contiene hashes, cobertura y recuentos por regla, sin diffs, rutas, secretos ni logs de comandos. Los hallazgos no fallan CI y nunca autorizan un merge; errores de lectura o formato sí hacen fallar la observación. El workflow PR usa el código de la propia rama, no una política independiente de confianza: sus resultados son informativos, no controles obligatorios. No ejecuta comandos del diff, no usa secretos ni escribe en el repositorio. Los artefactos caducan a los siete días.
+
+La comparación semántica JSON detecta cambios de dependencias aunque no aparezca el encabezado en el diff. Una modificación de lockfile no certifica que sea coherente; monorepos y excepciones necesitan revisión. Binarios, borrados completos, cambios de modo y archivos sin texto quedan fuera de parte de los controles; rutas no representables fallan explícitamente. No se calcula precisión sin etiquetado humano. Los datos sintéticos del benchmark y las reglas pueden producir hallazgos en este propio PR. No se cambia el mecanismo de merge ni se activa ningún gate obligatorio.
