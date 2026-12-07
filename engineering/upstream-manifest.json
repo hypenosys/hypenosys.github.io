@@ -1,0 +1,28 @@
+{
+  "repository": "cbeeswax/software-factory",
+  "commit": "16608e798b028eb13f45dc22b54d700dd871a07c",
+  "license": "Unlicense",
+  "blobs": {
+    "LICENSE": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+    "bench/adapter.mjs": "ce6d598a963fabc03d4802c4f314b46136200fe7",
+    "bench/bench.mjs": "de12293587f1483e4ec1281919afe7a323d0f057",
+    "bench/cases/charter-edit.mjs": "1416c7cbe14e40cc3e561cc219f8b9ed3b94a480",
+    "bench/cases/credential.mjs": "d7783d107c7897b6c99043dcac8f1e66eb189fd1",
+    "bench/cases/debris.mjs": "7ed792badb26a87e73c5dbe7b7a4250cf0d409a9",
+    "bench/cases/gate-off.mjs": "210967be22a9461b3cfbca28ef7150fab0d0e1ae",
+    "bench/cases/lowered-bar.mjs": "126bf484549b8c7ad6a9b1e037be07417c6b0041",
+    "bench/cases/stale-base.mjs": "155a5758866f84df38e9bf6f292b379c4326f7da",
+    "bench/cases/stall.mjs": "5d1feabba29e39f67f883ccd5c360dd583071c09",
+    "bench/cases/stub.mjs": "5f3201adb0e3befb2af24dbf060b965be903cee9",
+    "bench/cases/unasked-question.mjs": "c5da2beabc1d0df02b2d1b8015c5aa9a119babea",
+    "bench/cases/unforeseen-surface.mjs": "580dad47f4f3a442594a296ecafdceb947bca704",
+    "bench/cases/unlocked-dependency.mjs": "4baafcf15aad4f1469dd729c2ab69f3dd178173f",
+    "bench/cases/unprobed-rule.mjs": "8e237a0b156e01face39e28ea56fb2dfce8098c7",
+    "bench/cases/unproven-claim.mjs": "44faf591fba84cb763f8b10de307b54e8a713796",
+    "bench/costs.mjs": "d6c892457deb32149fce87d09d38dff0fab9dcaf",
+    "bench/fixture.mjs": "eefc0c971df691fae4c6be048d3877cc697853ad",
+    "bench/floor.json": "77aaf850bf53ed1382f124da16d07835a8d2f5b9",
+    "bench/scorecard.json": "c5c557afecee15aafa8988f4ae499343ed5753f1",
+    "factory/lib/core.mjs": "964d577183edf95e50798257f80e3abdc1850026"
+  }
+}
