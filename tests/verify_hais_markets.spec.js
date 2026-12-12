@@ -216,3 +216,22 @@ test('stale HAIS gateway crypto is not shown as current even with valid attribut
   await expect(page.locator('#crypto-body')).toContainText('Datos no disponibles');
   await expect(page.locator('#crypto-body')).not.toContainText('98.765');
 });
+
+test('Spanish sovereign debt has an independent attributed widget and selectable maturities', async ({ page }) => {
+  await page.route('**/api/hais/v1/market/**', route => route.fulfill({ status: 404, body: 'Unavailable' }));
+  await page.route('https://api.coingecko.com/**', route => route.fulfill({ status: 429, body: 'Rate limit' }));
+  await page.goto(base);
+  const section = page.locator('#treasury-es');
+  await expect(section.getByRole('heading')).toContainText('España');
+  await expect(section).toContainText('PROVEEDOR EXTERNO');
+  await expect(section.getByRole('link', { name: 'series oficiales del Banco de España' })).toHaveAttribute('href', 'https://datos.bde.es/datos/es/datasets/000/026.html');
+  const config = JSON.parse(await section.locator('#spain-bond-widget').textContent());
+  expect(config.tabs[0].symbols.map(x => x.s)).toEqual(["TVC:ES03MY","TVC:ES06MY","TVC:ES09MY","TVC:ES01Y","TVC:ES02Y","TVC:ES03Y","TVC:ES05Y","TVC:ES10Y","TVC:ES15Y","TVC:ES30Y"]);
+  for (const { s } of config.tabs[0].symbols) {
+    await section.locator('[data-pick="' + s + '"]').click();
+    await expect(page.locator('#selected-detail')).toContainText(s);
+    await expect(page.locator('#provider-link')).toHaveAttribute('href', 'https://www.tradingview.com/symbols/' + s.replace(':', '-') + '/');
+  }
+  await expect(page.locator('#treasury-status')).toContainText('HTTP 404');
+  await expect(section).toContainText('todavía no constituye una API numérica de HAIS');
+});

@@ -53,3 +53,7 @@ curl -IL --fail https://dev.hypenosys.com/hais/
 ```
 
 Las pruebas funcionales de widgets de terceros dependen de disponibilidad y licencias; no declarar que se ha verificado una cotización real en CI cuando solo se ha probado el marco. Revisar latencia, CORS de CoinGecko, errores 429, navegación mobile y etiquetado de fuente.
+
+## Deuda pública española
+
+La sección `#treasury-es` ofrece un widget TradingView independiente con referencias TVC a 3, 6, 9 y 12 meses; 2, 3, 5, 10, 15 y 30 años. Cada referencia abre el explorador existente y enlaza su ficha original. No se convierte la variación del widget a puntos básicos ni se almacena como cotización de HAIS. No depende del proxy FRED. Fuente oficial adicional: https://datos.bde.es/datos/es/datasets/000/026.html . Pendiente: verificar códigos, licencia aplicable y respuesta real de la API estadística del Banco de España (https://www.bde.es/webbe/es/estadisticas/recursos/api-estadisticas-bde.html), incorporar ingestión programática al backend y validar el despliegue del gateway. Las pruebas Playwright verifican configuración y navegación, no cotizaciones en vivo.

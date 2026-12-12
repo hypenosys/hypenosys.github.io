@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **HAIS · deuda pública española (2026-12-13):** diez referencias de letras, bonos y obligaciones mediante widget TradingView y gráficos por plazo, sin cifras simuladas ni dependencia de FRED. Ingestión oficial del Banco de España pendiente de validación e integración en el backend.
+
 - **Engineering Quality (R6):** selección auditable de especialistas por cambios Git reales, riesgo, superficies y lecciones propuestas; sin asignación automática ni autorización de merge.
 
 - **Engineering Quality (R5):** registro persistente de evidencias históricas, lecciones propuestas con deduplicación y consultas de contexto por agente/superficie; sin promoción automática de políticas ni atribución de causas no verificadas.
