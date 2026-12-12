@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.
+
 - **HAIS · deuda pública española (2026-12-13):** diez referencias de letras, bonos y obligaciones mediante widget TradingView y gráficos por plazo, sin cifras simuladas ni dependencia de FRED. Ingestión oficial del Banco de España pendiente de validación e integración en el backend.
 
 - **Engineering Quality (R6):** selección auditable de especialistas por cambios Git reales, riesgo, superficies y lecciones propuestas; sin asignación automática ni autorización de merge.
