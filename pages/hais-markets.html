@@ -57,7 +57,7 @@ a{color:var(--sky)}a:hover{color:#dcf3ff}button{font:inherit;cursor:pointer}butt
 <a class="card" href="#explorar" data-pick="NASDAQ:IXIC"><small>EE. UU. · Índice</small><strong>NASDAQ Composite</strong><span>NASDAQ:IXIC</span><p>Acciones del mercado NASDAQ</p></a>
 <a class="card" href="#explorar" data-pick="SSE:000300"><small>China · Índice</small><strong>CSI 300</strong><span>SSE:000300</span><p>Índice de Shanghái y Shenzhen</p></a>
 <a class="card" href="#explorar" data-pick="BME:IBC"><small>España · Índice</small><strong>IBEX 35</strong><span>BME:IBC</span><p>Renta variable española</p></a>
-<a class="card" href="#explorar" data-pick="TVC:US10Y"><small>Deuda soberana</small><strong>Bonos 10 años</strong><span>EE. UU. · Alemania · España</span><p>Rendimiento (yield), no precio del bono</p></a>
+<a class="card" href="#explorar" data-pick="TVC:US10Y"><small>Deuda soberana</small><strong>Bonos soberanos</strong><span>EE. UU. · Alemania · España</span><p>Rendimiento (yield), no precio del bono</p></a>
 <a class="card" href="#explorar" data-pick="TVC:GOLD"><small>Materias primas</small><strong>Oro y energía</strong><span>Oro · Plata · WTI</span><p>Precios de referencia; algunos son derivados TVC</p></a>
 <a class="card" href="#explorar" data-pick="COINBASE:BTCUSD"><small>Criptomonedas</small><strong>Bitcoin, Ethereum y APE</strong><span>BTC · ETH · SOL · APE</span><p>Mercados 24/7 y proveedor CoinGecko adicional</p></a>
 <a class="card" href="#explorar" data-pick="FX:EURUSD"><small>Divisas</small><strong>EUR / USD</strong><span>FX:EURUSD</span><p>Tipo de cambio de referencia</p></a>
@@ -99,6 +99,84 @@ a{color:var(--sky)}a:hover{color:#dcf3ff}button{font:inherit;cursor:pointer}butt
 </section>
 <section class="section" id="cripto" aria-labelledby="crypto-title"><div class="sectionhead"><div><h2 id="crypto-title">Criptomonedas · lectura directa</h2><p>Datos numéricos desde la API pública de CoinGecko (USD), separados de TradingView</p></div><button class="action" id="refresh-crypto" type="button">Actualizar cotizaciones</button></div><div class="panel"><table class="crypto"><thead><tr><th>Activo</th><th>Precio (USD)</th><th>Variación 24 h</th></tr></thead><tbody id="crypto-body"><tr><td colspan="3" class="sub">Consultando CoinGecko…</td></tr></tbody></table><p id="crypto-status" role="status" aria-live="polite" class="status">No se ha recibido aún un precio del proveedor.</p><p class="sub">Fuente: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko</a>. Las actualizaciones están sujetas a límites de peticiones y pueden demorarse. Si la API falla, no usamos valores ficticios ni presentamos el último dato como actual.</p></div></section>
 <section class="section" id="treasury" aria-labelledby="treasury-title"><div class="sectionhead"><div><h2 id="treasury-title">Bonos del Tesoro de EE. UU. · API HAIS</h2><p>Rendimientos diarios DGS2 y DGS10 de FRED (porcentaje anual, variación en puntos básicos)</p></div><button class="action" id="refresh-treasury" type="button">Consultar HAIS</button></div><div class="panel"><table class="crypto"><thead><tr><th>Serie</th><th>Rendimiento</th><th>Cambio anterior</th></tr></thead><tbody id="treasury-body"><tr><td colspan="3" class="sub">Sin consulta confirmada.</td></tr></tbody></table><p class="status" role="status" aria-live="polite" id="treasury-status">El proxy autenticado /api/hais/ no está confirmado. También puedes consultar los gráficos de deuda soberana de TradingView arriba.</p><p class="sub">Fuente: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer">Federal Reserve Economic Data</a>. Estos valores son <strong>rentabilidades (yield)</strong>, no precios de bonos ni ofertas ejecutables. Sin proxy funcional, no se presenta una cifra.</p></div></section>
+<section class="section" id="treasury-es" aria-labelledby="treasury-es-title">
+<div class="sectionhead"><div><h2 id="treasury-es-title">Letras, bonos y obligaciones del Estado · España</h2><p>Rentabilidades de referencia del mercado secundario · deuda en EUR</p></div><span class="badge dim">TRADINGVIEW · PROVEEDOR EXTERNO</span></div>
+<div class="panel">
+<div class="marketbox" style="height:600px"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/spain/" target="_blank" rel="noopener nofollow noreferrer">Deuda pública española</a> por TradingView</div><script id="spain-bond-widget" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+{
+  "colorTheme": "dark",
+  "dateRange": "1M",
+  "locale": "es",
+  "largeChartUrl": "",
+  "isTransparent": true,
+  "showFloatingTooltip": true,
+  "tabs": [
+    {
+      "title": "España · TIR",
+      "symbols": [
+        {
+          "s": "TVC:ES03MY",
+          "d": "Letras · 3 meses"
+        },
+        {
+          "s": "TVC:ES06MY",
+          "d": "Letras · 6 meses"
+        },
+        {
+          "s": "TVC:ES09MY",
+          "d": "Letras · 9 meses"
+        },
+        {
+          "s": "TVC:ES01Y",
+          "d": "Letras · 12 meses"
+        },
+        {
+          "s": "TVC:ES02Y",
+          "d": "Deuda · 2 años"
+        },
+        {
+          "s": "TVC:ES03Y",
+          "d": "Bonos · 3 años"
+        },
+        {
+          "s": "TVC:ES05Y",
+          "d": "Bonos · 5 años"
+        },
+        {
+          "s": "TVC:ES10Y",
+          "d": "Obligaciones · 10 años"
+        },
+        {
+          "s": "TVC:ES15Y",
+          "d": "Obligaciones · 15 años"
+        },
+        {
+          "s": "TVC:ES30Y",
+          "d": "Obligaciones · 30 años"
+        }
+      ]
+    }
+  ],
+  "width": "100%",
+  "height": "100%",
+  "showSymbolLogo": false,
+  "showChart": false
+}
+</script></div></div>
+<div class="chips" aria-label="Fichas y gráficos de deuda española">
+<a class="chip" href="#explorar" data-pick="TVC:ES03MY">Letras · 3 meses</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES06MY">Letras · 6 meses</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES09MY">Letras · 9 meses</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES01Y">Letras · 12 meses</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES02Y">Deuda · 2 años</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES03Y">Bonos · 3 años</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES05Y">Bonos · 5 años</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES10Y">Obligaciones · 10 años</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES15Y">Obligaciones · 15 años</a>
+<a class="chip" href="#explorar" data-pick="TVC:ES30Y">Obligaciones · 30 años</a>
+</div>
+<p class="sub">Fuente de cotizaciones: TradingView (TVC). Rendimiento anual en porcentaje, no precio del título ni resultado de subasta; las variaciones del widget siguen las unidades del proveedor, no puntos básicos calculados por HAIS. Las referencias a plazos pueden cambiar de emisión. Los datos pueden estar diferidos o no disponibles. Si el widget no carga, consulta <a href="https://www.tradingview.com/markets/spain/" target="_blank" rel="noopener noreferrer">las cotizaciones originales</a> o las <a href="https://datos.bde.es/datos/es/datasets/000/026.html" target="_blank" rel="noopener noreferrer">series oficiales del Banco de España</a>. Esta sección no depende del gateway FRED y todavía no constituye una API numérica de HAIS.</p>
+</div></section>
 <footer class="footer"><span>HAIS · Observación de mercados · No constituye asesoramiento de inversión</span><span>Índices y bonos pueden ir diferidos · PAPER sin bróker · <a href="{{ '/hais/operar/' | relative_url }}">Simular operaciones</a></span></footer>
 </div>
 <script>
@@ -119,7 +197,16 @@ const SYMBOLS={
  'BME:IBC':['IBEX 35','España · puntos'],
  'TVC:US10Y':['Rendimiento US Treasury 10Y','TIR bonos soberanos · %'],
  'TVC:DE10Y':['Rendimiento Bund alemán 10Y','TIR bonos soberanos · %'],
- 'TVC:ES10Y':['Rendimiento deuda española 10Y','TIR bonos soberanos · %'],
+ 'TVC:ES03MY':['Rendimiento deuda española 3M','TIR deuda soberana española · %'],
+ 'TVC:ES06MY':['Rendimiento deuda española 6M','TIR deuda soberana española · %'],
+ 'TVC:ES09MY':['Rendimiento deuda española 9M','TIR deuda soberana española · %'],
+ 'TVC:ES01Y':['Rendimiento deuda española 1Y','TIR deuda soberana española · %'],
+ 'TVC:ES02Y':['Rendimiento deuda española 2Y','TIR deuda soberana española · %'],
+ 'TVC:ES03Y':['Rendimiento deuda española 3Y','TIR deuda soberana española · %'],
+ 'TVC:ES05Y':['Rendimiento deuda española 5Y','TIR deuda soberana española · %'],
+ 'TVC:ES10Y':['Rendimiento deuda española 10Y','TIR deuda soberana española · %'],
+ 'TVC:ES15Y':['Rendimiento deuda española 15Y','TIR deuda soberana española · %'],
+ 'TVC:ES30Y':['Rendimiento deuda española 30Y','TIR deuda soberana española · %'],
  'TVC:GOLD':['Oro','Referencia de oro calculada por TradingView'],
  'TVC:SILVER':['Plata','Referencia de plata calculada por TradingView'],
  'TVC:USOIL':['Petróleo WTI','Referencia derivada · no precio de ejecución'],
