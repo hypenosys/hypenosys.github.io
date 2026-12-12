@@ -3968,6 +3968,18 @@
         {
           "label": "Tests Playwright mercados (rama revisión 09-11)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/test/hais-coingecko-browser-failclosed-20261109/tests/verify_hais_markets.spec.js"
+        },
+        {
+          "label": "PR #505 · widget español desplegado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/505"
+        },
+        {
+          "label": "Deploy #505 · success",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49038901834"
+        },
+        {
+          "label": "PR #506 · tabla numérica",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/506"
         }
       ],
       "comments": [
@@ -4035,6 +4047,11 @@
           "author_login": "dot:boinabot",
           "timestamp": "2026-12-03T14:14:09Z",
           "body": "BoinaBot (dot) · #900039 · verificación 2026-12-03, solo lectura. Dev: https://dev.hypenosys.com/hais/ (GET 200; TLS válido con curl). Código: https://github.com/hypenosys/hypenosys.github.io/blob/1ea6538d6b1a64a701306b638153a17896e54cc2/pages/hais-markets.html — JS de CoinGecko/FRED idéntico al HTML servido; blob 412e27e. CI existente, misma página y spec de mercados: https://github.com/hypenosys/hypenosys.github.io/actions/runs/47117443994 (24 passed). No se relanzó CI.\n\n• CoinGecko público devolvió 200 y observaciones para BTC, ETH, SOL y APE (la más antigua: 14:11:11 UTC). El proxy /api/hais/v1/market/crypto devolvió 404 sin sesión. Repetí localmente el HTML de dev con la respuesta HTTP capturada: se ven las cuatro filas, la atribución CoinGecko y la hora más antigua del conjunto; no la antigüedad por activo. El mensaje dice «horario de la fuente» pero el formato usa la zona local del navegador.\n• FRED (DGS2/DGS10): /api/hais/v1/market/treasury devolvió 404 sin sesión. En la repetición no aparecen rentabilidades, sí el aviso de indisponibilidad y la atribución FRED. No verificada la conexión autenticada ni una observación FRED efectiva.\n• TradingView: HTTP 200 para ambos scripts de widgets; catálogo, fichas de fuente y aviso de posible demora presentes. En fallo de scripts simulado, quedan la atribución/enlace y el aviso general, pero no se renderiza gráfico ni aparece un estado de error específico. No verificados la carga del widget con cotizaciones, los derechos/cobertura efectiva por símbolo ni su frescura.\n• Prueba de caída controlada en Chromium sobre la copia exacta del HTML: CoinGecko 429 y gateway 503 dejaron ambas tablas sin cifras y con aviso; ancho de 390 px sin desbordamiento en esa prueba. PAPER identificado en iframe independiente /hais/operar/; no se operó ni se enviaron escrituras de red. El acceso directo de Chromium a dev no se pudo completar (transporte/TLS de ese entorno); no verificada la ejecución directa del navegador en dev ni CORS desde un navegador de usuario. Los GET de curl y la repetición local se documentan por separado.\n\nSiguiente paso para Paco: repetir en un navegador con acceso a dev, comprobar qué símbolos de TradingView cargan con marca de hora/demora y decidir si #900039 puede validarse sin FRED servido por el gateway o si esa parte se mantiene pendiente. Conservar #900039 en su fase actual. #900038 no iniciada: bloqueada por #900036, todavía In Review. No hay otra tarjeta lista asignada a dot:boinabot."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-12T23:23:16Z",
+          "body": "[HAIS · 2026-12-13] PR web #505 merged a develop (1b7d9b1); deploy 49038901834 success. Sección TradingView española con 10 plazos; no acredita carga real de cotizaciones en navegador. PR #506 añade tabla BdE independiente y ocho casos de prueba; primer Playwright 49039762127 success. Mantener fase y progreso: nuevo CI y despliegue pendiente, además de smoke real."
         }
       ],
       "change_log": [
@@ -4157,6 +4174,18 @@
         {
           "label": "CI backend PR #24 · success",
           "url": "https://github.com/hypenosys/HAIS/actions/runs/42463927404"
+        },
+        {
+          "label": "PR HAIS #33",
+          "url": "https://github.com/hypenosys/HAIS/pull/33"
+        },
+        {
+          "label": "CI general · 281 passed",
+          "url": "https://github.com/hypenosys/HAIS/actions/runs/49039533810"
+        },
+        {
+          "label": "Consulta real agrupada BdE · success",
+          "url": "https://github.com/hypenosys/HAIS/actions/runs/49039533813"
         }
       ],
       "comments": [
@@ -4214,6 +4243,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco revisa CI, PR y evidencia de CoinGecko/FRED de solo lectura y cruza los dos hallazgos de caché/timestamp de #900028, evitando duplicar trabajo. BoinaBot entrega regresiones desde #900028; Axel conserva smoke autenticado en staging y Haopeng confirma alcance de fuentes. No cerrar con pruebas offline ni asumir gateway real."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-12T23:23:16Z",
+          "body": "[HAIS · 2026-12-13] Backend PR #33, commit 0bcec8e: CI 281 passed, 7 skipped, 6 subtests; consulta agrupada real de ocho series BdE PASS (49039533813). Incluye seis plazos ES, Bund DE 10Y y diferencial oficial. PR abierto; no prueba de acceso autenticado en staging ni cierre. Pendiente comprobar derechos de terceros por serie."
         }
       ],
       "change_log": [
@@ -4474,6 +4508,14 @@
         {
           "label": "Deploy dev 08-11 completado",
           "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/42464054582"
+        },
+        {
+          "label": "Gateway FRED 404 · evidencia",
+          "url": "https://github.com/hypenosys/HAIS/actions/runs/49039533813"
+        },
+        {
+          "label": "Runbook propuesto",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/docs/hais-bde-gateway-evidence/docs/HAIS_GATEWAY_READONLY_RUNBOOK.md"
         }
       ],
       "comments": [
@@ -4526,6 +4568,11 @@
           "author_login": "HAIS review",
           "timestamp": "2026-11-10T08:16:56Z",
           "body": "2026-11-10: dev deploy Actions 42590340876 completed/success para develop c48857a4 (09-11). Intentos HTTPS a /hais/, /hais/estado/ y /api/hais/v1/market/crypto sin respuesta HTTP verificable; no inferir caída, no confirmar auth, CORS ni frescura. Mantener Pending 10%."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-12T23:23:16Z",
+          "body": "[HAIS · 2026-12-13] HTTP 404 anónimo de /api/hais/v1/market/treasury confirmado en CI 49039533813. Inspección de develop: no hay Pages Function HAIS; compose publica solo 127.0.0.1:8080, app.py no monta sesión/RBAC por defecto. No exponer directamente ni reutilizar relay Anthropic como proxy genérico. Runbook documentado; propietario debe decidir origen protegido e identidad/tenant autorizados. No cambios de infraestructura ni de permisos; mantener Pending 10%."
         }
       ],
       "change_log": [
@@ -4695,6 +4742,10 @@
         {
           "label": "CI FRED fail-closed PR #25 (success)",
           "url": "https://github.com/hypenosys/HAIS/actions/runs/42781504115"
+        },
+        {
+          "label": "BdE observaciones y diagnóstico FRED",
+          "url": "https://github.com/hypenosys/HAIS/actions/runs/49039533813"
         }
       ],
       "comments": [
@@ -4777,6 +4828,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-03T16:15:00Z",
           "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco asume vigilancia periódica de solo lectura: evidencia de frescura/cobertura, CI, despliegues y bloqueos; distinguir FRED oficial de gateway y offline de integración. Axel conserva instrumentación, configuración, alertas operativas y cualquier intervención de infraestructura. Haopeng solo valida cambios de alcance/estrategia cuando se soliciten. Mantener Working 30% y criterios existentes."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-12T23:23:16Z",
+          "body": "[HAIS · 2026-12-13] BdE agrupado verificado: seis rendimientos españoles observados 2026-12-09; Bund y diferencial oficial 2026-12-10; prima 54,6 pb (cambio +0,4 pb). No restar datos de fechas diferentes. FRED DEV 404. CI general verde no equivale a despliegue del backend. Conservar Working 30%; sin afirmar cotizaciones en vivo o activar LIVE."
         }
       ],
       "change_log": [
@@ -5996,5 +6052,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-03T16:15:00Z"
+  "last_updated": "2026-12-12T23:23:16Z"
 }
