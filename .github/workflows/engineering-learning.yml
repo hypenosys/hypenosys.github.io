@@ -1,0 +1,36 @@
+name: Engineering collective learning
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'engineering/**'
+      - '.github/workflows/engineering-learning.yml'
+permissions:
+  contents: read
+jobs:
+  learning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engineering/tests/learning.test.mjs
+      - name: Build advisory ledger and targeted briefs
+        run: |
+          node engineering/learning.mjs > "$RUNNER_TEMP/engineering-learning.json"
+          node engineering/learning.mjs --role paco > "$RUNNER_TEMP/engineering-paco.json"
+          node engineering/learning.mjs --role boinabot > "$RUNNER_TEMP/engineering-boinabot.json"
+          cat "$RUNNER_TEMP/engineering-learning.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-learning
+          path: |
+            ${{ runner.temp }}/engineering-learning.json
+            ${{ runner.temp }}/engineering-paco.json
+            ${{ runner.temp }}/engineering-boinabot.json
+          retention-days: 7
+          if-no-files-found: error
