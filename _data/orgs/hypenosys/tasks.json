@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-03T16:30:22.178Z",
+  "last_updated": "2026-12-12T23:45:56.891Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -5886,9 +5886,131 @@
         }
       ],
       "acceptance_criteria": "Escape cierra el desplegable de escritorio y devuelve foco al botón. Enter y Tab conservan navegación, sin regresiones en móvil. Verificar en navegador antes de fusionar en un lote."
+    },
+    {
+      "id": 116,
+      "integration_key": "soc2-readiness-hypenosys-security-2026",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "ver": true,
+      "fecha": "2026-12-13",
+      "tema_principal": "QA / Testing",
+      "seccion": "Dashboard",
+      "prioridad": "Major",
+      "milestone": "P0",
+      "task_type": "chore",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-12T23:45:56.891Z",
+          "text": "INICIO DE CONTROL (2026-12-13): diagnóstico inicial basado en la organización hypenosys y revisión parcial del código de develop. Se registran 13 gaps como plan, no como incumplimientos definitivos. Primer ciclo: G01 alcance, G12 activos, G13 matriz mínima de evidencias. No modificar estados de tareas relacionadas sin verificar PR/CI y pruebas. Evitar credenciales, vulnerabilidades explotables y datos privados en este repositorio público."
+        }
+      ],
+      "change_log": [
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-12T23:45:56.891Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: SOC 2 Security readiness single tracking epic"
+        }
+      ],
+      "blocks": [],
+      "blocked_by": [],
+      "title": "[SOC 2] Readiness & control de gaps — Hypenosys (Security)",
+      "descripcion": "Programa incremental de PREPARACIÓN SOC 2 (Security / Common Criteria), no un informe de atestiguamiento ni certificación. Registro central de hallazgos, controles, responsables y evidencia sin duplicar la ejecución técnica.\n\nAlcance PROVISIONAL, por validar en G01: hypenosys.com, dev.hypenosys.com, GitHub/Cloudflare y sistemas que procesen datos relevantes. No incluir automáticamente todo el homelab.\n\nCiclo 0 (primero): G01 definir alcance y responsable; G12 inventario mínimo de activos y flujo de datos; G13 matriz de evidencias con estado Confirmado/Parcial/No verificado. Después priorizar G03/G04/G05 según riesgos.\n\nTareas existentes que ejecutan controles, sin duplicarlas: #88 contratos/ACL; #92 approvals; #99 CI/security; #103 gateway escritura; #104/#107 backups/DR; #108 TC API; #109 SSO; #110 ledger/auditoría.\n\nReglas: no mocks presentados como hechos; no cerrar nada por descripción o CI aislada; toda mejora requiere enlace a commit/PR, prueba y control owner. No almacenar secretos, datos privados, informes vulnerables o evidencias sensibles en JSON público. Avanzar de forma escalonada y no fusionar cambios en master sin validación.\n\nRevisión operativa inicial: semanal, reevaluar cuando exista matriz y propietarios; las fechas de entrega se fijarán con evidencias, no inventadas.",
+      "estado": "Working",
+      "completitud": 0,
+      "tags": [
+        "soc2",
+        "security",
+        "compliance-readiness",
+        "risk",
+        "governance",
+        "evidence",
+        "roadmap"
+      ],
+      "external_links": [
+        {
+          "label": "AICPA — Trust Services Criteria",
+          "url": "https://www.aicpa-cima.com/resources/article/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+        },
+        {
+          "label": "Repositorio / rama develop",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+        }
+      ],
+      "acceptance_criteria": "Existe scope y system description preliminar con responsable, servicios incluidos y exclusiones justificadas.\nCada uno de G01–G13 tiene owner, evaluación de riesgo, criterio de cierre, evidencia verificable o estado NO VERIFICADO, y referencia a la tarea técnica existente cuando proceda.\nPrimer ciclo limitado a inventario y baseline de evidencias; no marcar como OK controles no comprobados.\nRevisión de preparación documentada antes de planificar un examen SOC 2 Tipo I o Tipo II con auditor independiente.",
+      "subtasks": [
+        {
+          "text": "G01 — Alcance SOC 2 Security: servicio, límites, responsabilidades, supuestos y exclusiones justificadas; no afirmar certificación.",
+          "done": false
+        },
+        {
+          "text": "G02 — Registro formal de riesgos con probabilidad, impacto, propietario, tratamiento, fecha y aceptación explícita.",
+          "done": false
+        },
+        {
+          "text": "G03 — Control de accesos/secretos: inventario de permisos, MFA, revocación y migración de PAT a gateway seguro (vincular #103/#109).",
+          "done": false
+        },
+        {
+          "text": "G04 — SDLC y CI/CD: proteger develop/master, PR/revisión/checks y credenciales de despliegue de mínimo privilegio (#99).",
+          "done": false
+        },
+        {
+          "text": "G05 — Seguridad web: inventariar entradas HTML/Markdown, corregir XSS y validar cabeceras, CSP/TLS en entorno real (#99).",
+          "done": false
+        },
+        {
+          "text": "G06 — Vulnerabilidades: SAST/SCA/dependencias/secret scanning, frecuencia de revisión, SLA y registro de excepciones (#99).",
+          "done": false
+        },
+        {
+          "text": "G07 — Detección e incidentes: políticas, alertas, runbooks, escalado, evidencias y simulacro sin datos reales sensibles (#110).",
+          "done": false
+        },
+        {
+          "text": "G08 — Continuidad: RPO/RTO, inventario de backups, prueba de restauración fuera del host y registro del simulacro (#104/#107).",
+          "done": false
+        },
+        {
+          "text": "G09 — Datos: inventario y clasificación, minimización, retención/borrado y evaluación de publicaciones públicas y BYOK.",
+          "done": false
+        },
+        {
+          "text": "G10 — Terceros: inventario y evaluación de GitHub, Cloudflare, proveedores de IA y demás dependencias dentro de alcance.",
+          "done": false
+        },
+        {
+          "text": "G11 — Personas: altas/bajas, revisión periódica de accesos, seguridad de equipos y formación proporcionada al equipo.",
+          "done": false
+        },
+        {
+          "text": "G12 — Activos: inventario de dominios, subdominios, repositorios, Workers, servicios, datos, propietarios y dependencias.",
+          "done": false
+        },
+        {
+          "text": "G13 — Evidencias: matriz criterio→control→propietario→frecuencia→prueba→resultado; readiness antes de auditor externo.",
+          "done": false
+        }
+      ],
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore(soc2): registrar plan de readiness y 13 gaps en tarea #116",
+      "user": "ChatGPT (a petición de Axel)",
+      "timestamp": "2026-12-12T23:45:56.891Z"
+    },
     {
       "action": "chore: actualizar estado tarea #88 → Working",
       "user": "Axlfc",
@@ -5950,5 +6072,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Sistema"
+  "last_updated_by": "ChatGPT (a petición de Axel)"
 }
