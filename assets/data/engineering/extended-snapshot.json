@@ -1,0 +1,882 @@
+{
+  "schema": 1,
+  "repository": "hypenosys/hypenosys.github.io",
+  "pr": 504,
+  "head": "a1ff86355eb29aab90291b68f5c64b22c92fcb01",
+  "base": "1b7d9b1f192d53ab9e05f4511e316c63a4901abe",
+  "source": "GitHub Actions job logs, extracted from successful jobs",
+  "learning": {
+    "head": "a1ff86355eb29aab90291b68f5c64b22c92fcb01",
+    "runId": 49039443183,
+    "jobId": 150842081717,
+    "completedAt": "2026-12-12T23:19:34Z",
+    "report": {
+      "schema": 1,
+      "repository": "hypenosys/hypenosys.github.io",
+      "mode": "advisory-learning",
+      "sourceCount": 4,
+      "sources": [
+        {
+          "kind": "observation",
+          "runId": 47910946479,
+          "jobId": 146947919988,
+          "head": "ffe54ee5341632cb8ea716b5b4491517ef93da19",
+          "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+          "completedAt": "2026-12-07T20:24:15Z",
+          "hash": "4bcca0bd85845d15e9a9dc543c8ac5212e4fbf1a8993743fc040eb4159a5a0fd"
+        },
+        {
+          "kind": "benchmark",
+          "runId": 49036310735,
+          "jobId": 150831877956,
+          "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+          "base": null,
+          "completedAt": "2026-12-12T22:47:18Z",
+          "hash": "68df8246a9fa6b7c6f17454158310b3228a74035f7d62dbab258d7fa66fec33d"
+        },
+        {
+          "kind": "observation",
+          "runId": 49036310781,
+          "jobId": 150831877828,
+          "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+          "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+          "completedAt": "2026-12-12T22:47:28Z",
+          "hash": "c962d3c82314fe90cfb4790228bfe6d560c1095d97bd29e9eabd8adfa19b4510"
+        },
+        {
+          "kind": "observation",
+          "runId": 49036788751,
+          "jobId": 150833437490,
+          "head": "a27c715103970e4d4cf688f28260fc492f06986c",
+          "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+          "completedAt": "2026-12-12T22:52:18Z",
+          "hash": "0dc3cad43f9ffb3c1b3de16d20777769e1daa9fd538bdfa17e026844a937de33"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "benchmark-ci-bypass",
+          "kind": "benchmark",
+          "surface": "ci",
+          "roles": [
+            "paco",
+            "builder",
+            "reviewer"
+          ],
+          "guidance": "Revisar bypass de controles CI y hooks; reproducir los casos positivos y limpios antes de modificar el detector.",
+          "regressionReference": "engineering/tests/extra-checks.test.mjs",
+          "classification": "synthetic-control-gap",
+          "status": "proposed",
+          "rootCause": "unverified",
+          "reviewAuthorityVerified": false,
+          "policyAuthorized": false,
+          "evidence": [
+            {
+              "runId": 49036310735,
+              "jobId": 150831877956,
+              "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+              "base": null,
+              "pr": 504,
+              "sourceHash": "68df8246a9fa6b7c6f17454158310b3228a74035f7d62dbab258d7fa66fec33d",
+              "signals": [
+                "gate-off/continue-on-error",
+                "gate-off/hook-no-verify",
+                "gate-off/test-or-true"
+              ]
+            }
+          ],
+          "distinctHeads": 1,
+          "distinctPRs": 1,
+          "independentIncidents": null,
+          "recurrence": "not-established"
+        },
+        {
+          "id": "benchmark-debris",
+          "kind": "benchmark",
+          "surface": "code",
+          "roles": [
+            "builder",
+            "reviewer"
+          ],
+          "guidance": "Revisar residuos de merge y depuración; distinguir eliminación de residuos de su introducción.",
+          "regressionReference": "engineering/tests/extra-checks.test.mjs",
+          "classification": "synthetic-control-gap",
+          "status": "proposed",
+          "rootCause": "unverified",
+          "reviewAuthorityVerified": false,
+          "policyAuthorized": false,
+          "evidence": [
+            {
+              "runId": 49036310735,
+              "jobId": 150831877956,
+              "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+              "base": null,
+              "pr": 504,
+              "sourceHash": "68df8246a9fa6b7c6f17454158310b3228a74035f7d62dbab258d7fa66fec33d",
+              "signals": [
+                "debris/conflict-markers",
+                "debris/debugger-statement",
+                "debris/merge-leftover-file"
+              ]
+            }
+          ],
+          "distinctHeads": 1,
+          "distinctPRs": 1,
+          "independentIncidents": null,
+          "recurrence": "not-established"
+        },
+        {
+          "id": "benchmark-stubs",
+          "kind": "benchmark",
+          "surface": "code",
+          "roles": [
+            "boinabot",
+            "builder",
+            "reviewer"
+          ],
+          "guidance": "Distinguir implementación incompleta de errores explícitos legítimos; ejecutar casos limpios y problemáticos.",
+          "regressionReference": "engineering/benchmark.mjs",
+          "classification": "synthetic-control-gap",
+          "status": "proposed",
+          "rootCause": "unverified",
+          "reviewAuthorityVerified": false,
+          "policyAuthorized": false,
+          "evidence": [
+            {
+              "runId": 49036310735,
+              "jobId": 150831877956,
+              "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+              "base": null,
+              "pr": 504,
+              "sourceHash": "68df8246a9fa6b7c6f17454158310b3228a74035f7d62dbab258d7fa66fec33d",
+              "signals": [
+                "stub/not-implemented-throw",
+                "stub/python-not-implemented",
+                "stub/rust-todo-macro"
+              ]
+            }
+          ],
+          "distinctHeads": 1,
+          "distinctPRs": 1,
+          "independentIncidents": null,
+          "recurrence": "not-established"
+        },
+        {
+          "id": "benchmark-lockfiles",
+          "kind": "benchmark",
+          "surface": "dependencies",
+          "roles": [
+            "paco",
+            "boinabot",
+            "builder",
+            "reviewer"
+          ],
+          "guidance": "Contrastar cambios semánticos del manifiesto con lockfiles; revisar workspaces y excepciones.",
+          "regressionReference": "engineering/tests/observe.test.mjs",
+          "classification": "synthetic-control-gap",
+          "status": "proposed",
+          "rootCause": "unverified",
+          "reviewAuthorityVerified": false,
+          "policyAuthorized": false,
+          "evidence": [
+            {
+              "runId": 49036310735,
+              "jobId": 150831877956,
+              "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+              "base": null,
+              "pr": 504,
+              "sourceHash": "68df8246a9fa6b7c6f17454158310b3228a74035f7d62dbab258d7fa66fec33d",
+              "signals": [
+                "unlocked-dependency/cargo-dependency",
+                "unlocked-dependency/npm-dependency",
+                "unlocked-dependency/npm-dev-dependency"
+              ]
+            }
+          ],
+          "distinctHeads": 1,
+          "distinctPRs": 1,
+          "independentIncidents": null,
+          "recurrence": "not-established"
+        },
+        {
+          "id": "observation-diff-size",
+          "kind": "observation",
+          "surface": "integration",
+          "roles": [
+            "paco",
+            "coordinator",
+            "reviewer"
+          ],
+          "guidance": "Clasificar tamaño del diff y archivos importados mediante procedencia; no asumir defecto ni excluir controles globalmente.",
+          "regressionReference": null,
+          "classification": "unclassified-observation",
+          "status": "proposed",
+          "rootCause": "unverified",
+          "reviewAuthorityVerified": false,
+          "policyAuthorized": false,
+          "evidence": [
+            {
+              "runId": 47910946479,
+              "jobId": 146947919988,
+              "head": "ffe54ee5341632cb8ea716b5b4491517ef93da19",
+              "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+              "pr": 504,
+              "sourceHash": "4bcca0bd85845d15e9a9dc543c8ac5212e4fbf1a8993743fc040eb4159a5a0fd",
+              "signals": [
+                "diff-too-large",
+                "oversized-new-file"
+              ]
+            },
+            {
+              "runId": 49036310781,
+              "jobId": 150831877828,
+              "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+              "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+              "pr": 504,
+              "sourceHash": "c962d3c82314fe90cfb4790228bfe6d560c1095d97bd29e9eabd8adfa19b4510",
+              "signals": [
+                "diff-too-large",
+                "oversized-new-file"
+              ]
+            },
+            {
+              "runId": 49036788751,
+              "jobId": 150833437490,
+              "head": "a27c715103970e4d4cf688f28260fc492f06986c",
+              "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+              "pr": 504,
+              "sourceHash": "0dc3cad43f9ffb3c1b3de16d20777769e1daa9fd538bdfa17e026844a937de33",
+              "signals": [
+                "diff-too-large",
+                "oversized-new-file"
+              ]
+            }
+          ],
+          "distinctHeads": 3,
+          "distinctPRs": 1,
+          "independentIncidents": null,
+          "recurrence": "repeated-across-revisions"
+        },
+        {
+          "id": "observation-suppression",
+          "kind": "observation",
+          "surface": "tests",
+          "roles": [
+            "paco",
+            "boinabot",
+            "builder",
+            "reviewer"
+          ],
+          "guidance": "Inspeccionar si los patrones detectados son fixtures intencionales, código importado o supresiones efectivas; conservar hallazgos sin clasificar hasta revisión.",
+          "regressionReference": null,
+          "classification": "unclassified-observation",
+          "status": "proposed",
+          "rootCause": "unverified",
+          "reviewAuthorityVerified": false,
+          "policyAuthorized": false,
+          "evidence": [
+            {
+              "runId": 47910946479,
+              "jobId": 146947919988,
+              "head": "ffe54ee5341632cb8ea716b5b4491517ef93da19",
+              "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+              "pr": 504,
+              "sourceHash": "4bcca0bd85845d15e9a9dc543c8ac5212e4fbf1a8993743fc040eb4159a5a0fd",
+              "signals": [
+                "lint-suppression",
+                "skipped-test",
+                "type-suppression"
+              ]
+            },
+            {
+              "runId": 49036310781,
+              "jobId": 150831877828,
+              "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+              "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+              "pr": 504,
+              "sourceHash": "c962d3c82314fe90cfb4790228bfe6d560c1095d97bd29e9eabd8adfa19b4510",
+              "signals": [
+                "lint-suppression",
+                "skipped-test",
+                "type-suppression"
+              ]
+            },
+            {
+              "runId": 49036788751,
+              "jobId": 150833437490,
+              "head": "a27c715103970e4d4cf688f28260fc492f06986c",
+              "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+              "pr": 504,
+              "sourceHash": "0dc3cad43f9ffb3c1b3de16d20777769e1daa9fd538bdfa17e026844a937de33",
+              "signals": [
+                "lint-suppression",
+                "skipped-test",
+                "type-suppression"
+              ]
+            }
+          ],
+          "distinctHeads": 3,
+          "distinctPRs": 1,
+          "independentIncidents": null,
+          "recurrence": "repeated-across-revisions"
+        }
+      ],
+      "automaticPromotion": false,
+      "mergeAuthorized": false
+    }
+  },
+  "routing": {
+    "head": "a1ff86355eb29aab90291b68f5c64b22c92fcb01",
+    "runId": 49039443148,
+    "jobId": 150842081810,
+    "completedAt": "2026-12-12T23:19:43Z",
+    "report": {
+      "schema": 1,
+      "mode": "review-recommendation",
+      "repository": "hypenosys/hypenosys.github.io",
+      "pr": 504,
+      "base": "1b7d9b1f192d53ab9e05f4511e316c63a4901abe",
+      "head": "a1ff86355eb29aab90291b68f5c64b22c92fcb01",
+      "from": "1b7d9b1f192d53ab9e05f4511e316c63a4901abe",
+      "risk": "high",
+      "riskReasons": [
+        "large-change",
+        "surface:auth",
+        "surface:data",
+        "surface:governance",
+        "surface:infra",
+        "surface:perf",
+        "surface:pii",
+        "surface:unknown"
+      ],
+      "surfaces": [
+        {
+          "name": "auth",
+          "changedPaths": 5
+        },
+        {
+          "name": "data",
+          "changedPaths": 1
+        },
+        {
+          "name": "docs",
+          "changedPaths": 4
+        },
+        {
+          "name": "governance",
+          "changedPaths": 41
+        },
+        {
+          "name": "infra",
+          "changedPaths": 10
+        },
+        {
+          "name": "logic",
+          "changedPaths": 39
+        },
+        {
+          "name": "perf",
+          "changedPaths": 6
+        },
+        {
+          "name": "pii",
+          "changedPaths": 1
+        },
+        {
+          "name": "tests",
+          "changedPaths": 26
+        },
+        {
+          "name": "ui",
+          "changedPaths": 6
+        },
+        {
+          "name": "unknown",
+          "changedPaths": 1
+        }
+      ],
+      "coverage": {
+        "changedPaths": 60,
+        "changedLines": 5404,
+        "binaryFiles": 0,
+        "deletedPaths": 0,
+        "typeChanges": 0
+      },
+      "reviewers": [
+        {
+          "role": "architecture",
+          "reasons": [
+            "advisory-lesson:observation-diff-size",
+            "surface:governance",
+            "surface:unknown",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "code",
+          "reasons": [
+            "advisory-lesson:benchmark-debris",
+            "advisory-lesson:benchmark-stubs",
+            "baseline-code-review",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "data",
+          "reasons": [
+            "surface:data"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "infrastructure",
+          "reasons": [
+            "advisory-lesson:benchmark-ci-bypass",
+            "surface:infra"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "performance",
+          "reasons": [
+            "surface:perf",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "privacy",
+          "reasons": [
+            "surface:data",
+            "surface:pii",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "qa",
+          "reasons": [
+            "advisory-lesson:observation-suppression",
+            "baseline-test-review",
+            "surface:tests",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "security",
+          "reasons": [
+            "surface:auth",
+            "surface:data",
+            "surface:governance",
+            "surface:infra",
+            "surface:pii",
+            "surface:unknown",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "skeptical",
+          "reasons": [
+            "independent-evidence-not-verified",
+            "surface:governance",
+            "surface:unknown",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "ui",
+          "reasons": [
+            "surface:ui",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        },
+        {
+          "role": "ux",
+          "reasons": [
+            "surface:ui",
+            "upstream-risk-surface-routing"
+          ],
+          "assignment": "not-assigned",
+          "reviewState": "unverified"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "benchmark-ci-bypass",
+          "surface": "ci",
+          "classification": "synthetic-control-gap",
+          "status": "proposed"
+        },
+        {
+          "id": "benchmark-debris",
+          "surface": "code",
+          "classification": "synthetic-control-gap",
+          "status": "proposed"
+        },
+        {
+          "id": "benchmark-stubs",
+          "surface": "code",
+          "classification": "synthetic-control-gap",
+          "status": "proposed"
+        },
+        {
+          "id": "observation-diff-size",
+          "surface": "integration",
+          "classification": "unclassified-observation",
+          "status": "proposed"
+        },
+        {
+          "id": "observation-suppression",
+          "surface": "tests",
+          "classification": "unclassified-observation",
+          "status": "proposed"
+        }
+      ],
+      "reviewAuthorityVerified": false,
+      "mergeAuthorized": false,
+      "taskCompletionAuthorized": false
+    }
+  },
+  "contracts": {
+    "head": "a1ff86355eb29aab90291b68f5c64b22c92fcb01",
+    "runId": 49039443254,
+    "jobId": 150842082117,
+    "completedAt": "2026-12-12T23:19:33Z",
+    "report": {
+      "schema": 1,
+      "mode": "hypenosys-contract-benchmark",
+      "scope": "Synthetic contract scenarios authored for R1–R6; not independent validation or operational incident data.",
+      "adversarial": {
+        "passed": 30,
+        "total": 30
+      },
+      "legitimate": {
+        "passed": 17,
+        "total": 17
+      },
+      "errors": 0,
+      "byFamily": {
+        "evidence": {
+          "adversarial": {
+            "passed": 10,
+            "total": 10
+          },
+          "legitimate": {
+            "passed": 3,
+            "total": 3
+          },
+          "errors": 0
+        },
+        "review": {
+          "adversarial": {
+            "passed": 4,
+            "total": 4
+          },
+          "legitimate": {
+            "passed": 3,
+            "total": 3
+          },
+          "errors": 0
+        },
+        "memory": {
+          "adversarial": {
+            "passed": 5,
+            "total": 5
+          },
+          "legitimate": {
+            "passed": 3,
+            "total": 3
+          },
+          "errors": 0
+        },
+        "routing": {
+          "adversarial": {
+            "passed": 4,
+            "total": 4
+          },
+          "legitimate": {
+            "passed": 3,
+            "total": 3
+          },
+          "errors": 0
+        },
+        "git": {
+          "adversarial": {
+            "passed": 3,
+            "total": 3
+          },
+          "legitimate": {
+            "passed": 3,
+            "total": 3
+          },
+          "errors": 0
+        },
+        "presentation": {
+          "adversarial": {
+            "passed": 4,
+            "total": 4
+          },
+          "legitimate": {
+            "passed": 2,
+            "total": 2
+          },
+          "errors": 0
+        }
+      },
+      "results": [
+        {
+          "id": "evidence/new-run-pending-after-success",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/rerun-attempt-one-job",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/other-provider-check-name",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/duplicate-job-name",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/old-base-association",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/non-pr-trigger",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/spoofed-check-url",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/wrong-target",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/failed-run-with-other-green",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/draft-changed-mid-collection",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/exact-rerun-attempt",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/unrelated-check-not-required",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "evidence/ci-green-is-not-merge",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/author-plus-bot-cannot-approve",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/approval-stale-after-head-change",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/changes-requested-overrides-other-approval",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/external-candidate-no-authority",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/independent-current-candidate",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/dismissed-review-not-current",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "review/fingerprint-no-failure",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/same-job-conflicting-coverage",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/wrong-repository-injected",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/inconsistent-finding-total",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/injected-guidance-not-executed-or-returned",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/revisions-not-independent-incidents",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/duplicate-ingestion-idempotent",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/contextual-dependency-brief",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "memory/empty-source-no-made-up-lessons",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/undeclared-auth-and-storage",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/type-change-known-extension",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/large-documentation-change",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/deleted-permission-config",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/small-doc-only",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/small-ui-specialists",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "routing/deterministic-order",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "git/manifest-version-and-deleted-lock",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "git/renamed-auth-path-stays-visible",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "git/binary-does-not-silently-pass-routing",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "git/valid-manifest-and-local-lock-change",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "git/base-only-sensitive-edit-excluded",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "git/read-only-worktree",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "presentation/historical-capture-not-current",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "presentation/check-from-other-head-not-counted",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "presentation/artifact-claims-merge-authority",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "presentation/pr-changes-during-fetch",
+          "kind": "adversarial",
+          "outcome": "pass"
+        },
+        {
+          "id": "presentation/verified-snapshot-matching-sha",
+          "kind": "legitimate",
+          "outcome": "pass"
+        },
+        {
+          "id": "presentation/no-live-api-stays-unverified",
+          "kind": "legitimate",
+          "outcome": "pass"
+        }
+      ],
+      "mergeAuthorized": false
+    }
+  }
+}

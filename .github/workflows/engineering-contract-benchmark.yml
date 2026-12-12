@@ -1,0 +1,43 @@
+name: Engineering contract benchmark
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'engineering/**'
+      - 'assets/javascript/engineering-control*.js'
+      - 'assets/data/engineering/**'
+      - '.github/workflows/engineering-contract-benchmark.yml'
+  push:
+    branches: [develop]
+    paths:
+      - 'engineering/**'
+      - 'assets/javascript/engineering-control*.js'
+      - 'assets/data/engineering/**'
+      - '.github/workflows/engineering-contract-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  contract-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run own synthetic contract benchmark
+        run: |
+          set +e
+          node engineering/benchmark-contracts.mjs > "$RUNNER_TEMP/engineering-contract-benchmark.json"
+          result=$?
+          cat "$RUNNER_TEMP/engineering-contract-benchmark.json"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engineering-contract-benchmark
+          path: ${{ runner.temp }}/engineering-contract-benchmark.json
+          retention-days: 7
+          if-no-files-found: error

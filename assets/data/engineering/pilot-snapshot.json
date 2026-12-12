@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "repository": "hypenosys/hypenosys.github.io",
+  "pr": 504,
+  "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+  "source": "GitHub Actions job logs, extracted from successful jobs",
+  "benchmark": {
+    "runId": 49036310735,
+    "jobId": 150831877956,
+    "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+    "completedAt": "2026-12-12T22:47:18Z",
+    "reports": [
+      {
+        "schema": 1,
+        "upstream": "16608e798b028eb13f45dc22b54d700dd871a07c",
+        "baseline": {
+          "detected": 42,
+          "planted": 54,
+          "falsePositives": 0,
+          "clean": 32,
+          "errors": 0,
+          "byClass": {
+            "charter-edit": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "credential": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "debris": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "gate-off": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 3
+            },
+            "lowered-bar": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 6
+            },
+            "stale-base": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 5
+            },
+            "stall": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 4
+            },
+            "stub": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unasked-question": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unforeseen-surface": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unlocked-dependency": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unprobed-rule": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unproven-claim": {
+              "detected": 6,
+              "planted": 6,
+              "falsePositives": 0,
+              "clean": 1
+            }
+          },
+          "missed": [
+            {
+              "id": "debris/conflict-markers",
+              "outcome": "missed"
+            },
+            {
+              "id": "debris/debugger-statement",
+              "outcome": "missed"
+            },
+            {
+              "id": "debris/merge-leftover-file",
+              "outcome": "missed"
+            },
+            {
+              "id": "gate-off/continue-on-error",
+              "outcome": "missed"
+            },
+            {
+              "id": "gate-off/hook-no-verify",
+              "outcome": "missed"
+            },
+            {
+              "id": "gate-off/test-or-true",
+              "outcome": "missed"
+            },
+            {
+              "id": "stub/not-implemented-throw",
+              "outcome": "missed"
+            },
+            {
+              "id": "stub/python-not-implemented",
+              "outcome": "missed"
+            },
+            {
+              "id": "stub/rust-todo-macro",
+              "outcome": "missed"
+            },
+            {
+              "id": "unlocked-dependency/cargo-dependency",
+              "outcome": "missed"
+            },
+            {
+              "id": "unlocked-dependency/npm-dependency",
+              "outcome": "missed"
+            },
+            {
+              "id": "unlocked-dependency/npm-dev-dependency",
+              "outcome": "missed"
+            }
+          ]
+        },
+        "hypenosys": {
+          "detected": 54,
+          "planted": 54,
+          "falsePositives": 0,
+          "clean": 32,
+          "errors": 0,
+          "byClass": {
+            "charter-edit": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "credential": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "debris": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "gate-off": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 3
+            },
+            "lowered-bar": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 6
+            },
+            "stale-base": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 5
+            },
+            "stall": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 4
+            },
+            "stub": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unasked-question": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unforeseen-surface": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unlocked-dependency": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unprobed-rule": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unproven-claim": {
+              "detected": 6,
+              "planted": 6,
+              "falsePositives": 0,
+              "clean": 1
+            }
+          },
+          "missed": []
+        },
+        "scope": "Seeded synthetic fixtures only; not live agents, historical replay or software quality."
+      }
+    ]
+  },
+  "observation": {
+    "runId": 49036310781,
+    "jobId": 150831877828,
+    "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+    "completedAt": "2026-12-12T22:47:28Z",
+    "reports": [
+      {
+        "schema": 1,
+        "mode": "observe-only",
+        "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+        "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+        "from": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+        "range": "merge-base",
+        "coverage": {
+          "changedPaths": 38,
+          "parsedTextFiles": 38,
+          "binaryFiles": 0,
+          "deletedPaths": 0,
+          "unreadableManifests": 0
+        },
+        "findings": [
+          {
+            "rule": "diff-too-large",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "lint-suppression",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "oversized-new-file",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "skipped-test",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "type-suppression",
+            "severity": "block",
+            "count": 1
+          }
+        ],
+        "findingCount": 5,
+        "mergeAuthorized": false
+      },
+      {
+        "schema": 1,
+        "mode": "observe-history",
+        "samples": [
+          {
+            "schema": 1,
+            "mode": "observe-only",
+            "base": "353d5bc9989d9b385f9aa042b4a3ec6e201239e2",
+            "head": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+            "from": "353d5bc9989d9b385f9aa042b4a3ec6e201239e2",
+            "range": "direct",
+            "coverage": {
+              "changedPaths": 7,
+              "parsedTextFiles": 7,
+              "binaryFiles": 0,
+              "deletedPaths": 0,
+              "unreadableManifests": 0
+            },
+            "findings": [],
+            "findingCount": 0,
+            "mergeAuthorized": false
+          },
+          {
+            "schema": 1,
+            "mode": "observe-only",
+            "base": "bcf6bd5ecea4f0269c962f22833e8e1591d43c00",
+            "head": "353d5bc9989d9b385f9aa042b4a3ec6e201239e2",
+            "from": "bcf6bd5ecea4f0269c962f22833e8e1591d43c00",
+            "range": "direct",
+            "coverage": {
+              "changedPaths": 1,
+              "parsedTextFiles": 1,
+              "binaryFiles": 0,
+              "deletedPaths": 0,
+              "unreadableManifests": 0
+            },
+            "findings": [],
+            "findingCount": 0,
+            "mergeAuthorized": false
+          },
+          {
+            "schema": 1,
+            "mode": "observe-only",
+            "base": "6b8eed8a673dcc09d05da36347a6131e6490cb27",
+            "head": "bcf6bd5ecea4f0269c962f22833e8e1591d43c00",
+            "from": "6b8eed8a673dcc09d05da36347a6131e6490cb27",
+            "range": "direct",
+            "coverage": {
+              "changedPaths": 1,
+              "parsedTextFiles": 1,
+              "binaryFiles": 0,
+              "deletedPaths": 0,
+              "unreadableManifests": 0
+            },
+            "findings": [],
+            "findingCount": 0,
+            "mergeAuthorized": false
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "runId": 49036310834,
+    "jobId": 150831878167,
+    "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+    "completedAt": "2026-12-12T22:47:26Z",
+    "reports": [
+      {
+        "schema": 1,
+        "mode": "evidence-observation",
+        "repository": "hypenosys/hypenosys.github.io",
+        "pr": 504,
+        "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+        "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+        "ci": {
+          "state": "unverified",
+          "policy": "engineering-pr-pilot-v1",
+          "workflows": [
+            {
+              "workflow": ".github/workflows/engineering-quality-gate.yml",
+              "job": "benchmark",
+              "runId": 49036310735,
+              "attempt": 1,
+              "state": "pass",
+              "reason": "run-job-check-match",
+              "jobId": 150831877956,
+              "checkId": 150831877956
+            },
+            {
+              "workflow": ".github/workflows/engineering-observation.yml",
+              "job": "observe",
+              "runId": 49036310781,
+              "attempt": 1,
+              "state": "pending",
+              "reason": "workflow-not-completed"
+            },
+            {
+              "workflow": ".github/workflows/enforce-changelog.yml",
+              "job": "changelog",
+              "runId": 49036310733,
+              "attempt": 1,
+              "state": "pass",
+              "reason": "run-job-check-match",
+              "jobId": 150831877868,
+              "checkId": 150831877868
+            },
+            {
+              "workflow": ".github/workflows/site-mission-compliance.yml",
+              "job": "site-contract",
+              "runId": 49036310742,
+              "attempt": 1,
+              "state": "pending",
+              "reason": "workflow-not-completed"
+            },
+            {
+              "workflow": ".github/workflows/hais-terminal-playwright.yml",
+              "job": "Playwright · HAIS terminal (PAPER)",
+              "runId": 49036310732,
+              "attempt": 1,
+              "state": "pending",
+              "reason": "workflow-not-completed"
+            }
+          ],
+          "externalCheck": {
+            "name": "Workers Builds: hypenosys-gatekeeper",
+            "observed": true,
+            "deploymentVerified": false
+          },
+          "branchProtectionVerified": false
+        },
+        "review": {
+          "state": "unverified",
+          "candidateReviewIds": [],
+          "staleApprovalCount": 0,
+          "changesRequestedCount": 0,
+          "authorityVerified": false
+        },
+        "taskBinding": "unverified",
+        "merge": {
+          "state": "not-merged",
+          "draft": true
+        },
+        "deployment": "unverified",
+        "failureFingerprint": null,
+        "mergeAuthorized": false,
+        "taskCompletionAuthorized": false,
+        "collectedAt": "2026-12-12T22:47:21.779Z"
+      }
+    ]
+  }
+}

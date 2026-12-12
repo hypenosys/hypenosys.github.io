@@ -2,7 +2,23 @@
 
 ## [Unreleased]
 
+- **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
+
+- **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.
+
 - **HAIS · deuda pública española (2026-12-13):** diez referencias de letras, bonos y obligaciones mediante widget TradingView y gráficos por plazo, sin cifras simuladas ni dependencia de FRED. Ingestión oficial del Banco de España pendiente de validación e integración en el backend.
+
+- **Engineering Quality (R6):** selección auditable de especialistas por cambios Git reales, riesgo, superficies y lecciones propuestas; sin asignación automática ni autorización de merge.
+
+- **Engineering Quality (R5):** registro persistente de evidencias históricas, lecciones propuestas con deduplicación y consultas de contexto por agente/superficie; sin promoción automática de políticas ni atribución de causas no verificadas.
+
+- **Engineering Quality (R4):** vista Engineering Control en HypenOS con checks públicos del HEAD actual y captura histórica de CI vinculada a SHA/run/job, estados no verificados y acceso al workspace Hypenosys. Sin acciones de escritura ni cambios de autenticación.
+
+- **Engineering Quality (R3):** contrato informativo de evidencias GitHub con asociación PR/base/head, workflow/intento/job/check, revisión candidata y distinción de merge y despliegue; sin autoridad de cierre ni de merge.
+
+- **Engineering Quality (R2):** observación de diffs reales vinculada a commits, informes saneados por regla, muestra histórica first-parent y detección semántica de cambios de dependencias. Sin bloqueos por hallazgos ni autorización de merges.
+
+- **Engineering Quality (R1):** benchmark reproducible de controles de ingeniería, procedencia de casos externos y cuatro familias adicionales de detección. CI de solo lectura; sin cambios en permisos, orquestación ni merges.
 
 - **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Se filtran y editan solo sus etiquetas exactas en los Issues canónicos, sin cambiar otros campos, miembros ni permisos.
 

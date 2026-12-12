@@ -1,0 +1,41 @@
+name: Engineering evidence
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'engineering/**'
+      - '.github/workflows/engineering-*.yml'
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  pull-requests: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test evidence contracts
+        run: node --test engineering/tests/evidence.test.mjs
+      - name: Collect current GitHub evidence (read-only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node engineering/evidence.mjs "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/engineering-evidence.json"
+          cat "$RUNNER_TEMP/engineering-evidence.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-evidence
+          path: ${{ runner.temp }}/engineering-evidence.json
+          retention-days: 7
+          if-no-files-found: error
