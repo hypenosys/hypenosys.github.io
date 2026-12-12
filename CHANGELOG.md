@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Quality (R3):** contrato informativo de evidencias GitHub con asociación PR/base/head, workflow/intento/job/check, revisión candidata y distinción de merge y despliegue; sin autoridad de cierre ni de merge.
+
 - **Engineering Quality (R2):** observación de diffs reales vinculada a commits, informes saneados por regla, muestra histórica first-parent y detección semántica de cambios de dependencias. Sin bloqueos por hallazgos ni autorización de merges.
 
 - **Engineering Quality (R1):** benchmark reproducible de controles de ingeniería, procedencia de casos externos y cuatro familias adicionales de detección. CI de solo lectura; sin cambios en permisos, orquestación ni merges.
