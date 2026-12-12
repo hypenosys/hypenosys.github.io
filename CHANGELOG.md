@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
+
 - **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.
 
 - **HAIS · deuda pública española (2026-12-13):** diez referencias de letras, bonos y obligaciones mediante widget TradingView y gráficos por plazo, sin cifras simuladas ni dependencia de FRED. Ingestión oficial del Banco de España pendiente de validación e integración en el backend.

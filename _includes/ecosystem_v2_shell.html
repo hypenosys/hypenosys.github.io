@@ -102,7 +102,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:var(--cyan);text-
 </header>
 <p class="eco-notice" id="eco-privacy" role="status">La vista muestra únicamente datos autorizados del workspace actual. No se ejecutan acciones ni se inventan métricas.</p>
 <div class="eco-status" id="eco-loading" role="status" aria-live="polite">Verificando sesión y permisos…</div>
-<div id="eco-content" class="eco-stack"{% if page.eco_module == 'engineering' %} data-snapshot-url="{{ '/assets/data/engineering/pilot-snapshot.json' | relative_url }}"{% endif %} hidden></div>
+<div id="eco-content" class="eco-stack"{% if page.eco_module == 'engineering' %} data-snapshot-url="{{ '/assets/data/engineering/pilot-snapshot.json' | relative_url }}" data-extended-url="{{ '/assets/data/engineering/extended-snapshot.json' | relative_url }}"{% endif %} hidden></div>
 <footer class="eco-foot">Fuente de tareas: GitHub / Hypenosys workspace · Módulos read-only iniciales · Conectores no implementados se muestran como no disponibles.</footer>
 </main></div>
 </body></html>

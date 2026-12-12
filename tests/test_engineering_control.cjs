@@ -29,3 +29,22 @@ test('historical and current snapshot relationship never grants approval',()=>{
   const p=pr(),l=m.liveModel(p,[],p);assert.equal(m.snapshotRelation(s,l),'same-sha');
   assert.equal(m.snapshotRelation(s,{...l,head:'a'.repeat(40)}),'historical');assert.equal(l.mergeAuthorized,false);
 });
+
+const extended=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../assets/data/engineering/extended-snapshot.json'),'utf8'));
+test('real extended reports preserve evidence and scores',()=>{
+  const v=m.readExtended(extended);
+  assert.equal(v.learning.lessons.length,6);assert.equal(v.learning.sourceCount,4);
+  assert.equal(v.routing.reviewers.length,11);assert.equal(v.routing.paths,60);
+  assert.deepEqual(v.contracts.adversarial,{passed:30,total:30});assert.deepEqual(v.contracts.legitimate,{passed:17,total:17});
+  assert.equal(m.snapshotRelation(v,null),'unverified');
+});
+test('role and surface filter is contextual and empty when invalid',()=>{
+  const v=m.readExtended(extended);
+  assert.deepEqual(m.filterLessons(v.learning.lessons,'boinabot','dependencies').map(x=>x.id),['benchmark-lockfiles']);
+  assert.equal(m.filterLessons(v.learning.lessons,'invalid','').length,0);
+});
+test('extended report rejects altered identity, authority, inconsistent scores and source references',()=>{
+  for(const modify of [x=>x.routing.report.head='a'.repeat(40),x=>x.learning.report.lessons[0].policyAuthorized=true,x=>x.routing.report.reviewers[0].assignment='assigned',x=>x.contracts.report.adversarial.passed--,x=>x.learning.report.lessons[0].evidence[0].sourceHash='f'.repeat(64)]){
+    const x=structuredClone(extended);modify(x);assert.throws(()=>m.readExtended(x),/Invalid extended evidence/);
+  }
+});

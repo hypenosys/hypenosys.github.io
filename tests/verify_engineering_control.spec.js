@@ -33,7 +33,31 @@ test('live PR uses current SHA and GET only; prior capture stays historical',asy
     methods.push(r.request().method());expect(r.request().headers().authorization).toBeUndefined();
     const url=r.request().url();return r.fulfill({contentType:'application/json',body:JSON.stringify(url.includes('/check-runs')?{total_count:1,check_runs:[{id:100,name:'benchmark',app:{slug:'github-actions'},head_sha:head,status:'completed',conclusion:'success'}]}:pr)});
   });
-  await page.goto(origin+'/control/engineering/');await expect(page.getByText('1/7',{exact:true})).toBeVisible();
+  await page.goto(origin+'/control/engineering/');await expect(page.getByText('1/12',{exact:true})).toBeVisible();
   await expect(page.getByText(/Captura histórica: corresponde a otro HEAD/)).toBeVisible();
   expect(methods.length).toBeGreaterThanOrEqual(3);expect(methods.every(x=>x==='GET')).toBe(true);
+});
+
+test('R5–R7 panels render actual archived data and lesson filters',async({page})=>{
+  await setup(page);await page.route('https://api.github.com/repos/hypenosys/hypenosys.github.io/**',r=>r.fulfill({status:403,body:'{}'}));
+  await page.goto(origin+'/control/engineering/');
+  await expect(page.getByRole('heading',{name:'R5 · Collective Learning'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'R6 · Dynamic Agent Reviewers'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'R7 · Benchmark de contratos'})).toBeVisible();
+  await expect(page.getByText('30/30',{exact:true})).toBeVisible();
+  await expect(page.getByText('17/17',{exact:true})).toBeVisible();
+  await page.getByRole('combobox',{name:'Filtrar lecciones por agente'}).selectOption('boinabot');
+  await page.getByRole('combobox',{name:'Filtrar lecciones por superficie'}).selectOption('dependencies');
+  await expect(page.getByText('1 lecciones coincidentes',{exact:true})).toBeVisible();
+  await page.locator('summary').filter({hasText:'benchmark-lockfiles'}).click();
+  await expect(page.getByText(/Contrastar cambios semánticos/)).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+});
+test('extended archive failure is explicit and core snapshot remains available',async({page})=>{
+  await setup(page);await page.route('https://api.github.com/repos/hypenosys/hypenosys.github.io/**',r=>r.fulfill({status:403,body:'{}'}));
+  await page.route('**/assets/data/engineering/extended-snapshot.json',r=>r.fulfill({status:404,body:'{}'}));
+  await page.goto(origin+'/control/engineering/');
+  await expect(page.getByRole('heading',{name:'Captura R5–R7 no disponible'})).toBeVisible();
+  await expect(page.getByText('54/54',{exact:true})).toBeVisible();
 });

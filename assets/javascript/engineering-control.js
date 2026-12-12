@@ -48,6 +48,46 @@
     for(const w of s.evidence)row(e,w.runId?link(m.runUrl(w.runId),w.job):w.job,tag(w.state));
     source(e,s.sources.evidence);
   }
+  function renderExtended(s,live){
+    const overview=card(root,'R5–R7 · Captura de CI');
+    const relation=m.snapshotRelation(s,live);
+    text(overview,relation==='same-sha'?'Captura del mismo HEAD y base; no es una consulta en vivo.':relation==='historical'?'Captura R5–R7 histórica: otro HEAD o base. No valida el PR actual.':'Captura R5–R7 histórica: HEAD actual no verificado.');
+    row(overview,'Commit de la captura R5–R7',link(m.commitUrl(s.head),short(s.head)));
+    const l=card(root,'R5 · Collective Learning');
+    row(l,'Fuentes registradas',String(s.learning.sourceCount));
+    row(l,'Lecciones propuestas',String(s.learning.lessons.length));
+    const controls=el('div','eco-actions');
+    function selector(label,values){const select=el('select','eco-filter');select.setAttribute('aria-label',label);
+      for(const [value,name] of [['','Todos'],...values.map(v=>[v,v])]){const opt=el('option',null,name);opt.value=value;select.append(opt);}controls.append(select);return select;}
+    const role=selector('Filtrar lecciones por agente',m.ROLE_NAMES);
+    const surface=selector('Filtrar lecciones por superficie',m.SURFACES);l.append(controls);
+    const results=el('div');l.append(results);
+    function draw(){results.replaceChildren();const items=m.filterLessons(s.learning.lessons,role.value,surface.value);
+      text(results,items.length+' lecciones coincidentes');
+      for(const v of items){
+        const d=el('details','eco-row');const summary=el('summary',null,v.id+' · '+v.surface);d.append(summary);
+        text(d,v.guidance);text(d,v.classification+' · Propuesta · '+v.distinctHeads+' revisiones; no son incidentes independientes.');
+        for(const e of v.evidence)d.append(link(m.runUrl(e.runId),'Evidencia '+short(e.head)+' · '+e.runId));results.append(d);
+      }
+    }
+    role.addEventListener('change',draw);surface.addEventListener('change',draw);draw();
+    text(l,'Sin causas raíz verificadas, entrega automática a agentes ni promoción normativa.');source(l,s.sources.learning);
+    const r=card(root,'R6 · Dynamic Agent Reviewers');
+    row(r,'Riesgo estimado',s.routing.risk.toUpperCase());row(r,'Archivos y líneas',s.routing.paths+' / '+s.routing.lines);
+    row(r,'Especialistas recomendados',String(s.routing.reviewers.length));
+    for(const v of s.routing.reviewers){const d=el('details','eco-row');d.append(el('summary',null,v.role+' · Sin asignar'));text(d,v.reasons.join(' · '));r.append(d);}
+    text(r,'Superficies detectadas (un archivo puede pertenecer a varias):');
+    for(const v of s.routing.surfaces)row(r,v.name,String(v.changedPaths));
+    text(r,'Recomendación heurística: ninguna revisión ejecutada o aprobada.');source(r,s.sources.routing);
+    const c=card(root,'R7 · Benchmark de contratos');
+    const grid=el('div','eco-grid');
+    for(const [name,v] of [['Adversariales',s.contracts.adversarial],['Legítimos',s.contracts.legitimate]]){
+      const k=el('div','eco-card');k.append(el('h3',null,name),el('strong','eco-kpi',v.passed+'/'+v.total));grid.append(k);
+    }
+    c.append(grid);row(c,'Errores de ejecución',String(s.contracts.errors));
+    for(const v of s.contracts.families)row(c,v.name,v.adversarial.passed+'/'+v.adversarial.total+' adversariales · '+v.legitimate.passed+'/'+v.legitimate.total+' legítimos');
+    text(c,'Escenarios sintéticos propios, no evaluación independiente ni comparación con Software Factory en R7.');source(c,s.sources.contracts);
+  }
   async function get(url,signal){
     const r=await fetch(url,{method:'GET',credentials:'omit',cache:'no-store',redirect:'error',signal,headers:{Accept:'application/json'}});
     if(!r.ok)throw Error('Read failed');
@@ -84,13 +124,15 @@
       const meta=await api.fetchOrgMetaWithDualRead('hypenosys');if(!current())return;
       if(!Array.isArray(meta?.content?.members)||!meta.content.members.some(x=>String(x?.handle||x).toLowerCase()===login.user.login.toLowerCase()))throw Error('Acceso denegado: membresía no verificada.');
       status.textContent='Consultando GitHub y captura de CI…';
-      const results=await Promise.allSettled([live(signal),get(root.dataset.snapshotUrl,signal).then(m.readSnapshot)]);
+      const results=await Promise.allSettled([live(signal),get(root.dataset.snapshotUrl,signal).then(m.readSnapshot),get(root.dataset.extendedUrl,signal).then(m.readExtended)]);
       if(!current())return;
       if(api.getActiveWorkspace()!=='hypenosys')throw Error('Workspace cambiado; actualiza la vista.');
       workspaceBadge.textContent='hypenosys';const l=results[0].status==='fulfilled'?results[0].value:null;
       renderLive(l);
       if(results[1].status==='fulfilled')renderSnapshot(results[1].value,l);
       else text(card(root,'Captura de CI no disponible'),'No se pudo validar la captura. No se muestran métricas de sustitución.');
+      if(results[2].status==='fulfilled')renderExtended(results[2].value,l);
+      else text(card(root,'Captura R5–R7 no disponible'),'No se pudo validar la captura ampliada.');
       const safety=card(root,'Autoridad y límites');
       text(safety,'Solo lectura. Revisión independiente, vínculo de tarea, protección de rama y despliegue no certificados por esta vista. No autoriza merge ni cierre de tarea.');
       root.hidden=false;status.hidden=true;

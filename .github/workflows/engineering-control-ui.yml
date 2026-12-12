@@ -39,6 +39,7 @@ jobs:
         run: |
           test -s _site/control/engineering/index.html
           test -s _site/assets/data/engineering/pilot-snapshot.json
+          test -s _site/assets/data/engineering/extended-snapshot.json
           test ! -d _site/engineering
           python3 -m http.server 4000 --bind 127.0.0.1 --directory _site > /tmp/engineering-ui.log 2>&1 &
           for i in $(seq 1 30); do
