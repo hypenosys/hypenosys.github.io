@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Quality (R6):** selección auditable de especialistas por cambios Git reales, riesgo, superficies y lecciones propuestas; sin asignación automática ni autorización de merge.
+
 - **Engineering Quality (R5):** registro persistente de evidencias históricas, lecciones propuestas con deduplicación y consultas de contexto por agente/superficie; sin promoción automática de políticas ni atribución de causas no verificadas.
 
 - **Engineering Quality (R4):** vista Engineering Control en HypenOS con checks públicos del HEAD actual y captura histórica de CI vinculada a SHA/run/job, estados no verificados y acceso al workspace Hypenosys. Sin acciones de escritura ni cambios de autenticación.
