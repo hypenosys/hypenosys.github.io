@@ -224,7 +224,7 @@ test('Spanish sovereign debt has an independent attributed widget and selectable
   const section = page.locator('#treasury-es');
   await expect(section.getByRole('heading')).toContainText('España');
   await expect(section).toContainText('PROVEEDOR EXTERNO');
-  await expect(section.getByRole('link', { name: 'series oficiales del Banco de España' })).toHaveAttribute('href', 'https://datos.bde.es/datos/es/datasets/000/026.html');
+  await expect(section.getByRole('link', { name: 'series oficiales del Banco de España' })).toHaveAttribute('href', 'https://datos.bde.es/datos/es/datasets/000/035.html');
   const config = JSON.parse(await section.locator('#spain-bond-widget').textContent());
   expect(config.tabs[0].symbols.map(x => x.s)).toEqual(["TVC:ES03MY","TVC:ES06MY","TVC:ES09MY","TVC:ES01Y","TVC:ES02Y","TVC:ES03Y","TVC:ES05Y","TVC:ES10Y","TVC:ES15Y","TVC:ES30Y"]);
   for (const { s } of config.tabs[0].symbols) {
@@ -233,5 +233,40 @@ test('Spanish sovereign debt has an independent attributed widget and selectable
     await expect(page.locator('#provider-link')).toHaveAttribute('href', 'https://www.tradingview.com/symbols/' + s.replace(':', '-') + '/');
   }
   await expect(page.locator('#treasury-status')).toContainText('HTTP 404');
-  await expect(section).toContainText('todavía no constituye una API numérica de HAIS');
+  await expect(section).toContainText('no suministra datos numéricos a HAIS');
 });
+
+const bdeSymbols=["DPUDTES00U7","DPUG0B1F0ZN","DPUG0B1F0ZO","DPUG0B1F0ZP","DPUG0B1F0ZQ","DPUG0B1F0ZR","DPUDNBBN308","DPUG0B1F0ZPD"];
+function bdeFixture(){
+ const now=Date.now(),day=n=>new Date(now-n*86400000).toISOString().slice(0,10);
+ return {mode:'OBSERVE',source:'Banco de España',retrieved_at:new Date(now).toISOString(),quotes:bdeSymbols.map(symbol=>({
+ symbol,source:'Banco de España',unit:symbol==='DPUG0B1F0ZPD'?'percentage_points':'percent_yield',kind:symbol==='DPUG0B1F0ZPD'?'daily-spread':'daily-yield',value:symbol==='DPUG0B1F0ZPD'?0.546:3.721,change_previous_bps:0.4,observation_date:day(1),previous_observation_date:day(2)
+ }))};
+}
+test('BdE observations show explicit dates, official spread in bp and source independent from FRED',async({page})=>{
+ await page.route('**/api/hais/v1/market/treasury',r=>r.fulfill({status:404}));
+ await page.route('**/api/hais/v1/market/treasury/es',r=>r.fulfill({json:bdeFixture()}));
+ await page.route('https://api.coingecko.com/**',r=>r.fulfill({status:429}));
+ await page.goto(base);
+ await expect(page.locator('#bde-status')).toContainText('Datos recibidos de HAIS / Banco de España');
+ await expect(page.locator('#bde-body tr')).toHaveCount(8);
+ await expect(page.locator('#bde-body')).toContainText('54.6 pb');
+ await expect(page.locator('#bde-body')).toContainText('3.721 %');
+ await expect(page.locator('#treasury-status')).toContainText('HTTP 404');
+});
+for(const fault of ['http404','missing','duplicate','stale','future','wrongUnit','oldRetrieval']){
+ test('BdE rejects '+fault+' without invented values',async({page})=>{
+  const data=bdeFixture();
+  if(fault==='missing')data.quotes.pop();
+  if(fault==='duplicate')data.quotes[7].symbol=data.quotes[0].symbol;
+  if(fault==='stale')data.quotes[0].observation_date=new Date(Date.now()-12*86400000).toISOString().slice(0,10);
+  if(fault==='future')data.quotes[0].observation_date=new Date(Date.now()+86400000).toISOString().slice(0,10);
+  if(fault==='wrongUnit')data.quotes[7].unit='percent_yield';
+  if(fault==='oldRetrieval')data.retrieved_at=new Date(Date.now()-3600000).toISOString();
+  await page.route('**/api/hais/v1/market/treasury/es',r=>fault==='http404'?r.fulfill({status:404}):r.fulfill({json:data}));
+  await page.route('https://api.coingecko.com/**',r=>r.fulfill({status:429}));
+  await page.goto(base);
+  await expect(page.locator('#bde-body')).toContainText('Sin lectura BdE disponible');
+  await expect(page.locator('#bde-body')).not.toContainText('3.721');
+ });
+}
