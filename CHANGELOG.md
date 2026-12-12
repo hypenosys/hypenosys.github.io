@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **HAIS · deuda pública española (2026-12-13):** diez referencias de letras, bonos y obligaciones mediante widget TradingView y gráficos por plazo, sin cifras simuladas ni dependencia de FRED. Ingestión oficial del Banco de España pendiente de validación e integración en el backend.
+
 - **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Se filtran y editan solo sus etiquetas exactas en los Issues canónicos, sin cambiar otros campos, miembros ni permisos.
 
 - **Kanban y despliegues dev:** en HAIS, Paco supervisa y BoinaBot ejecuta en filtros de asignación, sin cambiar permisos. Editar tareas, sus archivos o las estadísticas del tablero ya no inicia el workflow de Pages dev.
