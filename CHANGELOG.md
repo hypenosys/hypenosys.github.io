@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Quality (R4):** vista Engineering Control en HypenOS con checks públicos del HEAD actual y captura histórica de CI vinculada a SHA/run/job, estados no verificados y acceso al workspace Hypenosys. Sin acciones de escritura ni cambios de autenticación.
+
 - **Engineering Quality (R3):** contrato informativo de evidencias GitHub con asociación PR/base/head, workflow/intento/job/check, revisión candidata y distinción de merge y despliegue; sin autoridad de cierre ni de merge.
 
 - **Engineering Quality (R2):** observación de diffs reales vinculada a commits, informes saneados por regla, muestra histórica first-parent y detección semántica de cambios de dependencias. Sin bloqueos por hallazgos ni autorización de merges.
