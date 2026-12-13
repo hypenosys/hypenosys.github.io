@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T23:42:51.000Z",
+  "last_updated": "2026-12-13T23:54:50.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -4359,6 +4359,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:42:51.000Z",
           "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Operador reporta PASS 8/8 en dos sesiones reales: autenticación, localizar contacto, abrir conversación existente y cargar historial, para ambos usuarios. Complementa auditoría SQL previa. No se ha capturado evidencia HTTP de la petición, no se acredita envío/recepción en tiempo real, controles negativos, tercer usuario, propiedad histórica, Monica ni E2E global. No cerrar tarea."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:54:50.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Captura del operador de dos sesiones TC-dev: HTTP 200 en consentimiento, intercambio, cuenta y listado de contactos Monica. Ambas muestran conexión y lectura sin contactos visibles. No se ha inspeccionado cuerpo JSON, probado detalle con datos, aislamiento cruzado, revocación ni aceptación E2E global. Sin reprovisión ni cambios de infraestructura."
         }
       ],
       "images": [],
@@ -5546,6 +5551,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:42:51.000Z",
           "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Operador confirma 8/8 controles positivos de apertura y lectura Matrix desde dos sesiones reales de TC. No es una prueba de envío, revocación, sincronización, API Projects/History/SSE o seguridad global; se mantiene recuperación CI P0."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:54:50.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Evidencia visual de dos sesiones reales TC-dev: cuatro endpoints de integración Monica HTTP 200 en ambas, incluido listado de contactos. Se acredita consulta positiva, no separación de datos con registros presentes ni seguridad global. Se mantienen pendientes CI y controles negativos."
         }
       ],
       "images": [],
@@ -6310,6 +6320,11 @@
       "action": "docs: registrar aceptación funcional parcial Matrix aportada por operador",
       "user": "ChatGPT",
       "timestamp": "2026-12-13T23:42:51.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación de consulta Monica en dos sesiones",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:54:50.000Z"
     }
   ],
   "last_updated_by": "ChatGPT"
