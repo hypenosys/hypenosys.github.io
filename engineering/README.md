@@ -59,3 +59,7 @@ La vista incluye lecciones propuestas filtrables por agente y superficie, recome
 ## Integración operativa — exportación de evidencias
 
 Engineering Control permite copiar o descargar un contrato JSON dirigido a Paco o BoinaBot. Revalida ambas capturas, separa referencias históricas y checks vivos, incluye solo lecciones pertinentes por rol (sin prosa de instrucciones), identificadores y procedencia. Consulta de inventario por `fetchTasksWithDualRead('hypenosys', false)` después de validar membresía: solo coincidencias explícitas de workspace, repositorio y URL exacta del PR son candidatos; ningún enlace acredita autoridad o cierre. Inventario no accesible se marca no verificado. Sin entrega automática, identidad remota, escritura, ejecución o aprobación; el usuario debe transferir el JSON al agente. El piloto sigue fijado al PR 504. Las pruebas de navegador son aisladas, no un acceso autenticado real.
+
+## Integración operativa — canal pull para agentes
+
+`node engineering/handoff.mjs paco` / `node engineering/handoff.mjs boinabot` generan el mismo contrato de exportación desde las capturas archivadas, sin depender de navegador, red o credenciales. CI publica ambos JSON como artefacto `engineering-agent-handoff`, con logs consultables por GitHub MCP. Consulta [protocolo y límites](handoff/README.md). No se ha verificado un canal de envío autenticado a los agentes; no hay acuse ni ejecución, y las referencias a tareas y el estado vivo se marcan no verificados en esta modalidad.
