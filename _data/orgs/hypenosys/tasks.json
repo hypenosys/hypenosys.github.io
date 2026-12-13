@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T23:04:21.000Z",
+  "last_updated": "2026-12-13T23:28:17.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -3999,6 +3999,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:04:21.000Z",
           "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:28:17.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia aportada por operador: consulta local autenticada de telemetría READY, cobertura 13/13, heartbeat y almacenamiento disponibles. Observación puntual, no gateway ni publicación de datos. PR #512: contrato y navegador PASS con fixtures aislados, no runtime web."
         }
       ],
       "images": [],
@@ -4339,6 +4344,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:04:21.000Z",
           "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:28:17.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia de operador: acceso autorizado a hosts, servicios activos; comprobaciones HTTP de salud entre componentes 200; TCP hacia base configurada PASS, PostgreSQL acepta conexiones, Matrix versions HTTP 200 y contrato de versiones PASS. No acredita consulta SQL autenticada, operaciones Matrix/Monica autorizadas, migración, ledger, seguridad global ni comunicación E2E. Sin cambios de infraestructura ni cierre de tarea."
         }
       ],
       "images": [],
@@ -6265,6 +6275,11 @@
       "action": "docs: incorporar referencia del candidato Service Health #512",
       "user": "ChatGPT",
       "timestamp": "2026-12-13T23:04:21.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación operativa parcial aportada por operador",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:28:17.000Z"
     }
   ],
   "last_updated_by": "ChatGPT"
