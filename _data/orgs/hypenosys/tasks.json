@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T19:31:34.000Z",
+  "last_updated": "2026-12-13T23:04:21.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -3039,6 +3039,10 @@
         {
           "label": "Hypenosys #510 — navegación contextual candidata",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+        },
+        {
+          "label": "Hypenosys #512 — Service Health (evidencia de ingeniería)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/512"
         }
       ],
       "subtasks": [
@@ -3099,6 +3103,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T19:31:34.000Z",
           "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #510 HEAD 479d7f47: 7/7 ejecuciones de workflow satisfactorias. Navegación contextual en candidato; no acredita telemetría remota, despliegue ni reconciliación E2E. Sin cambio de estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
         }
       ],
       "images": [],
@@ -3124,6 +3133,24 @@
             "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
             "https://github.com/hypenosys/hypenosys.github.io/pull/470",
             "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
           ]
         }
       ]
@@ -3918,6 +3945,10 @@
         {
           "label": "Repositorio objetivo (develop)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+        },
+        {
+          "label": "Hypenosys #512 — Service Health (evidencia de ingeniería)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/512"
         }
       ],
       "subtasks": [
@@ -3963,6 +3994,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
         }
       ],
       "images": [],
@@ -3973,6 +4009,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ]
         }
       ]
     },
@@ -4214,6 +4264,10 @@
         {
           "label": "TC #520 — auditoría E2E entre usuarios",
           "url": "https://github.com/Axlfc/tc/issues/520"
+        },
+        {
+          "label": "Hypenosys #512 — Service Health (evidencia de ingeniería)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/512"
         }
       ],
       "subtasks": [
@@ -4280,6 +4334,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T19:31:34.000Z",
           "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] A 2026-12-13, develop TC 0bea8ea9 y Hypenosys a1a64f0. El workflow TC deploy-dev se activa por push y no depende de CI/security en su definición; último deploy exitoso no acredita calidad ni runtime actual. QA real de identidades y comunicación pendiente. No levantar bloqueos de rollout."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
         }
       ],
       "images": [],
@@ -4306,6 +4365,26 @@
             "https://github.com/Axlfc/tc/pull/849",
             "https://github.com/Axlfc/tc/issues/871",
             "https://github.com/Axlfc/tc/issues/520"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
           ]
         }
       ]
@@ -6181,6 +6260,11 @@
       "action": "docs: reconciliar evidencias de interoperabilidad TC/Hypenosys sin alterar estados",
       "user": "ChatGPT",
       "timestamp": "2026-12-13T19:31:34.000Z"
+    },
+    {
+      "action": "docs: incorporar referencia del candidato Service Health #512",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:04:21.000Z"
     }
   ],
   "last_updated_by": "ChatGPT"
