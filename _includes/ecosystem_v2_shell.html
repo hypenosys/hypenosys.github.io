@@ -73,6 +73,9 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:var(--cyan);text-
 <script src="{{ '/assets/javascript/engineering-control-model.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/javascript/engineering-control.js' | relative_url }}" defer></script>
 {% else %}
+{% if page.eco_module == 'mission' %}
+<script src="{{ '/assets/javascript/mission-service-evidence.js' | relative_url }}" defer></script>
+{% endif %}
 <script src="{{ '/assets/javascript/ecosystem-v2.js' | relative_url }}" defer></script>
 {% endif %}
 </head>

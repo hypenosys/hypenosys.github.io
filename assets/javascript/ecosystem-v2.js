@@ -12,7 +12,7 @@
   const moduleName=document.body.dataset.ecoModule;
   if(!root||!descriptions[moduleName])return;
   document.querySelectorAll('[data-eco-nav]').forEach(a=>{if(a.dataset.ecoNav===moduleName)a.setAttribute('aria-current','page');});
-  let tasks=[],workspace='',user=null,meta=null,verifiedAt='',generation=0,cancelPicker=null;
+  let tasks=[],workspace='',user=null,meta=null,verifiedAt='',generation=0,cancelPicker=null,cancelServiceEvidence=null;
   const state=t=>String(t.estado||t.status||'Pending').trim().toUpperCase();
   const label=t=>String(t.title||t.titulo||'Sin título');
   const htmlLink=(url,title)=>{const a=el('a',null,title);a.href=url;return a;};
@@ -138,6 +138,13 @@
       const a=htmlLink(url,title);a.className='eco-btn secondary';actions.append(a);
     });
     root.append(actions);
+    if(workspace==='hypenosys'&&window.HypenOSServiceEvidence){
+      const service=article('Service Health · evidencias y conexiones');
+      const seq=generation;
+      cancelServiceEvidence=window.HypenOSServiceEvidence.mount(service,()=>seq===generation&&window.githubApi.getActiveWorkspace()==='hypenosys');
+      const refs=tasks.filter(t=>[90,97,99].includes(Number(t.id)));
+      if(refs.length){para(service,'Seguimiento en tareas originales:');refs.forEach(t=>linkableTask(service,t,'Estado registrado, no prueba de ejecución.'));}
+    }
 
     const cols=el('div','eco-two-column');
     const queue=el('section','eco-card');
@@ -365,7 +372,7 @@
   }
   const renderers={mission:renderMission,flow:renderFlow,approvals:renderApprovals,agents:renderAgents,knowledge:renderKnowledge,organizations:renderOrganizations,sandbox:renderSandbox,observatory:renderObservatory};
   async function load(){
-    const seq=++generation;stopPicker();tasks=[];workspace='';user=null;meta=null;
+    const seq=++generation;cancelServiceEvidence?.();cancelServiceEvidence=null;stopPicker();tasks=[];workspace='';user=null;meta=null;
     status.hidden=false;status.textContent='Verificando identidad y acceso al workspace…';status.dataset.state='loading';root.hidden=true;root.replaceChildren();
     const api=window.githubApi;
     if(!api?.validateToken||!window.taskOps?.getAllTasks||!window.HypenOSModel) {status.textContent='La sesión o el modelo HypenOS no está disponible. Vuelve al Dashboard o recarga la página.';status.dataset.state='error';return;}
