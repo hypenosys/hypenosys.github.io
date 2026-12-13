@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "mode": "engineering-advisory-handoff",
+  "recipient": "boinabot",
+  "workspace": "hypenosys",
+  "repository": "hypenosys/hypenosys.github.io",
+  "pr": 504,
+  "prUrl": "https://github.com/hypenosys/hypenosys.github.io/pull/504",
+  "delivery": "repository-pull-not-delivered",
+  "live": null,
+  "taskBinding": {
+    "state": "inventory-unverified",
+    "candidateIds": [],
+    "verified": false
+  },
+  "captures": {
+    "core": {
+      "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+      "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+      "relation": "unverified",
+      "sources": {
+        "benchmark": {
+          "runId": 49036310735,
+          "jobId": 150831877956,
+          "completedAt": "2026-12-12T22:47:18Z",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49036310735"
+        },
+        "observation": {
+          "runId": 49036310781,
+          "jobId": 150831877828,
+          "completedAt": "2026-12-12T22:47:28Z",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49036310781"
+        },
+        "evidence": {
+          "runId": 49036310834,
+          "jobId": 150831878167,
+          "completedAt": "2026-12-12T22:47:26Z",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49036310834"
+        }
+      }
+    },
+    "extended": {
+      "head": "a1ff86355eb29aab90291b68f5c64b22c92fcb01",
+      "base": "1b7d9b1f192d53ab9e05f4511e316c63a4901abe",
+      "relation": "unverified",
+      "sources": {
+        "learning": {
+          "runId": 49039443183,
+          "jobId": 150842081717,
+          "completedAt": "2026-12-12T23:19:34Z",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49039443183"
+        },
+        "routing": {
+          "runId": 49039443148,
+          "jobId": 150842081810,
+          "completedAt": "2026-12-12T23:19:43Z",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49039443148"
+        },
+        "contracts": {
+          "runId": 49039443254,
+          "jobId": 150842082117,
+          "completedAt": "2026-12-12T23:19:33Z",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/49039443254"
+        }
+      }
+    }
+  },
+  "observation": {
+    "paths": 38,
+    "findingCount": 5,
+    "findings": [
+      {
+        "rule": "diff-too-large",
+        "severity": "block",
+        "count": 1
+      },
+      {
+        "rule": "lint-suppression",
+        "severity": "block",
+        "count": 1
+      },
+      {
+        "rule": "oversized-new-file",
+        "severity": "block",
+        "count": 1
+      },
+      {
+        "rule": "skipped-test",
+        "severity": "block",
+        "count": 1
+      },
+      {
+        "rule": "type-suppression",
+        "severity": "block",
+        "count": 1
+      }
+    ],
+    "classification": "unclassified"
+  },
+  "benchmark": {
+    "scope": "synthetic-regression",
+    "baseline": {
+      "detected": 42,
+      "planted": 54,
+      "falsePositives": 0,
+      "clean": 32
+    },
+    "enhanced": {
+      "detected": 54,
+      "planted": 54,
+      "falsePositives": 0,
+      "clean": 32
+    },
+    "contracts": {
+      "adversarial": {
+        "passed": 30,
+        "total": 30
+      },
+      "legitimate": {
+        "passed": 17,
+        "total": 17
+      },
+      "errors": 0
+    }
+  },
+  "lessons": [
+    {
+      "id": "benchmark-stubs",
+      "surface": "code",
+      "classification": "synthetic-control-gap",
+      "status": "proposed",
+      "rootCause": "unverified",
+      "distinctHeads": 1,
+      "independentIncidents": null,
+      "evidence": [
+        {
+          "runId": 49036310735,
+          "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+          "signals": [
+            "stub/not-implemented-throw",
+            "stub/python-not-implemented",
+            "stub/rust-todo-macro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmark-lockfiles",
+      "surface": "dependencies",
+      "classification": "synthetic-control-gap",
+      "status": "proposed",
+      "rootCause": "unverified",
+      "distinctHeads": 1,
+      "independentIncidents": null,
+      "evidence": [
+        {
+          "runId": 49036310735,
+          "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+          "signals": [
+            "unlocked-dependency/cargo-dependency",
+            "unlocked-dependency/npm-dependency",
+            "unlocked-dependency/npm-dev-dependency"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observation-suppression",
+      "surface": "tests",
+      "classification": "unclassified-observation",
+      "status": "proposed",
+      "rootCause": "unverified",
+      "distinctHeads": 3,
+      "independentIncidents": null,
+      "evidence": [
+        {
+          "runId": 47910946479,
+          "head": "ffe54ee5341632cb8ea716b5b4491517ef93da19",
+          "signals": [
+            "lint-suppression",
+            "skipped-test",
+            "type-suppression"
+          ]
+        },
+        {
+          "runId": 49036310781,
+          "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+          "signals": [
+            "lint-suppression",
+            "skipped-test",
+            "type-suppression"
+          ]
+        },
+        {
+          "runId": 49036788751,
+          "head": "a27c715103970e4d4cf688f28260fc492f06986c",
+          "signals": [
+            "lint-suppression",
+            "skipped-test",
+            "type-suppression"
+          ]
+        }
+      ]
+    }
+  ],
+  "routing": {
+    "risk": "high",
+    "reviewers": [
+      {
+        "role": "architecture",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "advisory-lesson:observation-diff-size",
+          "surface:governance",
+          "surface:unknown",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "code",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "advisory-lesson:benchmark-debris",
+          "advisory-lesson:benchmark-stubs",
+          "baseline-code-review",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "data",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "surface:data"
+        ]
+      },
+      {
+        "role": "infrastructure",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "advisory-lesson:benchmark-ci-bypass",
+          "surface:infra"
+        ]
+      },
+      {
+        "role": "performance",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "surface:perf",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "privacy",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "surface:data",
+          "surface:pii",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "qa",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "advisory-lesson:observation-suppression",
+          "baseline-test-review",
+          "surface:tests",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "security",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "surface:auth",
+          "surface:data",
+          "surface:governance",
+          "surface:infra",
+          "surface:pii",
+          "surface:unknown",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "skeptical",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "independent-evidence-not-verified",
+          "surface:governance",
+          "surface:unknown",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "ui",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "surface:ui",
+          "upstream-risk-surface-routing"
+        ]
+      },
+      {
+        "role": "ux",
+        "assignment": "not-assigned",
+        "reviewState": "unverified",
+        "reasons": [
+          "surface:ui",
+          "upstream-risk-surface-routing"
+        ]
+      }
+    ]
+  },
+  "authority": {
+    "reviewVerified": false,
+    "mergeAuthorized": false,
+    "taskCompletionAuthorized": false,
+    "policyAuthorized": false,
+    "executionAuthorized": false,
+    "deploymentVerified": false
+  }
+}
