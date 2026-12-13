@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T23:28:17.000Z",
+  "last_updated": "2026-12-13T23:37:53.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -4349,6 +4349,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:28:17.000Z",
           "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia de operador: acceso autorizado a hosts, servicios activos; comprobaciones HTTP de salud entre componentes 200; TCP hacia base configurada PASS, PostgreSQL acepta conexiones, Matrix versions HTTP 200 y contrato de versiones PASS. No acredita consulta SQL autenticada, operaciones Matrix/Monica autorizadas, migración, ledger, seguridad global ni comunicación E2E. Sin cambios de infraestructura ni cierre de tarea."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:37:53.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Operador confirma SQL autenticado de solo lectura y SELECT 1; auditoría transaccional del directorio de contactos: 8/8 tablas, dos cuentas canónicas distintas mediante identificadores estables del proveedor, una relación aceptada, cero bloqueos, dos vinculaciones Matrix y una habitación canónica. No acredita sesiones Matrix, propiedad histórica, operaciones E2E, migración de base de datos ni cierre."
         }
       ],
       "images": [],
@@ -5526,6 +5531,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T19:31:34.000Z",
           "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] CI general y seguridad permanecen FAIL en los últimos HEAD de #869, #872, #873, #874 y #875. #873 e44a860: comparación de auditorías repetidas PASS, producción 50→46 avisos y críticos 5→3; auditoría ordinaria sigue FAIL. #870 mantiene check focalizado PASS sin aceptación global. No se suprimen gates ni se acredita runtime."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:37:53.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia aportada por operador del directorio canónico desplegado: SQL autenticado de solo lectura, proveedor configurado, 8/8 tablas y relación existente consistente para una pareja de prueba. Aún requiere aceptación con sesiones reales, controles negativos y recuperación de CI/seguridad. Sin modificar datos ni estados de tareas."
         }
       ],
       "images": [],
@@ -6280,6 +6290,11 @@
       "action": "docs: registrar aceptación operativa parcial aportada por operador",
       "user": "ChatGPT",
       "timestamp": "2026-12-13T23:28:17.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación parcial SQL y directorio canónico",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:37:53.000Z"
     }
   ],
   "last_updated_by": "ChatGPT"
