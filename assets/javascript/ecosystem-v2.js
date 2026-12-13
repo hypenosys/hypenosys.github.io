@@ -143,7 +143,7 @@
       const seq=generation;
       cancelServiceEvidence=window.HypenOSServiceEvidence.mount(service,()=>seq===generation&&window.githubApi.getActiveWorkspace()==='hypenosys');
       const refs=tasks.filter(t=>[90,97,99].includes(Number(t.id)));
-      if(refs.length){para(service,'Seguimiento en tareas originales:');refs.forEach(t=>linkableTask(service,t,'Estado registrado, no prueba de ejecución.'));}
+      if(refs.length){para(service,'Seguimiento en tareas originales:');refs.forEach(t=>{const href=model.taskHref(t.id,workspace);if(href)row(service,htmlLink(href,'Seguimiento de Service Health #'+t.id),state(t));});}
     }
 
     const cols=el('div','eco-two-column');

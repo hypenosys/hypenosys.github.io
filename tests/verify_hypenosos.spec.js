@@ -27,6 +27,8 @@ window.taskOps = {
 `;
 
 test.beforeEach(async ({ page }) => {
+  await page.route('https://api.github.com/repos/hypenosys/hypenosys.github.io/branches/develop', r=>r.abort());
+  await page.route('https://api.github.com/repos/hypenosys/hypenosys.github.io/actions/workflows/deploy-dev-pages.yml/runs?branch=develop&per_page=1',r=>r.abort());
   await page.route('**/assets/javascript/github-api.js', route => route.fulfill({
     status: 200, contentType: 'application/javascript', body: fakeRepoApi
   }));

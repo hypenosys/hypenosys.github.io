@@ -14,3 +14,32 @@ jobs:
           node-version: '22'
       - run: node --check assets/javascript/mission-service-evidence.js
       - run: node --test tests/test_mission_service_evidence.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec jekyll build --source . --destination ./_site --baseurl ""
+        env:
+          JEKYLL_ENV: production
+      - name: Serve local build
+        run: |
+          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site > /tmp/mission-ui.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:4000/control/mission/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/verify_mission_service_evidence.spec.js tests/verify_hypenosos.spec.js --reporter=list --workers=1
