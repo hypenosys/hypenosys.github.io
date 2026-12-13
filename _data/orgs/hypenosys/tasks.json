@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T23:37:53.000Z",
+  "last_updated": "2026-12-13T23:42:51.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -4354,6 +4354,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:37:53.000Z",
           "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Operador confirma SQL autenticado de solo lectura y SELECT 1; auditoría transaccional del directorio de contactos: 8/8 tablas, dos cuentas canónicas distintas mediante identificadores estables del proveedor, una relación aceptada, cero bloqueos, dos vinculaciones Matrix y una habitación canónica. No acredita sesiones Matrix, propiedad histórica, operaciones E2E, migración de base de datos ni cierre."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:42:51.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Operador reporta PASS 8/8 en dos sesiones reales: autenticación, localizar contacto, abrir conversación existente y cargar historial, para ambos usuarios. Complementa auditoría SQL previa. No se ha capturado evidencia HTTP de la petición, no se acredita envío/recepción en tiempo real, controles negativos, tercer usuario, propiedad histórica, Monica ni E2E global. No cerrar tarea."
         }
       ],
       "images": [],
@@ -5536,6 +5541,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-12-13T23:37:53.000Z",
           "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia aportada por operador del directorio canónico desplegado: SQL autenticado de solo lectura, proveedor configurado, 8/8 tablas y relación existente consistente para una pareja de prueba. Aún requiere aceptación con sesiones reales, controles negativos y recuperación de CI/seguridad. Sin modificar datos ni estados de tareas."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:42:51.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Operador confirma 8/8 controles positivos de apertura y lectura Matrix desde dos sesiones reales de TC. No es una prueba de envío, revocación, sincronización, API Projects/History/SSE o seguridad global; se mantiene recuperación CI P0."
         }
       ],
       "images": [],
@@ -6295,6 +6305,11 @@
       "action": "docs: registrar aceptación parcial SQL y directorio canónico",
       "user": "ChatGPT",
       "timestamp": "2026-12-13T23:37:53.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación funcional parcial Matrix aportada por operador",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:42:51.000Z"
     }
   ],
   "last_updated_by": "ChatGPT"
