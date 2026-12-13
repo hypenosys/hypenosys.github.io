@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **HypenOS / TC:** selector dev de proyectos TC autorizados con recepción por ventana, origen y nonce, comprobación de membresía y referencia temporal sin escritura ni transferencia de credenciales. Requiere el PR TC #870 para funcionamiento real.
+
 - **HypenOS:** enlaces exactos a tareas y dependencias con contexto de workspace, nodos navegables, acceso a referencias TC explícitas y seguimiento de los módulos originales; sin sustituir tareas ausentes ni inferir permisos TC.
 
 - **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.

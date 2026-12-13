@@ -12,7 +12,7 @@
   const moduleName=document.body.dataset.ecoModule;
   if(!root||!descriptions[moduleName])return;
   document.querySelectorAll('[data-eco-nav]').forEach(a=>{if(a.dataset.ecoNav===moduleName)a.setAttribute('aria-current','page');});
-  let tasks=[],workspace='',user=null,meta=null,verifiedAt='';
+  let tasks=[],workspace='',user=null,meta=null,verifiedAt='',generation=0,cancelPicker=null;
   const state=t=>String(t.estado||t.status||'Pending').trim().toUpperCase();
   const label=t=>String(t.title||t.titulo||'Sin título');
   const htmlLink=(url,title)=>{const a=el('a',null,title);a.href=url;return a;};
@@ -45,6 +45,73 @@
       row(c,b,'Referencia declarada');
     }
     c.append(htmlLink('https://dev.tc.hypenosys.com/dashboard/files?section=projects','Abrir catálogo de proyectos TC (sesión propia)'));
+  }
+  function stopPicker(){if(cancelPicker){cancelPicker();cancelPicker=null;}}
+  function renderTCPicker(parent,task){
+    // Production is intentionally not enabled. Localhost is used by browser tests;
+    // TC's real sender has a fixed dev target origin, so no production handoff.
+    if(!['https://dev.hypenosys.com','http://localhost:4000'].includes(location.origin))return;
+    const host=el('section','eco-card');host.append(el('h3',null,task?'Seleccionar proyecto TC para tarea #'+task.id:'Seleccionar proyecto TC existente'));
+    para(host,'TC verifica su propia sesión y membresía. Solo se transfiere un identificador; la selección no guarda un vínculo ni concede acceso.');
+    const actions=el('div','eco-actions'),choose=el('button','eco-btn','Seleccionar en TC'),cancel=el('button','eco-btn secondary','Cancelar selección');
+    choose.type=cancel.type='button';cancel.disabled=true;
+    const fallback=htmlLink('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker','Abrir selector TC por separado');fallback.target='_blank';fallback.rel='noopener noreferrer';
+    actions.append(choose,cancel,fallback);host.append(actions);
+    const message=el('p','eco-small');message.setAttribute('role','status');host.append(message);
+    const output=el('div','eco-stack');host.append(output);parent.append(host);
+    const sessionGeneration=generation,scope=workspace,loginName=user?.login;
+    const current=()=>sessionGeneration===generation&&host.isConnected&&window.githubApi?.getActiveWorkspace()===scope;
+    function showReference(ref){
+      output.replaceChildren();
+      output.append(htmlLink(ref.url,'Abrir proyecto TC seleccionado'));
+      const input=el('input','eco-filter');input.value=ref.url;input.readOnly=true;input.setAttribute('aria-label','Referencia seleccionada de TC');input.style.width='100%';
+      const copy=el('button','eco-btn secondary','Copiar referencia TC');copy.type='button';
+      copy.addEventListener('click',async()=>{if(!current())return;try{await navigator.clipboard.writeText(ref.url);if(current())message.textContent='Referencia copiada; no se ha guardado ningún vínculo.';}catch{if(current()){input.focus();input.select();message.textContent='Copia manualmente la referencia.';}}});
+      output.append(input,copy);
+      para(output,task?'Para vincularla de forma persistente, utiliza los enlaces externos de esta tarea en el editor original.':'Selecciona la tarea correspondiente en Task Flow y utiliza sus enlaces externos para registrar la referencia.');
+      para(output,'No publiques identificadores privados en el repositorio público. La selección no acredita identidad compartida ni acceso futuro.');
+      if(task)output.append(taskLink(task));else output.append(htmlLink('/control/task-flow/','Abrir Task Flow'));
+    }
+    cancel.addEventListener('click',()=>{stopPicker();output.replaceChildren();message.textContent='Selección cancelada.';});
+    choose.addEventListener('click',()=>{
+      if(!current())return;
+      stopPicker();output.replaceChildren();
+      let nonce,popup;
+      try{nonce=crypto.randomUUID();popup=window.open('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?nonce='+encodeURIComponent(nonce),'_blank','popup,width=1000,height=800');}
+      catch{message.textContent='No se pudo abrir TC. Utiliza el selector por separado.';return;}
+      if(!popup){message.textContent='Ventana bloqueada. Utiliza el selector por separado.';return;}
+      const expires=Date.now()+300000;
+      let active=true,timer;
+      choose.disabled=true;cancel.disabled=false;message.textContent='Selecciona un proyecto autorizado en la ventana TC.';
+      function cleanup(close=true){
+        active=false;window.removeEventListener('message',receive);clearTimeout(timer);
+        if(close){try{if(!popup.closed)popup.close();}catch{}}
+        choose.disabled=false;cancel.disabled=true;
+        if(cancelPicker===cleanup)cancelPicker=null;
+      }
+      async function receive(event){
+        if(!active||!current())return;
+        const ref=window.HypenOSModel.pickerMessage(event,popup,nonce,expires,Date.now());
+        if(!ref)return;
+        // Consume once before awaiting. Recheck the Hypenosys identity and
+        // membership; a TC message is a reference, never a cross-system grant.
+        window.removeEventListener('message',receive);
+        clearTimeout(timer);
+        try{
+          const api=window.githubApi,identity=await api.validateToken();
+          if(!active||!current())return;
+          if(!identity?.valid||!identity.user?.isTeamMember||identity.user.login?.toLowerCase()!==loginName?.toLowerCase())throw Error('Identity changed');
+          const metadata=await api.fetchOrgMetaWithDualRead(scope);
+          if(!active||!current())return;
+          if(!Array.isArray(metadata?.content?.members)||!metadata.content.members.some(m=>String(m?.handle||m).toLowerCase()===loginName.toLowerCase()))throw Error('Membership changed');
+          showReference(ref);
+          message.textContent='Referencia seleccionada en TC. No guardada; TC volverá a verificar el acceso al abrirla.';
+        }catch{if(active&&current())message.textContent='Sesión o membresía no verificada; referencia descartada.';}
+        finally{cleanup();}
+      }
+      cancelPicker=cleanup;window.addEventListener('message',receive);
+      timer=setTimeout(()=>{if(active){cleanup();if(current())message.textContent='Selección caducada. Puedes volver a intentarlo o usar el selector por separado.';}},300000);
+    });
   }
   function renderMission(){
     const model=window.HypenOSModel;
@@ -130,7 +197,7 @@
     picker.value=selected?String(selected.id):'';
     function selectTask(t){
       if(!t)return;
-      selected=t;picker.value=String(t.id);
+      stopPicker();selected=t;picker.value=String(t.id);
       const u=new URL(window.location.href);u.searchParams.set('task',String(t.id));u.searchParams.set('workspace',workspace);
       window.history.replaceState(null,'',u.pathname+u.search+u.hash);
       drawInspector();
@@ -198,6 +265,7 @@
       para(detail,'Historial originado en campos change_log, comments y fechas de la tarea. No garantiza auditoría completa; PR referenciadas no implican merge ni CI superada.');
       const related=el('div','eco-actions');
       renderTCReferences(related,[selected]);
+      renderTCPicker(related,selected);
       related.append(htmlLink('/control/mission/','Mission Control'));
       detail.append(related);
     }
@@ -270,6 +338,7 @@
     }
     const n=article('TC Projects');
     renderTCReferences(n,tasks);
+    renderTCPicker(n,null);
     para(n,'El catálogo remoto requiere una sesión TC autorizada y un bridge ACL-first. No se ha consultado /api/projects desde este panel.');
     const bridge=window.HypenOSModel.moduleTask(tasks,workspace,'bridge');
     if(bridge)linkableTask(n,bridge,'Seguimiento del bridge TC ↔ Hypenosys; no equivale a una conexión activa.');
@@ -294,26 +363,31 @@
   }
   const renderers={mission:renderMission,flow:renderFlow,approvals:renderApprovals,agents:renderAgents,knowledge:renderKnowledge,organizations:renderOrganizations,sandbox:renderSandbox,observatory:renderObservatory};
   async function load(){
+    const seq=++generation;stopPicker();tasks=[];workspace='';user=null;meta=null;
     status.hidden=false;status.textContent='Verificando identidad y acceso al workspace…';status.dataset.state='loading';root.hidden=true;root.replaceChildren();
     const api=window.githubApi;
     if(!api?.validateToken||!window.taskOps?.getAllTasks||!window.HypenOSModel) {status.textContent='La sesión o el modelo HypenOS no está disponible. Vuelve al Dashboard o recarga la página.';status.dataset.state='error';return;}
+    const current=()=>seq===generation;
     try {
-      const login=await api.validateToken();
-      if(!login.valid||!login.user?.isTeamMember)throw Error('Acceso denegado: inicia sesión en el Dashboard con una cuenta autorizada.');
-      user=login.user;workspace=api.getActiveWorkspace();
-      if(!workspace||workspace==='personal')throw Error('Selecciona una organización del equipo en Dashboard para consultar estas vistas.');
-      if(!/^[a-z0-9-]+$/.test(workspace))throw Error('Workspace no válido.');
-      const result=await api.fetchOrgMetaWithDualRead(workspace);
-      meta=result?.content;
-      if(!meta||!Array.isArray(meta.members)||!meta.members.some(m=>String(m?.handle||m).toLowerCase()===user.login.toLowerCase()))throw Error('Acceso denegado: la membresía de este workspace no está verificada.');
-      const all=await window.taskOps.getAllTasks();
+      const login=await api.validateToken();if(!current())return;
+      if(!login.valid||!login.user?.isTeamMember||typeof login.user.login!=='string')throw Error('Acceso denegado: inicia sesión en el Dashboard con una cuenta autorizada.');
+      const scope=api.getActiveWorkspace();
+      if(!scope||scope==='personal')throw Error('Selecciona una organización del equipo en Dashboard para consultar estas vistas.');
+      if(!/^[a-z0-9-]+$/.test(scope))throw Error('Workspace no válido.');
+      const result=await api.fetchOrgMetaWithDualRead(scope);if(!current())return;
+      const metadata=result?.content;
+      if(!metadata||!Array.isArray(metadata.members)||!metadata.members.some(m=>String(m?.handle||m).toLowerCase()===login.user.login.toLowerCase()))throw Error('Acceso denegado: la membresía de este workspace no está verificada.');
+      if(api.getActiveWorkspace()!==scope)throw Error('Workspace cambiado; actualiza la vista.');
+      const all=await window.taskOps.getAllTasks();if(!current())return;
+      if(api.getActiveWorkspace()!==scope)throw Error('Workspace cambiado; actualiza la vista.');
+      user=login.user;workspace=scope;meta=metadata;
       tasks=(Array.isArray(all)?all:[]).filter(t=>(t.organizationId||'hypenosys')===workspace);
       verifiedAt=new Date().toISOString();
       document.getElementById('eco-workspace').textContent=workspace;
       renderModuleTask();
       renderers[moduleName]();
       root.hidden=false;status.hidden=true;
-    }catch(error){status.dataset.state='error';status.textContent=String(error?.message||'No se pudo cargar la vista.');}
+    }catch(error){if(current()){root.replaceChildren();root.hidden=true;status.dataset.state='error';status.textContent=String(error?.message||'No se pudo cargar la vista.');}}
   }
   document.getElementById('eco-reload').addEventListener('click',()=>{void load();});
   window.addEventListener('workspaceChanged',()=>{void load();});

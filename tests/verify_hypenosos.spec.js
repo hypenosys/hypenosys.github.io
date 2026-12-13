@@ -295,3 +295,27 @@ test('organization hub renders only explicit TC project references, not private 
   await expect(page.getByText('private-other')).toHaveCount(0);
   await expect(page.getByText(/No se ha consultado \/api\/projects/)).toBeVisible();
 });
+
+test('TC picker accepts only correlated selection and does not save a binding',async({page})=>{
+  // Isolated browser protocol fixture, not a real TC session.
+  await page.route('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?**',r=>r.fulfill({
+    contentType:'text/html',body:'<!doctype html><button id="send">Select fixture project</button><script>document.getElementById("send").onclick=()=>opener.postMessage({type:"hypenosys.tc-project-reference.v1",nonce:new URLSearchParams(location.search).get("nonce"),projectId:"tc-fixture"}, "http://localhost:4000")</script>'
+  }));
+  await page.goto('http://localhost:4000/organizations/hub/');
+  const [popup]=await Promise.all([page.waitForEvent('popup'),page.getByRole('button',{name:'Seleccionar en TC',exact:true}).click()]);
+  await page.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{origin:'https://dev.tc.hypenosys.com',data:{type:'hypenosys.tc-project-reference.v1',nonce:'wrong',projectId:'fake'}})));
+  await expect(page.getByRole('textbox',{name:'Referencia seleccionada de TC'})).toHaveCount(0);
+  await popup.getByRole('button',{name:'Select fixture project'}).click();
+  await expect(page.getByRole('textbox',{name:'Referencia seleccionada de TC'})).toHaveValue('https://dev.tc.hypenosys.com/dashboard/files?project=tc-fixture');
+  await expect(page.getByText('Referencia seleccionada en TC. No guardada;', {exact:false})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Abrir proyecto TC seleccionado'})).toHaveAttribute('href','https://dev.tc.hypenosys.com/dashboard/files?project=tc-fixture');
+});
+test('TC picker cancels when workspace changes during selection',async({page})=>{
+  await page.route('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Fixture</p>'}));
+  await page.goto('http://localhost:4000/control/task-flow/?task=91&workspace=hypenosys');
+  const [popup]=await Promise.all([page.waitForEvent('popup'),page.getByRole('button',{name:'Seleccionar en TC',exact:true}).click()]);
+  await page.evaluate(()=>window.dispatchEvent(new Event('workspaceChanged')));
+  await expect(page.getByRole('button',{name:'Seleccionar en TC',exact:true})).toBeEnabled();
+  await expect.poll(()=>popup.isClosed()).toBe(true);
+  await expect(page.getByRole('textbox',{name:'Referencia seleccionada de TC'})).toHaveCount(0);
+});

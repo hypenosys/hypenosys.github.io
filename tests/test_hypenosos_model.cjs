@@ -66,3 +66,11 @@ test('TC links are explicit project references on fixed dev origin, no access in
   assert.deepEqual(model.tcProjectReferences([{id:88,external_links:[{url:u},{url:u}]},{id:90,external_links:[{url:u}]}]),[{id:'abc-123',url:u,taskIds:['88','90']}]);
   for(const bad of [u+'&project=other',u+'&action=new-project',u.replace('dev.tc','evil.tc'),u.replace('https:','http:'),u+'#foo','https://dev.tc.hypenosys.com/dashboard/files','https://dev.tc.hypenosys.com/dashboard/files?project=../secret'])assert.equal(model.tcProjectReference(bad),null);
 });
+
+test('TC picker message requires exact origin, window, nonce, schema and expiry',()=>{
+  const popup={},nonce='12345678-1234-4234-8234-123456789abc';
+  const event={source:popup,origin:'https://dev.tc.hypenosys.com',data:{type:'hypenosys.tc-project-reference.v1',nonce,projectId:'project-1'}};
+  assert.deepEqual(model.pickerMessage(event,popup,nonce,100,99),{id:'project-1',url:'https://dev.tc.hypenosys.com/dashboard/files?project=project-1'});
+  for(const bad of [{...event,source:{}},{...event,origin:'https://evil.test'},{...event,data:{...event.data,nonce:'wrong'}},{...event,data:{...event.data,projectId:'../secret'}},{...event,data:{...event.data,token:'private'}}])assert.equal(model.pickerMessage(bad,popup,nonce,100,99),null);
+  assert.equal(model.pickerMessage(event,popup,nonce,100,100),null);
+});

@@ -146,5 +146,12 @@
     }
     return [...found.values()].sort((a,b)=>a.id.localeCompare(b.id));
   }
-  return { taskHref,selectTaskTarget,moduleTask,tcProjectReference,tcProjectReferences,status, isDone, isObsolete, unresolvedDependencies, stage, ordered, summary, activity, safeArtifact, taskArtifacts, taskEvents };
+  function pickerMessage(event,popup,nonce,expires,now){
+    if(!popup||event?.source!==popup||event.origin!=='https://dev.tc.hypenosys.com'||!Number.isFinite(expires)||!Number.isFinite(now)||now>=expires)return null;
+    if(typeof nonce!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(nonce))return null;
+    const d=event.data;
+    if(!d||typeof d!=='object'||Array.isArray(d)||Object.keys(d).sort().join(',')!=='nonce,projectId,type'||d.type!=='hypenosys.tc-project-reference.v1'||d.nonce!==nonce||typeof d.projectId!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(d.projectId))return null;
+    return tcProjectReference('https://dev.tc.hypenosys.com/dashboard/files?project='+encodeURIComponent(d.projectId));
+  }
+  return { pickerMessage,taskHref,selectTaskTarget,moduleTask,tcProjectReference,tcProjectReferences,status, isDone, isObsolete, unresolvedDependencies, stage, ordered, summary, activity, safeArtifact, taskArtifacts, taskEvents };
 });
