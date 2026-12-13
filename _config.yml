@@ -31,3 +31,6 @@ exclude:
   - vendor
   - scripts/update_bootstrap.sh
   - test-results
+
+# Enable only after companion TC dev deployment and authenticated acceptance.
+tc_project_picker_enabled: false

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **HypenOS / TC:** selector experimental desactivado por defecto hasta validar y desplegar el servicio TC; navegación y referencias previas independientes del rollout.
+
 - **HypenOS / TC:** selector dev de proyectos TC autorizados con recepción por ventana, origen y nonce, comprobación de membresía y referencia temporal sin escritura ni transferencia de credenciales. Requiere el PR TC #870 para funcionamiento real.
 
 - **HypenOS:** enlaces exactos a tareas y dependencias con contexto de workspace, nodos navegables, acceso a referencias TC explícitas y seguimiento de los módulos originales; sin sustituir tareas ausentes ni inferir permisos TC.

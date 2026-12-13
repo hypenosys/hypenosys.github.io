@@ -298,7 +298,7 @@ test('organization hub renders only explicit TC project references, not private 
 
 test('TC picker accepts only correlated selection and does not save a binding',async({page})=>{
   // Isolated browser protocol fixture, not a real TC session.
-  await page.route('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?**',r=>r.fulfill({
+  await page.context().route('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?**',r=>r.fulfill({
     contentType:'text/html',body:'<!doctype html><button id="send">Select fixture project</button><script>document.getElementById("send").onclick=()=>opener.postMessage({type:"hypenosys.tc-project-reference.v1",nonce:new URLSearchParams(location.search).get("nonce"),projectId:"tc-fixture"}, "http://localhost:4000")</script>'
   }));
   await page.goto('http://localhost:4000/organizations/hub/');
@@ -311,7 +311,7 @@ test('TC picker accepts only correlated selection and does not save a binding',a
   await expect(page.getByRole('link',{name:'Abrir proyecto TC seleccionado'})).toHaveAttribute('href','https://dev.tc.hypenosys.com/dashboard/files?project=tc-fixture');
 });
 test('TC picker cancels when workspace changes during selection',async({page})=>{
-  await page.route('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Fixture</p>'}));
+  await page.context().route('https://dev.tc.hypenosys.com/dashboard/hypenosys-project-picker?**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Fixture</p>'}));
   await page.goto('http://localhost:4000/control/task-flow/?task=91&workspace=hypenosys');
   const [popup]=await Promise.all([page.waitForEvent('popup'),page.getByRole('button',{name:'Seleccionar en TC',exact:true}).click()]);
   await page.evaluate(()=>window.dispatchEvent(new Event('workspaceChanged')));

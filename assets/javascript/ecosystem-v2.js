@@ -50,7 +50,9 @@
   function renderTCPicker(parent,task){
     // Production is intentionally not enabled. Localhost is used by browser tests;
     // TC's real sender has a fixed dev target origin, so no production handoff.
-    if(!['https://dev.hypenosys.com','http://localhost:4000'].includes(location.origin))return;
+    if(location.origin!=='http://localhost:4000'&&(location.origin!=='https://dev.hypenosys.com'||root.dataset.tcPickerEnabled!=='true')){
+      para(parent,'Selector TC integrado: pendiente de validación y activación en desarrollo.');return;
+    }
     const host=el('section','eco-card');host.append(el('h3',null,task?'Seleccionar proyecto TC para tarea #'+task.id:'Seleccionar proyecto TC existente'));
     para(host,'TC verifica su propia sesión y membresía. Solo se transfiere un identificador; la selección no guarda un vínculo ni concede acceso.');
     const actions=el('div','eco-actions'),choose=el('button','eco-btn','Seleccionar en TC'),cancel=el('button','eco-btn secondary','Cancelar selección');
