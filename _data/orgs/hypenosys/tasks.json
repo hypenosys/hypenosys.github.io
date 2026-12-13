@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T23:53:37Z",
+  "last_updated": "2026-12-13T23:57:22Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6030,7 +6030,15 @@
         "axlfc"
       ],
       "comments": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-13T23:57:22Z",
+          "field": "descripcion",
+          "old_value": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código aún no publicado.",
+          "new_value": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código publicado en PR #14, commit c3d6bb7a536780719758c898d1e19e2d23f6e682; fuentes instaladas coinciden con el candidato. CI y revisión pendientes."
+        }
+      ],
       "blocks": [
         "120"
       ],
@@ -6038,7 +6046,7 @@
       "id": 119,
       "integration_key": "afaces-network-midi-r012",
       "title": "[AFACES] Network MIDI R0.1.2 — publicación y aceptación systemd",
-      "descripcion": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código aún no publicado.",
+      "descripcion": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código publicado en PR #14, commit c3d6bb7a536780719758c898d1e19e2d23f6e682; fuentes instaladas coinciden con el candidato. CI y revisión pendientes.",
       "estado": "Working",
       "completitud": 0.75,
       "tags": [
@@ -6051,9 +6059,13 @@
         {
           "label": "Dependencia MIDI Forge",
           "url": "https://github.com/hypenosys/afaces_music_forge/pull/13"
+        },
+        {
+          "label": "PR #14 Network MIDI R0.1.2",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/14"
         }
       ],
-      "acceptance_criteria": "Confirmar sonido bajo systemd y arranque tras nueva sesión/reinicio; publicar fuentes exactas, tests y evidencia en PR; mantener pendiente medición de latencia y recuperación física de red."
+      "acceptance_criteria": "Confirmar sonido bajo systemd y arranque tras nueva sesión/reinicio; revisar CI y cobertura específica del PR #14; mantener pendiente medición de latencia, recuperación física de red y desconexión del destino MIDI."
     },
     {
       "organizationId": "hypenosys",
@@ -6098,6 +6110,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: vincular PR #14 de Network MIDI a tarea #119",
+      "user": "Axlfc",
+      "timestamp": "2026-12-13T23:57:22Z"
+    },
     {
       "action": "chore: registrar seguimiento AFACES Music Forge #116–#120 con evidencias y PRs",
       "user": "Axlfc",
