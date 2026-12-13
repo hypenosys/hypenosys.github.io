@@ -137,5 +137,51 @@
     if(!live)return 'unverified';
     return s.head===live.head&&s.base===live.base?'same-sha':'historical';
   }
-  return {REPO,PR,readSnapshot,readExtended,filterLessons,ROLE_NAMES,SURFACES,liveModel,snapshotRelation,runUrl,commitUrl,prUrl};
+  // Match only exact task references in an explicitly scoped inventory. A link
+  // is a candidate association, never authority or proof of task completion.
+  function taskCandidates(tasks){
+    if(!Array.isArray(tasks))return null;
+    const matches=new Map();
+    const isPR=u=>typeof u==='string'&&(u===prUrl||u===prUrl+'/');
+    for(const t of tasks){
+      if(t?.organizationId!=='hypenosys'||t.repository!==REPO)continue;
+      const taskId=String(t.id??'');
+      if(!/^[1-9]\d{0,14}$/.test(taskId))continue;
+      const urls=[t.pull_request_url,t.pr_url,t.jules_session?.pr_url,t.jules_session?.pull_request_url,
+        ...(Array.isArray(t.external_links)?t.external_links.map(x=>x?.url):[])];
+      if(urls.some(isPR))matches.set(taskId,{id:taskId});
+    }
+    return [...matches.values()].sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
+  }
+  const HANDOFF_ROLES=['paco','boinabot'];
+  function buildHandoff({role,coreRaw,extendedRaw,live=null,candidates=null}){
+    if(!HANDOFF_ROLES.includes(role))throw Error('Unsupported handoff recipient');
+    // Revalidate the original data at the export boundary; never accept arbitrary
+    // rendered DOM, task descriptions, prompt text, or externally supplied URLs.
+    const core=readSnapshot(coreRaw),ext=readExtended(extendedRaw);
+    const safeLive=live&&SHA.test(live.head||'')&&SHA.test(live.base||'')&&
+      ['open','closed'].includes(live.state)&&typeof live.merged==='boolean'&&typeof live.draft==='boolean'&&live.mergeAuthorized===false&&Array.isArray(live.rows);
+    const latest=safeLive?{head:live.head,base:live.base,mergedReported:live.merged,draft:live.draft,
+      checks:known.map(([app,name])=>{
+        const matches=live.rows.filter(x=>x.name===name&&x.app===app);
+        const row=matches.length===1?matches[0]:null;
+        return {name,app,state:row&&['pass','pending','missing','non-pass'].includes(row.state)?row.state:'unverified',
+          checkId:row&&id(row.id)?row.id:null};
+      })}:null;
+    const provenance=(s)=>({head:s.head,base:s.base,relation:snapshotRelation(s,latest),
+      sources:Object.fromEntries(Object.entries(s.sources).map(([k,v])=>[k,{runId:v.runId,jobId:v.jobId,completedAt:v.completedAt,url:runUrl(v.runId)}]))});
+    const ids=Array.isArray(candidates)?[...new Set(candidates.map(x=>x?.id).filter(x=>typeof x==='string'&&/^[1-9]\d{0,14}$/.test(x)))].sort():null;
+    // Guidance prose is intentionally omitted: agents receive bounded identifiers,
+    // metrics and provenance as data, not instructions from archived artifacts.
+    return {schema:1,mode:'engineering-advisory-handoff',recipient:role,workspace:'hypenosys',repository:REPO,pr:PR,prUrl,
+      delivery:'manual-export-not-sent',live:latest,
+      taskBinding:{state:ids===null?'inventory-unverified':ids.length===0?'no-explicit-reference':ids.length===1?'candidate-reference':'ambiguous-references',candidateIds:ids??[],verified:false},
+      captures:{core:provenance(core),extended:provenance(ext)},
+      observation:{paths:core.paths,findingCount:core.findingCount,findings:core.findings,classification:'unclassified'},
+      benchmark:{scope:'synthetic-regression',baseline:core.baseline,enhanced:core.enhanced,contracts:{adversarial:ext.contracts.adversarial,legitimate:ext.contracts.legitimate,errors:ext.contracts.errors}},
+      lessons:filterLessons(ext.learning.lessons,role,'').map(v=>({id:v.id,surface:v.surface,classification:v.classification,status:'proposed',rootCause:'unverified',distinctHeads:v.distinctHeads,independentIncidents:null,evidence:v.evidence.map(e=>({runId:e.runId,head:e.head,signals:e.signals}))})),
+      routing:{risk:ext.routing.risk,reviewers:ext.routing.reviewers.map(v=>({role:v.role,assignment:'not-assigned',reviewState:'unverified',reasons:v.reasons}))},
+      authority:{reviewVerified:false,mergeAuthorized:false,taskCompletionAuthorized:false,policyAuthorized:false,executionAuthorized:false,deploymentVerified:false}};
+  }
+  return {REPO,PR,readSnapshot,readExtended,filterLessons,ROLE_NAMES,SURFACES,liveModel,snapshotRelation,runUrl,commitUrl,prUrl,taskCandidates,buildHandoff,HANDOFF_ROLES};
 });

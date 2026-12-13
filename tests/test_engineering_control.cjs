@@ -48,3 +48,25 @@ test('extended report rejects altered identity, authority, inconsistent scores a
     const x=structuredClone(extended);modify(x);assert.throws(()=>m.readExtended(x),/Invalid extended evidence/);
   }
 });
+
+test('handoff separates captures from live and refuses authority, strips guidance',()=>{
+  const v=m.buildHandoff({role:'boinabot',coreRaw:raw,extendedRaw:extended,live:null,candidates:null});
+  assert.equal(v.mode,'engineering-advisory-handoff');assert.equal(v.delivery,'manual-export-not-sent');
+  assert.equal(v.taskBinding.state,'inventory-unverified');assert.equal(v.captures.extended.relation,'unverified');
+  assert.ok(v.lessons.some(x=>x.id==='benchmark-lockfiles'));assert.ok(!v.lessons.some(x=>x.id==='benchmark-ci-bypass'));
+  assert.ok(v.lessons.every(x=>!Object.hasOwn(x,'guidance')));assert.ok(Object.values(v.authority).every(x=>x===false));
+  const bad=structuredClone(extended);bad.routing.report.mergeAuthorized=true;
+  assert.throws(()=>m.buildHandoff({role:'paco',coreRaw:raw,extendedRaw:bad}));assert.throws(()=>m.buildHandoff({role:'unknown',coreRaw:raw,extendedRaw:extended}));
+});
+test('task reference requires exact workspace, repo, PR and explicit link',()=>{
+  const a={id:123,organizationId:'hypenosys',repository:m.REPO,external_links:[{url:m.prUrl}]};
+  const tasks=[a,{...a,id:124,organizationId:'hais'},{...a,id:125,repository:'other/repo'},{...a,id:126,external_links:[{url:m.prUrl+'0'}]},{...a,id:127,external_links:[{url:m.prUrl+'?x=1'}]}];
+  assert.deepEqual(m.taskCandidates(tasks),[{id:'123'}]);assert.equal(m.taskCandidates(null),null);
+  const v=m.buildHandoff({role:'paco',coreRaw:raw,extendedRaw:extended,candidates:m.taskCandidates(tasks)});
+  assert.equal(v.taskBinding.state,'candidate-reference');assert.equal(v.taskBinding.verified,false);assert.equal(v.authority.taskCompletionAuthorized,false);
+});
+test('historical sources do not inherit green live state',()=>{
+  const p=pr(),l=m.liveModel(p,[],p),v=m.buildHandoff({role:'paco',coreRaw:raw,extendedRaw:extended,live:l,candidates:[]});
+  assert.equal(v.captures.core.relation,'same-sha');assert.equal(v.captures.extended.relation,'historical');assert.equal(v.taskBinding.state,'no-explicit-reference');
+  assert.equal(v.live.checks.length,12);
+});

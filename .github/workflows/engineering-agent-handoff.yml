@@ -1,0 +1,44 @@
+name: Engineering agent handoff
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'engineering/**'
+      - 'assets/javascript/engineering-control-model.js'
+      - 'assets/data/engineering/**'
+      - '.github/workflows/engineering-agent-handoff.yml'
+  push:
+    branches: [develop]
+    paths:
+      - 'engineering/**'
+      - 'assets/javascript/engineering-control-model.js'
+      - 'assets/data/engineering/**'
+      - '.github/workflows/engineering-agent-handoff.yml'
+permissions:
+  contents: read
+jobs:
+  agent-handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engineering/tests/handoff.test.mjs
+      - name: Generate advisory handoffs from archived evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/engineering-handoff"
+          for role in paco boinabot; do
+            node engineering/handoff.mjs "$role" > "$RUNNER_TEMP/engineering-handoff/$role.json"
+            cmp "engineering/handoff/$role.json" "$RUNNER_TEMP/engineering-handoff/$role.json"
+            cat "$RUNNER_TEMP/engineering-handoff/$role.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-agent-handoff
+          path: ${{ runner.temp }}/engineering-handoff/*.json
+          retention-days: 7
+          if-no-files-found: error
