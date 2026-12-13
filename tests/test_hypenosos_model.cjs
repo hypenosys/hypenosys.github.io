@@ -46,3 +46,23 @@ test('comments and events are metadata; do not fabricate external confirmations'
   assert.equal(timeline.length,3);
   assert.equal(timeline.at(-1).label,'Nota de tarea');
 });
+
+test('task deep links bind exact workspace and never select a different missing task',()=>{
+  assert.equal(model.taskHref(96,'hypenosys'),'/control/task-flow/?task=96&workspace=hypenosys');
+  assert.equal(model.taskHref('javascript:alert(1)','hypenosys'),null);
+  assert.equal(model.selectTaskTarget(tasks,'90','hypenosys','hypenosys'),tasks[1]);
+  assert.equal(model.selectTaskTarget(tasks,'90','hais','hypenosys'),null);
+  assert.equal(model.selectTaskTarget(tasks,'999','hypenosys','hypenosys'),null);
+  assert.equal(model.selectTaskTarget([...tasks,tasks[1]],'90',null,'hypenosys'),null);
+});
+test('module work item is an explicit scoped reference, not a guessed title match',()=>{
+  const t={id:96,organizationId:'hypenosys',title:'[Ecosystem 2.0] Sandbox Lab — Experimentos'};
+  assert.equal(model.moduleTask([t],'hypenosys','sandbox'),t);
+  assert.equal(model.moduleTask([t],'hais','sandbox'),null);
+  assert.equal(model.moduleTask([{...t,title:'Other'}],'hypenosys','sandbox'),null);
+});
+test('TC links are explicit project references on fixed dev origin, no access inferred',()=>{
+  const u='https://dev.tc.hypenosys.com/dashboard/files?project=abc-123';
+  assert.deepEqual(model.tcProjectReferences([{id:88,external_links:[{url:u},{url:u}]},{id:90,external_links:[{url:u}]}]),[{id:'abc-123',url:u,taskIds:['88','90']}]);
+  for(const bad of [u+'&project=other',u+'&action=new-project',u.replace('dev.tc','evil.tc'),u.replace('https:','http:'),u+'#foo','https://dev.tc.hypenosys.com/dashboard/files','https://dev.tc.hypenosys.com/dashboard/files?project=../secret'])assert.equal(model.tcProjectReference(bad),null);
+});

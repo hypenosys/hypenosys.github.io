@@ -266,3 +266,32 @@ test('Kanban assigns and filters task-only Dots without turning them into human 
   });
   await expect(selector.locator('input[value^="dot:"]')).toHaveCount(0);
 });
+
+test('Sandbox and graph task links open exact inspector, with missing dependency unlinked',async({page})=>{
+  const extended=fakeRepoApi.replace("{ id: 92, organizationId: 'other-org'", "{ id: 96, organizationId: 'hypenosys', title: '[Ecosystem 2.0] Sandbox Lab — Experimentos', estado: 'Pending', blocked_by: [88,999], external_links: [{url:'https://dev.tc.hypenosys.com/dashboard/files?project=project-abc'}] }, { id: 92, organizationId: 'other-org'");
+  await page.route('**/assets/javascript/github-api.js',r=>r.fulfill({contentType:'application/javascript',body:extended}));
+  await page.goto('http://localhost:4000/labs/sandbox/');
+  await page.getByRole('link',{name:/#96 ·/}).first().click();
+  await expect(page).toHaveURL(/task=96&workspace=hypenosys/);
+  await expect(page.locator('.eco-task-detail h2')).toContainText('Sandbox Lab');
+  await expect(page.getByRole('link',{name:'Abrir proyecto TC project-abc'})).toHaveAttribute('href','https://dev.tc.hypenosys.com/dashboard/files?project=project-abc');
+  await page.goto('http://localhost:4000/knowledge/graph/');
+  await expect(page.locator('svg a[aria-label^="Abrir tarea #999"]')).toHaveCount(0);
+  await page.locator('svg a[aria-label^="Abrir tarea #88"]').click();
+  await expect(page.locator('.eco-task-detail h2')).toContainText('Contrato');
+});
+test('task target missing or wrong workspace never silently opens first task',async({page})=>{
+  for(const query of ['task=999&workspace=hypenosys','task=88&workspace=hais']){
+    await page.goto('http://localhost:4000/control/task-flow/?'+query);
+    await expect(page.locator('.eco-task-detail')).toContainText('La tarea solicitada no está disponible');
+    await expect(page.locator('.eco-task-detail h2')).toHaveCount(0);
+  }
+});
+test('organization hub renders only explicit TC project references, not private workspace data',async({page})=>{
+  const extended=fakeRepoApi.replace("pull_request_url: 'https://github.com/hypenosys/hypenosys.github.io/pull/470'","pull_request_url: 'https://github.com/hypenosys/hypenosys.github.io/pull/470', external_links: [{url:'https://dev.tc.hypenosys.com/dashboard/files?project=real-reference'}]").replace("title: 'Private other workspace'","external_links: [{url:'https://dev.tc.hypenosys.com/dashboard/files?project=private-other'}], title: 'Private other workspace'");
+  await page.route('**/assets/javascript/github-api.js',r=>r.fulfill({contentType:'application/javascript',body:extended}));
+  await page.goto('http://localhost:4000/organizations/hub/');
+  await expect(page.getByRole('link',{name:'Abrir proyecto TC real-reference'})).toHaveAttribute('href','https://dev.tc.hypenosys.com/dashboard/files?project=real-reference');
+  await expect(page.getByText('private-other')).toHaveCount(0);
+  await expect(page.getByText(/No se ha consultado \/api\/projects/)).toBeVisible();
+});
