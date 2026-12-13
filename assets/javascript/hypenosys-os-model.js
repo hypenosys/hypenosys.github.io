@@ -103,5 +103,55 @@
     });
     return events.sort((a,b)=>Date.parse(a.when)-Date.parse(b.when));
   }
-  return { status, isDone, isObsolete, unresolvedDependencies, stage, ordered, summary, activity, safeArtifact, taskArtifacts, taskEvents };
+  function taskHref(taskId,workspace) {
+    const key=text(taskId);
+    if(!/^[1-9]\d{0,14}$/.test(key)||typeof workspace!=='string'||!/^[a-z0-9-]+$/.test(workspace)||workspace==='personal')return null;
+    return '/control/task-flow/?task='+encodeURIComponent(key)+'&workspace='+encodeURIComponent(workspace);
+  }
+  function selectTaskTarget(tasks,requested,requestedWorkspace,workspace){
+    if(requestedWorkspace!==null&&requestedWorkspace!==workspace)return null;
+    if(requested===null)return tasks[0]||null;
+    const matches=tasks.filter(t=>id(t)===requested);
+    return matches.length===1&&taskHref(requested,workspace)?matches[0]:null;
+  }
+  // Existing work items verified in the Hypenosys inventory; do not resolve
+  // an identically numbered task from a different organization.
+  const moduleSpecs={mission:[90,'Mission Control'],flow:[91,'Task Flow'],approvals:[92,'Approval Center'],agents:[93,'Agent Studio'],knowledge:[94,'Knowledge Graph'],organizations:[95,'Organization Hub'],sandbox:[96,'Sandbox Lab'],observatory:[97,'HAIS Observatory'],bridge:[98,'F3 — Bridge TC Projects']};
+  function moduleTask(tasks,workspace,module){
+    const spec=moduleSpecs[module];
+    if(workspace!=='hypenosys'||!spec)return null;
+    const matches=tasks.filter(t=>t.organizationId==='hypenosys'&&id(t)===String(spec[0])&&text(t.title||t.titulo).startsWith('[Ecosystem 2.0] '+spec[1]+' '));
+    return matches.length===1?matches[0]:null;
+  }
+  function tcProjectReference(raw){
+    if(typeof raw!=='string')return null;
+    try{
+      const u=new URL(raw);
+      if(u.origin!=='https://dev.tc.hypenosys.com'||u.username||u.password||u.pathname!=='/dashboard/files'||u.hash)return null;
+      const keys=[...u.searchParams.keys()];
+      const key=u.searchParams.get('project');
+      if(keys.length!==1||keys[0]!=='project'||!key||!/^[a-zA-Z0-9_-]{1,128}$/.test(key))return null;
+      return {id:key,url:'https://dev.tc.hypenosys.com/dashboard/files?project='+encodeURIComponent(key)};
+    }catch{return null;}
+  }
+  function tcProjectReferences(tasks){
+    const found=new Map();
+    for(const t of tasks){
+      for(const entry of Array.isArray(t.external_links)?t.external_links:[]){
+        const v=tcProjectReference(entry?.url);
+        if(!v)continue;
+        if(!found.has(v.id))found.set(v.id,{...v,taskIds:[]});
+        const list=found.get(v.id).taskIds;if(!list.includes(id(t)))list.push(id(t));
+      }
+    }
+    return [...found.values()].sort((a,b)=>a.id.localeCompare(b.id));
+  }
+  function pickerMessage(event,popup,nonce,expires,now){
+    if(!popup||event?.source!==popup||event.origin!=='https://dev.tc.hypenosys.com'||!Number.isFinite(expires)||!Number.isFinite(now)||now>=expires)return null;
+    if(typeof nonce!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(nonce))return null;
+    const d=event.data;
+    if(!d||typeof d!=='object'||Array.isArray(d)||Object.keys(d).sort().join(',')!=='nonce,projectId,type'||d.type!=='hypenosys.tc-project-reference.v1'||d.nonce!==nonce||typeof d.projectId!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(d.projectId))return null;
+    return tcProjectReference('https://dev.tc.hypenosys.com/dashboard/files?project='+encodeURIComponent(d.projectId));
+  }
+  return { pickerMessage,taskHref,selectTaskTarget,moduleTask,tcProjectReference,tcProjectReferences,status, isDone, isObsolete, unresolvedDependencies, stage, ordered, summary, activity, safeArtifact, taskArtifacts, taskEvents };
 });
