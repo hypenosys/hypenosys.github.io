@@ -1,28 +1,28 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-12-03T16:30:25.285Z",
+  "computed_at": "2026-12-13T14:10:43.428Z",
   "last_computed_milestone": "M1",
   "global": {
     "total_tasks": 48,
-    "total_ok": 2,
+    "total_ok": 3,
     "total_ko": 0,
     "total_uncertain": 8,
     "total_obsolete": 10,
-    "fixed_found_ratio": 0.0351,
-    "verified_ratio": 0.0345
+    "fixed_found_ratio": 0.0526,
+    "verified_ratio": 0.0517
   },
   "group": {
     "velocity_trend": {
-      "2026-W42": 0,
       "2026-W43": 0,
       "2026-W44": 0,
       "2026-W45": 0,
       "2026-W46": 0,
       "2026-W47": 0,
       "2026-W48": 0,
-      "2026-W49": 0
+      "2026-W49": 0,
+      "2026-W50": 0
     },
-    "bug_rate": 0.1087,
+    "bug_rate": 0.1111,
     "blocker_health": 21,
     "tag_heatmap": {
       "brainstorm": 1,
@@ -33,7 +33,7 @@
       "testing": 1,
       "devops": 3,
       "api": 3,
-      "feature": 8,
+      "feature": 7,
       "infraestructura": 1,
       "jules-panel": 1,
       "neural-chat": 1,
@@ -43,7 +43,7 @@
       "Infraestructura": 1,
       "chat": 1,
       "matrix": 1,
-      "master": 10,
+      "master": 9,
       "Art": 1,
       "logo": 1,
       "ecosystem-v2": 12,
@@ -194,28 +194,28 @@
     "axlfc": {
       "member_name": "Axel",
       "completed": {
-        "all_time": 48,
+        "all_time": 49,
         "milestone": 33,
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
         "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
-        "2026-W49": 0
+        "2026-W49": 0,
+        "2026-W50": 0
       },
       "type_breakdown": {
-        "feature": 32,
+        "feature": 33,
         "chore": 8,
         "bug": 6,
         "research": 2
       },
       "rama_breakdown": {
-        "master": 19,
+        "master": 20,
         "PRO": 15,
         "chore/upgrade-ue-5.7.4": 2,
         "feature/kanban-jules-link": 1,
@@ -259,14 +259,14 @@
         "days": 0.5,
         "estimated_start": true
       },
-      "dependency_impact": 6,
+      "dependency_impact": 7,
       "comment_activity": 1,
       "volatility": {
         "reopens": 5,
         "reprioritizations": 35
       },
       "workload": {
-        "active_tasks": 25,
+        "active_tasks": 24,
         "story_points": 36
       }
     },
@@ -278,14 +278,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
         "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
-        "2026-W49": 0
+        "2026-W49": 0,
+        "2026-W50": 0
       },
       "type_breakdown": {
         "feature": 23,
@@ -350,14 +350,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
         "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
-        "2026-W49": 0
+        "2026-W49": 0,
+        "2026-W50": 0
       },
       "type_breakdown": {
         "feature": 4,
@@ -406,14 +406,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
         "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
-        "2026-W49": 0
+        "2026-W49": 0,
+        "2026-W50": 0
       },
       "type_breakdown": {
         "feature": 3,
@@ -456,14 +456,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W42": 0,
         "2026-W43": 0,
         "2026-W44": 0,
         "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
-        "2026-W49": 0
+        "2026-W49": 0,
+        "2026-W50": 0
       },
       "type_breakdown": {
         "feature": 3,
@@ -595,7 +595,7 @@
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
       "user": "Axlfc",
-      "timestamp": "2026-12-03T16:30:26.294Z"
+      "timestamp": "2026-12-13T14:10:44.204Z"
     }
   ]
 }
