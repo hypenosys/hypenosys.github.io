@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Engineering Control:** exportación manual de informes de ingeniería para Paco y BoinaBot con procedencia, lecciones por rol y referencias explícitas de tareas sin autorización de ejecución o cierre.
+
 - **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
 
 - **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.

@@ -61,3 +61,16 @@ test('extended archive failure is explicit and core snapshot remains available',
   await expect(page.getByRole('heading',{name:'Captura R5–R7 no disponible'})).toBeVisible();
   await expect(page.getByText('54/54',{exact:true})).toBeVisible();
 });
+
+test('agent handoff exports read-only JSON with recipient-specific lessons and no fabricated delivery',async({page})=>{
+  await setup(page);await page.route('https://api.github.com/repos/hypenosys/hypenosys.github.io/**',r=>r.fulfill({status:403,body:'{}'}));
+  await page.goto(origin+'/control/engineering/');
+  await expect(page.getByRole('heading',{name:'Traspaso de evidencias a agentes'})).toBeVisible();
+  await page.getByRole('combobox',{name:'Destinatario del informe'}).selectOption('boinabot');
+  const box=page.getByRole('textbox',{name:'Informe JSON de ingeniería'});
+  const data=JSON.parse(await box.inputValue());expect(data.recipient).toBe('boinabot');expect(data.taskBinding.state).toBe('inventory-unverified');
+  expect(data.delivery).toBe('manual-export-not-sent');expect(data.authority.executionAuthorized).toBe(false);
+  expect(data.lessons.some(x=>x.id==='benchmark-lockfiles')).toBe(true);
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Descargar JSON'}).click()]);
+  expect(download.suggestedFilename()).toBe('hypenosys-engineering-boinabot-pr-504.json');
+});

@@ -88,6 +88,44 @@
     for(const v of s.contracts.families)row(c,v.name,v.adversarial.passed+'/'+v.adversarial.total+' adversariales · '+v.legitimate.passed+'/'+v.legitimate.total+' legítimos');
     text(c,'Escenarios sintéticos propios, no evaluación independiente ni comparación con Software Factory en R7.');source(c,s.sources.contracts);
   }
+  function renderHandoff(coreRaw,extendedRaw,live,candidates,current){
+    const c=card(root,'Traspaso de evidencias a agentes');
+    text(c,'Exportación manual de datos estructurados. No envía mensajes, no ejecuta agentes ni cambia tareas.');
+    const select=el('select','eco-filter');select.setAttribute('aria-label','Destinatario del informe');
+    for(const [value,name] of [['paco','Paco'],['boinabot','BoinaBot']]){const opt=el('option',null,name);opt.value=value;select.append(opt);}
+    c.append(select);
+    const info=el('p','eco-small');c.append(info);
+    const preview=el('textarea','eco-filter');preview.readOnly=true;preview.rows=10;preview.style.width='100%';preview.setAttribute('aria-label','Informe JSON de ingeniería');c.append(preview);
+    const controls=el('div','eco-actions'),copy=el('button','eco-btn','Copiar JSON'),download=el('button','eco-btn secondary','Descargar JSON');
+    copy.type=download.type='button';controls.append(copy,download);c.append(controls);
+    const result=el('p','eco-small');result.setAttribute('role','status');c.append(result);
+    let payload='';
+    function draw(){
+      if(!current())return;
+      try{
+        const data=m.buildHandoff({role:select.value,coreRaw,extendedRaw,live,candidates});
+        payload=JSON.stringify(data,null,2);preview.value=payload;
+        info.textContent=data.lessons.length+' lecciones propuestas · vínculo de tarea: '+data.taskBinding.state;
+        copy.disabled=download.disabled=false;result.textContent='';
+      }catch{payload='';preview.value='';copy.disabled=download.disabled=true;info.textContent='Informe no disponible: evidencias no válidas.';}
+    }
+    const active=()=>current()&&window.githubApi?.getActiveWorkspace()==='hypenosys'&&payload;
+    select.addEventListener('change',draw);
+    copy.addEventListener('click',async()=>{
+      if(!active())return;
+      try{await navigator.clipboard.writeText(payload);if(current())result.textContent='JSON copiado. Entrega al agente pendiente.';}
+      catch{if(current()){preview.focus();preview.select();result.textContent='Copia manualmente el JSON seleccionado.';}}
+    });
+    download.addEventListener('click',()=>{
+      if(!active())return;
+      const url=URL.createObjectURL(new Blob([payload],{type:'application/json'}));
+      const a=el('a');a.href=url;a.download='hypenosys-engineering-'+select.value+'-pr-'+m.PR+'.json';a.click();URL.revokeObjectURL(url);
+      result.textContent='Exportación solicitada. No se ha enviado al agente.';
+    });
+    if(candidates?.length){text(c,'Referencias explícitas al PR, pendientes de reconciliación:');for(const t of candidates)c.append(link('/control/task-flow/?task='+encodeURIComponent(t.id),'Abrir tarea #'+t.id));}
+    else text(c,candidates===null?'Inventario de tareas no verificado.':'No se encontraron referencias explícitas al PR en el inventario consultado.');
+    draw();
+  }
   async function get(url,signal){
     const r=await fetch(url,{method:'GET',credentials:'omit',cache:'no-store',redirect:'error',signal,headers:{Accept:'application/json'}});
     if(!r.ok)throw Error('Read failed');
@@ -124,15 +162,17 @@
       const meta=await api.fetchOrgMetaWithDualRead('hypenosys');if(!current())return;
       if(!Array.isArray(meta?.content?.members)||!meta.content.members.some(x=>String(x?.handle||x).toLowerCase()===login.user.login.toLowerCase()))throw Error('Acceso denegado: membresía no verificada.');
       status.textContent='Consultando GitHub y captura de CI…';
-      const results=await Promise.allSettled([live(signal),get(root.dataset.snapshotUrl,signal).then(m.readSnapshot),get(root.dataset.extendedUrl,signal).then(m.readExtended)]);
+      const results=await Promise.allSettled([live(signal),get(root.dataset.snapshotUrl,signal).then(raw=>({raw,model:m.readSnapshot(raw)})),get(root.dataset.extendedUrl,signal).then(raw=>({raw,model:m.readExtended(raw)})),Promise.resolve().then(()=>{if(!api.fetchTasksWithDualRead)throw Error('Inventory unavailable');return api.fetchTasksWithDualRead('hypenosys',false);}).then(v=>{if(v?.content?.organizationId!=='hypenosys'||!Array.isArray(v.content.tasks))throw Error('Inventory not scoped');return m.taskCandidates(v.content.tasks);})]);
       if(!current())return;
       if(api.getActiveWorkspace()!=='hypenosys')throw Error('Workspace cambiado; actualiza la vista.');
       workspaceBadge.textContent='hypenosys';const l=results[0].status==='fulfilled'?results[0].value:null;
       renderLive(l);
-      if(results[1].status==='fulfilled')renderSnapshot(results[1].value,l);
+      if(results[1].status==='fulfilled')renderSnapshot(results[1].value.model,l);
       else text(card(root,'Captura de CI no disponible'),'No se pudo validar la captura. No se muestran métricas de sustitución.');
-      if(results[2].status==='fulfilled')renderExtended(results[2].value,l);
+      if(results[2].status==='fulfilled')renderExtended(results[2].value.model,l);
       else text(card(root,'Captura R5–R7 no disponible'),'No se pudo validar la captura ampliada.');
+      if(results[1].status==='fulfilled'&&results[2].status==='fulfilled')renderHandoff(results[1].value.raw,results[2].value.raw,l,results[3].status==='fulfilled'?results[3].value:null,current);
+      else text(card(root,'Traspaso de evidencias no disponible'),'Se necesitan ambas capturas válidas. No se generan datos de sustitución.');
       const safety=card(root,'Autoridad y límites');
       text(safety,'Solo lectura. Revisión independiente, vínculo de tarea, protección de rama y despliegue no certificados por esta vista. No autoriza merge ni cierre de tarea.');
       root.hidden=false;status.hidden=true;
