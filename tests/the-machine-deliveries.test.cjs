@@ -57,8 +57,8 @@ test('renders the same literal evidence in independent document instances', () =
 test('routes only DX-01 to QA and leaves its source state intact', () => {
   const columns = [{id: 'backlog', states: ['Pending']}, {id: 'qa', states: ['In Review']}];
   const code = fs.readFileSync(path.join(__dirname, '../assets/javascript/dashboard-kanban.js'), 'utf8');
-  const ctx = vm.createContext({window: {theMachineDeliveries: api},
-    document: documentFor(fixture), getActiveKanbanColumns: () => columns});
+  const ctx = vm.createContext({window: {theMachineDeliveries: api, githubApi: {getActiveWorkspace: () => 'the-machine'}},
+    document: documentFor(fixture), KANBAN_COLUMNS: columns});
   vm.runInContext(code, ctx);
   assert.equal(ctx.getTaskColumn(task), 'qa');
   assert.equal(ctx.getTaskColumn(neighbor), 'backlog');
