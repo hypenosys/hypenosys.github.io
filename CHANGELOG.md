@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **AFACES Music Lab:** workspace de lectura de incidencias privadas, con identificadores LAB estables, prioridades, dependencias, criterios de aceptación y filtros de Paco y BoinaBot. No se publican los cuerpos de las tareas ni se conceden permisos nuevos a los agentes.
+
 - **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
 
 - **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.
