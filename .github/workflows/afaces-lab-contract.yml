@@ -1,0 +1,35 @@
+name: Validate AFACES Lab workspace
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'assets/javascript/github-api.js'
+      - 'assets/javascript/dashboard-config.js'
+      - '_data/organizations.json'
+      - '_data/orgs/afaces-music-lab/**'
+      - 'tests/test_afaces_lab_workspace.js'
+      - '.github/workflows/afaces-lab-contract.yml'
+  push:
+    branches: [develop]
+    paths:
+      - 'assets/javascript/github-api.js'
+      - 'assets/javascript/dashboard-config.js'
+      - '_data/organizations.json'
+      - '_data/orgs/afaces-music-lab/**'
+      - 'tests/test_afaces_lab_workspace.js'
+      - '.github/workflows/afaces-lab-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source and pure projection contract
+        run: |
+          node --check assets/javascript/github-api.js
+          node --check assets/javascript/dashboard-config.js
+          node tests/test_afaces_lab_workspace.js

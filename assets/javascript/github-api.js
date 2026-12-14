@@ -180,7 +180,8 @@ async function resolveTasksPathForWrite(workspaceId, isArchive = false) {
  * @returns {Promise<Object>} { content, sha }
  */
 
-const READ_ONLY_EXTERNAL_TASK_WORKSPACES = new Set(['the-machine']);
+const READ_ONLY_EXTERNAL_TASK_WORKSPACES = new Set(['the-machine', 'afaces-music-lab']);
+const AFACES_LAB_REPOSITORY = 'hypenosys/afaces_music_forge';
 
 function escapeExternalTaskText(value) {
     return String(value == null ? '' : value)
@@ -292,7 +293,60 @@ function mapGitHubIssueToTask(issue, workspaceId, repository, workItem) {
     };
 }
 
+// The LAB prefix and the exact first-line contract identify private Lab issues.
+// A routing owner is a dashboard assignment only, never an identity or permission grant.
+function readAfacesLabIssue(issue) {
+    const id = /^\[(LAB-\d{3})\]\s+(.+)$/.exec(String(issue.title || ''));
+    const body = String(issue.body || '');
+    const meta = /^<!-- afaces-lab:v1 owner=(axlfc|dot:boinabot|dot:paco) priority=(P[0-3]) milestone=(M[0-8]) -->\r?\n/.exec(body);
+    if (!id || !meta) return null;
+    const dependencies = /^- Dependencias:\s*(.*)$/m.exec(body)?.[1] || '';
+    const sections = body.split(/^## /m).slice(1);
+    function section(name) {
+        const found = sections.find(part => part.startsWith(name + '\n') || part.startsWith(name + '\r\n'));
+        return found ? found.slice(name.length).trim() : '';
+    }
+    const criteria = section('Criterios de aceptación');
+    const objective = section('Objetivo y alcance');
+    const reviewer = /^- Revisor:\s*(axlfc|dot:boinabot|dot:paco)\s*$/m.exec(body)?.[1] || '';
+    return {
+        id: id[1],
+        owner: meta[1],
+        priority: meta[2],
+        milestone: meta[3],
+        dependencies: Array.from(new Set(dependencies.match(/\bLAB-\d{3}\b/g) || [])).filter(dep => dep !== id[1]),
+        criteria: criteria.trim(),
+        objective: objective.trim(),
+        reviewer
+    };
+}
+
+function mapAfacesLabIssue(issue, workspaceId, repository) {
+    const meta = readAfacesLabIssue(issue);
+    if (!meta || repository.toLowerCase() !== AFACES_LAB_REPOSITORY) return [];
+    const task = mapGitHubIssueToTask(issue, workspaceId, repository, null);
+    const priorities = { P0: 'Critical', P1: 'High', P2: 'Medium', P3: 'Low' };
+    return [{
+        ...task,
+        id: meta.id,
+        descripcion: escapeExternalTaskText(meta.objective || String(issue.body || '')),
+        prioridad: priorities[meta.priority],
+        milestone: meta.milestone,
+        tema_principal: 'AFACES Music Lab',
+        seccion: 'AFACES Music Lab · GitHub Issues',
+        asignados: [meta.owner],
+        tags: Array.from(new Set([...task.tags, meta.id, meta.priority, meta.milestone])),
+        acceptance_criteria: escapeExternalTaskText(meta.criteria),
+        blocked_by: meta.dependencies,
+        blocks: [],
+        branch: null,
+        rama: null,
+        reviewer: meta.reviewer
+    }];
+}
+
 function mapGitHubIssueToTasks(issue, workspaceId, repository) {
+    if (workspaceId === 'afaces-music-lab') return mapAfacesLabIssue(issue, workspaceId, repository);
     const workItems = getGitHubIssueWorkItems(issue.body);
     if (!workItems.length) {
         return [mapGitHubIssueToTask(issue, workspaceId, repository, null)];
@@ -321,26 +375,38 @@ async function getExternalTaskSource(workspaceId) {
     if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
         throw new AtomicWriteNonRetryableError('Repositorio de fuente de tareas inválido.');
     }
+    if (workspaceId === 'afaces-music-lab' &&
+        (repository.toLowerCase() !== AFACES_LAB_REPOSITORY || source.readOnly !== true)) {
+        throw new AtomicWriteNonRetryableError('Fuente canónica de AFACES Music Lab inválida.');
+    }
     return { kind: source.kind, repository: repository, readOnly: source.readOnly !== false };
 }
 
 async function fetchExternalGitHubIssueTasks(workspaceId, source, isArchive) {
     const state = isArchive ? 'closed' : 'open';
-    const response = await fetch(
-        GITHUB_API_BASE + '/repos/' + source.repository + '/issues?state=' + state + '&per_page=100&sort=updated&direction=desc',
-        { headers: getHeaders() }
-    );
-
-    if (!response.ok) {
-        throw new AtomicWriteNonRetryableError(
-            'No se pudieron cargar las issues de ' + source.repository + ' (HTTP ' + response.status + ').',
-            response.status
+    const issues = [];
+    // The existing source remains single-page; Lab reads all pages and fails on
+    // incomplete results rather than silently dropping tasks.
+    const isLab = workspaceId === 'afaces-music-lab';
+    for (let page = 1; ; page++) {
+        const response = await fetch(
+            GITHUB_API_BASE + '/repos/' + source.repository + '/issues?state=' + state +
+            '&per_page=100&sort=updated&direction=desc' + (isLab ? '&page=' + page : ''),
+            { headers: getHeaders() }
         );
-    }
-
-    const issues = await response.json();
-    if (!Array.isArray(issues)) {
-        throw new AtomicWriteNonRetryableError('La respuesta de GitHub Issues no tiene el formato esperado.');
+        if (!response.ok) {
+            throw new AtomicWriteNonRetryableError(
+                'No se pudieron cargar las issues de ' + source.repository + ' (HTTP ' + response.status + ').',
+                response.status
+            );
+        }
+        const items = await response.json();
+        if (!Array.isArray(items)) {
+            throw new AtomicWriteNonRetryableError('La respuesta de GitHub Issues no tiene el formato esperado.');
+        }
+        issues.push(...items);
+        if (!isLab || items.length < 100) break;
+        if (page >= 100) throw new AtomicWriteNonRetryableError('Límite de paginación de AFACES Music Lab alcanzado.');
     }
 
     const tasks = issues
@@ -350,6 +416,17 @@ async function fetchExternalGitHubIssueTasks(workspaceId, source, isArchive) {
         .flatMap(function(issue) {
             return mapGitHubIssueToTasks(issue, workspaceId, source.repository);
         });
+
+    if (workspaceId === 'afaces-music-lab') {
+        // Reject duplicates instead of displaying ambiguous dependency targets.
+        if (new Set(tasks.map(task => task.id)).size !== tasks.length) {
+            throw new AtomicWriteNonRetryableError('Identificadores LAB duplicados. Revisar issues canónicas.');
+        }
+        // Dependency links use stable LAB IDs rather than issue-number ordering.
+        for (const task of tasks) {
+            task.blocks = tasks.filter(other => other.blocked_by.includes(task.id)).map(other => other.id);
+        }
+    }
 
     const mostRecent = tasks.reduce(function(latest, task) {
         return String(task.updated_at || '') > latest ? String(task.updated_at || '') : latest;
@@ -381,7 +458,7 @@ async function assertTaskWorkspaceWritable(workspaceId) {
     const source = await getExternalTaskSource(workspaceId);
     if (source && source.readOnly) {
         throw new AtomicWriteNonRetryableError(
-            'The Machine se sincroniza desde GitHub Issues y es de solo lectura aquí. Actualiza la issue canónica en ' + source.repository + '.'
+            'Este workspace se sincroniza desde GitHub Issues y es de solo lectura aquí. Actualiza la issue canónica en ' + source.repository + '.'
         );
     }
 }
