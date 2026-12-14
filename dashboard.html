@@ -1085,6 +1085,8 @@ layout: null
     <script src="{{ "/assets/javascript/neural-session.js" | relative_url }}"></script>
     <script src="{{ "/assets/javascript/kanban-ui.js" | relative_url }}"></script>
     <script src="{{ "/assets/javascript/dashboard-config.js" | relative_url }}"></script>
+    <textarea id="the-machine-delivery-registry" hidden aria-hidden="true">{{ site.data.the_machine_deliveries | jsonify | escape }}</textarea>
+    <script src="{{ "/assets/javascript/the-machine-deliveries.js" | relative_url }}"></script>
     <script src="{{ "/assets/javascript/dashboard-kanban.js" | relative_url }}"></script>
     <script src="{{ "/assets/javascript/dashboard-charts.js" | relative_url }}"></script>
     <script src="{{ "/assets/javascript/dashboard-tasks.js" | relative_url }}"></script>
