@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T14:10:40.470Z",
+  "last_updated": "2026-12-14T23:21:00.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -2813,6 +2813,26 @@
         {
           "label": "TC ADR interconexión (PR draft)",
           "url": "https://github.com/Axlfc/tc/pull/849"
+        },
+        {
+          "label": "Hypenosys #514 — Núcleo y autorización de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/514"
+        },
+        {
+          "label": "Hypenosys #515 — Transporte restringido de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/515"
+        },
+        {
+          "label": "Hypenosys #516 — Frontera HTTP de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+        },
+        {
+          "label": "TC #876 — migración OAuth y sesiones",
+          "url": "https://github.com/Axlfc/tc/issues/876"
+        },
+        {
+          "label": "TC #880 — contrato OAuth compuesto",
+          "url": "https://github.com/Axlfc/tc/pull/880"
         }
       ],
       "subtasks": [
@@ -2860,6 +2880,16 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "body": "[EVIDENCIA PARCIAL 2026-12-14] Contrato y autorización #514, transporte #515 y frontera HTTP #516. CI satisfactorio y aceptación integral de operador; la política utilizada es temporal. La revisión de la autoridad OAuth existente identifica una migración de sesión servidor a servidor pendiente. No se aprueba una nueva autoridad de identidad ni se habilita acceso web."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T23:21:00.000Z",
+          "body": "[EVIDENCIA DE CONTRATO 2026-12-14] Gatekeeper versionado en privado y controles negativos reales 3/3. TC #876 registra migración; candidato compuesto #880 supera 35/35 pruebas, 27 con PostgreSQL aislado y proveedor OAuth sintético. No autoridad compartida ni ACL de recurso aprobadas."
         }
       ],
       "images": [],
@@ -2870,6 +2900,47 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T23:21:00.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516",
+            "https://github.com/Axlfc/tc/issues/876",
+            "https://github.com/Axlfc/tc/pull/880"
+          ]
         }
       ]
     },
@@ -3035,6 +3106,26 @@
         {
           "label": "HypenOS Mission/Task Flow (draft)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/470"
+        },
+        {
+          "label": "Hypenosys #510 — navegación contextual candidata",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+        },
+        {
+          "label": "Hypenosys #512 — Service Health (evidencia de ingeniería)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+        },
+        {
+          "label": "Hypenosys #514 — Núcleo y autorización de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/514"
+        },
+        {
+          "label": "Hypenosys #515 — Transporte restringido de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/515"
+        },
+        {
+          "label": "Hypenosys #516 — Frontera HTTP de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/516"
         }
       ],
       "subtasks": [
@@ -3090,6 +3181,21 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T21:03:42.000Z",
           "body": "[HYPENOS MERGE 2026-11-06] PR #470 merged to develop (d068e9c7). Mission Control cola priorizada, dependencias y actividad de tareas GitHub. CI Node+Playwright passed. Faltan conectores TC/HAIS, alertas/estado remoto y pruebas de reconciliación; no marcar fase completada."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #510 HEAD 479d7f47: 7/7 ejecuciones de workflow satisfactorias. Navegación contextual en candidato; no acredita telemetría remota, despliegue ni reconciliación E2E. Sin cambio de estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "body": "[EVIDENCIA PARCIAL 2026-12-14] El candidato de frontera HTTP #516 alcanzó HTTP 200 real para LabDeck y completó 8/8 controles en contenedor temporal. Mission Control sigue sin conexión al servicio privado: faltan autoridad de sesión, integración y despliegue. #512 no acredita salud privada."
         }
       ],
       "images": [],
@@ -3100,6 +3206,62 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/470",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ]
         }
       ]
     },
@@ -3374,6 +3536,10 @@
         {
           "label": "Repositorio objetivo (develop)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+        },
+        {
+          "label": "Hypenosys #509 — handoff consultivo",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/509"
         }
       ],
       "subtasks": [
@@ -3419,6 +3585,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #509 HEAD f4076ae8: 12/12 ejecuciones de workflow satisfactorias; intercambio documental inicial registrado en el PR. No acredita identidad canónica, entrega automática, recurrencia, permisos de ejecución ni despliegue. Mantener criterios originales."
         }
       ],
       "images": [],
@@ -3429,6 +3600,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/509"
+          ]
         }
       ]
     },
@@ -3601,6 +3786,14 @@
         {
           "label": "Organization Hub THE MACHINE phase 0 (review)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+        },
+        {
+          "label": "Hypenosys #510 — navegación y selector candidato",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+        },
+        {
+          "label": "TC #870 — catálogo limitado por membresía",
+          "url": "https://github.com/Axlfc/tc/pull/870"
         }
       ],
       "subtasks": [
@@ -3669,6 +3862,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-07T13:00:00.000Z",
           "body": "[THE MACHINE PHASE 0 2026-11-07] TC PR #852 merged to develop: binding explícito read-only de proyecto existente con owner accepted, GitHub Issues canónicas y árbol de archivos master, journal revocable. CI focalizada passing; no evidencia de despliegue de #852 en dev.tc. Hypenosys PR #474 añade navegación contextual en Org Hub con enlaces GitHub/TC. NO equivale a ledger durable (#110), gateway write (#103), editor Git ni Forgejo espejo (#104). Estado tarea permanece Pending."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR candidatos Hypenosys #510 (479d7f47, 7/7 workflows PASS) y TC #870 (a0a376b6, 5/10 workflows PASS; check de referencias PASS). Selector dev desactivado; falta aceptación real autenticada entre orígenes, vinculación persistente y revocación. No cerrar."
         }
       ],
       "images": [],
@@ -3679,6 +3877,29 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/Axlfc/tc/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/473",
+            "https://github.com/Axlfc/tc/pull/852",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/Axlfc/tc/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/473",
+            "https://github.com/Axlfc/tc/pull/852",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/474",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510",
+            "https://github.com/Axlfc/tc/pull/870"
+          ]
         }
       ]
     },
@@ -3834,6 +4055,22 @@
         {
           "label": "Repositorio objetivo (develop)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+        },
+        {
+          "label": "Hypenosys #512 — Service Health (evidencia de ingeniería)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+        },
+        {
+          "label": "Hypenosys #514 — Núcleo y autorización de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/514"
+        },
+        {
+          "label": "Hypenosys #515 — Transporte restringido de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/515"
+        },
+        {
+          "label": "Hypenosys #516 — Frontera HTTP de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/516"
         }
       ],
       "subtasks": [
@@ -3879,6 +4116,21 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:28:17.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia aportada por operador: consulta local autenticada de telemetría READY, cobertura 13/13, heartbeat y almacenamiento disponibles. Observación puntual, no gateway ni publicación de datos. PR #512: contrato y navegador PASS con fixtures aislados, no runtime web."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-14] LabDeck: 13/13 temas actualizados, heartbeat y almacenamiento disponibles; piloto entre repositorios con caducidad PASS, transporte SSH dedicado 7/7, adaptador 2/2 y HTTP local 8/8. Observaciones puntuales, no estado actual continuo ni publicación web. Los demás adaptadores quedan pendientes."
         }
       ],
       "images": [],
@@ -3889,6 +4141,38 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ]
         }
       ]
     },
@@ -3955,6 +4239,14 @@
         {
           "label": "Organization Hub THE MACHINE phase 0 (review)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+        },
+        {
+          "label": "Hypenosys #510 — navegación y selector candidato",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/510"
+        },
+        {
+          "label": "TC #870 — catálogo limitado por membresía",
+          "url": "https://github.com/Axlfc/tc/pull/870"
         }
       ],
       "subtasks": [
@@ -4022,6 +4314,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-07T13:00:00.000Z",
           "body": "[THE MACHINE PHASE 0 2026-11-07] TC PR #852 merged to develop: binding explícito read-only de proyecto existente con owner accepted, GitHub Issues canónicas y árbol de archivos master, journal revocable. CI focalizada passing; no evidencia de despliegue de #852 en dev.tc. Hypenosys PR #474 añade navegación contextual en Org Hub con enlaces GitHub/TC. NO equivale a ledger durable (#110), gateway write (#103), editor Git ni Forgejo espejo (#104). Estado tarea permanece Pending."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] El intercambio candidato transmite referencia de proyecto y nonce, no credenciales ni datos del proyecto. TC #870 supera check focalizado pero CI, seguridad y otros checks siguen rojos. No sincronización ni enlace durable; selector desactivado. No despliegue ni cierre acreditado."
         }
       ],
       "images": [],
@@ -4032,6 +4329,29 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/Axlfc/tc/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/473",
+            "https://github.com/Axlfc/tc/pull/852",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/Axlfc/tc/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/473",
+            "https://github.com/Axlfc/tc/pull/852",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/474",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/510",
+            "https://github.com/Axlfc/tc/pull/870"
+          ]
         }
       ]
     },
@@ -4086,6 +4406,38 @@
         {
           "label": "TC ADR interconexión (PR draft)",
           "url": "https://github.com/Axlfc/tc/pull/849"
+        },
+        {
+          "label": "TC #871 — recuperación de CI y seguridad",
+          "url": "https://github.com/Axlfc/tc/issues/871"
+        },
+        {
+          "label": "TC #520 — auditoría E2E entre usuarios",
+          "url": "https://github.com/Axlfc/tc/issues/520"
+        },
+        {
+          "label": "Hypenosys #512 — Service Health (evidencia de ingeniería)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+        },
+        {
+          "label": "Hypenosys #514 — Núcleo y autorización de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/514"
+        },
+        {
+          "label": "Hypenosys #515 — Transporte restringido de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/515"
+        },
+        {
+          "label": "Hypenosys #516 — Frontera HTTP de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+        },
+        {
+          "label": "TC #876 — migración OAuth y sesiones",
+          "url": "https://github.com/Axlfc/tc/issues/876"
+        },
+        {
+          "label": "TC #880 — contrato OAuth compuesto",
+          "url": "https://github.com/Axlfc/tc/pull/880"
         }
       ],
       "subtasks": [
@@ -4147,6 +4499,46 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] A 2026-12-13, develop TC 0bea8ea9 y Hypenosys a1a64f0. El workflow TC deploy-dev se activa por push y no depende de CI/security en su definición; último deploy exitoso no acredita calidad ni runtime actual. QA real de identidades y comunicación pendiente. No levantar bloqueos de rollout."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] PR #512 candidato apilado sobre #510: evidencia pública GitHub de HEAD y workflow de despliegue; caducidad de observación y conectores privados N/D. No se ha conectado un gateway ni comprobado runtime/E2E. CI y revisión independientes pendientes; no alterar criterios ni estado."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:28:17.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia de operador: acceso autorizado a hosts, servicios activos; comprobaciones HTTP de salud entre componentes 200; TCP hacia base configurada PASS, PostgreSQL acepta conexiones, Matrix versions HTTP 200 y contrato de versiones PASS. No acredita consulta SQL autenticada, operaciones Matrix/Monica autorizadas, migración, ledger, seguridad global ni comunicación E2E. Sin cambios de infraestructura ni cierre de tarea."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:37:53.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Operador confirma SQL autenticado de solo lectura y SELECT 1; auditoría transaccional del directorio de contactos: 8/8 tablas, dos cuentas canónicas distintas mediante identificadores estables del proveedor, una relación aceptada, cero bloqueos, dos vinculaciones Matrix y una habitación canónica. No acredita sesiones Matrix, propiedad histórica, operaciones E2E, migración de base de datos ni cierre."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:42:51.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Operador reporta PASS 8/8 en dos sesiones reales: autenticación, localizar contacto, abrir conversación existente y cargar historial, para ambos usuarios. Complementa auditoría SQL previa. No se ha capturado evidencia HTTP de la petición, no se acredita envío/recepción en tiempo real, controles negativos, tercer usuario, propiedad histórica, Monica ni E2E global. No cerrar tarea."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:54:50.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Captura del operador de dos sesiones TC-dev: HTTP 200 en consentimiento, intercambio, cuenta y listado de contactos Monica. Ambas muestran conexión y lectura sin contactos visibles. No se ha inspeccionado cuerpo JSON, probado detalle con datos, aislamiento cruzado, revocación ni aceptación E2E global. Sin reprovisión ni cambios de infraestructura."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "body": "[ACEPTACIÓN PARCIAL 2026-12-14] CI del núcleo, transporte y HTTP satisfactorio; 42 pruebas automatizadas acumuladas. Operador: autorización 6/6, lector compuesto 4/4, transporte restringido 7/7, adaptador 2/2 y HTTP 8/8. Una identidad real de operador, ACL temporal y servidor efímero; no E2E web, segunda identidad, revocación del proveedor, despliegue o cierre global."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T23:21:00.000Z",
+          "body": "[ACEPTACIÓN PARCIAL 2026-12-14] TC #880 supera 35/35 pruebas de contrato, 27 con PostgreSQL real aislado; consumo único, sesiones, callback y logout. No aceptación de usuarios reales, ruta Next.js, migración de TC-dev ni despliegue. CI global TC #871 bloquea."
         }
       ],
       "images": [],
@@ -4157,6 +4549,96 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:04:21.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T23:21:00.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ],
+          "new_value": [
+            "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md",
+            "https://github.com/hypenosys/hypenosys.github.io/tree/develop",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/issues/520",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/512",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/515",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516",
+            "https://github.com/Axlfc/tc/issues/876",
+            "https://github.com/Axlfc/tc/pull/880"
+          ]
         }
       ]
     },
@@ -5182,6 +5664,34 @@
         {
           "label": "Merge TC PR #851 → develop (no auto deploy)",
           "url": "https://github.com/Axlfc/tc/commit/29f02d5843733731ada0a6ff9dbf3ea58bac8cf5"
+        },
+        {
+          "label": "TC #871 — coordinación P0",
+          "url": "https://github.com/Axlfc/tc/issues/871"
+        },
+        {
+          "label": "TC #869 — recuperación CI",
+          "url": "https://github.com/Axlfc/tc/pull/869"
+        },
+        {
+          "label": "TC #872 — lockfile candidato",
+          "url": "https://github.com/Axlfc/tc/pull/872"
+        },
+        {
+          "label": "TC #873 — auditoría comparativa candidata",
+          "url": "https://github.com/Axlfc/tc/pull/873"
+        },
+        {
+          "label": "TC #874 — regresión editor",
+          "url": "https://github.com/Axlfc/tc/pull/874"
+        },
+        {
+          "label": "TC #875 — importaciones públicas",
+          "url": "https://github.com/Axlfc/tc/pull/875"
+        },
+        {
+          "label": "TC #873 — run de comparación",
+          "url": "https://github.com/Axlfc/tc/actions/runs/49130550469"
         }
       ],
       "subtasks": [
@@ -5254,6 +5764,26 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T21:43:56.000Z",
           "body": "[TC108 MERGED 2026-11-06] PR #851 merged mediante squash al develop de Axlfc/tc, commit 29f02d5843733731ada0a6ff9dbf3ea58bac8cf5. Gates específicos (Vitest + HTTP 2 usuarios en runner aislado) pasan al HEAD premerge. Merge usa [skip ci] para evitar el workflow de despliegue automático a dev.tc.hypenosys.com; NO está desplegado. CI general/internacionalización/escaneo de dependencias siguen fallando también en baseline; TypeScript con errores preexistentes. Pendientes: staging con permisos reales, revisiones Matrix y auditoría transaccional/ledger #110; no marcar tarea terminada."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "body": "[AUDITORÍA INTEROPERABILIDAD 2026-12-13] CI general y seguridad permanecen FAIL en los últimos HEAD de #869, #872, #873, #874 y #875. #873 e44a860: comparación de auditorías repetidas PASS, producción 50→46 avisos y críticos 5→3; auditoría ordinaria sigue FAIL. #870 mantiene check focalizado PASS sin aceptación global. No se suprimen gates ni se acredita runtime."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:37:53.000Z",
+          "body": "[ACEPTACIÓN OPERATIVA PARCIAL 2026-12-13] Evidencia aportada por operador del directorio canónico desplegado: SQL autenticado de solo lectura, proveedor configurado, 8/8 tablas y relación existente consistente para una pareja de prueba. Aún requiere aceptación con sesiones reales, controles negativos y recuperación de CI/seguridad. Sin modificar datos ni estados de tareas."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:42:51.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Operador confirma 8/8 controles positivos de apertura y lectura Matrix desde dos sesiones reales de TC. No es una prueba de envío, revocación, sincronización, API Projects/History/SSE o seguridad global; se mantiene recuperación CI P0."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T23:54:50.000Z",
+          "body": "[ACEPTACIÓN FUNCIONAL PARCIAL 2026-12-13] Evidencia visual de dos sesiones reales TC-dev: cuatro endpoints de integración Monica HTTP 200 en ambas, incluido listado de contactos. Se acredita consulta positiva, no separación de datos con registros presentes ni seguridad global. Se mantienen pendientes CI y controles negativos."
         }
       ],
       "images": [],
@@ -5264,6 +5794,46 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created for TC/Hypenosys/IRC integration"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-13T19:31:34.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/Axlfc/tc/blob/docs/hypenosys-tc-irc-identity-ledger-20261106/docs/HYPENOSYS_TC_IRC_UNIFIED_IDENTITY_LEDGER.md",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/actions/runs/42282233434",
+            "https://github.com/Axlfc/tc/actions/runs/42282233418",
+            "https://github.com/Axlfc/tc/pull/850",
+            "https://github.com/Axlfc/tc/pull/851",
+            "https://github.com/Axlfc/tc/actions/runs/42296962755",
+            "https://github.com/Axlfc/tc/actions/runs/42296391691",
+            "https://github.com/Axlfc/tc/actions/runs/42296584465",
+            "https://github.com/Axlfc/tc/actions/runs/42298143878",
+            "https://github.com/Axlfc/tc/blob/fix/tc-108-sync-audit-matrix-security-20261106/docs/TC108_PREMERGE_VALIDATION.md",
+            "https://github.com/Axlfc/tc/commit/29f02d5843733731ada0a6ff9dbf3ea58bac8cf5"
+          ],
+          "new_value": [
+            "https://github.com/Axlfc/tc/blob/docs/hypenosys-tc-irc-identity-ledger-20261106/docs/HYPENOSYS_TC_IRC_UNIFIED_IDENTITY_LEDGER.md",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/Axlfc/tc/actions/runs/42282233434",
+            "https://github.com/Axlfc/tc/actions/runs/42282233418",
+            "https://github.com/Axlfc/tc/pull/850",
+            "https://github.com/Axlfc/tc/pull/851",
+            "https://github.com/Axlfc/tc/actions/runs/42296962755",
+            "https://github.com/Axlfc/tc/actions/runs/42296391691",
+            "https://github.com/Axlfc/tc/actions/runs/42296584465",
+            "https://github.com/Axlfc/tc/actions/runs/42298143878",
+            "https://github.com/Axlfc/tc/blob/fix/tc-108-sync-audit-matrix-security-20261106/docs/TC108_PREMERGE_VALIDATION.md",
+            "https://github.com/Axlfc/tc/commit/29f02d5843733731ada0a6ff9dbf3ea58bac8cf5",
+            "https://github.com/Axlfc/tc/issues/871",
+            "https://github.com/Axlfc/tc/pull/869",
+            "https://github.com/Axlfc/tc/pull/872",
+            "https://github.com/Axlfc/tc/pull/873",
+            "https://github.com/Axlfc/tc/pull/874",
+            "https://github.com/Axlfc/tc/pull/875",
+            "https://github.com/Axlfc/tc/actions/runs/49130550469"
+          ]
         }
       ]
     },
@@ -5316,6 +5886,22 @@
         {
           "label": "TC PR #849 (draft)",
           "url": "https://github.com/Axlfc/tc/pull/849"
+        },
+        {
+          "label": "Hypenosys #514 — Núcleo y autorización de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/514"
+        },
+        {
+          "label": "Hypenosys #516 — Frontera HTTP de observabilidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+        },
+        {
+          "label": "TC #876 — migración OAuth y sesiones",
+          "url": "https://github.com/Axlfc/tc/issues/876"
+        },
+        {
+          "label": "TC #880 — contrato OAuth compuesto",
+          "url": "https://github.com/Axlfc/tc/pull/880"
         }
       ],
       "subtasks": [
@@ -5360,6 +5946,16 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T19:36:46.000Z",
           "body": "Tarea abierta tras revisión de develop 2026-11-06: el contrato y riesgos están especificados, ninguna ejecución o API unificada se declara terminada. PR documentación TC #849 pendiente de review."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "body": "[AUDITORÍA IDENTIDAD 2026-12-14] Se revisó una copia aportada por operador del Gatekeeper y el callback de TC develop. Hay un contrato candidato de intercambio interno separado del flujo legacy, pero no se ha acreditado su uso por el callback actual ni una sesión de servidor de Hypenosys con audiencia y revocación. Pruebas aisladas del Worker con dependencias sintéticas, no proveedor ni despliegue real. Migración de OAuth y aceptación de dos identidades pendientes; no deshabilitar legacy sin comprobar consumidores."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T23:21:00.000Z",
+          "body": "[IDENTIDAD Y SESIONES 2026-12-14] TC #876 y candidato #880: 35/35 pruebas (27 PostgreSQL aislado; proveedor sintético). State/PKCE, sesión opaca revocable y admisión explícita; no intercambio OAuth real ni correspondencia de usuarios. Reconciliar journal de migraciones y callback legacy antes de habilitar."
         }
       ],
       "images": [],
@@ -5370,6 +5966,40 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created for TC/Hypenosys/IRC integration"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T01:56:10.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/Axlfc/tc/blob/docs/hypenosys-tc-irc-identity-ledger-20261106/docs/HYPENOSYS_TC_IRC_UNIFIED_IDENTITY_LEDGER.md",
+            "https://github.com/Axlfc/tc/pull/849"
+          ],
+          "new_value": [
+            "https://github.com/Axlfc/tc/blob/docs/hypenosys-tc-irc-identity-ledger-20261106/docs/HYPENOSYS_TC_IRC_UNIFIED_IDENTITY_LEDGER.md",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ]
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-14T23:21:00.000Z",
+          "field": "external_links",
+          "old_value": [
+            "https://github.com/Axlfc/tc/blob/docs/hypenosys-tc-irc-identity-ledger-20261106/docs/HYPENOSYS_TC_IRC_UNIFIED_IDENTITY_LEDGER.md",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516"
+          ],
+          "new_value": [
+            "https://github.com/Axlfc/tc/blob/docs/hypenosys-tc-irc-identity-ledger-20261106/docs/HYPENOSYS_TC_IRC_UNIFIED_IDENTITY_LEDGER.md",
+            "https://github.com/Axlfc/tc/pull/849",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/514",
+            "https://github.com/hypenosys/hypenosys.github.io/pull/516",
+            "https://github.com/Axlfc/tc/issues/876",
+            "https://github.com/Axlfc/tc/pull/880"
+          ]
         }
       ]
     },
@@ -5953,7 +6583,47 @@
       "action": "chore(sharding): migrar tasks.json para org hypenosys",
       "user": "Sistema",
       "timestamp": "2026-09-13T06:26:21.846Z"
+    },
+    {
+      "action": "docs: reconciliar evidencias de interoperabilidad TC/Hypenosys sin alterar estados",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T19:31:34.000Z"
+    },
+    {
+      "action": "docs: incorporar referencia del candidato Service Health #512",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:04:21.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación operativa parcial aportada por operador",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:28:17.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación parcial SQL y directorio canónico",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:37:53.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación funcional parcial Matrix aportada por operador",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:42:51.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación de consulta Monica en dos sesiones",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-13T23:54:50.000Z"
+    },
+    {
+      "action": "docs: registrar aceptación de observabilidad y bloqueo de sesión OAuth",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-14T01:56:10.000Z"
+    },
+    {
+      "action": "docs: registrar validación de contrato OAuth y bloqueo de integración",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-14T23:21:00.000Z"
     }
   ],
-  "last_updated_by": "Sistema"
+  "last_updated_by": "ChatGPT"
 }
