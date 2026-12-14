@@ -91,6 +91,9 @@ function renderKanbanBoard() {
 
 function getTaskColumn(task) {
   const cols = getActiveKanbanColumns();
+  // This is the delivery's QA phase, not a write to the source issue.
+  const delivery = window.theMachineDeliveries?.find(document, task);
+  if (task.estado === 'Pending' && delivery?.review === 'ready_for_qa' && cols.some(col => col.id === 'qa')) return 'qa';
   const estado = task.estado === '?' ? 'In Review' : task.estado;
 
   for (const col of cols) {
@@ -155,6 +158,8 @@ function buildTaskCard(task) {
     cardEl.setAttribute('aria-describedby', reason.id);
     cardEl.dataset.blocked = 'true';
   }
+
+  window.theMachineDeliveries?.render(document, cardEl, task);
 
   cardEl.id = `card-${task.id}`;
   cardEl.draggable = true;

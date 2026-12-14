@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Kanban de THE MACHINE:** evidencia documental versionada por subtarea y fase de revisión visible, sin escribir en los issues de origen. El registro comienza vacío; guardar en el editor no añade evidencia.
+
 - **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
 
 - **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.
