@@ -341,9 +341,7 @@ function mapAfacesLabIssue(issue, workspaceId, repository) {
         blocks: [],
         branch: null,
         rama: null,
-        reviewer: meta.reviewer,
-        executor_proposed: meta.owner,
-        assignee_proposed: meta.owner
+        reviewer: meta.reviewer
     }];
 }
 
