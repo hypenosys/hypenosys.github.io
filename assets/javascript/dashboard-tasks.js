@@ -192,7 +192,7 @@ async function handleCreateTask() {
       try {
           await saveTheMachineDotRouting(editing, readKanbanAssignees(container, editing));
           document.getElementById('create-task-modal').classList.add('hidden');
-          showToast('Etiquetas de Dots actualizadas en GitHub Issues', 'success');
+          showToast('Etiquetas de Dots actualizadas. El editor no guarda notas ni enlaces de estas tarjetas.', 'success');
           await refreshDashboardData();
       } catch (err) {
           showToast(`No se guardaron las etiquetas: ${err.message}`, 'error');
