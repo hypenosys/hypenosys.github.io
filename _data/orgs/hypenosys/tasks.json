@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-14T01:16:51Z",
+  "last_updated": "2026-12-14T01:18:50Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6144,7 +6144,15 @@
         "axlfc"
       ],
       "comments": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-14T01:18:50Z",
+          "field": "descripcion",
+          "old_value": "Elgato HID real CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 publicado. Hotplug físico aplazado por operador; recuperación solo offline. Despliegue persistente pendiente.",
+          "new_value": "Elgato HID CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 CI PASS. Instalado en Pepino 02:18:24 CET mediante drop-in reversible de systemd: SHA256 y 40/40 antes/después, teclado/pedal/gateway READY, active/enabled, R0.1.2 conservado. Pendientes audio bajo servicio, parada/reinicio R0.3 y arranque real; hotplug físico aplazado por operador."
+        }
+      ],
       "blocks": [
         "120"
       ],
@@ -6154,9 +6162,9 @@
       "title": "[AFACES] MIDI Pedal R0.3 — piano de cola y servicio supervisado",
       "rama": "feat/midi-pedal-r03",
       "task_type": "feature",
-      "descripcion": "Elgato HID real CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 publicado. Hotplug físico aplazado por operador; recuperación solo offline. Despliegue persistente pendiente.",
+      "descripcion": "Elgato HID CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 CI PASS. Instalado en Pepino 02:18:24 CET mediante drop-in reversible de systemd: SHA256 y 40/40 antes/después, teclado/pedal/gateway READY, active/enabled, R0.1.2 conservado. Pendientes audio bajo servicio, parada/reinicio R0.3 y arranque real; hotplug físico aplazado por operador.",
       "estado": "Working",
-      "completitud": 70,
+      "completitud": 85,
       "tags": [
         "afaces",
         "midi",
@@ -6171,6 +6179,14 @@
         {
           "label": "Aceptación",
           "url": "https://github.com/hypenosys/afaces_music_forge/blob/feat/midi-pedal-r03/live/midi-pedal/r0.3/ACCEPTANCE.md"
+        },
+        {
+          "label": "CI R0.3 PASS",
+          "url": "https://github.com/hypenosys/afaces_music_forge/actions/runs/49190644706"
+        },
+        {
+          "label": "Evidencia despliegue",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/15#issuecomment-7684428746"
         }
       ],
       "acceptance_criteria": "CI específica, instalar conservando rollback R0.1.2; confirmar tres efectos bajo systemd, cierre/panic, arranque real. Hotplug físico pendiente sin bloquear piloto autorizado."
@@ -6218,6 +6234,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore(afaces): registrar instalación persistente MIDI Pedal R0.3 y CI PASS #121",
+      "user": "Axlfc",
+      "timestamp": "2026-12-14T01:18:50Z"
+    },
     {
       "action": "chore(afaces): registrar MIDI Pedal R0.3 #121, incidencia USB #122 y evidencias #119/#120",
       "user": "Axlfc",
