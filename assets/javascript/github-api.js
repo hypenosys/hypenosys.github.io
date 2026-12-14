@@ -301,8 +301,13 @@ function readAfacesLabIssue(issue) {
     const meta = /^<!-- afaces-lab:v1 owner=(axlfc|dot:boinabot|dot:paco) priority=(P[0-3]) milestone=(M[0-8]) -->\r?\n/.exec(body);
     if (!id || !meta) return null;
     const dependencies = /^- Dependencias:\s*(.*)$/m.exec(body)?.[1] || '';
-    const criteria = /^## Criterios de aceptación\r?\n([\s\S]*?)(?=\r?\n## |$)/m.exec(body)?.[1] || '';
-    const objective = /^## Objetivo y alcance\r?\n([\s\S]*?)(?=\r?\n## |$)/m.exec(body)?.[1] || '';
+    const sections = body.split(/^## /m).slice(1);
+    function section(name) {
+        const found = sections.find(part => part.startsWith(name + '\n') || part.startsWith(name + '\r\n'));
+        return found ? found.slice(name.length).trim() : '';
+    }
+    const criteria = section('Criterios de aceptación');
+    const objective = section('Objetivo y alcance');
     const reviewer = /^- Revisor:\s*(axlfc|dot:boinabot|dot:paco)\s*$/m.exec(body)?.[1] || '';
     return {
         id: id[1],
@@ -381,21 +386,29 @@ async function getExternalTaskSource(workspaceId) {
 
 async function fetchExternalGitHubIssueTasks(workspaceId, source, isArchive) {
     const state = isArchive ? 'closed' : 'open';
-    const response = await fetch(
-        GITHUB_API_BASE + '/repos/' + source.repository + '/issues?state=' + state + '&per_page=100&sort=updated&direction=desc',
-        { headers: getHeaders() }
-    );
-
-    if (!response.ok) {
-        throw new AtomicWriteNonRetryableError(
-            'No se pudieron cargar las issues de ' + source.repository + ' (HTTP ' + response.status + ').',
-            response.status
+    const issues = [];
+    // The existing source remains single-page; Lab reads all pages and fails on
+    // incomplete results rather than silently dropping tasks.
+    const isLab = workspaceId === 'afaces-music-lab';
+    for (let page = 1; ; page++) {
+        const response = await fetch(
+            GITHUB_API_BASE + '/repos/' + source.repository + '/issues?state=' + state +
+            '&per_page=100&sort=updated&direction=desc' + (isLab ? '&page=' + page : ''),
+            { headers: getHeaders() }
         );
-    }
-
-    const issues = await response.json();
-    if (!Array.isArray(issues)) {
-        throw new AtomicWriteNonRetryableError('La respuesta de GitHub Issues no tiene el formato esperado.');
+        if (!response.ok) {
+            throw new AtomicWriteNonRetryableError(
+                'No se pudieron cargar las issues de ' + source.repository + ' (HTTP ' + response.status + ').',
+                response.status
+            );
+        }
+        const items = await response.json();
+        if (!Array.isArray(items)) {
+            throw new AtomicWriteNonRetryableError('La respuesta de GitHub Issues no tiene el formato esperado.');
+        }
+        issues.push(...items);
+        if (!isLab || items.length < 100) break;
+        if (page >= 100) throw new AtomicWriteNonRetryableError('Límite de paginación de AFACES Music Lab alcanzado.');
     }
 
     const tasks = issues
@@ -407,6 +420,10 @@ async function fetchExternalGitHubIssueTasks(workspaceId, source, isArchive) {
         });
 
     if (workspaceId === 'afaces-music-lab') {
+        // Reject duplicates instead of displaying ambiguous dependency targets.
+        if (new Set(tasks.map(task => task.id)).size !== tasks.length) {
+            throw new AtomicWriteNonRetryableError('Identificadores LAB duplicados. Revisar issues canónicas.');
+        }
         // Dependency links use stable LAB IDs rather than issue-number ordering.
         for (const task of tasks) {
             task.blocks = tasks.filter(other => other.blocked_by.includes(task.id)).map(other => other.id);
