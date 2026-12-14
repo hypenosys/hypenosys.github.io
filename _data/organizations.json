@@ -52,9 +52,35 @@
         "readOnly": true
       },
       "isExternalTaskSource": true
+    },
+    {
+      "id": "afaces-music-lab",
+      "name": "AFACES Music Lab",
+      "createdBy": "Axlfc",
+      "createdAt": "2026-12-14T23:44:45.000Z",
+      "isDefault": false,
+      "isSharded": false,
+      "members": [
+        {
+          "handle": "axlfc",
+          "teams": [],
+          "roles": []
+        }
+      ],
+      "taskSource": {
+        "kind": "github-issues",
+        "repository": "hypenosys/afaces_music_forge",
+        "readOnly": true
+      },
+      "isExternalTaskSource": true
     }
   ],
   "_audit_log": [
+    {
+      "action": "feat: registrar workspace AFACES Music Lab con fuente privada de tareas",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-14T23:44:45.000Z"
+    },
     {
       "action": "fix: distinguir fuente externa de tareas de sharding interno para The Machine",
       "user": "Codex",
