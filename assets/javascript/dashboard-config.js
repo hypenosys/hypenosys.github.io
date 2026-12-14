@@ -18,7 +18,7 @@ const KANBAN_DOTS = Object.freeze([
 ]);
 
 function getKanbanDots(workspaceId = window.githubApi?.getActiveWorkspace?.()) {
-    return ['hypenosys', 'hais', 'the-machine'].includes(workspaceId) ? KANBAN_DOTS : [];
+    return ['hypenosys', 'hais', 'the-machine', 'afaces-music-lab'].includes(workspaceId) ? KANBAN_DOTS : [];
 }
 
 function getQuickKanbanDots() {
@@ -30,7 +30,7 @@ function getQuickKanbanDots() {
             quickRole: dot.id === 'dot:paco' ? 'Revisión documental' : 'Preparación documental'
         }));
     }
-    if (workspaceId !== 'hais') return dots;
+    if (workspaceId !== 'hais' && workspaceId !== 'afaces-music-lab') return dots;
     return dots.map(dot => ({
         ...dot,
         quickRole: dot.id === 'dot:paco' ? 'Supervisión y validación' : 'Ejecución de tareas'
@@ -49,6 +49,12 @@ function isTheMachineDotRoutingTask(task) {
 function getKanbanAssigneeOptions(task = null) {
     const people = Object.entries(MEMBER_MAPPING).map(([id, label]) => ({ id, label, isDot: false }));
     const workspaceId = window.githubApi?.getActiveWorkspace?.();
+    if (workspaceId === 'afaces-music-lab' && task?.source?.read_only) {
+        return [
+            ...people.map(person => ({ ...person, disabled: true })),
+            ...getKanbanDots(workspaceId).map(dot => ({ ...dot, isDot: true, disabled: true }))
+        ];
+    }
     if (isTheMachineDotRoutingTask(task)) {
         return [
             ...people.map(person => ({ ...person, disabled: true })),
