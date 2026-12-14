@@ -18,3 +18,9 @@ Service health is evidence, not authority to change tasks, provision users, gran
 ## Acceptance
 
 Local unit tests validate structure and expiry; test fixtures are synthetic and never a runtime source. Separate gates: authorized real two-session reads; unauthenticated/unauthorized/cross-workspace/revoked access; wrong source identity; stale and clock drift; network failure; no secret exposure; observed data agrees with actual source; rollback disables access. Other service adapters must be independently reviewed and scoped. No deployment, feature flag or frontend connection in this PR.
+
+## Candidate viewer identity adapter (not wired)
+
+`github-viewer.cjs` offers a narrowly scoped alternative for review: only a personal GitHub bearer and fresh server-side `GET /user` plus `GET /user/memberships/orgs/hypenosys`, requiring active membership, matching immutable user and pinned organization IDs, and a separate explicit allowlist for service-observation:read. It denies missing configuration, other workspaces, redirects, provider errors, and permission removed during the lookup. No token reaches an adapter or response. The operator must supply an authoritative, current policy reader; no default principals are included. GitHub token scopes and organization policy must permit the membership endpoint; do not broaden an existing token automatically. Official contract: https://docs.github.com/en/rest/orgs/members#get-an-organization-membership-for-the-authenticated-user .
+
+This is not a session broker, OAuth client, or proof of token audience binding to Hypenosys. It is an isolated candidate for a narrower pilot, not approval of that approach. A production route still needs an approved session/credential strategy, rate limits, source authentication and a recheck immediately before returning observations. Policy and provider failures fail closed. No route, deploy or config is added by this change.
