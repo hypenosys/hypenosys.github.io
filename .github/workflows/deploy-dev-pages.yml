@@ -1,6 +1,8 @@
 name: Deploy Hypenosys Pages (dev)
 
 on:
+  pull_request:
+    branches: [develop]
   push:
     branches:
       - develop
@@ -17,16 +19,19 @@ permissions:
   contents: read
 
 concurrency:
-  group: hypenosys-dev-pages
-  cancel-in-progress: true
+  group: hypenosys-dev-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-and-deploy:
+  validate-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -69,10 +74,72 @@ jobs:
           node --check assets/javascript/neural-chat-jules.js
           node --check assets/javascript/neural-chat-ui.js
 
+      - name: Verify public site contract
+        run: node tests/test_public_site_contract.cjs
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --source . --destination ./_site --baseurl ""
         env:
           JEKYLL_ENV: production
+
+      - name: Verify build and create deployment evidence
+        run: |
+          set -euo pipefail
+          for file in _site/index.html _site/favicon.svg _site/_headers _site/assets/javascript/global-header.js; do
+            test -s "$file" || { echo "Missing or empty: $file"; exit 1; }
+          done
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          evidence = {"environment": "dev", "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"]}
+          Path("_site/dev-deployment.json").write_text(json.dumps(evidence) + "\n")
+          PY
+          tar -czf dev-site.tar.gz _site
+          sha256sum dev-site.tar.gz > dev-site.tar.gz.sha256
+
+      - name: Upload validated DEV build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev-site
+          path: |
+            dev-site.tar.gz
+            dev-site.tar.gz.sha256
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  deploy-dev:
+    needs: validate-and-build
+    if: github.ref == 'refs/heads/develop' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the exact source for Pages Functions
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download validated DEV build
+        uses: actions/download-artifact@v4
+        with:
+          name: dev-site
+
+      - name: Verify artifact checksum and source identity
+        run: |
+          set -euo pipefail
+          sha256sum -c dev-site.tar.gz.sha256
+          tar -xzf dev-site.tar.gz
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          evidence = json.loads(Path("_site/dev-deployment.json").read_text())
+          assert evidence == {"environment": "dev", "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"]}
+          PY
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
@@ -80,6 +147,22 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy ./_site --project-name=hypenosys-dev --branch=develop
+
+      - name: Verify exact deployment on DEV
+        run: |
+          set -euo pipefail
+          for i in {1..12}; do
+            if curl --fail --silent --show-error --max-time 10 \
+              -H 'Cache-Control: no-cache' \
+              "https://dev.hypenosys.com/dev-deployment.json?run=${GITHUB_RUN_ID}&attempt=${GITHUB_RUN_ATTEMPT}&probe=$i" \
+              -o /tmp/dev-deployment.json && python3 -c 'import json,os; d=json.load(open("/tmp/dev-deployment.json")); assert d == {"environment":"dev","commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"]}'; then
+              echo "DEV verified at $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "DEV did not return the expected deployment identity."
+          exit 1
 
       - name: Verify deployed Anthropic relay answers without a key
         run: |
