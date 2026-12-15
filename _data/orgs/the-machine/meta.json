@@ -14,10 +14,20 @@
       "handle": "axlfc",
       "teams": [],
       "roles": []
+    },
+    {
+      "handle": "mirabbitosr1",
+      "teams": [],
+      "roles": []
     }
   ],
   "schema_version": "1.0.0",
   "_audit_log": [
+    {
+      "action": "chore: añadir miembro mirabbitosr1 a The Machine",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-15T18:07:50.614Z"
+    },
     {
       "action": "feat: conectar GitHub Issues de hypenosys/the_machine al dashboard como fuente canónica de solo lectura",
       "user": "Codex",
