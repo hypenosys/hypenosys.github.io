@@ -156,7 +156,7 @@ function renderMemberToggles() {
     const handle = Object.keys(MEMBER_MAPPING).find(key => MEMBER_MAPPING[key] === member) || member.toLowerCase();
     if (renderedUsernames.has(handle)) continue;
     renderedUsernames.add(handle);
-    membersList.push({ member, handle, filterValue: member });
+    membersList.push({ member: handle === 'mirabbitosr1' ? '🐇 ' + member : member, handle, filterValue: member });
   }
   for (const dot of getQuickKanbanDots()) {
     membersList.push({ member: '🤖' + dot.label, handle: dot.id, filterValue: dot.id, isDot: true, quickRole: dot.quickRole });
@@ -1933,7 +1933,7 @@ window.closeManageMembersModal = () => {
 
 function canManageOrganizationMembers(org) {
     const signedIn = String(window.githubApi?.user?.login || '').toLowerCase();
-    return !!signedIn && signedIn === String(org?.createdBy || '').toLowerCase();
+    return !!signedIn && (window.githubApi?.user?.isAdmin === true || signedIn === String(org?.createdBy || '').toLowerCase());
 }
 
 function renderManageMembersList(org) {
@@ -1991,7 +1991,7 @@ window.handleAddOrgMember = async () => {
     error.classList.add('hidden');
     const handle = input.value.trim().toLowerCase();
     if (!canManageOrganizationMembers(org)) {
-        error.textContent = 'Solo la persona creadora puede gestionar miembros.';
+        error.textContent = 'Solo la persona creadora o un administrador global puede gestionar miembros.';
         error.classList.remove('hidden');
         return;
     }
