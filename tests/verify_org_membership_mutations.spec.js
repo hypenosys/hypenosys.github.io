@@ -28,6 +28,27 @@ test.describe('Organization membership mutations', () => {
     expect(result.handles).toContain('axlfc');
   });
 
+  test('global admin can add members to another creator organization', async ({ page }) => {
+    await page.goto('http://localhost:4000/dashboard.html');
+    await page.waitForFunction(() => typeof window.handleAddOrgMember === 'function');
+    const result = await page.evaluate(async () => {
+      window.githubApi.user = { login: 'Axlfc', isAdmin: true };
+      __workspaces__ = [{ id: 'the-machine', name: 'The Machine', createdBy: 'haopengwang123', members: [{ handle: 'haopengwang123' }] }];
+      window.__workspaces__ = __workspaces__;
+      window.githubApi.atomicWrite = async (path, mutate) => {
+        const edited = mutate({ ...__workspaces__[0], members: [...__workspaces__[0].members] });
+        return { success: true, content: edited.content || edited };
+      };
+      window.openManageMembersModal('the-machine');
+      const disabled = document.getElementById('add-member-btn').disabled;
+      document.getElementById('add-member-input').value = 'mirabbitosr1';
+      await window.handleAddOrgMember();
+      return { disabled, handles: __workspaces__[0].members.map(m => m.handle) };
+    });
+    expect(result.disabled).toBe(false);
+    expect(result.handles).toContain('mirabbitosr1');
+  });
+
   test('non-creators cannot add a member', async ({ page }) => {
     await page.goto('http://localhost:4000/dashboard.html');
     await page.waitForFunction(() => typeof window.handleAddOrgMember === 'function');
