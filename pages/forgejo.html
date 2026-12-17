@@ -1,0 +1,64 @@
+---
+layout: null
+title: Repositorios Forgejo
+permalink: /jules-panel/forgejo/
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Forgejo · Hypenosys</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f2fb;--muted:#a9b2c8;--line:#30334a;--green:#adf04c;--violet:#c3baff}
+body{margin:0;background:#0a0c14;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,nav{width:min(1120px,92%);margin:auto}
+nav,header,form,.tags,.links{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+nav{padding:21px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav strong{margin-right:auto;letter-spacing:.1em}
+header{margin:44px 0 28px;justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.2;margin:6px 0}
+h2{font-size:20px;letter-spacing:-.03em}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+p,small{color:var(--muted)}
+small,.tags,code{font:13px/1.5 ui-monospace,monospace}
+small{color:var(--green);letter-spacing:.1em}
+input,select,button,.tc{border-radius:8px;padding:11px 15px;border:1px solid var(--line);background:#141725;color:var(--ink);font:inherit}
+input{flex:1;min-width:0}
+button,.tc{cursor:pointer;font-weight:600}
+.tc{background:var(--green);color:#152108}
+#status{margin:18px 0;font-size:14px}
+#repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:16px;margin-bottom:32px}
+article{background:#121521;border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start;overflow-wrap:anywhere}
+article:only-child{max-width:560px}
+article p,.links{font-size:14px}
+.tags{gap:8px;color:var(--muted)}
+.tags span{background:#202338;padding:3px 8px;border-radius:5px}
+code{color:var(--green)}
+footer{padding:18px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:600px){input{flex-basis:100%}form{gap:8px}nav strong{width:100%}header{margin-top:24px}}
+</style>
+</head>
+<body>
+<nav aria-label="Navegación"><strong>HYPENOSYS</strong><a href="/dashboard.html">Dashboard</a><a href="/jules-panel/">Jules Panel</a></nav>
+<main>
+<header><div><small>FORGEJO / HYPENOSYS</small><h1>Repositorios</h1>
+<p>Explora el código público de la organización sin token.</p></div>
+<a class="tc" href="https://dev.tc.hypenosys.com/dashboard/files/forgejo" target="_blank" rel="noopener noreferrer">Abrir explorador de TC ↗</a></header>
+<form role="search">
+<input id="query" type="search" aria-label="Buscar repositorios" placeholder="Buscar por nombre o descripción">
+<select id="type" aria-label="Filtrar repositorios"><option value="all">Todos</option><option value="mirror">Espejos</option><option value="archived">Archivados</option></select>
+<button type="button" id="reload">Actualizar</button>
+</form>
+<p id="status" role="status">Consultando Forgejo…</p>
+<section id="repos" aria-label="Repositorios públicos"></section>
+<noscript><a href="https://git.hypenosys.com/Hypenosys/the_machine">THE MACHINE en Forgejo</a></noscript>
+<footer>Los espejos se actualizan desde su repositorio de origen. TC solicita tu token personal en su propia ventana. <a href="https://git.hypenosys.com/Hypenosys">Ver organización ↗</a></footer>
+</main>
+<script src="/assets/javascript/forgejo-catalog.js" defer></script>
+</body></html>

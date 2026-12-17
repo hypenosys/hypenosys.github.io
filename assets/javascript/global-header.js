@@ -489,6 +489,7 @@ class GlobalHeader {
                                 <a href="/chat/neural/" class="gh-dropdown-link"><i class="fas fa-brain"></i> Neural Chat</a>
                                 <a href="/music-gen/" class="gh-dropdown-link"><i class="fas fa-music"></i> MusicGen</a>
                                 <a href="/image-gen/" class="gh-dropdown-link"><i class="fas fa-wand-magic-sparkles"></i> ImageGen</a>
+                                <a href="/jules-panel/forgejo/" class="gh-dropdown-link"><i class="fas fa-code-branch"></i> Forgejo · Repositorios</a>
                                 <a href="/jules-panel/" class="gh-dropdown-link"><i class="fas fa-robot"></i> Jules Panel</a>
                             </div>
                         </div>
