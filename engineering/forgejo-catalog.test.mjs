@@ -8,8 +8,8 @@ let calls=0;
 global.fetch=async (url,options)=>{
   assert.equal(url,'https://git.hypenosys.com/api/v1/orgs/Hypenosys/repos?limit=50&page='+(++calls));
   assert.deepEqual(options.headers,{Accept:'application/json','User-Agent':'Hypenosys-Public-Catalog/1.0'});
-  assert.equal(options.credentials,'omit');
-  assert.equal(options.redirect,'error');
+  assert.ok(!('credentials' in options));
+  assert.equal(options.redirect,'manual');
   return calls===1 ? Response.json([repo,{...repo,private:true,name:'hidden'},{...repo,name:'../bad'},{...repo,owner:{login:'other'},name:'other'},{...repo,private:undefined,name:'unknown'}],{headers:{Link:'<https://untrusted.invalid>; rel="next"'}})
     : Response.json([repo,{...repo,name:'public-two'}]);
 };
@@ -21,6 +21,18 @@ assert.equal(data.repos[0].branch,'master');
 assert.ok(!JSON.stringify(data).includes('never_return'));
 global.fetch=async()=>new Response('private error',{status:403});
 assert.equal((await onRequestGet(req)).status,502);
+for (const [response,stage,status] of [
+  [new Response(null,{status:302,headers:{Location:'https://example.com'}}),'http',302],
+  [new Response('private upstream text'),'content_type',200],
+  [new Response('bad',{headers:{'Content-Type':'application/json;charset=utf-8'}}),'json',200],
+  [Response.json({}),'schema',200],
+  [null,'request',null]
+]) {
+  global.fetch=async()=>{if(!response) throw Error('private upstream text'); return response;};
+  const err=await onRequestGet(req);
+  assert.equal(err.status,502);
+  assert.deepEqual(await err.json(),{error:'catalog_unavailable',stage,status});
+}
 global.fetch=async()=>Response.json([]);
 assert.deepEqual((await (await onRequestGet(req)).json()).repos,[]);
 console.log('Forgejo public catalog tests passed');
@@ -57,7 +69,12 @@ ctx.fetch=async()=>new Response('error',{status:502});
 await ids.reload.onclick();
 assert.match(ids.status.textContent,/Copia pública/);
 assert.equal(ids.repos.children.length,14);
-assert.equal(ids.type.disabled,true);
+assert.equal(ids.type.disabled,false);
+assert.equal(ids.repos.children.filter(card=>card.children[1].children[0].textContent.includes('main')).length,2);
+ids.type.value='mirror';
+ids.type.onchange();
+assert.equal(ids.repos.children.length,14);
+ids.type.value='all';
 ctx.fetch=fetchCatalog;
 await ids.reload.onclick();
 assert.equal(ids.type.disabled,false);
