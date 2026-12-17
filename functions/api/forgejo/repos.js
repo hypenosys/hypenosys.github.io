@@ -10,9 +10,9 @@ export async function onRequestGet() {
   try {
     for (let page=1; page<=10; page++) {
       const upstream = await fetch(endpoint+'?limit=50&page='+page, {
-        headers:{Accept:'application/json'}, redirect:'error', credentials:'omit', signal:controller.signal
+        headers:{Accept:'application/json','User-Agent':'Hypenosys-Public-Catalog/1.0'}, redirect:'error', credentials:'omit', signal:controller.signal
       });
-      if (!upstream.ok) throw Error();
+      if (!upstream.ok) return reply({error:'catalog_unavailable',status:upstream.status},502);
       const batch = await upstream.json();
       if (!Array.isArray(batch) || batch.length > 50) throw Error();
       for (const r of batch) {

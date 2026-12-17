@@ -2,6 +2,11 @@
   const el = id => document.getElementById(id);
   const query = el('query'), type = el('type'), reload = el('reload');
   const root = 'https://git.hypenosys.com/Hypenosys/';
+  // Published names observed on the signed-out organization page. No assumptions about branches.
+  const snapshot = ['BrokenLinkCrawler','connect-core','craft-anything','Deputation','docs',
+    'DST-Server-Docker','hypenosys-logo','hypenosys.github.io','Minecraft-Server-Docker',
+    'moirai','scripts','the_machine','YuE2-Studio','Zomboid'].map(name =>
+      name === 'the_machine' ? {name,branch:'master',mirror:true,description:''} : {name,description:''});
   let repos = [], notice = '';
   function add(parent, tag, text, href) {
     const node = document.createElement(tag);
@@ -20,7 +25,7 @@
       const url = root + r.name;
       const card = add(el('repos'),'article','');
       add(add(card,'h2',''),'a',r.name,url);
-      const tags = add(card,'div','');
+      const tags = r.branch || r.mirror || r.archived ? add(card,'div','') : document.createElement('div');
       tags.className = 'tags';
       if (r.branch) add(tags,'code','⑂ '+r.branch);
       if (r.mirror) add(tags,'span','Espejo');
@@ -45,10 +50,13 @@
       const data = await res.json();
       if (!Array.isArray(data.repos) || !data.repos.every(r=>typeof r?.name==='string' && /^[a-z0-9_-][a-z0-9_.-]{0,99}$/i.test(r.name))) throw Error();
       repos = data.repos.sort((a,b)=>a.name.localeCompare(b.name));
-      notice = data.partial ? 'Lista parcial · ' : '';
+      type.disabled = false;
+      notice = data.partial ? 'Lista parcial · ' : 'En directo · ';
     } catch {
-      repos = [{name:'the_machine',branch:'master',mirror:true,description:''}];
-      notice = 'Forgejo no ha respondido. Enlace de referencia sin verificar en directo · ';
+      repos = snapshot;
+      type.value = 'all';
+      type.disabled = true;
+      notice = 'Copia pública del 17/12/2026 · Sin conexión al catálogo en directo · ';
     } finally {
       clearTimeout(timer);
       reload.disabled = false;

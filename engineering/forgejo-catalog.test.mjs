@@ -7,7 +7,7 @@ const req = {request:new Request('https://dev.hypenosys.com/api/forgejo/repos?or
 let calls=0;
 global.fetch=async (url,options)=>{
   assert.equal(url,'https://git.hypenosys.com/api/v1/orgs/Hypenosys/repos?limit=50&page='+(++calls));
-  assert.deepEqual(options.headers,{Accept:'application/json'});
+  assert.deepEqual(options.headers,{Accept:'application/json','User-Agent':'Hypenosys-Public-Catalog/1.0'});
   assert.equal(options.credentials,'omit');
   assert.equal(options.redirect,'error');
   return calls===1 ? Response.json([repo,{...repo,private:true,name:'hidden'},{...repo,name:'../bad'},{...repo,owner:{login:'other'},name:'other'},{...repo,private:undefined,name:'unknown'}],{headers:{Link:'<https://untrusted.invalid>; rel="next"'}})
@@ -55,7 +55,12 @@ assert.equal(ids.repos.children.length,0);
 ids.type.value='all';
 ctx.fetch=async()=>new Response('error',{status:502});
 await ids.reload.onclick();
-assert.match(ids.status.textContent,/sin verificar en directo/);
-assert.equal(ids.repos.children.length,1);
+assert.match(ids.status.textContent,/Copia pública/);
+assert.equal(ids.repos.children.length,14);
+assert.equal(ids.type.disabled,true);
+ctx.fetch=fetchCatalog;
+await ids.reload.onclick();
+assert.equal(ids.type.disabled,false);
+assert.equal(ids.repos.children.length,2);
 assert.equal(ids.reload.disabled,false);
 console.log('Catalog UI simulation passed');
