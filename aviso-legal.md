@@ -15,7 +15,7 @@ Este aviso se aplica a `hypenosys.com` y a su entorno de desarrollo, `dev.hypeno
 
 ## Finalidad del sitio
 
-Hypenosys es un proyecto independiente y experimental de software, inteligencia artificial y creación interactiva. Actualmente, el proyecto no desarrolla actividad económica. La web presenta el proyecto y reúne documentación, código y demostraciones. Las funciones en desarrollo pueden cambiar o dejar de estar disponibles. Las demostraciones identificadas como simulaciones no equivalen a servicios operativos.
+Hypenosys es un proyecto independiente y experimental de software, inteligencia artificial y creación interactiva. Actualmente, el proyecto no desarrolla actividad económica. La aplicación de las obligaciones específicas de identificación al proyecto queda pendiente de evaluación jurídica. La web presenta el proyecto y reúne documentación, código y demostraciones. Las funciones en desarrollo pueden cambiar o dejar de estar disponibles. Las demostraciones identificadas como simulaciones no equivalen a servicios operativos.
 
 ## Código y contenidos
 
