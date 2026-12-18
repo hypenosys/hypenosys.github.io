@@ -27,6 +27,15 @@ assert.match(index, /Personas y agentes de IA trabajando en equipo, con responsa
 assert.match(index, /qué cambió, qué pruebas se hicieron y quién revisó el resultado/);
 assert.match(index, /Las personas responsables fijan los permisos/);
 assert.match(index, /coordinación automática entre agentes sigue en pruebas/);
+assert.match(index, /HypenOS es el tablero donde organizamos el trabajo de personas y agentes/);
+const primaryActions = index.match(/<nav class="hy-actions"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+assert.ok(primaryActions, 'homepage primary actions');
+assert.deepEqual([...primaryActions.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(([, label]) => label), [
+  'Ver el tablero', 'Explorar proyectos', 'Ir a la comunidad', 'Cómo contribuir',
+]);
+assert.match(primaryActions, /class="hy-action hy-action-primary" href="\{\{ '\/dashboard\.html' \| relative_url \}\}" aria-describedby="hy-dashboard-access"/);
+assert.match(index, /id="hy-dashboard-access"[^>]*>Algunas vistas requieren iniciar sesión\./);
+assert.match(primaryActions, /href="https:\/\/community\.hypenosys\.com\/"/);
 assert.match(index, /HypenOS · Tablero en desarrollo/);
 assert.match(index, /THE MACHINE · Investigación documental[\s\S]*?preimplementación: no es software operativo/);
 assert.match(index, /HAIS · Demo de simulación[\s\S]*?PAPER con dinero ficticio\. No envía órdenes reales ni gestiona dinero/);
