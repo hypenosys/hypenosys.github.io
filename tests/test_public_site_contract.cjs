@@ -71,4 +71,59 @@ assert.match(css, /prefers-reduced-motion: reduce/);
 assert.match(css, /min-height: 44px;/);
 assert.match(headers, /X-Content-Type-Options: nosniff/);
 assert.match(headers, /Referrer-Policy: strict-origin-when-cross-origin/);
+// Exercise the real consent script with isolated storage and a recording DOM.
+const vm = require('node:vm');
+const now = Date.UTC(2026, 11, 18);
+const choiceKey = 'hypenosys_consent_v1';
+const maxAge = 365 * 24 * 60 * 60 * 1000;
+const encoded = (analytics, updatedAt) => JSON.stringify({ version: 1, analytics, updatedAt });
+function consentFixture(stored, hostname = 'dev.hypenosys.com') {
+  const values = new Map(stored === undefined ? [] : [[choiceKey, stored]]);
+  const scripts = [];
+  let bannerVisible = true;
+  const root = {
+    console, Date: { now: () => now }, location: { hostname },
+    localStorage: {
+      getItem: key => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+      removeItem: key => values.delete(key),
+    },
+    document: {
+      readyState: 'complete',
+      getElementById: id => id === 'hy-consent-banner'
+        ? (bannerVisible ? { remove: () => { bannerVisible = false; } } : null)
+        : {},
+      querySelectorAll: () => [],
+      getElementsByTagName: () => [],
+      createElement: tag => ({ tag }),
+      head: { appendChild: el => scripts.push(el.src) },
+    },
+  };
+  root.window = root;
+  vm.runInNewContext(consent, root);
+  return { root, scripts, values };
+}
+for (const invalid of [undefined, encoded(false, now), encoded(true, now - maxAge),
+  encoded(true, now + 1), '{"version":1,"analytics":true}', encoded('true', now)]) {
+  const { root, scripts } = consentFixture(invalid);
+  assert.deepEqual(scripts, [], 'no Matomo script without valid acceptance');
+  assert.ok(!root._paq.some(call => call[0] === 'trackPageView'));
+}
+assert.equal(consentFixture(encoded(true, now - maxAge)).values.has(choiceKey), false);
+assert.equal(consentFixture(encoded(true, now - maxAge + 1)).scripts.length, 1);
+assert.deepEqual(consentFixture(encoded(true, now), 'example.invalid').scripts, []);
+const lifecycle = consentFixture(undefined);
+lifecycle.root.HypenosysConsent.acceptAnalytics();
+assert.equal(lifecycle.scripts.length, 1);
+assert.equal(lifecycle.root.HypenosysConsent.getConsentState().analytics, true);
+lifecycle.root.HypenosysConsent.rejectAnalytics();
+assert.equal(lifecycle.root.HypenosysConsent.getConsentState().analytics, false);
+assert.equal(lifecycle.root._paq.at(-2)[0], 'forgetConsentGiven');
+assert.equal(lifecycle.root._paq.at(-1)[0], 'deleteCookies');
+assert.deepEqual(consentFixture(lifecycle.values.get(choiceKey)).scripts, []);
+
+const consentStyles = read('assets/css/consent.css');
+assert.match(consentStyles, /\.hy-consent-btn-accept,\s*\.hy-consent-btn-reject\s*\{/);
+assert.ok(consent.includes('href="/cookies/"'));
+assert.match(cookies, /365 días/);
 console.log('Site mission, transparency, accessibility and privacy contract: OK');

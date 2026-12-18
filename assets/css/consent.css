@@ -129,27 +129,22 @@
     outline-offset: 2px;
 }
 
-.hy-consent-btn-accept {
+.hy-consent-btn-accept,
+.hy-consent-btn-reject {
     background: var(--hy-consent-purple);
     color: #09090d;
     border-color: var(--hy-consent-purple);
 }
 
-.hy-consent-btn-accept:hover {
+.hy-consent-btn-accept:hover,
+.hy-consent-btn-reject:hover {
     background: var(--hy-consent-purple-hover);
     border-color: var(--hy-consent-purple-hover);
 }
 
-.hy-consent-btn-reject {
-    background: #293447;
-    border-color: #8d9ab0;
-    color: var(--hy-consent-text);
-}
 
-.hy-consent-btn-reject:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--hy-consent-text-muted);
-}
+
+
 
 .hy-consent-btn-settings {
     background: transparent;

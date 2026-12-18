@@ -18,7 +18,7 @@ permalink: /privacidad/
       <div class="mb-5">
         <h3 class="text-purple h4 font-weight-bold mb-3">1. Principios de Privacidad</h3>
         <p class="text-white">
-          En Hypenosys valoramos la privacidad y la autonomía de nuestras visitantes y colaboradores. Nuestra infraestructura de analítica web opera bajo una arquitectura <strong>privacy-first (fail-closed)</strong>:
+          En Hypenosys valoramos la privacidad y la autonomía de nuestras visitantes y colaboradores. El gestor de la web distingue el almacenamiento necesario de la analítica opcional:
         </p>
         <ul class="text-white-50">
           <li>El gestor de consentimiento está diseñado para no cargar Matomo antes de la aceptación. Otras funciones de esta web pueden realizar solicitudes técnicas a servicios externos; el inventario de flujos debe auditarse por separado.</li>
@@ -43,9 +43,9 @@ permalink: /privacidad/
       </div>
 
       <div class="mb-5">
-        <h3 class="text-purple h4 font-weight-bold mb-3">3. Almacenamiento Local Necesario</h3>
+        <h3 class="text-purple h4 font-weight-bold mb-3">3. Preferencias y cookies</h3>
         <p class="text-white">
-          Para garantizar el funcionamiento de la plataforma y recordar tus elecciones, utilizamos el almacenamiento local del navegador (<code>localStorage</code>):
+          La elección se guarda en el almacenamiento local del navegador (<code>localStorage</code>). Matomo utiliza cookies de analítica distintas. Consulta la <a href="{{ '/cookies/' | relative_url }}">política de cookies</a>.
         </p>
         <div class="table-responsive">
           <table class="table table-dark table-bordered border-secondary">
@@ -59,12 +59,12 @@ permalink: /privacidad/
             <tbody>
               <tr>
                 <td><code>hypenosys_consent_v1</code></td>
-                <td>Guarda tu elección sobre el uso de analítica (aceptado / rechazado y fecha de actualización).</td>
+                <td>Guarda la elección y su fecha. Deja de aplicarse a los 365 días.</td>
                 <td>Estrictamente Necesario</td>
               </tr>
               <tr>
                 <td><code>_pk_id.*</code> / <code>_pk_ses.*</code></td>
-                <td>Galletas first-party de Matomo generadas <strong>únicamente</strong> si aceptas analíticas.</td>
+                <td>Cookies opcionales de Matomo. El sitio está diseñado para no activar la analítica antes de aceptar; falta verificar el comportamiento en el navegador.</td>
                 <td>Analítica (Opcional)</td>
               </tr>
             </tbody>
