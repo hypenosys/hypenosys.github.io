@@ -5,16 +5,26 @@ permalink: /aviso-legal/
 ---
 # Aviso legal
 
-**Titular y responsable:** Axel Fernández Curros (persona física). **Dirección postal:** no publicada por motivos de privacidad. Pendiente de determinar si la actividad está sujeta a una obligación legal de facilitar domicilio u otro dato equivalente. **Correo electrónico:** [axel@hypenosys.com](mailto:axel@hypenosys.com).
+## Titular y contacto
 
-**NIF:** no se publica en este borrador. Su exigibilidad deberá determinarse según la actividad efectivamente realizada y la normativa aplicable; la inexistencia de sociedad o marca registrada no decide por sí sola esta cuestión.
+El titular de este sitio web es Axel Fernández Curros, que actúa como persona física. Para consultas sobre el sitio o sus contenidos, escribe a [axel@hypenosys.com](mailto:axel@hypenosys.com).
 
-Hypenosys es una iniciativa independiente de inteligencia artificial, software abierto y experimentación creativa. Según la información facilitada por su impulsor, Hypenosys es un proyecto experimental y de código abierto, desarrollado mediante contribuciones voluntarias, sin prestación actual de servicios remunerados ni ingresos derivados del proyecto. Esta descripción refleja su funcionamiento declarado y no constituye una calificación jurídica definitiva.
+## Ámbito de este aviso
 
-El acceso al sitio se ofrece con fines informativos y experimentales. Los contenidos se publican sin garantía de disponibilidad ininterrumpida. La responsabilidad se regirá por la legislación aplicable, sin excluir derechos imperativos.
+Este aviso se aplica a `hypenosys.com` y a su entorno de desarrollo, `dev.hypenosys.com`. Los enlaces a TC, Community y otros servicios no amplían el alcance de este aviso. Consulta la información legal de cada servicio.
 
-La titularidad y licencias del código se describen en [el repositorio](https://github.com/hypenosys/hypenosys.github.io) y su archivo LICENSE.md. Deben conservarse las atribuciones existentes; las marcas, contenidos y recursos de terceros mantienen sus respectivos derechos.
+## Finalidad del sitio
 
-**Normativa y jurisdicción:** legislación española, sin perjuicio de las normas imperativas de protección de consumidores y competencia judicial aplicables.
+Hypenosys es un proyecto independiente y experimental de software, inteligencia artificial y creación interactiva. Actualmente, el proyecto no desarrolla actividad económica. La aplicación de las obligaciones específicas de identificación al proyecto queda pendiente de evaluación jurídica. La web presenta el proyecto y reúne documentación, código y demostraciones. Las funciones en desarrollo pueden cambiar o dejar de estar disponibles. Las demostraciones identificadas como simulaciones no equivalen a servicios operativos.
 
-**Alcance de la información:** si en el futuro se incorporan servicios remunerados, publicidad, patrocinios, comisiones u otras vías de financiación, deberá revisarse la información legal y, en particular, la aplicabilidad de la LSSI-CE. La ausencia de ingresos directos no excluye por sí sola toda posible actividad económica. La identificación postal permanece pendiente de evaluación jurídica.
+## Código y contenidos
+
+La [licencia del repositorio de esta web](https://github.com/hypenosys/hypenosys.github.io/blob/develop/LICENSE.md) indica las condiciones de reutilización del código. Los demás proyectos se rigen por sus propias licencias. La licencia del código no se extiende por sí sola a marcas ni a otros materiales sujetos a condiciones distintas.
+
+## Privacidad y cookies
+
+Consulta la [política de privacidad]({{ '/privacidad/' | relative_url }}) y la [política de cookies]({{ '/cookies/' | relative_url }}). Puedes gestionar tus preferencias desde el pie de página.
+
+## Normativa aplicable
+
+Se aplica la legislación española, sin perjuicio de las normas imperativas que correspondan, incluidas las de protección de consumidores y competencia judicial. Este aviso no limita los derechos reconocidos por la ley.
