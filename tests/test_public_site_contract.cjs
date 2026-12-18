@@ -23,11 +23,23 @@ assert.match(index, /id="documentacion"/);
 for (const anchor of ['#mision', '#proyectos', '#documentacion']) {
   assert.ok(index.includes('href="' + anchor + '"'), 'homepage should link ' + anchor);
 }
-assert.match(index, /Convertir preguntas creativas y problemas técnicos en experimentos útiles/);
-assert.match(index, /HAIS · Observatorio y simulación/);
-assert.match(index, /THE MACHINE · Diseño conceptual/);
-assert.match(index, /HOLD \/ NO-GO/);
-assert.match(index, /no son equivalentes/);
+assert.match(index, /Personas y agentes de IA trabajando en equipo, con responsabilidades claras y resultados verificables/);
+assert.match(index, /qué cambió, qué pruebas se hicieron y quién revisó el resultado/);
+assert.match(index, /Las personas responsables fijan los permisos/);
+assert.match(index, /coordinación automática entre agentes sigue en pruebas/);
+assert.match(index, /HypenOS · Tablero en desarrollo/);
+assert.match(index, /THE MACHINE · Investigación documental[\s\S]*?preimplementación: no es software operativo/);
+assert.match(index, /HAIS · Demo de simulación[\s\S]*?PAPER con dinero ficticio\. No envía órdenes reales ni gestiona dinero/);
+const title = index.match(/<title>([^<]+)<\/title>/)?.[1];
+const description = index.match(/<meta name="description" content="([^"]+)">/)?.[1];
+assert.ok(title?.includes('Hypenosys') && title.includes('software e IA'));
+assert.ok(description?.includes('personas y agentes') && description.includes('resultados verificables'));
+assert.ok(index.includes('<meta property="og:title" content="' + title + '">'));
+assert.ok(index.includes('<meta property="og:description" content="' + description + '">'));
+const siteIdentity = JSON.parse(index.match(/<script type="application\/ld\+json">\s*([^<]+)<\/script>/)?.[1]);
+assert.deepEqual(siteIdentity, {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Hypenosys', url: 'https://hypenosys.com/',
+});
 assert.match(index, /github.com\/hypenosys\/the_machine/);
 assert.match(index, /name="twitter:card"/);
 assert.match(index, /property="og:image"/);
