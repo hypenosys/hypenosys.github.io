@@ -104,20 +104,23 @@ permalink: /
         <h1 id="hy-title" class="hy-brand-heading"><span class="sr-only">Hypenosys</span><img src="/assets/images/brand/logo_simple.svg" alt="" aria-hidden="true" width="512" height="256"></h1>
         <p class="hy-motto">Personas y agentes de IA trabajando en equipo, con responsabilidades claras y resultados verificables.</p>
         <p class="hy-muted hy-hero-summary">
-            Hypenosys es un laboratorio abierto de software e IA. Construimos herramientas para organizar tareas,
-            revisar cambios y comprobar resultados, y usamos el laboratorio para probar ideas de creación interactiva.
-            Publicamos código y documentación según el alcance de cada proyecto.
+            HypenOS es el tablero donde organizamos el trabajo de personas y agentes: quién lleva cada tarea,
+            qué cambió y qué pruebas lo respaldan.
         </p>
+        <p id="hy-dashboard-access" class="hy-muted small mt-2 mb-0">Algunas vistas requieren iniciar sesión.</p>
         <nav class="hy-actions" aria-label="Acciones principales">
-            <a class="hy-action hy-action-primary" href="#proyectos">Explorar proyectos</a>
-            <a class="hy-action hy-action-secondary" href="#mision">Nuestra misión</a>
-            <a class="hy-action hy-action-secondary" href="#documentacion">Documentación</a>
+            <a class="hy-action hy-action-primary" href="{{ '/dashboard.html' | relative_url }}" aria-describedby="hy-dashboard-access">Ver el tablero</a>
+            <a class="hy-action hy-action-secondary" href="#proyectos">Explorar proyectos</a>
+            <a class="hy-action hy-action-secondary" href="https://community.hypenosys.com/">Ir a la comunidad</a>
             <a class="hy-action hy-action-secondary" href="https://github.com/hypenosys/hypenosys.github.io/blob/master/CONTRIBUTING.md">Cómo contribuir</a>
         </nav>
         <p class="hy-status hy-muted">
             <strong class="text-white">Estado:</strong> el código de esta web y su historial son públicos. El tablero de HypenOS está en desarrollo
             y la coordinación automática entre agentes sigue en pruebas. Cada proyecto indica qué se puede consultar o probar.
         </p>
+        <nav class="hy-muted small" aria-label="Más información">
+            <a href="#mision">Nuestra misión</a> · <a href="#documentacion">Documentación</a>
+        </nav>
     </section>
 
     <section class="hy-section" id="mision" aria-labelledby="hy-mission-title">
