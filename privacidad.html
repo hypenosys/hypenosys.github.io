@@ -12,7 +12,7 @@ permalink: /privacidad/
         <i class="fas fa-user-shield mr-2"></i> Privacidad y Protección de Datos
       </h1>
       <p class="lead text-white-50 border-bottom border-purple pb-3 mb-4">
-        Transparencia técnica sobre las mediciones analíticas y el almacenamiento local en Hypenosys.
+        Cómo tratamos los datos en hypenosys.com y dev.hypenosys.com: funcionamiento del sitio, acceso con GitHub, correo de contacto y medición opcional de audiencia.
       </p>
 
       <div class="mb-5">
@@ -23,7 +23,7 @@ permalink: /privacidad/
         <ul class="text-white-50">
           <li>El gestor de consentimiento está diseñado para no cargar Matomo antes de la aceptación. Otras funciones de esta web pueden realizar solicitudes técnicas a servicios externos; el inventario de flujos debe auditarse por separado.</li>
           <li>No utilizamos datos de analítica para publicidad. Los proveedores de infraestructura y las posibles transferencias internacionales deben identificarse en esta política.</li>
-          <li>La configuración y los flujos reales de Matomo están pendientes de verificación técnica.</li>
+          <li>La comprobación en navegador de las cookies y de la retirada del consentimiento sigue pendiente.</li>
         </ul>
       </div>
 
@@ -34,10 +34,10 @@ permalink: /privacidad/
         </p>
         <div class="card p-3 bg-black border-secondary mb-3 text-white-50">
           <ul class="mb-0">
-            <li><strong>Servidor propio:</strong> <code>matomo.hypenosys.com</code> (operado directamente por Hypenosys detrás de cifrado HTTPS).</li>
-            <li><strong>Anonimización de IP:</strong> La configuración de anonimización no está verificada públicamente; no se garantiza la anonimización completa.</li>
+            <li><strong>Servidor propio:</strong> <code>matomo.hypenosys.com</code> (instancia de analítica autoalojada por Hypenosys).</li>
+            <li><strong>Enmascaramiento parcial de IP:</strong> Matomo está configurado para ocultar los dos últimos bytes de las direcciones IPv4 y usar la dirección enmascarada también para enriquecer las visitas. Esto no implica que todos los datos de analítica ni todo el histórico sean anónimos.</li>
             <li><strong>Terceros:</strong> La ausencia de cookies o solicitudes de terceros no está acreditada para todas las herramientas integradas. Se está elaborando el inventario por servicio y finalidad.</li>
-            <li><strong>Retención limitada:</strong> Los plazos de conservación aún no se han documentado; se revisarán antes de habilitar nuevos tratamientos.</li>
+            <li><strong>Conservación de analítica:</strong> El borrado automático de visitas brutas y de informes agregados no está activo en Matomo. Los plazos de 30 días para visitas brutas y 12 meses para informes agregados sin identificadores están previstos, pero todavía no se aplican.</li>
           </ul>
         </div>
       </div>
@@ -75,7 +75,9 @@ permalink: /privacidad/
       <div class="mb-5">
         <h3>Responsable, bases jurídicas y derechos</h3>
         <p>Responsable: Axel Fernández Curros, persona física. Contacto: <a href="mailto:axel@hypenosys.com">axel@hypenosys.com</a>. Dirección postal: no publicada por motivos de privacidad; pendiente de determinar las obligaciones legales aplicables.</p>
-        <p>Finalidades: prestación técnica del sitio, respuesta a comunicaciones y, solo con consentimiento previo, analítica de audiencia.</p>
+        <p>Finalidades: funcionamiento técnico del sitio, autenticación de usuarios, respuesta a comunicaciones y, solo con consentimiento previo, analítica de audiencia.</p>
+        <p><strong>Acceso con GitHub:</strong> al iniciar sesión, un servicio intermediario intercambia el código de autorización con GitHub para obtener un token. El navegador lo guarda en el almacenamiento de sesión o, si eliges «Recordarme», en el almacenamiento persistente del navegador. La conservación de registros técnicos del intermediario está pendiente de verificación.</p>
+        <p><strong>Correo de contacto:</strong> los mensajes enviados a <a href="mailto:axel@hypenosys.com">axel@hypenosys.com</a> se reenvían mediante cdmon a un buzón de TINET para responder a las consultas.</p>
         <p>Bases jurídicas: interés legítimo o necesidad técnica cuando corresponda y consentimiento (art. 6.1.a RGPD) para Matomo. La base aplicable debe evaluarse para cada tratamiento concreto.</p>
         <p>La web utiliza servicios técnicos de alojamiento y distribución; sus proveedores y eventuales transferencias internacionales están sujetos a revisión. No se garantiza la ausencia de comunicaciones a terceros.</p>
         <p>Conservación: Los plazos de conservación por finalidad no están suficientemente documentados. Puedes solicitar información y ejercer tus derechos por correo.</p>
