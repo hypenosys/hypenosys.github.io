@@ -19,6 +19,7 @@
 
     const STORAGE_KEY = 'hypenosys_consent_v1';
     const CONSENT_VERSION = 1;
+    const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
     let matomoInitialized = false;
     let previousActiveElement = null;
@@ -50,9 +51,14 @@
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return null;
             const parsed = JSON.parse(raw);
-            if (typeof parsed === 'object' && parsed !== null && parsed.version === CONSENT_VERSION) {
-                return parsed;
+            if (typeof parsed === 'object' && parsed !== null &&
+                parsed.version === CONSENT_VERSION &&
+                typeof parsed.analytics === 'boolean' &&
+                Number.isFinite(parsed.updatedAt)) {
+                const age = Date.now() - parsed.updatedAt;
+                if (age >= 0 && age < CONSENT_MAX_AGE_MS) return parsed;
             }
+            localStorage.removeItem(STORAGE_KEY);
         } catch (e) {
             console.warn('[Hypenosys Consent] Failed to read localStorage consent state:', e);
         }
@@ -159,7 +165,7 @@
                         Privacidad en Hypenosys
                     </h3>
                     <p class="hy-consent-banner-desc">
-                        Utilizamos analítica propia y privada (Matomo self-hosted) para mejorar la plataforma. Consulta la política de privacidad para conocer los tratamientos y proveedores de infraestructura. <a href="/privacidad/" target="_blank">Más información</a>.
+                        Usamos almacenamiento necesario para recordar tu elección. Solo si aceptas, Matomo mide el uso del sitio para mejorar la plataforma. Puedes retirar tu consentimiento desde Preferencias de privacidad. <a href="/cookies/">Política de cookies</a> · <a href="/privacidad/">Privacidad</a>.
                     </p>
                 </div>
                 <div class="hy-consent-banner-actions">
@@ -259,8 +265,8 @@
 
                     <div style="font-size: 0.8rem;">
                         <a href="/privacidad/" target="_blank" style="color: var(--hy-consent-purple); text-decoration: underline;">
-                            Ver Política de Privacidad completa
-                        </a>
+                            Ver la política de privacidad
+                        </a> · <a href="/cookies/" style="color: var(--hy-consent-purple); text-decoration: underline;">Política de cookies</a>
                     </div>
                 </div>
                 <div class="hy-consent-modal-footer">
