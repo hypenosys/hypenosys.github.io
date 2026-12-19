@@ -125,11 +125,16 @@ function finishTracker({ root, scripts }) {
   const calls = [];
   let pageviews = 0;
   let consentGiven = false;
+  let analyticsCookies = false;
+  const supported = new Set(['setTrackerUrl', 'setSiteId', 'requireConsent', 'setConsentGiven',
+    'forgetConsentGiven', 'deleteCookies', 'trackPageView', 'enableLinkTracking']);
   const apply = ([name]) => {
+    assert.ok(supported.has(name), `Unsupported tracker method: ${name}`);
     calls.push(name);
     if (name === 'setConsentGiven') consentGiven = true;
     if (name === 'requireConsent' || name === 'forgetConsentGiven') consentGiven = false;
-    if (name === 'trackPageView' && consentGiven) pageviews++;
+    if (name === 'trackPageView' && consentGiven) { pageviews++; analyticsCookies = true; }
+    if (name === 'deleteCookies') analyticsCookies = false;
   };
   const priority = ['setTrackerUrl', 'setSiteId', 'enableLinkTracking', 'requireConsent', 'setConsentGiven'];
   const pending = Array.from(root._paq);
@@ -137,12 +142,20 @@ function finishTracker({ root, scripts }) {
   pending.filter(command => !priority.includes(command[0])).forEach(apply);
   root._paq = { push: apply };
   scripts.at(-1).onload?.();
-  return { calls, pageviews: () => pageviews };
+  return { calls, pageviews: () => pageviews, analyticsCookies: () => analyticsCookies,
+    hasConsent: () => consentGiven };
 }
 
 const freshAccept = consentFixture(undefined);
 freshAccept.root.HypenosysConsent.acceptAnalytics();
-assert.equal(finishTracker(freshAccept).pageviews(), 1, 'first accept records a pageview without reload');
+const acceptedTracker = finishTracker(freshAccept);
+assert.equal(acceptedTracker.pageviews(), 1, 'first accept records a pageview without reload');
+assert.equal(acceptedTracker.analyticsCookies(), true);
+assert.doesNotThrow(() => freshAccept.root.HypenosysConsent.rejectAnalytics(), 'withdrawal works on the served tracker API');
+assert.equal(acceptedTracker.hasConsent(), false, 'withdrawal stops tracking immediately');
+assert.equal(acceptedTracker.analyticsCookies(), false, 'withdrawal clears cookies without a reload');
+assert.equal(freshAccept.root.HypenosysConsent.getConsentState().analytics, false);
+assert.deepEqual(acceptedTracker.calls.slice(-2), ['forgetConsentGiven', 'deleteCookies']);
 
 const previouslyRejected = consentFixture(encoded(false, now));
 previouslyRejected.root.HypenosysConsent.acceptAnalytics();
@@ -154,13 +167,13 @@ assert.equal(finishTracker(withSavedConsent).pageviews(), 1, 'reload with valid 
 const delayed = finishTracker(lifecycle);
 assert.equal(delayed.pageviews(), 0, 'withdrawal during download must not send a pageview');
 assert.ok(!delayed.calls.includes('trackPageView'), 'withdrawal must not even queue a pageview');
-assert.deepEqual(delayed.calls.slice(-3), ['disableLinkTracking', 'forgetConsentGiven', 'deleteCookies']);
+assert.deepEqual(delayed.calls.slice(-2), ['forgetConsentGiven', 'deleteCookies']);
 lifecycle.root.HypenosysConsent.acceptAnalytics();
 assert.equal(delayed.pageviews(), 1, 'accept after a withdrawn load records once');
 lifecycle.root.HypenosysConsent.rejectAnalytics();
 lifecycle.root.HypenosysConsent.acceptAnalytics();
 assert.equal(delayed.pageviews(), 1, 'no second pageview for the same document');
-assert.equal(delayed.calls.filter(call => call === 'enableLinkTracking').length, 1, 'no duplicate link listeners');
+assert.equal(delayed.calls.filter(call => call === 'enableLinkTracking').length, 0, 'no automatic link listeners that can queue clicks after withdrawal');
 
 const retry = consentFixture(undefined);
 retry.root.HypenosysConsent.acceptAnalytics();
