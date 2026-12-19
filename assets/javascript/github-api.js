@@ -385,13 +385,12 @@ async function getExternalTaskSource(workspaceId) {
 async function fetchExternalGitHubIssueTasks(workspaceId, source, isArchive) {
     const state = isArchive ? 'closed' : 'open';
     const issues = [];
-    // The existing source remains single-page; Lab reads all pages and fails on
-    // incomplete results rather than silently dropping tasks.
+    // Traverse all issue pages, including pages containing pull requests.
     const isLab = workspaceId === 'afaces-music-lab';
     for (let page = 1; ; page++) {
         const response = await fetch(
             GITHUB_API_BASE + '/repos/' + source.repository + '/issues?state=' + state +
-            '&per_page=100&sort=updated&direction=desc' + (isLab ? '&page=' + page : ''),
+            '&per_page=100&sort=updated&direction=desc' + (page > 1 || isLab ? '&page=' + page : ''),
             { headers: getHeaders() }
         );
         if (!response.ok) {
@@ -405,10 +404,12 @@ async function fetchExternalGitHubIssueTasks(workspaceId, source, isArchive) {
             throw new AtomicWriteNonRetryableError('La respuesta de GitHub Issues no tiene el formato esperado.');
         }
         issues.push(...items);
-        if (!isLab || items.length < 100) break;
-        if (page >= 100) throw new AtomicWriteNonRetryableError('Límite de paginación de AFACES Music Lab alcanzado.');
+        if (items.length < 100) break;
+        if (page >= 100) throw new AtomicWriteNonRetryableError('Límite de paginación de Issues alcanzado.');
     }
 
+    if (new Set(issues.map(issue=>issue.number)).size !== issues.length)
+        throw new AtomicWriteNonRetryableError('Issues repetidas durante la paginación. Actualiza el tablero.');
     const tasks = issues
         .filter(function(issue) {
             return issue && Number.isInteger(Number(issue.number)) && !issue.pull_request;
