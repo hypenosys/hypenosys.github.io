@@ -93,9 +93,8 @@
         if (!matomoPageTracked) {
             matomoPageTracked = true;
             _paq.push(['trackPageView']);
-            // Install Matomo's listeners only once per document. After
-            // revocation they stay disabled until a fresh navigation.
-            _paq.push(['enableLinkTracking']);
+            // Count pageviews only. Automatic link listeners are not installed,
+            // so clicks made after withdrawal cannot be queued for reacceptance.
         }
     }
 
@@ -152,7 +151,6 @@
             // latest choice before it can record anything.
             return;
         }
-        _paq.push(['disableLinkTracking']);
         _paq.push(['forgetConsentGiven']);
         _paq.push(['deleteCookies']);
     }
