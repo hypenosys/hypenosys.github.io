@@ -23,6 +23,7 @@ include:
   - _headers
 
 exclude:
+  - engineering
   - functions
   - Gemfile
   - Gemfile.lock

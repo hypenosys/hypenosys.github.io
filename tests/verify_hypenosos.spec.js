@@ -1,4 +1,7 @@
 const { test, expect } = require('@playwright/test');
+const { readFileSync } = require('node:fs');
+const { createContext, runInContext } = require('node:vm');
+const { resolve } = require('node:path');
 
 const fakeRepoApi = `
 window.githubApi = {
@@ -90,4 +93,176 @@ test('THE MACHINE Organization Hub shows canonical read-only TC/GitHub links, wi
     .toHaveAttribute('href', 'https://github.com/hypenosys/the_machine/issues');
   await expect(page.getByText('Espejo pendiente de verificación')).toBeVisible();
   await expect(page.getByText('Estado de TC en vivo: no consultado desde este panel', { exact: false })).toBeVisible();
+});
+
+test('Kanban assigns and filters task-only Dots without turning them into human roles', async ({ page }) => {
+  const origin = 'http://localhost:4000';
+  await page.route(origin + '/kanban-dots-fixture', route => route.fulfill({
+    contentType: 'text/html; charset=utf-8',
+    body: '<!doctype html><meta charset="utf-8"><style>.hidden{display:none}</style>' +
+      '<div id="member-filters-bar" style="width: 2400px"><div id="member-filters"></div></div>' +
+      '<div id="kanban-filter-container" data-initialized="true"><div id="kanban-filter-bar"></div></div>' +
+      '<select id="task-resolver-input"></select><select id="task-detector-input"></select>' +
+      '<div id="task-asignados-container"></div><div id="assignment-modal">' +
+      '<div id="assignment-list"></div><button id="assignment-save-btn">Guardar asignación</button></div>' +
+      '<div id="create-task-modal"><input id="task-id-input"></div><div id="kanban-board"></div>'
+  }));
+  await page.route('https://github.com/**/*.png', route => route.abort());
+  await page.goto(origin + '/kanban-dots-fixture');
+  for (const module of ['dashboard-config', 'dashboard-kanban', 'dashboard-tasks', 'dashboard-modals', 'dashboard-ui']) {
+    await page.addScriptTag({ url: origin + '/assets/javascript/' + module + '.js' });
+  }
+  await page.evaluate(() => {
+    window.fixtureWorkspace = 'hypenosys';
+    currentTasks = [
+      { id: 501, title: 'Tarea compartida', estado: 'Pending', asignados: ['axlfc', 'previous-assignee'] },
+      { id: 502, title: 'Tarea solo humana', estado: 'Pending', asignados: ['axlfc'] },
+      { id: 503, title: 'Paco es texto, no una asignación', estado: 'Pending', asignados: [], resuelto_por: 'Paco' },
+      { id: 504, title: 'Solo BoinaBot', estado: 'Pending', asignados: ['dot:boinabot'] },
+      { id: 505, title: 'Solo Paco', estado: 'Pending', asignados: ['dot:paco'] }
+    ];
+    window.githubApi = {
+      getActiveWorkspace: () => window.fixtureWorkspace,
+      updateTask: async (id, patch) => {
+        Object.assign(currentTasks.find(task => task.id === id), patch);
+        window.fixtureSaved = { id, patch };
+      }
+    };
+    window.kanbanUI = {
+      expandedCards: new Set(),
+      renderCard: task => '<article><p>' + task.title + '</p></article>'
+    };
+    window.showToast = () => {};
+    window.renderDashboard = () => { renderMemberToggles(); renderKanbanFilters(); renderKanbanBoard(); };
+    window.refreshDashboardData = async () => window.renderDashboard();
+    populateMemberSelects(currentTasks[0]);
+    renderDashboard();
+  });
+
+  const selector = page.locator('#task-asignados-container');
+  await expect(selector.getByRole('checkbox', { name: 'BoinaBot · Dot' })).toHaveValue('dot:boinabot');
+  await expect(selector.getByRole('checkbox', { name: 'Paco · Dot' })).toHaveValue('dot:paco');
+  await expect(selector.getByRole('checkbox', { name: 'Axel', exact: true })).toBeChecked();
+  for (const id of ['task-resolver-input', 'task-detector-input']) {
+    await expect(page.locator('#' + id + ' option', { hasText: /Paco|BoinaBot/ })).toHaveCount(0);
+  }
+
+  await selector.getByRole('checkbox', { name: 'BoinaBot · Dot' }).check();
+  expect(await page.evaluate(() => readKanbanAssignees(document.getElementById('task-asignados-container'), currentTasks[0])))
+    .toEqual(['axlfc', 'dot:boinabot', 'previous-assignee']);
+
+  await page.evaluate(() => openAssignmentModal(501));
+  const quick = page.locator('#assignment-list');
+  await quick.getByRole('checkbox', { name: 'BoinaBot · Dot' }).check();
+  await quick.getByRole('checkbox', { name: 'Paco · Dot' }).check();
+  await expect(quick.locator('img[src*="dot:"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Guardar asignación' }).click();
+  await expect.poll(() => page.evaluate(() => window.fixtureSaved)).toEqual({
+    id: 501, patch: { asignados: ['axlfc', 'dot:boinabot', 'dot:paco', 'previous-assignee'] }
+  });
+  await expect(page.locator('#card-501')).toContainText('BoinaBot · Dot');
+  await expect(page.locator('#card-501')).toContainText('Paco · Dot');
+  await page.evaluate(() => openAssignmentModal(501));
+  await expect(quick.getByRole('checkbox', { name: 'Paco · Dot' })).toBeChecked();
+
+  const top = page.locator('#member-filters');
+  await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
+  for (const name of ['🤖Paco', '🤖BoinaBot']) {
+    await top.getByRole('button', { name, exact: true }).click();
+    await expect(top.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#card-501')).toBeVisible();
+    const [own, other] = name === '🤖Paco' ? [505, 504] : [504, 505];
+    await expect(page.locator(`#card-${own}`)).toBeVisible();
+    await expect(page.locator(`#card-502, #card-503, #card-${other}`)).toHaveCount(0);
+    await top.getByRole('button', { name: /Todos/ }).click();
+    await expect(page.locator('#card-502, #card-503')).toHaveCount(2);
+  }
+
+  const filters = page.locator('#kanban-filter-bar');
+  await filters.getByRole('button', { name: 'Paco', exact: true }).click();
+  await expect(filters.getByRole('button', { name: 'Paco', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#card-501')).toBeVisible();
+  await expect(page.locator('#card-502, #card-503')).toHaveCount(0);
+  await filters.getByRole('button', { name: /Limpiar todo/ }).click();
+  await expect(page.locator('#card-502, #card-503')).toHaveCount(2);
+
+  for (const [workspace, count] of [['hais', 2], ['personal', 0], ['the-machine', 2]]) {
+    await page.evaluate(scope => {
+      window.fixtureWorkspace = scope;
+      populateMemberSelects();
+      renderMemberToggles();
+      renderKanbanFilters();
+    }, workspace);
+    await expect(selector.locator('input[value^="dot:"]')).toHaveCount(workspace === 'the-machine' ? 0 : count);
+    await expect(filters.getByRole('button', { name: /^(BoinaBot|Paco)$/ })).toHaveCount(count);
+    await expect(top.getByRole('button', { name: /^🤖(BoinaBot|Paco)$/ })).toHaveCount(count);
+    if (workspace === 'hais') {
+      await expect(top.getByRole('button', { name: '🤖Paco', exact: true })).toHaveAttribute('aria-description', 'Supervisión y validación');
+      await expect(top.getByRole('button', { name: '🤖BoinaBot', exact: true })).toHaveAttribute('aria-description', 'Ejecución de tareas');
+    }
+    await expect(top.getByRole('button', { name: 'Axel', exact: true })).toBeVisible();
+  }
+  // Evaluate the source mapper independently of the mocked browser connector.
+  const storage = { getItem: () => null };
+  const ctx = createContext({ window: {}, localStorage: storage, sessionStorage: storage,
+    console: { log: () => {}, warn: () => {}, error: () => {} } });
+  runInContext(readFileSync(resolve(__dirname, '../assets/javascript/github-api.js'), 'utf8'), ctx);
+  const mapIssue = runInContext('mapGitHubIssueToTask', ctx);
+  const issue = { number: 601, state: 'open', title: 'Revisión documental',
+    labels: [{ name: 'dot:paco' }, { name: 'dot:boinabot-extra' }], assignees: [{ login: 'Axlfc' }] };
+  const mapped = mapIssue(issue, 'the-machine', 'hypenosys/the_machine', null);
+  const unlabelled = mapIssue({ ...issue, number: 602, title: 'Sin ruta de revisión', labels: [] },
+    'the-machine', 'hypenosys/the_machine', null);
+  expect([...mapped.asignados]).toEqual(['axlfc', 'dot:paco']);
+  expect(mapped.source.read_only).toBe(true);
+  const apiCalls = [];
+  ctx.fetch = async (url, opts = {}) => {
+    apiCalls.push([url, opts.method || 'GET', opts.body ? JSON.parse(opts.body) : null]);
+    return { ok: true, json: async () => ({ ...issue, labels: [...issue.labels, { name: 'keep-me' }] }) };
+  };
+  ctx.localStorage.getItem = key => key === 'gh_access_token' ? 'test-token-only' : null;
+  runInContext(`getActiveWorkspace = () => 'the-machine';
+    getExternalTaskSource = async () => ({readOnly:true, repository:'hypenosys/the_machine'});`, ctx);
+  const setDots = runInContext('setTheMachineIssueDots', ctx);
+  await setDots(601, ['dot:paco'], ['dot:boinabot']);
+  const issueUrl = 'https://api.github.com/repos/hypenosys/the_machine/issues/601';
+  expect(apiCalls).toEqual([
+    [issueUrl, 'GET', null],
+    [issueUrl + '/labels', 'POST', { labels: ['dot:boinabot'] }],
+    [issueUrl + '/labels/dot%3Apaco', 'DELETE', null]
+  ]);
+  const invalidSelection = await setDots(601, ['dot:paco'], ['keep-me'])
+    .then(() => null, err => err.message);
+  expect(invalidSelection).toContain('Selección de Dots inválida');
+  expect(apiCalls).toHaveLength(3);
+  expect([...mapIssue(issue, 'the-machine', 'hypenosys/HAIS', null).asignados]).toEqual(['axlfc']);
+  expect([...mapIssue(issue, 'hais', 'hypenosys/the_machine', null).asignados]).toEqual(['axlfc']);
+  await page.evaluate(tasks => {
+    window.fixtureWorkspace = 'the-machine';
+    currentTasks = tasks;
+    renderDashboard();
+  }, [mapped, unlabelled]);
+  await top.getByRole('button', { name: '🤖Paco', exact: true }).click();
+  await expect(page.locator('#card-601')).toBeVisible();
+  await expect(page.locator('#card-602')).toHaveCount(0);
+  await top.getByRole('button', { name: /Todos/ }).click();
+  await page.evaluate(() => {
+    populateMemberSelects(currentTasks[0]);
+    document.getElementById('task-id-input').value = '601';
+    window.githubApi.setTheMachineIssueDots = async (id, previous, selected) => {
+      window.fixtureIssueLabels = {id, previous, selected};
+    };
+    window.githubApi.updateTask = async () => { throw new Error('writes local tasks'); };
+  });
+  await expect(selector.getByRole('checkbox', { name: 'Axel', exact: true })).toBeDisabled();
+  await expect(selector.getByRole('checkbox', { name: 'Paco · Dot' })).toBeChecked();
+  await selector.getByRole('checkbox', { name: 'Paco · Dot' }).uncheck();
+  await selector.getByRole('checkbox', { name: 'BoinaBot · Dot' }).check();
+  await page.evaluate(() => handleCreateTask());
+  expect(await page.evaluate(() => window.fixtureIssueLabels)).toEqual({id: 601, previous: ['dot:paco'], selected: ['dot:boinabot']});
+  await page.evaluate(() => {
+    window.fixtureWorkspace = 'hypenosys';
+    populateMemberSelects({ source: { read_only: true }, asignados: [] });
+  });
+  await expect(selector.locator('input[value^="dot:"]')).toHaveCount(0);
 });

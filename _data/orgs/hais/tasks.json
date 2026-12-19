@@ -799,7 +799,7 @@
       "descripcion": "Implementar PostgreSQL de simulación para series, estrategias, órdenes PAPER, fills, posiciones y auditoría; migraciones Alembic adelante/atrás y constraints tenant_id/idempotency_key.",
       "tema_principal": "HAIS-001 / product",
       "prioridad": "High",
-      "estado": "OK",
+      "estado": "In Review",
       "completitud": 0,
       "task_type": "feature",
       "resuelto_por": "",
@@ -859,6 +859,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Haopeng implementa migraciones PostgreSQL/Alembic, tenant_id, idempotency_key y rollback verificable. Coordinar con Axel seguridad y backups antes de staging. Responsable(s): haopengwang123. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:30:00Z",
+          "body": "QA Paco: feature/hais-012 contiene configuración Alembic, tres migraciones, modelos y tests; diverge de develop. Alembic no figura en develop 5b88b3cc y no hay PR localizado desde esa rama. HaoPeng: confirmar desde BoinaBot el repo/rama/SHA canónico para una propuesta a develop y el alcance de pruebas en PostgreSQL desechable. Revisar upgrade/downgrade y tenant en local/CI; sin SSH, staging ni bases reales."
         }
       ],
       "change_log": [],
@@ -1163,7 +1168,7 @@
       "task_type": "chore",
       "resuelto_por": "Axel",
       "asignados": [
-        "axlfc"
+        "dot:paco"
       ],
       "tags": [
         "hais-001",
@@ -1224,9 +1229,26 @@
           "author_login": "Codex",
           "timestamp": "2026-11-01T19:32:20.498Z",
           "body": "Revisión de coherencia: estado Fixed conservado conforme al trabajo declarado por el usuario. El 0 % y las subtareas pendientes no se cambian sin evidencias específicas; conciliar checklist y progreso con sesión/commit/CI existentes antes de usarlos como aceptación verificada."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco asume la revisión documental de CI: contrastar PR/commit, pytest, build, permisos mínimos y pruebas negativas LIVE con los criterios existentes; registrar evidencia o carencias. Axel conserva la autoridad sobre configuración de seguridad y cambios de permisos. No iniciar otra sesión Jules ni cambiar workflows, fase o progreso por esta delegación."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "axlfc"
+          ],
+          "new_value": [
+            "dot:paco"
+          ]
+        }
+      ],
       "comentario": "Evidencia requerida: Workflow verde en PR; tests negativos de LIVE y build repetible; sin secretos persistidos en artefactos",
       "estimated_hours": 8,
       "story_points": 5,
@@ -1822,7 +1844,7 @@
       "descripcion": "Diseñar despliegue aislado HAIS: red privada entre servicios, reverse proxy autenticado, variables secretas inyectadas, Postgres persistente, límites CPU/RAM y política de backup. Entornos dev/staging separados.",
       "tema_principal": "HAIS-001 / deployment",
       "prioridad": "High",
-      "estado": "Pending",
+      "estado": "Working",
       "completitud": 0,
       "task_type": "design",
       "resuelto_por": "",
@@ -1875,6 +1897,10 @@
         {
           "label": "OWASP — modelado de amenazas",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+        },
+        {
+          "label": "Backend HAIS: revisión exacta usada en smoke local",
+          "url": "https://github.com/hypenosys/HAIS/tree/2e6f7f8c01e53df313147df64e6ccd09a08f89ae"
         }
       ],
       "comments": [
@@ -1882,6 +1908,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Axel define staging aislado, reverse proxy autenticado, red privada, políticas de secretos, backup y límites CPU/RAM; entregar plan reproducible y esquema de amenazas para HAIS. Responsable(s): axlfc. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:47:22Z",
+          "body": "Paco, prueba local de apoyo a Axel (#900020), no aprobación de infraestructura. Se recuperaron los módulos de hypenosys/HAIS develop 2e6f7f8 y se verificaron los hashes de los blobs. Uvicorn en loopback: GET /health y /v1/capabilities 200, LIVE/bróker/persistencia desactivados; POST /v1/paper/estimate sintético 200 sin ejecutar ni persistir; modo LIVE rechazado con 403. Sin credenciales, SSH ni servidores de Alex. No se ejecutó Docker Compose ni se acreditó staging, red privada, auth, secretos o backups. Siguiente paso: documentar el diseño aislado, validar Compose en un runner local/CI con Docker y confirmar con Axel el host antes de cualquier intervención de staging. No habilita #900021."
         }
       ],
       "change_log": [],
@@ -2215,7 +2246,8 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:paco"
       ],
       "tags": [
         "hais-001",
@@ -2275,9 +2307,29 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] VALIDACIÓN CONJUNTA Axel + Haopeng. Preparar matriz E2E login, membresías, BYOK, tarea→Jules→PR→CI→Kanban, PAPER, rollback y cross-tenant. Dictamen GO/NO-GO basado en evidencias, no solo checks declarados. Responsable(s): axlfc, haopengwang123. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco prepara matriz E2E, recopila evidencias CI y revisa criterios en solo lectura. Ejecución con identidades reales, BYOK, cross-tenant, rollback y firma GO/NO-GO siguen a cargo de Axel y Haopeng; respetar #900023 antes de la aceptación. No usar credenciales ni desplegar."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "axlfc",
+            "haopengwang123"
+          ],
+          "new_value": [
+            "axlfc",
+            "haopengwang123",
+            "dot:paco"
+          ]
+        }
+      ],
       "comentario": "Evidencia requerida: Matriz de escenarios con URL/capturas/logs saneados; todas las puertas de seguridad pasan o dictamen NO-GO motivado",
       "estimated_hours": 16,
       "story_points": 8,
@@ -2400,15 +2452,16 @@
       "organizationId": "hais",
       "repository": "hypenosys/HAIS",
       "title": "Investigar la recepción autorizada de señales de Investing",
-      "descripcion": "Confirmar si la fuente mencionada es Investing.com y determinar cómo recibir sus señales con un método disponible y autorizado. No asumir que exista una API o que los datos se puedan usar sin restricciones.",
+      "descripcion": "Confirmar si la fuente mencionada es Investing.com y determinar cómo recibir sus señales con un método disponible y autorizado. No asumir que exista una API o que los datos se puedan usar sin restricciones. Decisión de Alex (03/12/2026): entrada manual para PAPER; no se selecciona ni conecta un proveedor de señales externas en este alcance.",
       "tema_principal": "Pre-producción",
       "prioridad": "Major",
-      "estado": "Pending",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "research",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
-        "haopengwang123"
+        "dot:paco",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -2423,17 +2476,17 @@
         {
           "id": 900026001,
           "text": "Confirmar proveedor y canal con el usuario",
-          "done": false
+          "done": true
         },
         {
           "id": 900026002,
           "text": "Comprobar disponibilidad, permisos y datos de una señal",
-          "done": false
+          "done": true
         },
         {
           "id": 900026003,
           "text": "Documentar contrato y limitaciones sin secretos",
-          "done": false
+          "done": true
         }
       ],
       "external_links": [],
@@ -2442,6 +2495,31 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Haopeng investiga una vía autorizada y sostenible de recibir señales de Investing; documentar condiciones de uso, alternativas y limitaciones. No asumir API pública ni scraping permitido. Responsable(s): haopengwang123. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco asume investigación documental de fuentes/canales autorizados: matriz de permisos, cobertura, frecuencia, retraso y alternativas, con referencias primarias y bloqueos. Haopeng confirma proveedor, instrumento y permiso de uso final; no contratar, usar claves, scraping ni integrar sin aprobación."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:00:00Z",
+          "body": "Siguiente prioridad de BoinaBot: tramo documental de #900026002/#900026003. Contrastar documentación primaria sobre canales de recepción autorizada de Investing, campos, cobertura, frecuencia/retraso y restricciones de ingestión y almacenamiento; aportar URLs y separar confirmado de no documentado. Sin scraping, compras, claves, llamadas autenticadas ni integración. Paco revisa; HaoPeng decide proveedor/instrumento y permisos aplicables. No desbloquear #900027 solo con una propuesta documental."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T19:17:59.090Z",
+          "body": "#900026 · Evidencia documental de #900026002/#900026003. Comprobación 2026-12-03, solo lectura: documentación pública oficial, sin sesión, datos de mercado copiados, pruebas de entrega ni llamadas autenticadas. Entregable: esta nota versionada, sin PR de código.\n\n• API y widgets: Investing.com declara que no ofrece API pública por sus acuerdos con proveedores; documenta widgets para visualización. No encontré un webhook, feed de señales o contrato de entrega para HAIS en las fuentes consultadas. Un widget no acredita derechos de extracción/almacenamiento. Fuente: https://pro.investing-support.com/hc/en-us/articles/4408847632017-Do-You-Offer-API-Access-at-Investing-com\n• Alertas de instrumento: su ayuda confirma correo y push para umbral de precio, cambio porcentual, resultados y volumen. Indica cobertura de clases (acciones, índices, materias primas, divisas y bonos), no cobertura contractual de un instrumento concreto. No documenta que la alerta emita el resumen técnico Compra/Venta/Neutral ni un esquema de entrega con identificador estable, hora de observación y latencia garantizada. Una alerta personal por umbral no equivale a una señal técnica ni autoriza su ingestión. Fuente: https://www.investing-support.com/hc/en-us/articles/360003987437-How-to-Create-an-Instrument-Alert-on-Investing-com\n• Resumen técnico: la documentación describe indicadores, medias, categorías de señal y marcos temporales. Soporte informa actualización habitual de la tabla de 0,5–2 min en instrumentos principales, hasta 20 min en otros: frecuencia de tabla, no retraso de mercado, entrega o SLA. No verificados para el instrumento HAIS: cobertura exacta, proveedor de la cotización, hora UTC de observación, retraso extremo a extremo y correspondencia con el CFD. Fuentes: https://www.investing-support.com/hc/en-us/articles/115003809349-How-Often-Does-the-Technical-Table-Refresh-on-Investing-com y https://www.investing.com/technical/\n• Permisos: los términos públicos restringen extracción automatizada, copia, almacenamiento y uso de información de mercado en aplicaciones o servicios sin el consentimiento aplicable. PAPER no implica licencia; no se acredita un permiso por tener una suscripción, recibir un correo o ver un widget. Fuentes: https://cdn.investing.com/about-us/terms_and_conditions_es.html (restricciones de uso y §14) y https://www.investing.com/about-us/\n• Propuesta de contrato interno (no es un esquema del proveedor): proveedor/canal, ID canónico y tipo/mercado del instrumento, tipo de evento (umbral o señal técnica), sentido original normalizado, marco si aplica, observed_at UTC y received_at UTC separados, ID estable o deduplicación reproducible, y referencia al permiso/restricción de retención. Ejemplo estrictamente SYNTHETIC, no recibido: SYNTH-001 | TECHNICAL_SUMMARY | NEUTRAL | 15m | 2026-01-01T10:00:00Z | SYNTHETIC. No es recomendación ni activa órdenes. Si falta hora de observación no sustituirla por la de recepción; la política de frescura sigue por acordar.\n\nResultado: no se acredita canal automatizable autorizado ni muestra real. Haopeng confirma si Investing.com es el proveedor pretendido y el instrumento, y aporta/autoriza verificar por escrito el canal, derechos de ingestión y retención, muestra legítima y condiciones de entrega, o elige otra fuente con licencia explícita. Paco revisa el tramo documental; no avanzar la fase ni desbloquear #900027. Sin contacto a terceros, integración, claves, compras, órdenes, merge ni despliegue."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:30:00Z",
+          "body": "QA documental de Paco: contrastada la entrega de BoinaBot con ayuda oficial de Investing.com (sin API pública; alertas personales por umbral/cambio/resultados/volumen; frecuencia de actualización de la tabla técnica no equivale a latencia ni a contrato de entrega). Se acepta la documentación del contrato provisional y sus límites, no una integración. HaoPeng, vía BoinaBot: confirmar si se admite entrada manual PAPER provisional o si existe fuente/canal autorizado; en este último caso, identificar instrumento, canal y referencia del permiso, sin secretos. #900027 permanece bloqueada; no se consultó proveedor ni se activó ingestión."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:31:00Z",
+          "body": "Decisión confirmada por Alex: entrada manual de señales en PAPER. Se cierra la decisión de canal para este piloto al haberse comprobado que no se acredita un canal automatizado de Investing y documentado el contrato y sus límites. Los criterios de una futura integración externa siguen pendientes y quedan fuera de este cierre. No se autorizaron scraping, claves, proveedor de precios, órdenes ni despliegue. #900027 queda disponible solo para contrato y validación de entrada manual."
         }
       ],
       "change_log": [
@@ -2451,6 +2529,17 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "haopengwang123"
+          ],
+          "new_value": [
+            "dot:paco"
+          ]
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -2479,15 +2568,16 @@
       "organizationId": "hais",
       "repository": "hypenosys/HAIS",
       "title": "Recibir y validar señales de entrada",
-      "descripcion": "Implementar una entrada de señales PAPER desacoplada del proveedor confirmado, con un adaptador real solo cuando esté disponible y autorizado. Permitir fixtures identificadas como simuladas durante el desarrollo.",
+      "descripcion": "Implementar una entrada de señales PAPER desacoplada del proveedor confirmado, con un adaptador real solo cuando esté disponible y autorizado. Permitir fixtures identificadas como simuladas durante el desarrollo. Alcance actual aprobado por Alex: señales de entrada manual en PAPER, sin adaptador externo. La integración externa original queda fuera de este tramo hasta decisión posterior.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
-      "estado": "Pending",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "feature",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -2500,30 +2590,35 @@
         "900011",
         "900026"
       ],
-      "acceptance_criteria": "- Una señal aceptada conserva instrumento, sentido, origen, hora y un identificador reproducible.\n- Se rechazan o registran señales duplicadas, incompletas y caducadas según la política acordada, sin iniciar una compra.\n- Los tests ejercitan señales válidas y rechazadas; si se usa un fixture se identifica como simulado y no se presenta como integración real.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real.",
+      "acceptance_criteria": "- Una señal aceptada conserva instrumento, sentido, origen, hora y un identificador reproducible.\n- Se rechazan o registran señales duplicadas, incompletas y caducadas según la política acordada, sin iniciar una compra.\n- Los tests ejercitan señales válidas y rechazadas; si se usa un fixture se identifica como simulado y no se presenta como integración real.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real.\n- Tramo manual PAPER: origen MANUAL explícito, instrumento declarado, sentido, hora de observación y de recepción, e identificador reproducible. Validar entradas inválidas, duplicadas y caducadas con datos sintéticos; parametrizar la política de frescura sin elegir un umbral de negocio no aprobado. La señal no dispara órdenes, ni se presenta como dato de proveedor.",
       "subtasks": [
         {
           "id": 900027001,
           "text": "Definir y validar el contrato de señal",
-          "done": false
+          "done": true
         },
         {
           "id": 900027002,
           "text": "Gestionar duplicados, antigüedad y errores",
-          "done": false
+          "done": true
         },
         {
           "id": 900027003,
           "text": "Probar datos válidos e inválidos con fixtures",
-          "done": false
+          "done": true
         },
         {
           "id": 900027004,
-          "text": "Conectar el proveedor confirmado cuando sea posible",
+          "text": "Conectar el proveedor confirmado cuando sea posible (diferido: fuera del alcance de entrada manual)",
           "done": false
         }
       ],
-      "external_links": [],
+      "external_links": [
+        {
+          "label": "Backend HAIS PR #32 integrado en develop",
+          "url": "https://github.com/hypenosys/HAIS/pull/32"
+        }
+      ],
       "comments": [
         {
           "author_login": "ChatGPT",
@@ -2534,6 +2629,26 @@
           "author_login": "Codex",
           "timestamp": "2026-11-01T19:32:20.498Z",
           "body": "Instrucción del usuario: proceder con el mínimo de datos mock necesarios. Esta actualización prevalece sobre comentarios anteriores que proponían mocks primero."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot prepara contrato, pruebas de deduplicación, caducidad y rechazo PAPER con fixtures mínimas identificadas; PR aislada cuando proceda. Haopeng conserva aprobación del proveedor/adaptador real. #900026 sigue pendiente: no declarar integración ni ejecutar compras; no avanzar fase hasta dependencias y revisión de Paco."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:31:00Z",
+          "body": "Siguiente prioridad de BoinaBot: implementar/probar en hypenosys/HAIS develop el contrato de entrada manual PAPER, con pruebas offline y PR aislado. Mantener a HaoPeng como responsable del instrumento y política PAPER; no añadir proveedor, automatización de compras, acceso a bróker, claves o despliegue. Pendiente/Backlog hasta que BoinaBot la tome; entregar en QA con evidencia y PR."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T19:50:56.434Z",
+          "body": "#900027 · Entrega a QA / In Review, solo contrato manual PAPER. PR a develop: https://github.com/hypenosys/HAIS/pull/32. Commit a9d376927675a29e80f692bdb3875a4dfe1d68a1. El validador aislado conserva origen MANUAL, instrumento declarado, sentido BUY/LONG normalizado, observación y recepción UTC, y caducidad derivada de una edad máxima explícita sin valor por defecto. Deduplica por identidad reproducible en un conjunto en memoria aportado por el llamador. No produce órdenes. Pruebas en copia local aislada Python 3.12, datos SINTÉTICOS sin red: PYTHONPATH=src python -m unittest discover -s tests -p test_paper_signals.py -v (7/7) y python -m compileall -q src tests (OK). Blobs remotos idénticos a los probados. CI de GitHub verde: pytest y compileall (https://github.com/hypenosys/HAIS/actions/runs/47189449608). Pendiente: validación de Paco y, para uso efectivo, instrumento y política del usuario. No verificados ni incluidos API/UI, persistencia, permisos en runtime, proveedor externo, gateway o despliegue. Ningún acceso a bróker, clave ni orden. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T20:00:00Z",
+          "body": "QA de Paco: revisado PR hypenosys/HAIS#32 y CI verde, siete casos offline. El contrato de entrada manual PAPER exige instrumento, hora UTC de observación y recepción, política de frescura explícita e identidad reproducible; rechaza duplicadas, incompletas, futuras y caducadas, sin ejecutar órdenes. Integrado en develop del backend, 17439394509278c0a4dfa477e21576191fc56f1d, sin despliegue. Cierre exclusivo del contrato/validación manual: no incluye API/UI, persistencia, proveedor externo, decisiones de HaoPeng ni piloto E2E; #900031 sigue dependiendo de #900028."
         }
       ],
       "change_log": [
@@ -2550,6 +2665,25 @@
           "field": "acceptance_criteria",
           "old_value": "- Una señal aceptada conserva instrumento, sentido, origen, hora y un identificador reproducible.\n- Se rechazan o registran señales duplicadas, incompletas y caducadas según la política acordada, sin iniciar una compra.\n- Los tests ejercitan señales válidas y rechazadas; si se usa un fixture se identifica como simulado y no se presenta como integración real.",
           "new_value": "- Una señal aceptada conserva instrumento, sentido, origen, hora y un identificador reproducible.\n- Se rechazan o registran señales duplicadas, incompletas y caducadas según la política acordada, sin iniciar una compra.\n- Los tests ejercitan señales válidas y rechazadas; si se usa un fixture se identifica como simulado y no se presenta como integración real.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "haopengwang123"
+          ],
+          "new_value": [
+            "haopengwang123",
+            "dot:boinabot"
+          ]
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T19:50:56.434Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "In Review"
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -2581,12 +2715,13 @@
       "descripcion": "Elegir y conectar una fuente de precios adecuada para las acciones del alcance acordado; puede ser distinta de la fuente de señales. Registrar las limitaciones de retraso y cobertura.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
-      "estado": "Pending",
+      "estado": "In Review",
       "completitud": 0,
       "task_type": "feature",
       "resuelto_por": "",
       "asignados": [
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -2617,7 +2752,12 @@
           "done": false
         }
       ],
-      "external_links": [],
+      "external_links": [
+        {
+          "label": "Código backend contrastado por Paco (HAIS develop)",
+          "url": "https://github.com/hypenosys/HAIS/blob/2e6f7f8c01e53df313147df64e6ccd09a08f89ae/src/hais/markets.py#L71-L108"
+        }
+      ],
       "comments": [
         {
           "author_login": "ChatGPT",
@@ -2628,6 +2768,36 @@
           "author_login": "Codex",
           "timestamp": "2026-11-01T19:32:20.498Z",
           "body": "Instrucción del usuario: proceder con el mínimo de datos mock necesarios. Esta actualización prevalece sobre comentarios anteriores que proponían mocks primero."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:00:00Z",
+          "body": "Siguiente prioridad de BoinaBot: QA PAPER de disponibilidad, huecos, antigüedad, observaciones fuera de orden y recuperación. Documentar cobertura y resultados reproducibles con fixtures rotulados sintéticos. Separar observaciones de una fuente autorizada, si está disponible, de la simulación; no asumir integración real, usar claves ni publicar operaciones. Mantener la asignación existente."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T16:13:36.528Z",
+          "body": "BoinaBot (dot) · #900028 · primer tramo de QA PAPER, 03/12/2026 17:15 peninsular. #900011 y #900025 OK; #900038 completada; #900039 ya en revisión de Paco. Sin tocar fase. Código ensayado: https://github.com/hypenosys/HAIS/blob/2e6f7f8c01e53df313147df64e6ccd09a08f89ae/src/hais/markets.py (blob a41b804f0b449d1301afbb6d2d921f84066d5036). Ejecución: Python 3, módulo exacto verificado con git hash-object; unittest.mock de _read, utc_now y time.monotonic, urlopen bloqueado, caché reiniciada por caso. Fixtures SINTÉTICOS sin llamadas de red, sin credenciales ni órdenes. 7 checks conformes: cuatro símbolos CoinGecko con fuente/hora en OBSERVE, reutilización de caché, ausencia, precio negativo, 3601 s de antigüedad y +121 s de futuro rechazados sin cachear, recuperación tras caída simulada y FRED ordena fechas y omite un valor '.' (rendimientos diarios, no precios). Reproducción de 2 brechas: con reloj 2026-12-03T16:15:00Z, una instantánea con observación T-20 s seguida, al expirar el TTL (monótono +61 s), por T-40 s sustituye a la más reciente aunque retroceda el timestamp; al cachear un precio con 3590 s de edad, T+20 s aún lo entrega con 3610 s de edad hasta expirar TTL y volver a validar. Son brechas del adaptador OBSERVE frente a reutilizarlo para PAPER, no una prueba de integración con el motor ni autorización de uso. Cobertura visible: cripto BTC/ETH/SOL/APE y FRED DGS2/DGS10; TradingView es visualización, no ingesta; no se acreditó fuente automatizable para los instrumentos PAPER, cobertura/latencia real, ni aplicación del contrato de 300 s del documento de estrategia histórica al alcance definitivo. Dependencia para certificar: confirmar con Paco el alcance e instrumentos vigentes, fuente autorizada y política sobre antigüedad y retrocesos; después validar que el consumidor PAPER rechaza ambos casos y recupera solo con observación nueva válida. Se entrega este tramo a Paco para revisión; no repetir los checks sin cambios. Sin merge ni deploy."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · COORDINACIÓN 2026-12-03] Paco: revisar la entrega de BoinaBot antes de iniciar otro tramo; dos brechas reproducidas (retroceso de timestamp y caché que sobrepasa edad máxima). No repetir checks sin cambios. Mantener a Haopeng para confirmar instrumento/fuente y política de frescura; correcciones/regresiones solo en PR aislada PAPER/OBSERVE, sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:30:00Z",
+          "body": "QA de Paco: el archivo de hypenosys/HAIS develop mantiene el blob a41b804; contrastado con la prueba local de BoinaBot. En el retorno de caché no se revalida la edad de observación y al reemplazar la instantánea no se compara la hora por instrumento. Correctivo único para BoinaBot: PR aislado a develop en hypenosys/HAIS, con regresiones offline para caducidad durante TTL, retroceso tras recarga y recuperación con dato válido posterior. Mantener el comportamiento OBSERVE/PAPER seguro sin aprobar umbrales o fuentes para el consumidor PAPER por cuenta propia. HaoPeng conserva la decisión de alcance/fuente y política de frescura PAPER; Axel solo interviene más adelante si hace falta smoke autenticado. No se verificó ejecución en staging, no merge/deploy del backend desde el monitor."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:13:43.364Z",
+          "body": "#900028 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/29. Commit ff839c80b5350fedb735c94b629e524f4e3c7822. El adaptador OBSERVE revalida la fecha también dentro del TTL y no sustituye una observación por otra anterior del mismo instrumento. Un refresco fallido no sirve como respaldo un dato caducado y una observación posterior válida recupera el servicio. Sin cambiar los límites del observatorio ni decidir umbrales, instrumento o proveedor del consumidor PAPER. Pruebas en copia local aislada, Python 3, reloj y datos SINTÉTICOS sin red: PYTHONPATH=src python3 -m unittest discover -s tests -p test_market_freshness.py -v. Confirmado: 3 regresiones reproducen el fallo previo, 4/4 checks pasan con el correctivo, compileall correcto y blobs remotos coinciden con los ensayados. CI de GitHub completada con éxito: pytest y compileall (https://github.com/hypenosys/HAIS/actions/runs/47159864087/job/144444023830). Queda por validar: revisión de Paco y, fuera del correctivo, fuente/instrumento y política de frescura PAPER a decidir por Haopeng; sin prueba de staging, claves, brokers ni órdenes. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T17:30:00Z",
+          "body": "QA de Paco sobre PR hypenosys/HAIS#29, head ff839c80: revisados el diff de markets.py y las cuatro pruebas offline. El retorno de caché comprueba la edad real y la publicación no acepta retroceso de fecha por símbolo; los tests cubren caducidad durante TTL, retroceso y recuperación, vencimiento de FRED y fallo sin fallback. Verificado CI 47159864087: pytest y compileall OK. Aprobado en alcance técnico OBSERVE/offline solamente; integrado con aprobación explícita de Alex al develop del repo backend (b3cde9ed0f8fb2c557a6a41dea888a9629360fcf), sin despliegue. #900028 se mantiene en QA: HaoPeng debe confirmar por BoinaBot el instrumento, la fuente autorizada y política de frescura del consumidor PAPER. No se verificó staging, gateway, permisos del proveedor ni conexión con brokers."
         }
       ],
       "change_log": [
@@ -2644,6 +2814,13 @@
           "field": "acceptance_criteria",
           "old_value": "- Cada observación identifica instrumento, precio, fuente y hora; la cobertura y la latencia de la fuente se documentan.\n- Precios ausentes, inválidos, atrasados o fuera de orden se detectan y se tratan según la regla acordada, sin usarlos como datos actuales.\n- Las pruebas cubren disponibilidad, huecos y recuperación; los precios de prueba están identificados como sintéticos.",
           "new_value": "- Cada observación identifica instrumento, precio, fuente y hora; la cobertura y la latencia de la fuente se documentan.\n- Precios ausentes, inválidos, atrasados o fuera de orden se detectan y se tratan según la regla acordada, sin usarlos como datos actuales.\n- Las pruebas cubren disponibilidad, huecos y recuperación; los precios de prueba están identificados como sintéticos.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:13:43.364Z",
+          "field": "estado",
+          "old_value": "Working",
+          "new_value": "In Review"
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -2675,12 +2852,12 @@
       "descripcion": "Calcular sobre series temporales la velocidad de cambio y la pérdida de impulso que alimentarán la regla de salida acordada; los indicadores y sus umbrales quedan sujetos a la definición de estrategia.",
       "tema_principal": "Programación / Engine",
       "prioridad": "Major",
-      "estado": "Pending",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "feature",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
-        "haopengwang123"
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -2698,25 +2875,45 @@
         {
           "id": 900029001,
           "text": "Definir las métricas y parámetros con ejemplos",
-          "done": false
+          "done": true
         },
         {
           "id": 900029002,
           "text": "Calcular el impulso sin usar datos futuros",
-          "done": false
+          "done": true
         },
         {
           "id": 900029003,
           "text": "Cubrir escenarios de subida, meseta, caída y datos incompletos",
-          "done": false
+          "done": true
         }
       ],
-      "external_links": [],
+      "external_links": [
+        {
+          "label": "Backend HAIS PR #30 integrado en develop",
+          "url": "https://github.com/hypenosys/HAIS/pull/30"
+        }
+      ],
       "comments": [
         {
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Haopeng desarrolla medición reproducible de aceleración/agotamiento de impulso; valores umbral quedan pendientes de decisión de la estrategia. Incluir pruebas de series sintéticas. Responsable(s): haopengwang123. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot asume implementación/propuesta de PR y pruebas deterministas del cálculo de impulso sin lookahead, con parámetros configurables, huecos y trazabilidad. No elegir umbrales de inversión ni asumirlos aprobados: Haopeng confirma reglas y Paco valida evidencia. No órdenes ni despliegue. Candidata a siguiente trabajo offline tras revisión de #900028."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:52:08.981Z",
+          "body": "#900029 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/30. Commit 98a5706c8f40ac6f15b5845e75852c191112c0f5. Hallazgo entregado: función aislada de impulso en dos ventanas adyacentes (% por minuto y cambio en puntos porcentuales/minuto) sin usar cierres futuros ni disponibles tarde, con intervalo y ventana explícitos, rechazo de duplicados e inválidos y sin rellenar huecos. La traza conserva cierres, origen, parámetros y fechas. Test local aislado Python 3 con fixtures SINTÉTICOS sin red: PYTHONPATH=src python3 -m unittest discover -s tests -p test_momentum.py -v; 8/8 pasan (subida, desaceleración, lateralidad/caída, huecos, no lookahead y recuperación por disponibilidad posterior, trazabilidad, configuración e inválidos). compileall correcto; archivos remotos idénticos a los probados. CI de GitHub no confirmada aún. Queda verificar revisión de Paco; no se ha conectado fuente real, certificado staging ni integrado la regla de salida. Haopeng conserva decisiones de parámetros/umbrales de estrategia. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:00:00Z",
+          "body": "QA de Paco: revisado el PR hypenosys/HAIS#30 y CI verde, con función y pruebas aisladas. La fórmula, unidades, ventanas configurables y traza están documentadas; descarta observaciones aún no disponibles, denuncia huecos sin rellenar y prueba subida, frenado, lateralidad y caída con datos sintéticos. Integrado en develop del backend, 5b88b3cc23c149f1e32d3ddec80a876e52f6f39d, sin despliegue. Cierre exclusivo de la métrica descriptiva #900029: no valida el proveedor, parámetros o umbrales de estrategia ni conecta la métrica a una regla de salida; esas decisiones permanecen para HaoPeng."
         }
       ],
       "change_log": [
@@ -2726,6 +2923,24 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "haopengwang123"
+          ],
+          "new_value": [
+            "dot:boinabot"
+          ]
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T17:52:08.981Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "In Review"
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -3063,7 +3278,7 @@
       "task_type": "feature",
       "resuelto_por": "",
       "asignados": [
-        "haopengwang123"
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -3100,6 +3315,21 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-01T09:26:07.863Z",
           "body": "[HAIS · PLAN 2026-11-01] Haopeng mantiene ledger de posiciones/saldo P&L simulados y costes; integra PostgreSQL y auditoría con pruebas de replay y aislamiento por tenant. Responsable(s): haopengwang123. Estado Pending conservado; subtareas y criterios existentes sin alterar."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot asume trabajo aislado de ledger PAPER: pruebas de replay, idempotencia, saldo, costes, persistencia y aislamiento por tenant; propuesta de PR sobre datos sintéticos mínimos y DB desechable si está disponible. Sin migrar o leer bases reales, modificar permisos ni desplegar. Paco verifica; Axel/Haopeng aprueban cambios sensibles. Cola posterior a #900029."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T18:21:25.168Z",
+          "body": "#900033 · Primer tramo QA técnico / no entregable de cartera aún. Base hypenosys/HAIS develop 5b88b3cc23c149f1e32d3ddec80a876e52f6f39d: https://github.com/hypenosys/HAIS/blob/5b88b3cc23c149f1e32d3ddec80a876e52f6f39d/src/audit/ledger.py y src/audit/event_schema.py; hashes cotejados con el código probado. Prueba local Python 3 (python-ulid del proyecto), ledger JSONL en directorio temporal con 2 tenants SINTÉTICOS, sin red/credenciales/BD real. Conforme: el replay de una decisión ya registrada no duplica el evento incluso al reabrir el fichero; la exportación filtrada separa eventos almacenados con claves distintas (un filtro, no prueba de autenticación ni RLS). Brecha reproducida: la deduplicación del ledger JSONL no incluye tenant_id; descarta eventos distintos de tenants diferentes al coincidir la clave, también tras reabrir. No se ha certificado saldo, posiciones, costes, P&L ni persistencia PostgreSQL. Aunque #900012 está OK en tablero, sus migraciones Alembic y modelos se localizaron en feature/hais-012 (9aa820e6e2229f6e057d05e7727222283036fe6e), no en develop 5b88b3cc23c149f1e32d3ddec80a876e52f6f39d; la API de develop declara orders_persisted=false. #900018 sí tiene auditoría integrada, pero no es un ledger de cartera. Bloqueo de integración: Haopeng/Axel deben confirmar revisión de esquema canónica disponible para desarrollar contra develop y un PostgreSQL desechable local/CI (no había Docker/psql/initdb disponible aquí). Próximo paso seguro: regresión aislada para idempotencia por tenant sin tocar permisos, coordinar revisión de su contrato con Paco/Axel y comprobar replay/P&L con datos sintéticos una vez haya esquema/entorno. No paso a QA ni cambio fase; no abro PR de integración, merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:30:00Z",
+          "body": "La integración de cartera sigue pendiente hasta #900012: falta esquema canónico integrado y verificado en develop. La regresión del libro de auditoría JSONL se separa a #900046 y no depende de usar un PostgreSQL real ni de desbloquear toda la cartera."
         }
       ],
       "change_log": [
@@ -3109,6 +3339,17 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created"
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "haopengwang123"
+          ],
+          "new_value": [
+            "dot:boinabot"
+          ]
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -3145,7 +3386,7 @@
       "task_type": "research",
       "resuelto_por": "",
       "asignados": [
-        "haopengwang123"
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -3189,6 +3430,11 @@
           "author_login": "Codex",
           "timestamp": "2026-11-01T19:32:20.498Z",
           "body": "Instrucción del usuario: proceder con el mínimo de datos mock necesarios. Esta actualización prevalece sobre comentarios anteriores que proponían mocks primero."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot asume cola futura de backtest reproducible PAPER, sin lookahead y con supuestos documentados; usar exclusivamente históricos autorizados o fixtures mínimas claramente rotuladas para pruebas. No optimizar ni aprobar parámetros de inversión por cuenta propia. Mantener bloqueada por dependencias existentes; Paco revisa y Haopeng aprueba estrategia."
         }
       ],
       "change_log": [
@@ -3205,6 +3451,17 @@
           "field": "acceptance_criteria",
           "old_value": "- La evaluación usa solo datos disponibles en cada instante y es reproducible con los mismos datos y parámetros.\n- Incluye supuestos de comisiones, diferencial, deslizamiento y latencia; reporta rentabilidad, caída máxima y número de operaciones.\n- Distingue los datos usados para ajustar de los usados para evaluar y documenta la cobertura y limitaciones de precios y señales históricas.",
           "new_value": "- La evaluación usa solo datos disponibles en cada instante y es reproducible con los mismos datos y parámetros.\n- Incluye supuestos de comisiones, diferencial, deslizamiento y latencia; reporta rentabilidad, caída máxima y número de operaciones.\n- Distingue los datos usados para ajustar de los usados para evaluar y documenta la cobertura y limitaciones de precios y señales históricas.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "haopengwang123"
+          ],
+          "new_value": [
+            "dot:boinabot"
+          ]
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -3241,8 +3498,7 @@
       "task_type": "feature",
       "resuelto_por": "",
       "asignados": [
-        "axlfc",
-        "haopengwang123"
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -3285,6 +3541,11 @@
           "author_login": "Codex",
           "timestamp": "2026-11-01T19:32:20.498Z",
           "body": "Instrucción del usuario: proceder con el mínimo de datos mock necesarios. Esta actualización prevalece sobre comentarios anteriores que proponían mocks primero."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] BoinaBot asume futura QA E2E PAPER automatizada y pruebas negativas, con evidencias de saldo/posiciones, cero órdenes LIVE y reproducibilidad. Mantener bloqueada hasta #900031/#900032/#900033; Paco revisa; pruebas con cuentas, fuentes reales autenticadas o aceptación de piloto requieren a los humanos."
         }
       ],
       "change_log": [
@@ -3301,6 +3562,18 @@
           "field": "acceptance_criteria",
           "old_value": "- Un caso automatizado recorre señal válida → compra PAPER → subida → pérdida de impulso y presión bajista → venta PAPER conforme a las reglas aprobadas.\n- Se prueban señal duplicada o antigua, precios inválidos, límites de riesgo, reintentos y ausencia de doble venta.\n- Se comprueban el saldo y la posición final, los motivos y el historial; se identifica si el proveedor usado es real o simulado y no hay órdenes LIVE.",
           "new_value": "- Un caso automatizado recorre señal válida → compra PAPER → subida → pérdida de impulso y presión bajista → venta PAPER conforme a las reglas aprobadas.\n- Se prueban señal duplicada o antigua, precios inválidos, límites de riesgo, reintentos y ausencia de doble venta.\n- Se comprueban el saldo y la posición final, los motivos y el historial; se identifica si el proveedor usado es real o simulado y no hay órdenes LIVE.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "axlfc",
+            "haopengwang123"
+          ],
+          "new_value": [
+            "dot:boinabot"
+          ]
         }
       ],
       "comentario": "Alcance PAPER; los parámetros y decisiones del usuario pendientes no deben darse por aprobados.",
@@ -3332,13 +3605,14 @@
       "descripcion": "Implementar en dev.hypenosys.com/hais/operar/ panel de cotizaciones sintéticas editables, gráficos, efectivo, cartera PAPER, compras/ventas simuladas, validaciones y registro local; mantener claramente separados valores ficticios de telemetría del backend. Integrar el mismo terminal en la portada /hais/ para operar y consultar saldo, posiciones e historial sin cambiar de página; conservar la cartera local existente del mismo origen.",
       "tema_principal": "HAIS · interfaz web",
       "prioridad": "Major",
-      "estado": "In Review",
-      "completitud": 0.85,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "feature",
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -3379,6 +3653,14 @@
         {
           "label": "Commit implementación",
           "url": "https://github.com/hypenosys/hypenosys.github.io/commit/205f88fd82272cb167e0f4189d1194da6d178235"
+        },
+        {
+          "label": "QA PAPER: Jekyll y Playwright (PR #491)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/47121432393/job/144306208227"
+        },
+        {
+          "label": "Despliegue dev verificado · #606",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/47121851333"
         }
       ],
       "comments": [
@@ -3393,8 +3675,16 @@
           "body": "Solicitud del usuario: simulación visible desde la portada HAIS. Integración embebida del terminal existente, sin dataset nuevo ni cartera compartida ficticia. Pendiente CI y verificación del despliegue."
         }
       ],
-      "change_log": [],
-      "comentario": "PAPER exclusivamente: no hay órdenes reales ni cartera persistida en HAIS API.",
+      "change_log": [
+        {
+          "author_login": "Paco (dot)",
+          "timestamp": "2026-12-03T14:14:37.333Z",
+          "field": "estado",
+          "old_value": "In Review",
+          "new_value": "OK"
+        }
+      ],
+      "comentario": "PAPER exclusivamente: no hay órdenes reales ni cartera persistida en HAIS API.\n\nValidación Paco (dot), 2026-12-03: comprobadas las cuatro rutas HTTPS en dev. Parada de compras PAPER deshabilitó el botón, persistió al recargar y se reflejó en el terminal integrado de /hais/; restaurada al terminar. No se registraron operaciones reales ni de prueba en dev. En CI aislada, Jekyll y Playwright cubrieron compra/venta simuladas, P/L, confirmación, persistencia, exportación, reinicio y ausencia de POST de órdenes. Gateway sin conexión en el navegador; compatible con el alcance local PAPER, no validado como integración.",
       "estimated_hours": null,
       "story_points": null,
       "milestone": "M1",
@@ -3501,13 +3791,14 @@
       "descripcion": "Validar en el dominio de desarrollo las rutas del observatorio real y terminal PAPER separado, el estado, la demo y la seguridad de los límites del simulador; probar sin gateway y con gateway PAPER simulado, y evitar publicar falsos estados de operativa real.",
       "tema_principal": "HAIS · interfaz web",
       "prioridad": "Major",
-      "estado": "Pending",
-      "completitud": 0,
+      "estado": "OK",
+      "completitud": 1,
       "task_type": "feature",
-      "resuelto_por": "",
+      "resuelto_por": "Paco",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot"
       ],
       "tags": [
         "hais",
@@ -3524,17 +3815,17 @@
         {
           "id": 900038001,
           "text": "Ejecutar Jekyll build y Playwright en CI",
-          "done": false
+          "done": true
         },
         {
           "id": 900038002,
           "text": "Verificar enlaces y rutas en dev.hypenosys.com",
-          "done": false
+          "done": true
         },
         {
           "id": 900038003,
           "text": "Adjuntar logs/capturas y dictamen de QA",
-          "done": false
+          "done": true
         }
       ],
       "external_links": [
@@ -3545,9 +3836,24 @@
         {
           "label": "Test mercado",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/tests/verify_hais_markets.spec.js"
+        },
+        {
+          "label": "CI Jekyll y Playwright PAPER",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/47117443994/job/144292114872"
         }
       ],
-      "comments": [],
+      "comments": [
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T15:53:14.639Z",
+          "body": "BoinaBot (dot) · #900038 · QA PAPER, 2026-12-03. Base develop c3e8ff0f2a24b7f6cc66bf16a9c7f047c3220857; #900036 OK tras validación de Paco (#492). GET HTTPS verificados con TLS válido, código 200, URL final y título distintos para /hais/, /hais/operar/, /hais/estado/ y /hais/demo/ en https://dev.hypenosys.com. CI existente, no relanzada: https://github.com/hypenosys/hypenosys.github.io/actions/runs/47117443994/job/144292114872, Jekyll, comprobación de rutas generadas y job Playwright exitosos; desde 1ea6538 solo cambió el JSON del Kanban. Reprueba propia: servidos en localhost los cuatro HTML capturados de dev y ejecutados en Chromium aislado tests/verify_hais_terminal.spec.js y tests/verify_hais_markets.spec.js de develop: 18/18 pasaron (7,5 s). Gateway ausente (503 interceptado): precios SYNTHETIC/MANUAL, compra/venta local, persistencia al recargar, parada de compras, P/L y exportación/reset con confirmación. Gateway PAPER simulado: health/capabilities y único POST interceptado /api/hais/v1/paper/estimate (executed=false, persisted=false), cero solicitudes /orders, sin tocar el gateway real. Observatorio: pruebas de origen/fecha, rechazo de datos caducados y fallbacks sin inventar precios; cartera PAPER separada y coherente con el iframe de portada. No verificado: gateway real ni CORS del navegador contra dev, transacciones en dev (solo GET), ni rebuild independiente local (Jekyll acreditado por CI). Estado y demo: GET y título, no pruebas funcionales adicionales. Siguiente paso: Paco revisa esta evidencia, decide si HTTPS + reproducción aislada satisfacen su criterio y valida/cierra; mantener fuera de alcance LIVE, brokers y órdenes reales. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T16:00:00Z",
+          "body": "Validado para el alcance PAPER. Contrasté el job de CI: Jekyll, comprobación de las cuatro rutas y Playwright pasaron. La evidencia de BoinaBot documenta HTTPS y navegación de dev más repetición aislada del terminal con ausencia de gateway y gateway PAPER simulado, sin POST de órdenes. No certifica gateway real, CORS autenticado, datos LIVE ni órdenes de backend."
+        }
+      ],
       "change_log": [],
       "comentario": "PAPER exclusivamente: no hay órdenes reales ni cartera persistida en HAIS API.",
       "estimated_hours": null,
@@ -3584,7 +3890,9 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:boinabot",
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -3722,6 +4030,11 @@
           "author_login": "HAIS review",
           "timestamp": "2026-11-09T08:59:28Z",
           "body": "2026-11-09: se añaden tests Playwright offline para que la tabla CoinGecko no muestre APE con timestamp futuro (+1 h) ni ETH sin variación 24h. No hay precios reales ni verificación HTTPS pública. CI pendiente de comprobar."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T14:14:09Z",
+          "body": "BoinaBot (dot) · #900039 · verificación 2026-12-03, solo lectura. Dev: https://dev.hypenosys.com/hais/ (GET 200; TLS válido con curl). Código: https://github.com/hypenosys/hypenosys.github.io/blob/1ea6538d6b1a64a701306b638153a17896e54cc2/pages/hais-markets.html — JS de CoinGecko/FRED idéntico al HTML servido; blob 412e27e. CI existente, misma página y spec de mercados: https://github.com/hypenosys/hypenosys.github.io/actions/runs/47117443994 (24 passed). No se relanzó CI.\n\n• CoinGecko público devolvió 200 y observaciones para BTC, ETH, SOL y APE (la más antigua: 14:11:11 UTC). El proxy /api/hais/v1/market/crypto devolvió 404 sin sesión. Repetí localmente el HTML de dev con la respuesta HTTP capturada: se ven las cuatro filas, la atribución CoinGecko y la hora más antigua del conjunto; no la antigüedad por activo. El mensaje dice «horario de la fuente» pero el formato usa la zona local del navegador.\n• FRED (DGS2/DGS10): /api/hais/v1/market/treasury devolvió 404 sin sesión. En la repetición no aparecen rentabilidades, sí el aviso de indisponibilidad y la atribución FRED. No verificada la conexión autenticada ni una observación FRED efectiva.\n• TradingView: HTTP 200 para ambos scripts de widgets; catálogo, fichas de fuente y aviso de posible demora presentes. En fallo de scripts simulado, quedan la atribución/enlace y el aviso general, pero no se renderiza gráfico ni aparece un estado de error específico. No verificados la carga del widget con cotizaciones, los derechos/cobertura efectiva por símbolo ni su frescura.\n• Prueba de caída controlada en Chromium sobre la copia exacta del HTML: CoinGecko 429 y gateway 503 dejaron ambas tablas sin cifras y con aviso; ancho de 390 px sin desbordamiento en esa prueba. PAPER identificado en iframe independiente /hais/operar/; no se operó ni se enviaron escrituras de red. El acceso directo de Chromium a dev no se pudo completar (transporte/TLS de ese entorno); no verificada la ejecución directa del navegador en dev ni CORS desde un navegador de usuario. Los GET de curl y la repetición local se documentan por separado.\n\nSiguiente paso para Paco: repetir en un navegador con acceso a dev, comprobar qué símbolos de TradingView cargan con marca de hora/demora y decidir si #900039 puede validarse sin FRED servido por el gateway o si esa parte se mantiene pendiente. Conservar #900039 en su fase actual. #900038 no iniciada: bloqueada por #900036, todavía In Review. No hay otra tarjeta lista asignada a dot:boinabot."
         }
       ],
       "change_log": [
@@ -3775,7 +4088,8 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -3895,6 +4209,11 @@
           "author_login": "HAIS review",
           "timestamp": "2026-11-08T08:42:00Z",
           "body": "PR backend #24 fusionada en develop con squash 9810e65d95dc30996df62127530ddd81b5caf93d tras CI Actions 42463927404 completed/success. Pruebas offline de fail-closed CoinGecko para BTC caducado, APE futuro, SOL con precio negativo y ETH sin cambio 24h; cada caso exige 503 sin caché. No es smoke de proveedor real; mantener estado/progreso."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco revisa CI, PR y evidencia de CoinGecko/FRED de solo lectura y cruza los dos hallazgos de caché/timestamp de #900028, evitando duplicar trabajo. BoinaBot entrega regresiones desde #900028; Axel conserva smoke autenticado en staging y Haopeng confirma alcance de fuentes. No cerrar con pruebas offline ni asumir gateway real."
         }
       ],
       "change_log": [
@@ -3904,6 +4223,20 @@
           "field": "acceptance_criteria",
           "old_value": "- CI incluye test offline de CoinGecko y FRED con casos inválidos; migración a develop sin activar LIVE.\n- CoinGecko BTC/ETH/SOL incluye valor USD, cambio 24h, hora observada y límite de edad; FRED DGS2/DGS10 indica porcentaje de yield y cambio en pb.\n- Datos no disponibles producen 503 y no fallback inventado; no hay proxy URL arbitrario.\n- Prueba E2E en staging contra fuente real y autenticación antes de cerrar.\n- La API y el catálogo incluyen ApeCoin APE (CoinGecko ID apecoin), con timestamp y validación de antigüedad, incluidas las pruebas.",
           "new_value": "- CI incluye test offline de CoinGecko y FRED con casos inválidos; migración a develop sin activar LIVE.\n- CoinGecko BTC/ETH/SOL incluye valor USD, cambio 24h, hora observada y límite de edad; FRED DGS2/DGS10 indica porcentaje de yield y cambio en pb.\n- Datos no disponibles producen 503 y no fallback inventado; no hay proxy URL arbitrario.\n- Prueba E2E en staging contra fuente real y autenticación antes de cerrar.\n- La API y el catálogo incluyen ApeCoin APE (CoinGecko ID apecoin), con timestamp y validación de antigüedad, incluidas las pruebas.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "axlfc",
+            "haopengwang123"
+          ],
+          "new_value": [
+            "axlfc",
+            "haopengwang123",
+            "dot:paco"
+          ]
         }
       ],
       "comentario": "No afirmar despliegue ni ingestión autorizada sin prueba del proveedor, permisos y producción.",
@@ -3941,7 +4274,8 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "haopengwang123",
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -4003,6 +4337,11 @@
           "author_login": "HAIS review",
           "timestamp": "2026-11-03T08:54:09Z",
           "body": "PR #10 fusionado a develop (squash efd00e8) tras CI success 41606689228. Verificada únicamente cobertura y etiqueta widget-only del catálogo, sin fuente licenciada ni cotización real; tarea de contratación sigue WORKING."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco prepara comparativa documental de cobertura, ticker, latencia, licencia, derechos de ingestión/almacenaje y coste, y revisa la sesión Jules existente COMPLETED/awaiting_pr sin marcarla integrada. Contratación, gasto, BYOK y aprobación legal/estratégica siguen en Axel/Haopeng. Sin scraping ni ejecución de adaptadores externos."
         }
       ],
       "change_log": [
@@ -4012,6 +4351,20 @@
           "field": "acceptance_criteria",
           "old_value": "- Documento por instrumento con ticker exacto, bolsa/fuente, monedas/unidades, frecuencia, zona horaria, horario, retraso y coste/licencia.\n- Permiso explícito para ingestión, almacenaje y uso algorítmico; rechazo de feeds no licenciados.\n- API server-side con claves en secret manager; tests de cuotas, datos obsoletos y desviaciones.\n- No derivar operaciones PAPER de widgets TradingView.",
           "new_value": "- Documento por instrumento con ticker exacto, bolsa/fuente, monedas/unidades, frecuencia, zona horaria, horario, retraso y coste/licencia.\n- Permiso explícito para ingestión, almacenaje y uso algorítmico; rechazo de feeds no licenciados.\n- API server-side con claves en secret manager; tests de cuotas, datos obsoletos y desviaciones.\n- No derivar operaciones PAPER de widgets TradingView.\n- Priorizar datos reales de una fuente disponible y autorizada, con origen, hora y retraso visibles. Limitar mocks/fixtures a CI reproducible y escenarios de error; nunca sustituir una caída del proveedor por precios inventados ni presentar una prueba offline como integración real."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "axlfc",
+            "haopengwang123"
+          ],
+          "new_value": [
+            "axlfc",
+            "haopengwang123",
+            "dot:paco"
+          ]
         }
       ],
       "comentario": "No afirmar despliegue ni ingestión autorizada sin prueba del proveedor, permisos y producción.",
@@ -4219,7 +4572,7 @@
       "resuelto_por": "",
       "asignados": [
         "axlfc",
-        "haopengwang123"
+        "dot:paco"
       ],
       "tags": [
         "hais",
@@ -4419,9 +4772,28 @@
           "author_login": "HAIS review",
           "timestamp": "2026-11-15T08:12:23Z",
           "body": "2026-11-15: FRED oficial DGS2=4,86 % y DGS10=5,10 %, observación 2026-11-12, publicación 2026-11-13 15:16 CST, próxima 2026-11-16. https://fred.stlouisfed.org/series/DGS2 y https://fred.stlouisfed.org/series/DGS10 . Solo fuente oficial, no gateway HAIS. dev.hypenosys.com/hais/estado/ no accesible desde herramienta de comprobación; no inferir caída. Índices S&P 500/NASDAQ/CSI 300/IBEX 35, bonos UE/CN, oro/plata/WTI/Brent y BTC/ETH/SOL/APE sin timestamps de upstream verificables. Mantener Working 30%, sin subtareas cerradas, PAPER-only."
+        },
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · DELEGACIÓN AUTORIZADA 2026-12-03] Paco asume vigilancia periódica de solo lectura: evidencia de frescura/cobertura, CI, despliegues y bloqueos; distinguir FRED oficial de gateway y offline de integración. Axel conserva instrumentación, configuración, alertas operativas y cualquier intervención de infraestructura. Haopeng solo valida cambios de alcance/estrategia cuando se soliciten. Mantener Working 30% y criterios existentes."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "field": "asignados",
+          "old_value": [
+            "axlfc",
+            "haopengwang123"
+          ],
+          "new_value": [
+            "axlfc",
+            "dot:paco"
+          ]
+        }
+      ],
       "comentario": "No afirmar despliegue ni ingestión autorizada sin prueba del proveedor, permisos y producción.",
       "estimated_hours": null,
       "story_points": null,
@@ -4924,10 +5296,144 @@
       "assignee_proposed": "human",
       "updated_at": "2026-11-06T16:34:37.189Z",
       "blocked_reason": "Repositorio privado con master/develop sin protección, checks no obligatorios y rulesets no disponibles (GitHub HTTP 403). Requiere decisión del propietario sobre plan/permisos y verificación de reglas."
+    },
+    {
+      "id": 900045,
+      "integration_key": "hais-paco-supervision-cola-dots",
+      "organizationId": "hais",
+      "repository": "hypenosys/hypenosys.github.io",
+      "title": "[HAIS] Supervisar QA y mantener lista la cola PAPER de BoinaBot",
+      "descripcion": "Paco supervisa, verifica evidencias contra criterios y mueve fases; BoinaBot ejecuta y devuelve PR, pruebas, resultados y bloqueos, sin cerrar tarjetas por su cuenta. Prioridad inicial: revisar #900036; BoinaBot verifica fuentes de solo lectura #900039 y prepara #900038, que sigue bloqueada por #900036. Sin LIVE, pedidos reales, credenciales, despliegues manuales ni cambios de infraestructura.",
+      "tema_principal": "QA / Testing",
+      "seccion": "HAIS · coordinación",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "estado": "Working",
+      "completitud": 0,
+      "task_type": "feature",
+      "detectado_por": "",
+      "resuelto_por": "",
+      "asignados": [
+        "dot:paco"
+      ],
+      "fecha": "2026-12-03",
+      "tags": [
+        "hais",
+        "paper",
+        "qa",
+        "dots"
+      ],
+      "external_links": [
+        {
+          "label": "Tablero HAIS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/_data/orgs/hais/tasks.json"
+        }
+      ],
+      "acceptance_criteria": "Revisar la cola de BoinaBot y mantener al menos una tarea PAPER o de solo lectura sin bloqueo. Mover cada tarea solo con evidencia verificable, respetar dependencias y no marcar OK por una prueba offline cuando falte la comprobación real requerida.",
+      "comments": [
+        {
+          "author_login": "ChatGPT",
+          "timestamp": "2026-12-03T16:15:00Z",
+          "body": "[HAIS · COORDINACIÓN 2026-12-03] Cola coordinada por Paco: prioridad 1 revisar #900028 y #900039 (ya entregadas); prioridad 2 ejecutar/revisar #900029 y después #900033 si sus dependencias y alcance están confirmados; una tarea de ejecución de BoinaBot a la vez. #900027, #900034 y #900035 son cola futura bloqueada por sus dependencias, sin cambio de fase. Paco puede avanzar #900015, #900026, #900040, #900041 y #900043 en solo lectura, y preparar #900024 sin declarar GO. #900031/#900032/#900037/#900042/#900044 y despliegues, secretos, permisos, contratos, gasto y decisiones de inversión permanecen bajo autoridad humana; PAPER exclusivo. Entregar URL de PR/commit/CI y bloqueos; no merge automático ni cierre sin criterios."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T20:06:27Z",
+          "body": "TRASPASO / HOLD del tramo técnico ejecutable, confirmado por Alex 03/12/2026. Backend hypenosys/HAIS develop 17439394509278c0a4dfa477e21576191fc56f1d con CI verde: correctivos #29 precios OBSERVE, #30 métrica PAPER, #31 idempotencia JSONL por tenant y #32 contrato de señales manuales. Kanban #900026/#900027/#900029/#900036/#900038/#900046 OK en su alcance. No quedan PR técnicos del tramo por integrar; el PR histórico #9 no pertenece al tramo. BoinaBot: no abrir nuevas tareas, ramas ni PR; no merge/deploy/SSH; espera nueva prioridad de Alex via Paco. Paco solo sigue este traspaso. NO es GO del piloto: HaoPeng debe confirmar rama/commit de migraciones (#900012) y si se usan precios sintéticos en primera demo o una fuente autorizada con instrumento y frescura (#900028); Axel confirma diseño y destino aislado de staging (#900020/#900021). Falta probar en staging señal manual → simulación → reinicio → recuperación verificable de cartera y auditoría (#900033/#900035/#900024). Sin staging validado, master, LIVE ni producción."
+        }
+      ],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": []
+    },
+    {
+      "id": 900046,
+      "organizationId": "hais",
+      "repository": "hypenosys/HAIS",
+      "title": "Regresión offline de deduplicación del ledger PAPER por tenant",
+      "descripcion": "Aislar y comprobar la idempotencia del ledger de auditoría JSONL con dos tenants sintéticos. Separado de la integración PostgreSQL y del cálculo de cartera (#900033).",
+      "tema_principal": "HAIS · QA PAPER",
+      "prioridad": "Major",
+      "estado": "OK",
+      "completitud": 1,
+      "task_type": "test",
+      "resuelto_por": "Paco",
+      "asignados": [
+        "dot:boinabot"
+      ],
+      "tags": [
+        "hais",
+        "qa",
+        "paper",
+        "ledger"
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": "Una repetición del mismo evento en el mismo tenant sigue siendo idempotente. Dos eventos válidos de tenants sintéticos distintos no se descartan entre sí y el comportamiento se conserva al reabrir el fichero. Evidencia con fixtures sintéticas y almacenamiento temporal; propuesta aislada a develop si hace falta corregir código. No cambiar permisos, RLS o PostgreSQL, no usar red, cuentas reales o servidores.",
+      "subtasks": [],
+      "external_links": [
+        {
+          "label": "Ledger bajo prueba en HAIS develop",
+          "url": "https://github.com/hypenosys/HAIS/blob/5b88b3cc23c149f1e32d3ddec80a876e52f6f39d/src/audit/ledger.py"
+        },
+        {
+          "label": "Backend HAIS PR #31 integrado en develop",
+          "url": "https://github.com/hypenosys/HAIS/pull/31"
+        }
+      ],
+      "change_log": [
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T18:43:09.096Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "In Review"
+        }
+      ],
+      "comments": [
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T18:30:00Z",
+          "body": "BoinaBot puede ejecutar esta única prioridad offline mientras #900033 espera el esquema. Al entregar, incluir PR o evidencia y pasar a QA para Paco, sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:boinabot",
+          "timestamp": "2026-12-03T18:43:09.096Z",
+          "body": "#900046 · Entrega a QA / In Review. PR a develop: https://github.com/hypenosys/HAIS/pull/31. Commit 4c5e1e0b11533520c18e83796fe397e7bbbe627d. La deduplicación del ledger JSONL separa tenants tanto al escribir como al reabrir; los registros históricos sin tenant_id conservan la deduplicación en el ámbito default, sin cambiar el fichero. Python 3.12 en copia aislada; tenants SINTÉTICOS y JSONL temporal, sin llamadas de red en las pruebas. Comandos: python -m pytest -q tests/test_idempotent_replay.py tests/test_exporter.py; python -m compileall -q src tests. Resultado: 3 regresiones reproducidas antes del cambio, 8/8 pruebas después, compilación local OK y los tres blobs remotos coinciden con los probados. CI de GitHub completada con éxito: https://github.com/hypenosys/HAIS/actions/runs/47176886923. Pendiente: validación de Paco. No cubre permisos, RLS, PostgreSQL, concurrencia entre procesos ni la cartera #900033. Sin merge ni deploy."
+        },
+        {
+          "author_login": "dot:paco",
+          "timestamp": "2026-12-03T19:00:00Z",
+          "body": "QA de Paco: diff y CI del backend contrastados. La clave incluye tenant en escritura y recarga; los fixtures verifican replay del mismo tenant, dos tenants distintos y compatibilidad histórica al reabrir el JSONL. PR HAIS#31 en develop, 18ff6f4e256328a995fe98456b7387f3d7564926, sin despliegue. Cierre solo de la regresión offline; no acredita PostgreSQL, RLS, permisos ni cartera (#900033)."
+        }
+      ],
+      "branch": "Desarrollo (develop)",
+      "fecha": "2026-12-03",
+      "ver": true,
+      "detectado_por": "Paco"
     }
   ],
-  "last_updated_by": "HAIS review",
+  "last_updated_by": "ChatGPT",
   "_audit_log": [
+    {
+      "action": "Delegación autorizada HAIS: 11 asignaciones actualizadas y coordinación de #900028/#900045; PAPER/solo lectura, fases, dependencias y criterios intactos",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-03T16:15:00Z",
+      "task_ids": [
+        900015,
+        900024,
+        900026,
+        900027,
+        900029,
+        900033,
+        900034,
+        900035,
+        900040,
+        900041,
+        900043,
+        900028,
+        900045
+      ]
+    },
     {
       "action": "HAIS daily review 2026-11-10: FRED regression PR #25 merged with successful CI; record develop deploy, FRED DGS2 and gateway limitations",
       "user": "HAIS review",
@@ -5490,5 +5996,5 @@
       ]
     }
   ],
-  "last_updated": "2026-11-13T08:54:38Z"
+  "last_updated": "2026-12-03T16:15:00Z"
 }

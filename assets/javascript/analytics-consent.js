@@ -19,8 +19,13 @@
 
     const STORAGE_KEY = 'hypenosys_consent_v1';
     const CONSENT_VERSION = 1;
+    const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
-    let matomoInitialized = false;
+    let matomoScriptRequested = false;
+    let matomoReady = false;
+    let matomoConfigured = false;
+    let matomoPageTracked = false;
+    let analyticsAllowed = false;
     let previousActiveElement = null;
 
     /**
@@ -50,9 +55,14 @@
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return null;
             const parsed = JSON.parse(raw);
-            if (typeof parsed === 'object' && parsed !== null && parsed.version === CONSENT_VERSION) {
-                return parsed;
+            if (typeof parsed === 'object' && parsed !== null &&
+                parsed.version === CONSENT_VERSION &&
+                typeof parsed.analytics === 'boolean' &&
+                Number.isFinite(parsed.updatedAt)) {
+                const age = Date.now() - parsed.updatedAt;
+                if (age >= 0 && age < CONSENT_MAX_AGE_MS) return parsed;
             }
+            localStorage.removeItem(STORAGE_KEY);
         } catch (e) {
             console.warn('[Hypenosys Consent] Failed to read localStorage consent state:', e);
         }
@@ -76,52 +86,71 @@
         return payload;
     }
 
-    /**
-     * Initialize Matomo queue and load matomo.js dynamically ONCE.
-     * Fail-closed: strict guard requires MATOMO_SITE_ID !== null.
-     */
-    function enableMatomoTracking() {
-        // Strict Fail-Closed Check: Never initialize tracking on unlisted hostnames
-        if (!MATOMO_SITE_ID) {
-            return;
-        }
+    function startMatomoTracking() {
+        if (!matomoReady || !analyticsAllowed) return;
 
-        window._paq = window._paq || [];
-
-        if (!matomoInitialized) {
-            matomoInitialized = true;
-
-            _paq.push(['requireConsent']);
-            _paq.push(['setConsentGiven']);
-            _paq.push(['setTrackerUrl', MATOMO_CONFIG.url + 'matomo.php']);
-            _paq.push(['setSiteId', MATOMO_SITE_ID]);
+        _paq.push(['setConsentGiven']);
+        if (!matomoPageTracked) {
+            matomoPageTracked = true;
             _paq.push(['trackPageView']);
-            _paq.push(['enableLinkTracking']);
-
-            if (!window.__hypenosysMatomoLoaded) {
-                window.__hypenosysMatomoLoaded = true;
-                const d = document;
-                const g = d.createElement('script');
-                const s = d.getElementsByTagName('script')[0];
-                g.async = true;
-                g.src = MATOMO_CONFIG.url + 'matomo.js';
-                if (s && s.parentNode) {
-                    s.parentNode.insertBefore(g, s);
-                } else {
-                    (d.head || d.body).appendChild(g);
-                }
-            }
-        } else {
-            // Already initialized in this page lifecycle, just ensure consent is given
-            _paq.push(['setConsentGiven']);
+            // Count pageviews only. Automatic link listeners are not installed,
+            // so clicks made after withdrawal cannot be queued for reacceptance.
         }
     }
 
     /**
-     * Revoke Matomo tracking and clear cookies.
+     * Load Matomo only after consent. Queue configuration, never a pageview
+     * or a consent transition: Matomo prioritizes some commands at startup.
      */
-    function disableMatomoTracking() {
+    function enableMatomoTracking() {
+        if (!MATOMO_SITE_ID) return;
+
+        analyticsAllowed = true;
+        if (matomoReady) {
+            startMatomoTracking();
+            return;
+        }
+        if (matomoScriptRequested) return;
+
+        matomoScriptRequested = true;
         window._paq = window._paq || [];
+        if (!matomoConfigured) {
+            matomoConfigured = true;
+            _paq.push(['requireConsent']);
+            _paq.push(['setTrackerUrl', MATOMO_CONFIG.url + 'matomo.php']);
+            _paq.push(['setSiteId', MATOMO_SITE_ID]);
+        }
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = MATOMO_CONFIG.url + 'matomo.js';
+        script.onload = function () {
+            matomoReady = true;
+            if (analyticsAllowed) {
+                startMatomoTracking();
+            } else {
+                disableMatomoTracking();
+            }
+        };
+        script.onerror = function () {
+            matomoScriptRequested = false;
+            script.remove();
+        };
+        const firstScript = document.getElementsByTagName('script')[0];
+        if (firstScript && firstScript.parentNode) {
+            firstScript.parentNode.insertBefore(script, firstScript);
+        } else {
+            (document.head || document.body).appendChild(script);
+        }
+    }
+
+    function disableMatomoTracking() {
+        analyticsAllowed = false;
+        if (!matomoReady) {
+            // No tracker to stop. If it is loading, onload checks the
+            // latest choice before it can record anything.
+            return;
+        }
         _paq.push(['forgetConsentGiven']);
         _paq.push(['deleteCookies']);
     }
@@ -159,7 +188,7 @@
                         Privacidad en Hypenosys
                     </h3>
                     <p class="hy-consent-banner-desc">
-                        Utilizamos analítica propia y privada (Matomo self-hosted) para mejorar la plataforma. Consulta la política de privacidad para conocer los tratamientos y proveedores de infraestructura. <a href="/privacidad/" target="_blank">Más información</a>.
+                        Usamos almacenamiento necesario para recordar tu elección. Solo si aceptas, Matomo mide el uso del sitio para mejorar la plataforma. Puedes retirar tu consentimiento desde Preferencias de privacidad. <a href="/cookies/">Política de cookies</a> · <a href="/privacidad/">Privacidad</a>.
                     </p>
                 </div>
                 <div class="hy-consent-banner-actions">
@@ -259,8 +288,8 @@
 
                     <div style="font-size: 0.8rem;">
                         <a href="/privacidad/" target="_blank" style="color: var(--hy-consent-purple); text-decoration: underline;">
-                            Ver Política de Privacidad completa
-                        </a>
+                            Ver la política de privacidad
+                        </a> · <a href="/cookies/" style="color: var(--hy-consent-purple); text-decoration: underline;">Política de cookies</a>
                     </div>
                 </div>
                 <div class="hy-consent-modal-footer">

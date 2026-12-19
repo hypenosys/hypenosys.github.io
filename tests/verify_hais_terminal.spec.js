@@ -1,3 +1,4 @@
+const { readFile } = require('node:fs/promises');
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.HAIS_TEST_URL || 'http://localhost:4000/hais/operar/';
@@ -88,4 +89,106 @@ test('Gateway estimates only and never receives local buy/sell orders', async ({
   await expect(page.locator('#position-count')).toHaveText('1 abiertas');
   expect(called.filter(call => call.method === 'POST').map(call => call.path)).toEqual(['/api/hais/v1/paper/estimate']);
   expect(called.some(call => call.path.includes('/orders'))).toBe(false);
+});
+
+test('PAPER requires confirmation and calculates unrealized and realized P/L', async ({ page }) => {
+  const decisions = [false, true, false, true];
+  const confirmations = [];
+  const writes = [];
+  page.on('request', request => {
+    if (request.method() !== 'GET') writes.push(request.url());
+  });
+  page.on('dialog', async dialog => {
+    confirmations.push(dialog.message());
+    if (decisions.shift()) await dialog.accept();
+    else await dialog.dismiss();
+  });
+  const price = async (value) => {
+    await page.locator('#quote-input').fill(String(value));
+    await page.locator('#set-quote').click();
+  };
+  const submit = page.locator('#order-button');
+  const pnl = page.locator('#pnl-value');
+
+  await price(100);
+  await page.locator('#quantity').fill('2');
+  await submit.click();
+  await expect(page.locator('#position-count')).toHaveText('0 abiertas');
+  await expect(page.locator('#trades-body')).toContainText('Sin operaciones registradas');
+
+  await submit.click();
+  await expect(page.locator('#position-count')).toHaveText('1 abiertas');
+
+  await price(80);
+  await expect(pnl).toHaveText(/-40,00/);
+  await expect(pnl).toHaveClass('loss');
+  await price(120);
+  await expect(pnl).toHaveText(/40,00/);
+  await expect(pnl).toHaveClass('gain');
+
+  await page.locator('#side').selectOption('SELL');
+  await submit.click();
+  await expect(page.locator('#position-count')).toHaveText('1 abiertas');
+  await expect(page.locator('#trades-body tr')).toHaveCount(1);
+
+  await submit.click();
+  await expect(page.locator('#position-count')).toHaveText('0 abiertas');
+  await expect(page.locator('#trades-body tr')).toHaveCount(2);
+  await price(80);
+  await page.reload();
+  await expect(pnl).toHaveText(/40,00/);
+  await expect(pnl).toHaveClass('gain');
+  expect(confirmations).toEqual([
+    expect.stringContaining('COMPRA PAPER LOCAL'), expect.stringContaining('COMPRA PAPER LOCAL'),
+    expect.stringContaining('VENTA PAPER LOCAL'), expect.stringContaining('VENTA PAPER LOCAL')
+  ]);
+  expect(writes).toEqual([]);
+});
+
+test('PAPER exports fictional local state and resets only after confirmation', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'Trading 212 DEMO · solo lectura' }))
+    .toHaveAttribute('href', /\/hais\/trading212\/$/);
+  await expect(page.getByText('No se sincroniza entre dispositivos ni reproduce un modelo CFD.', { exact: false })).toBeVisible();
+
+  const decisions = [true, false, true];
+  page.on('dialog', async dialog => {
+    if (decisions.shift()) await dialog.accept();
+    else await dialog.dismiss();
+  });
+  await page.locator('#quote-input').fill('100');
+  await page.locator('#set-quote').click();
+  await page.locator('#quantity').fill('2');
+  await page.locator('#order-button').click();
+  await page.locator('#halt').click();
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar JSON' }).click()
+  ]);
+  expect(download.suggestedFilename()).toBe('hais-paper-local.json');
+  const exported = JSON.parse(await readFile(await download.path(), 'utf8'));
+  expect(exported.disclaimer).toContain('SIN ÓRDENES REALES');
+  expect(exported).toMatchObject({
+    cash: 9800,
+    positions: { AAPL: { qty: 2, avg: 100 } },
+    halted: true,
+    trades: [expect.objectContaining({
+      side: 'BUY', symbol: 'AAPL', qty: 2, price: 100,
+      source: 'SYNTHETIC', mode: 'PAPER', executed_locally: true, executed_on_backend: false
+    })]
+  });
+
+  const reset = page.getByRole('button', { name: 'Reiniciar toda la simulación' });
+  await reset.click();
+  await expect(page.locator('#position-count')).toHaveText('1 abiertas');
+  await expect(page.locator('#halt-status')).toContainText('PARADA ACTIVA');
+
+  await reset.click();
+  await expect(page.locator('#feedback')).toContainText('Simulación reiniciada');
+  await page.reload();
+  await expect(page.locator('#position-count')).toHaveText('0 abiertas');
+  await expect(page.locator('#trades-body')).toContainText('Sin operaciones registradas');
+  await expect(page.locator('#order-button')).toBeEnabled();
+  await expect(page.locator('#quote-input')).toHaveValue('184.25');
+  expect(decisions).toEqual([]);
 });

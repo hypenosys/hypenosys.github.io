@@ -167,6 +167,17 @@ function loadWorkspaceMembers() {
             ORIGINAL_MEMBERS.forEach(m => MEMBERS.push(m));
             for (const key in ORIGINAL_MEMBER_MAPPING) MEMBER_MAPPING[key] = ORIGINAL_MEMBER_MAPPING[key];
         }
+        // Membership is authoritative; profiles only supply presentation metadata.
+        if (org && Array.isArray(org.members)) {
+            for (const entry of org.members) {
+                const handle = String(typeof entry === 'string' ? entry : entry?.handle || '').trim().toLowerCase();
+                if (!handle || Object.prototype.hasOwnProperty.call(MEMBER_MAPPING, handle)) continue;
+                const label = handle === 'mirabbitosr1' ? 'MiRabbitOSr1' : handle;
+                const display = MEMBERS.includes(label) ? handle : label;
+                MEMBERS.push(display);
+                MEMBER_MAPPING[handle] = display;
+            }
+        }
     }
 }
 

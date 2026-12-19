@@ -1,0 +1,30 @@
+{
+  "id": "afaces-music-lab",
+  "name": "AFACES Music Lab",
+  "createdBy": "Axlfc",
+  "createdAt": "2026-12-14T23:44:45.000Z",
+  "isDefault": false,
+  "members": [
+    {
+      "handle": "axlfc",
+      "teams": [],
+      "roles": []
+    }
+  ],
+  "schema_version": "1.0.0",
+  "taskSource": {
+    "kind": "github-issues",
+    "repository": "hypenosys/afaces_music_forge",
+    "readOnly": true,
+    "canonical": "GitHub Issues",
+    "active_state": "open",
+    "archive_state": "closed"
+  },
+  "_audit_log": [
+    {
+      "action": "feat: registrar AFACES Music Lab como workspace de issues privadas de solo lectura",
+      "user": "ChatGPT",
+      "timestamp": "2026-12-14T23:44:45.000Z"
+    }
+  ]
+}

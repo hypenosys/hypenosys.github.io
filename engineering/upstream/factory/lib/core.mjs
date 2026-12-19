@@ -1,0 +1,2118 @@
+// Pure logic for the factory: no I/O, no git, no GitHub. Everything here is unit tested.
+import { createHash } from 'node:crypto';
+
+export const STAGES = ['intake', 'decompose', 'design', 'spec', 'grill', 'build', 'gate', 'review', 'approve', 'needs-human', 'merged', 'rejected', 'split'];
+export const TERMINAL = ['merged', 'rejected', 'split'];
+export const RISKS = ['low', 'medium', 'high'];
+export const SURFACES = ['ui', 'api', 'data', 'pii', 'auth', 'infra', 'deps', 'perf', 'docs', 'logic'];
+export const TYPES = ['feature', 'bug', 'refactor', 'docs', 'chore', 'spike'];
+export const LESSON_AGENTS = ['all', 'intake', 'design', 'spec', 'grill', 'builder', 'reviewers', 'approver'];
+/** Readers that get a brief cut down to their own stage. Any other reader (approver, decompose) reads the full brief.md. */
+export const BRIEF_ROLES = ['intake', 'design', 'spec', 'grill', 'builder', 'reviewers'];
+
+export const DEFAULT_CONFIG = {
+  label: 'factory',
+  baseBranch: null,
+  concurrency: 3,
+  maxRounds: 3,
+  maxGateFailures: 5,
+  worktreeDir: '.factory/worktrees',
+  comments: true,
+  setup: null,
+  checks: [],
+  planReview: 'high-pain',
+  specReview: true,
+  maxSpecRounds: 2,
+  maxAutoAnswers: 2,
+  models: {
+    intake: 'fable',
+    decompose: 'opus',
+    design: 'opus',
+    spec: 'opus',
+    grill: 'opus',
+    builder: 'opus',
+    approver: 'opus',
+    reviewer: { low: 'sonnet', medium: 'sonnet', high: 'opus' },
+  },
+  routing: {
+    always: ['code', 'qa'],
+    security: { minRisk: 'medium', surfaces: ['auth', 'data', 'api', 'infra', 'deps'] },
+    privacy: { surfaces: ['pii', 'data'] },
+    ui: { surfaces: ['ui'], reviewers: ['ux', 'ui'] },
+    doubt: { minRisk: 'high' },
+    architecture: { minRisk: 'high', pain: 'high', types: ['refactor'] },
+    performance: { surfaces: ['perf'] },
+    // Who reviews a round that only resolved a conflict with a moved base (see decidePanel).
+    conflictOnly: ['code'],
+  },
+  // Which changed paths touch which surface. The gate adds a surface (and the reviewers it routes) that intake missed.
+  // Matching ignores case. Only keys in SURFACES count; a project's list replaces the default for that surface.
+  surfacePaths: {
+    deps: ['**/package.json', '**/package-lock.json', '**/npm-shrinkwrap.json', '**/pnpm-lock.yaml', '**/yarn.lock',
+      '**/requirements*.txt', '**/pyproject.toml', '**/poetry.lock', '**/Pipfile', '**/Pipfile.lock',
+      '**/go.mod', '**/go.sum', '**/Cargo.toml', '**/Cargo.lock', '**/Gemfile', '**/Gemfile.lock',
+      '**/pom.xml', '**/build.gradle', '**/build.gradle.kts', '**/*.csproj', '**/packages.config',
+      '**/composer.json', '**/composer.lock'],
+    data: ['**/migrations/**', '**/migrate/**', '**/*.sql', '**/schema.prisma', '**/db/schema.*'],
+    auth: ['**/auth/**', '**/authn/**', '**/authz/**', '**/oauth/**', '**/login/**', '**/session/**', '**/sessions/**',
+      '**/*auth.*', '**/*session.*'],
+    infra: ['.github/workflows/**', '.gitlab-ci.yml', '.circleci/**', '**/Jenkinsfile', '**/Dockerfile', '**/Dockerfile.*',
+      '**/*.dockerfile', '**/docker-compose*.yml', '**/docker-compose*.yaml', '**/compose.yml', '**/compose.yaml',
+      '**/*.tf', '**/terraform/**', '**/k8s/**', '**/helm/**'],
+    ui: ['**/*.css', '**/*.scss', '**/*.sass', '**/*.less', '**/*.html', '**/*.jsx', '**/*.tsx', '**/*.vue',
+      '**/*.svelte', '**/components/**', '**/templates/**'],
+    docs: ['**/*.md', '**/*.mdx', '**/*.rst', '**/*.adoc', '**/docs/**'],
+  },
+  // What kind of job it is decides how it is built. `design: 'auto'` runs the design stage when
+  // the job is not low risk or is expensive to reverse.
+  playbooks: {
+    feature: {
+      design: 'auto',
+      approach: 'Build the smallest version that meets every acceptance criterion, test-first, in thin slices that each leave the project working.',
+      skills: { design: ['api-and-interface-design', 'codebase-design', 'domain-modeling'], spec: ['spec-driven-development', 'planning-and-task-breakdown'], builder: ['incremental-implementation', 'test-driven-development', 'tdd', 'source-driven-development', 'codebase-design'] },
+    },
+    bug: {
+      design: false,
+      approach: 'Reproduce it first. Write a failing test that captures the bug, find the root cause, and make the smallest fix that addresses the cause and not the symptom. The failing test stays as the regression test. Do not refactor or add features along the way.',
+      skills: { spec: ['debugging-and-error-recovery', 'diagnosing-bugs'], builder: ['debugging-and-error-recovery', 'diagnosing-bugs', 'test-driven-development', 'tdd'] },
+    },
+    refactor: {
+      design: 'auto',
+      approach: 'Behaviour must not change. Before touching the code, make sure tests pin down what it does today, and add characterisation tests where they do not. Move in small steps that keep the tests green. No new features, no fixes to bugs you find: file those separately.',
+      skills: { design: ['codebase-design', 'api-and-interface-design'], builder: ['code-simplification', 'codebase-design', 'incremental-implementation'] },
+    },
+    docs: {
+      design: false,
+      specCheck: false,
+      always: ['code'],
+      approach: 'Verify every statement against the code as it is now: run the commands, open the files. Write for the reader who has to act on it. Do not change behaviour.',
+      skills: { builder: ['documentation-and-adrs', 'domain-modeling', 'writing-for-agents'] },
+    },
+    chore: {
+      design: false,
+      specCheck: false,
+      approach: 'Change only what the task names. For a dependency or tool upgrade, read the changelog for breaking changes, upgrade one thing at a time, and let the full check suite prove nothing else moved.',
+      skills: { builder: ['deprecation-and-migration', 'source-driven-development', 'ci-cd-and-automation'] },
+    },
+    spike: {
+      design: false,
+      specCheck: false,
+      autoMerge: false,
+      approach: 'This is an experiment to answer a question, not production code. Build the quickest thing that answers it, say clearly what you learned and what is fake or missing, and keep it behind a flag or in its own folder. A human decides whether any of it is kept.',
+      skills: { builder: ['prototype', 'research'] },
+    },
+  },
+  memory: { maxLessonsInBrief: 12, promoteAfter: 3, sampleCleanJobs: 0.1 },
+  // The ticket tracker is the human interface: a trusted person can answer a waiting job in a ticket comment.
+  tracker: { commandPrefix: '/factory', trusted: ['OWNER', 'MEMBER', 'COLLABORATOR'] },
+  approval: {
+    autoMerge: false,
+    mergeMethod: 'squash',
+    auditRate: 0.2,
+    escalateRisk: ['high'],
+    escalatePaths: ['**/migrations/**', '**/billing/**', '**/auth/**', '.github/**', 'factory/**', '.claude/**'],
+  },
+  // The product charter: durable intent files at the repository root, matched case-insensitively. The brief
+  // lists the ones on the base branch, and any change to one needs a human (decideApproval). [] turns it off.
+  charter: ['PRODUCT.md', 'DESIGN.md', 'CONSTRAINTS.md', 'GLOSSARY.md', 'CONTEXT.md', 'docs/adr/**'],
+  slop: {
+    mode: 'fail',
+    maxDiffLines: 800,
+    maxNewFileLines: 500,
+    ignorePaths: [],
+    generated: ['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', '**/*.lock', '**/*.snap', '**/dist/**', '**/*.min.*'],
+    testPaths: ['**/*.test.*', '**/*.spec.*', '**/test/**', '**/tests/**', '**/__tests__/**', '**/test_*.py', '**/*_test.go'],
+  },
+  // Names that decide whether a job skips a human, a reviewer or a stage (lesson L10). A spec or diff naming one
+  // needs Boundary probes. Hand-maintained: a new function or config key that decides a skip must be added here.
+  probes: {
+    anchors: [
+      'afterGrill', 'autoAnswerHeld', 'parseGrill', 'acceptRecommendations', 'maxAutoAnswers', 'needsPlanReview', 'planReview', 'decideApproval',
+      'escalatePaths', 'escalateRisk', 'autoMerge', 'auditRate', 'function route(', 'routing', 'decidePanel', 'roundReviewers', 'conflictOnly',
+      'afterReviews', 'decideBaseCheck', 'decideHeadPin', 'decideHostMerge', 'jobRules', 'combineRuleSets', 'decideGateBase', 'planJob', 'specCheck', 'specReview', 'REVIEW_CONTRACT.md', 'missingBoundaryProbes',
+      'missingProbesBeyond', 'ruleAnchors', 'grillOutline', 'grillItem', 'grillItems', 'grillLabels', 'GRILL_HEADINGS', 'NONE_LINE', 'beyondConflict',
+      'conflictRegions', 'hunkInside', 'parseBoundaryProbes', 'fullPassingRun', 'hashFraction', 'autoAnswerCount',
+      'path:factory.config.json', 'probeTable', 'readTag', 'probeCoverage', 'specAnchors', 'diffAnchors', 'anchorHits', 'codeSpans', 'tableCells',
+      'looksLike', 'DECLARATION', 'EXPECTED', 'grillPaths', 'probeKey', 'INVISIBLE', 'NEW_PROBE', 'COUNT_NAME', 'commentedLines', 'GRILL_TITLE', 'GRILL_HEADING',
+      'CLAIM_HELD', 'ABSOLUTE_PATH', 'HEADING_LIKE', 'SETEXT', 'blankCode', 'anchorList', 'isIdent', 'DIFF_PATH', 'MARKS', 'lastReviewed',
+      'decideReviewRanges', 'reviewRange', 'charterFiles', 'touchedPaths', 'surfacesFromPaths', 'decideReroute', 'surfacePaths',
+    ],
+  },
+  collect: { label: 'factory:triage', autoQueue: false, maxPerRun: 5, sources: [] },
+  skills: {
+    autoInstall: true,
+    installer: 'npx -y skills add',
+    // Named by some agents and used when a person already has them; never installed by the factory.
+    optional: ['review-architecture', 'review-performance', 'review-privacy', 'review-security', 'humanize-writing'],
+    sources: [
+      {
+        source: 'addyosmani/agent-skills',
+        claudePlugin: 'agent-skills@addy-agent-skills',
+        skills: [
+          'spec-driven-development', 'planning-and-task-breakdown', 'interview-me', 'doubt-driven-development',
+          'incremental-implementation', 'test-driven-development', 'source-driven-development',
+          'debugging-and-error-recovery', 'frontend-ui-engineering', 'git-workflow-and-versioning',
+          'code-review-and-quality', 'code-simplification', 'security-and-hardening',
+          'accessibility-engineering', 'browser-testing-with-devtools', 'shipping-and-launch',
+          'api-and-interface-design', 'documentation-and-adrs', 'performance-optimization', 'deprecation-and-migration',
+          'constraint-driven-development', 'observability-and-instrumentation', 'ci-cd-and-automation', 'context-engineering',
+        ],
+      },
+      {
+        source: 'mattpocock/skills',
+        skills: ['grilling', 'software-factory', 'tdd', 'codebase-design', 'domain-modeling', 'diagnosing-bugs', 'code-review', 'prototype', 'research', 'writing-for-agents'],
+      },
+    ],
+  },
+  pricing: {},
+  dashboard: { port: 4317 },
+};
+
+export function mergeConfig(base, over) {
+  if (over === undefined) return base;
+  if (Array.isArray(base) || Array.isArray(over)) return over;
+  if (base && over && typeof base === 'object' && typeof over === 'object') {
+    const out = { ...base };
+    for (const k of Object.keys(over)) out[k] = k in base ? mergeConfig(base[k], over[k]) : over[k];
+    return out;
+  }
+  return over;
+}
+
+export function slugify(title, max = 40) {
+  const s = String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return (s.slice(0, max).replace(/-+$/, '')) || 'job';
+}
+
+export function globToRegExp(glob, { ignoreCase = false } = {}) {
+  let re = '';
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i];
+    if (c === '*') {
+      if (glob[i + 1] === '*') {
+        i++;
+        if (glob[i + 1] === '/') { i++; re += '(?:.*/)?'; } else re += '.*';
+      } else re += '[^/]*';
+    } else if (c === '?') re += '[^/]';
+    else re += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp(`^${re}$`, ignoreCase ? 'i' : '');
+}
+
+export function matchesAny(path, globs = [], { ignoreCase = false } = {}) {
+  const p = path.replace(/\\/g, '/');
+  return globs.some((g) => globToRegExp(g, { ignoreCase }).test(p));
+}
+
+/** The effective charter globs: cfg.charter when it is a list of non-empty strings ([] turns the charter off), else the default. */
+export function charterGlobs(cfg = DEFAULT_CONFIG) {
+  const c = cfg?.charter;
+  return Array.isArray(c) && c.every((g) => typeof g === 'string' && g) ? c : DEFAULT_CONFIG.charter;
+}
+
+/** The paths that are product charter files, case-insensitively, in input order without duplicates and in their original spelling. */
+export function charterFiles(paths, cfg = DEFAULT_CONFIG) {
+  if (!Array.isArray(paths)) return [];
+  const res = charterGlobs(cfg).map((g) => new RegExp(globToRegExp(g).source, 'i'));
+  const found = new Set();
+  for (const p of paths) if (typeof p === 'string' && res.some((re) => re.test(p.replace(/\\/g, '/')))) found.add(p);
+  return [...found];
+}
+
+const isPlain = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+/** Is `v` a value slop setting `key` can take? */
+function slopValue(key, v) {
+  if (key === 'mode') return v === 'fail' || v === 'warn';
+  if (key === 'maxDiffLines' || key === 'maxNewFileLines') return Number.isSafeInteger(v) && v >= 0;
+  return Array.isArray(v) && v.every((x) => typeof x === 'string');
+}
+
+/** What a job's own branch config adds at the gate: `checks` and `slop` only, on top of main's, so a job cannot lower its own bar. raw: the parsed file, or null. mainChecks: main's resolved checks. Any other shape is an `error`; never throws. */
+export function jobRules(mainCfg, raw, mainChecks) {
+  const none = { checks: [], slop: null, error: null };
+  const invalid = (error) => ({ ...none, error });
+  if (raw === null || raw === undefined) return none;
+  if (!isPlain(raw)) return invalid('the file is not a JSON object');
+  const checks = [];
+  if (Object.hasOwn(raw, 'checks')) {
+    if (!Array.isArray(raw.checks)) return invalid('checks must be an array');
+    const seen = new Set((Array.isArray(mainChecks) ? mainChecks : []).map((c) => c?.cmd));
+    for (const [i, c] of raw.checks.entries()) {
+      if (!isPlain(c) || Object.keys(c).sort().join() !== 'cmd,name') return invalid(`checks[${i}] must have exactly the keys name and cmd`);
+      for (const key of ['name', 'cmd']) if (typeof c[key] !== 'string' || !c[key].trim()) return invalid(`checks[${i}].${key} must be a non-blank string`);
+      if (!seen.has(c.cmd)) checks.push({ name: c.name, cmd: c.cmd });
+      seen.add(c.cmd);
+    }
+  }
+  let slop = null;
+  if (Object.hasOwn(raw, 'slop')) {
+    if (!isPlain(raw.slop)) return invalid('slop must be an object');
+    for (const [key, v] of Object.entries(raw.slop)) {
+      if (!Object.hasOwn(DEFAULT_CONFIG.slop, key)) return invalid(`slop.${key} is not a slop setting`);
+      if (!slopValue(key, v)) return invalid(`slop.${key} has a value it cannot take`);
+    }
+    const merged = mergeConfig(mainCfg.slop, raw.slop);
+    if (JSON.stringify(merged) !== JSON.stringify(mainCfg.slop)) slop = merged;
+  }
+  return { checks, slop, error: null };
+}
+
+/** Main's rules and the job's, each `{ scanBlocking, checksPass, error }`: the gate passes only when neither set fails. */
+export function combineRuleSets({ main, job }) {
+  const fails = (set) => Boolean(set) && (Boolean(set.scanBlocking) || set.checksPass === false || Boolean(set.error));
+  const failed = [['main', main], ['job', job]].filter(([, set]) => fails(set)).map(([name]) => name);
+  return { pass: failed.length === 0, failed };
+}
+
+/** Which reviewers a job gets, and on which model. Decided once, at intake, from risk and surfaces. */
+export function route({ risk, surfaces = [], type = 'feature', pain = 'low' }, cfg = DEFAULT_CONFIG) {
+  const r = cfg.routing;
+  const playbook = (cfg.playbooks && cfg.playbooks[type]) || {};
+  const names = [...(playbook.always || r.always)];
+  const riskAtLeast = RISKS.indexOf(risk) >= RISKS.indexOf(r.security.minRisk);
+  if (riskAtLeast || surfaces.some((s) => r.security.surfaces.includes(s))) names.push('security');
+  if (surfaces.some((s) => r.privacy.surfaces.includes(s))) names.push('privacy');
+  if (surfaces.some((s) => r.ui.surfaces.includes(s))) names.push(...r.ui.reviewers);
+  if (RISKS.indexOf(risk) >= RISKS.indexOf(r.doubt.minRisk)) names.push('doubt');
+  const a = r.architecture;
+  if (RISKS.indexOf(risk) >= RISKS.indexOf(a.minRisk) || pain === a.pain || a.types.includes(type)) names.push('architecture');
+  if (surfaces.some((s) => r.performance.surfaces.includes(s))) names.push('performance');
+  const model = cfg.models.reviewer[risk] || cfg.models.reviewer.medium;
+  return [...new Set(names)].map((name) => ({ name, model }));
+}
+
+/** Undo git's quoting of a path column ("src/\303\251.css" under core.quotePath): escapes and octal UTF-8 bytes. */
+function unquoteGitPath(col) {
+  if (col.length < 2 || !col.startsWith('"') || !col.endsWith('"')) return col;
+  const ESCAPES = { a: 7, b: 8, t: 9, n: 10, v: 11, f: 12, r: 13, '"': 34, '\\': 92 };
+  const encoder = new TextEncoder();
+  const bytes = [];
+  for (const [, esc, ch] of col.slice(1, -1).matchAll(/\\([0-7]{1,3}|.)|(.)/gsu)) {
+    if (ch !== undefined) bytes.push(...encoder.encode(ch));
+    else if (/^[0-7]/.test(esc)) bytes.push(parseInt(esc, 8) & 0xff);
+    else bytes.push(...(Object.hasOwn(ESCAPES, esc) ? [ESCAPES[esc]] : encoder.encode(`\\${esc}`)));
+  }
+  return new TextDecoder().decode(new Uint8Array(bytes));
+}
+
+/** Every path in `git diff --name-status` output (a rename gives the old path and the new), first-seen order, once each. */
+export function changedPaths(nameStatus) {
+  if (typeof nameStatus !== 'string') return [];
+  const paths = nameStatus.split('\n').flatMap((row) => row.replace(/\r$/, '').split('\t').slice(1)).map(unquoteGitPath);
+  return [...new Set(paths.filter(Boolean))];
+}
+
+/** The surfaces the changed paths touch (cfg.surfacePaths, case ignored), in SURFACES order, each with the paths that matched it. */
+export function surfacesFromPaths(files, cfg = DEFAULT_CONFIG) {
+  const sp = cfg?.surfacePaths;
+  if (!Array.isArray(files) || !isPlain(sp)) return [];
+  const paths = [...new Set(files.filter((f) => typeof f === 'string' && f))];
+  return SURFACES.flatMap((surface) => {
+    const globs = Object.hasOwn(sp, surface) && Array.isArray(sp[surface]) ? sp[surface].filter((g) => typeof g === 'string') : [];
+    const hit = paths.filter((p) => matchesAny(p, globs, { ignoreCase: true }));
+    return hit.length ? [{ surface, paths: hit }] : [];
+  });
+}
+
+/**
+ * What the diff adds to a job's routing, decided at each gate pass. Add-only: never removes, reorders or re-models a
+ * surface or reviewer. A reviewer is added only when the added surfaces bring it: route() of the job's own surfaces
+ * does not name it and the job does not have it, so a config change since intake never adds one.
+ */
+export function decideReroute({ job, files } = {}, cfg = DEFAULT_CONFIG) {
+  const surfaces = Array.isArray(job?.surfaces) ? [...job.surfaces] : [];
+  const reviewers = Array.isArray(job?.reviewers) ? [...job.reviewers] : [];
+  const addedSurfaces = surfacesFromPaths(files, cfg).filter((d) => !surfaces.includes(d.surface)).map(({ surface, paths }) => ({ name: surface, paths }));
+  const routeWith = (extra) => route({ type: job?.type, risk: job?.risk, pain: job?.pain, surfaces: [...surfaces, ...extra] }, cfg);
+  const has = new Set([...routeWith([]), ...reviewers].map((r) => r?.name).filter((n) => typeof n === 'string'));
+  const addedReviewers = !addedSurfaces.length ? [] : routeWith(addedSurfaces.map((s) => s.name)).filter((r) => !has.has(r.name)).map(({ name, model }) => {
+    const because = addedSurfaces.filter((s) => routeWith([s.name]).some((r) => r.name === name)).map((s) => s.name);
+    return { name, model, because: because.length ? because : addedSurfaces.map((s) => s.name) };
+  });
+  const all = [...reviewers, ...addedReviewers.map(({ name, model }) => ({ name, model }))];
+  const stored = job?.plan?.stages;
+  const at = addedReviewers.length && Array.isArray(stored) ? stored.findIndex((s) => typeof s === 'string' && s.startsWith('review (')) : -1;
+  const names = all.map((r) => r?.name).filter((n) => typeof n === 'string');
+  const stages = at < 0 ? null : stored.map((s, i) => (i === at ? `review (${names.join(', ')})` : s));
+  return { surfaces: [...surfaces, ...addedSurfaces.map((s) => s.name)], reviewers: all, stages, added: { surfaces: addedSurfaces, reviewers: addedReviewers } };
+}
+
+/** The body of a gate file's "## Re-route" section: what decideReroute added and why. */
+export function renderReroute(added) {
+  const surfaces = added?.surfaces || [];
+  const reviewers = added?.reviewers || [];
+  if (!surfaces.length) return 'Nothing added: the diff touches no surface this job lacks.';
+  const paths = (p) => (p.length > 5 ? `${p.slice(0, 5).join(', ')}, and ${p.length - 5} more` : p.join(', '));
+  const why = reviewers.length
+    ? reviewers.map((r) => `Reviewer added: ${r.name}, because of ${r.because.join(', ')}.`)
+    : [`No reviewer added: no reviewer is routed from ${surfaces.map((s) => s.name).join(', ')}.`];
+  return [...surfaces.map((s) => `Surface added: ${s.name} (${paths(s.paths)}).`), ...why].join('\n');
+}
+
+/** Does this job stop for a human to approve the plan before any code is written? */
+export function needsPlanReview({ risk, pain }, cfg = DEFAULT_CONFIG) {
+  if (cfg.planReview === 'always') return true;
+  if (cfg.planReview === 'never') return false;
+  return pain === 'high' || risk === 'high';
+}
+
+/**
+ * The spec critic has reported. `clear` moves on, `revise` sends the gaps back to the spec
+ * writer (a limited number of times), `ask` stops for answers only a human can give.
+ * With `grill` (parseGrill's result), the factory accepts the recommended answers itself
+ * instead of stopping, when no item needs a human; otherwise `held` says why it did not.
+ * `probes` (missingBoundaryProbes' problems) turns a `clear` into a gap: the spec's Boundary probes do not pass.
+ */
+export function afterGrill(job, result, cfg = DEFAULT_CONFIG, grill = null, probes = [], files = null) {
+  const probed = result === 'clear' && probes?.length > 0;
+  if (result === 'clear' && !probed) return needsPlanReview(job, cfg) && !job.planApproved ? { stage: 'needs-human', waitingFor: 'plan' } : { stage: 'build' };
+  const exhausted = result !== 'ask';
+  if (exhausted && (job.specRound || 1) < cfg.maxSpecRounds) return { stage: 'spec', specRound: (job.specRound || 1) + 1 };
+  if (probed) return { stage: 'needs-human', waitingFor: 'answers', exhausted: true, held: probes.map((p) => p.message) };
+  const stop = { stage: 'needs-human', waitingFor: 'answers', ...(exhausted ? { exhausted: true } : {}) };
+  if (!grill) return stop;
+  const held = autoAnswerHeld(job, cfg, grill, files);
+  return held.length ? { ...stop, held } : { stage: 'spec', specRound: (job.specRound || 1) + 1, autoAnswered: true };
+}
+
+/** Which configured skills are not installed, grouped by the source that provides them. */
+export function missingSkills(sources, present) {
+  const have = new Set(present);
+  return sources
+    .map((s) => ({ source: s.source, skills: s.skills.filter((n) => !have.has(n)) }))
+    .filter((s) => s.skills.length);
+}
+
+const SAFE_SOURCE = /^[A-Za-z0-9._@:/-]+$/;
+const SAFE_SKILL = /^[A-Za-z0-9._-]+$/;
+
+/** The shell command that installs skills into the project, where every harness and teammate finds them. */
+export function installCommand(installer, source, skills) {
+  if (!SAFE_SOURCE.test(source)) throw new Error(`Unsafe skill source: ${source}`);
+  for (const s of skills) if (!SAFE_SKILL.test(s)) throw new Error(`Unsafe skill name: ${s}`);
+  return `${installer} ${source} --skill ${skills.join(' ')} -a claude-code --copy -y`;
+}
+
+/** Once every reviewer in the round has reported: where does the job go? */
+export function afterReviews(job, cfg = DEFAULT_CONFIG) {
+  const round = job.round;
+  const verdicts = (job.verdicts && job.verdicts[round]) || {};
+  const names = roundReviewers(job).map((r) => r.name);
+  const pending = names.filter((n) => !verdicts[n]);
+  if (pending.length) return { done: false, pending };
+  const failed = names.filter((n) => verdicts[n].verdict === 'fail');
+  if (!failed.length) return { done: true, stage: 'approve', failed };
+  if (round >= cfg.maxRounds) {
+    return { done: true, stage: 'needs-human', failed, reason: `Still failing review after ${round} rounds: ${failed.join(', ')}` };
+  }
+  return { done: true, stage: 'build', failed, round: round + 1 };
+}
+
+/** A stable yes/no for "is this one in the sample", so the same job always gets the same answer. */
+export function sampled(id, rate) {
+  return rate > 0 && hashFraction(String(id)) < rate;
+}
+
+function hashFraction(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 10000) / 10000;
+}
+
+/**
+ * The approver agent recommends; this decides. An agent can always escalate, but it can only
+ * merge when every deterministic rule also allows it.
+ */
+export function decideApproval({ job, recommendation, files = [] }, cfg = DEFAULT_CONFIG) {
+  const a = cfg.approval;
+  const reasons = [];
+  if (recommendation !== 'merge') reasons.push('Approver agent escalated');
+  if (!a.autoMerge) reasons.push('Auto-merge is turned off');
+  if (job.plan && job.plan.autoMerge === false) reasons.push(`A ${job.type} is never merged without a human`);
+  if (a.escalateRisk.includes(job.risk)) reasons.push(`Risk is ${job.risk}`);
+  // files null (or not a list) means the changed files could not be read: fail closed rather than pass every path rule.
+  const list = Array.isArray(files) ? files : null;
+  const touched = (list ?? []).filter((f) => typeof f === 'string' && matchesAny(f, a.escalatePaths));
+  if (touched.length) reasons.push(`Touches protected paths: ${touched.slice(0, 5).join(', ')}`);
+  if (list === null) reasons.push('Could not list the files this job changed, so protected paths and the product charter were not checked');
+  else {
+    const charter = charterFiles(list, cfg);
+    if (charter.length) reasons.push(`Changes the product charter: ${charter.slice(0, 5).join(', ')}`);
+  }
+  if (!job.lastGate || job.lastGate.none) reasons.push('The gate ran no checks, so nothing verified this build');
+  if (job.hostCheck?.next === 'wait') reasons.push(`The host will refuse the merge: ${job.hostCheck.reason}`);
+  if (!reasons.length && a.auditRate > 0 && hashFraction(job.id) < a.auditRate) {
+    reasons.push(`Spot-check audit (${Math.round(a.auditRate * 100)}% of auto-mergeable jobs get a human look)`);
+  }
+  return { merge: reasons.length === 0, reasons };
+}
+
+export const SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
+/** A commit id as git or the host prints it, trimmed and lower-cased; null when it is not one. */
+const readSha = (x) => (typeof x === 'string' && SHA.test(x.trim().toLowerCase()) ? x.trim().toLowerCase() : null);
+const hostEnum = (x) => (typeof x === 'string' ? x.trim().toUpperCase() : '');
+const SEND_BACK = 'Send it back with feedback, or reject it.';
+
+/** Is the branch still at the pinned head (job.lastGate.head, what the gate and every reviewer passed)? remote: the fetched pull request head, or null locally. keepsPinned: the moved head descends from the pinned one. A move re-gates as a new round. */
+export function decideHeadPin({ pinned, local, remote = null, keepsPinned = null }, job, cfg = DEFAULT_CONFIG) {
+  const [P, L, R] = [readSha(pinned), readSha(local), readSha(remote)];
+  const hasRemote = remote !== null && remote !== undefined;
+  const short = (s) => String(s).slice(0, 7);
+  if (!P) return { next: 'human', rule: 'head-unpinned', reason: `The job has no reviewed commit to merge, so nothing can be pinned. ${SEND_BACK}` };
+  if (!L || (hasRemote && !R)) return { next: 'human', rule: 'head-unreadable', reason: `The branch head could not be read, so the factory cannot tell whether it is the reviewed commit ${short(P)}. ${SEND_BACK}` };
+  if (L === P && (!hasRemote || R === P)) return { next: 'merge' };
+  const sha = R && R !== P ? R : L;
+  if ((L !== P && R && R !== P && R !== L) || keepsPinned !== true) {
+    return { next: 'human', rule: 'head-diverged', reason: `The branch was reset or force-pushed: it is at ${short(sha)}, which does not build on the reviewed commit ${short(P)}. ${SEND_BACK}` };
+  }
+  if (!(Number.isInteger(job.round) && Number.isInteger(cfg.maxRounds) && job.round < cfg.maxRounds)) {
+    return { next: 'human', rule: 'head-moved', reason: `The branch moved after review (reviewed ${short(P)}, now ${short(sha)}), and all ${cfg.maxRounds} rounds are used. ${SEND_BACK}` };
+  }
+  return { next: 'gate', rule: 'head-moved', round: job.round + 1, sha, reason: `The branch moved after review (reviewed ${short(P)}, now ${short(sha)}), so the new commit goes through the gate and review again.` };
+}
+
+/** What a person does about each host wait. host-queued and host-refused are made by job.mjs after `gh pr merge`. */
+export const HOST_NEXT_STEP = {
+  'host-closed': 'Reopen the pull request, then approve-human to retry; or reject.', 'host-draft': 'Mark it ready for review, then approve-human to retry.',
+  'host-conflict': 'Send it back: feedback <id> "merge the base".', 'host-blocked': 'Clear what blocks it, then approve-human to retry.',
+  'host-behind': 'approve-human to retry (the base check merges the base), or update the branch on the host.',
+  'host-unreadable': 'Check the pull request on the host, then approve-human to retry.', 'host-queued': "Wait for the host's merge queue, then approve-human to record it.",
+  'host-refused': 'Check the pull request on the host, then approve-human to retry; or reject.',
+};
+const GREEN_CONCLUSIONS = ['SUCCESS', 'NEUTRAL', 'SKIPPED'];
+
+/** What stops the host merging a BLOCKED pull request, as far as its view says. Never empty. */
+function hostBlockers(view) {
+  const blockers = [];
+  const decision = hostEnum(view.reviewDecision);
+  if (decision === 'REVIEW_REQUIRED') blockers.push('a required review');
+  if (decision === 'CHANGES_REQUESTED') blockers.push('changes requested by a reviewer');
+  const green = (c) => (hostEnum(c?.status) === 'COMPLETED' && GREEN_CONCLUSIONS.includes(hostEnum(c?.conclusion))) || hostEnum(c?.state) === 'SUCCESS';
+  const checks = Array.isArray(view.statusCheckRollup) ? view.statusCheckRollup : [];
+  for (const c of checks.filter((x) => !green(x)).slice(0, 10)) blockers.push(String(c?.name ?? c?.context ?? 'an unnamed check').replace(LINE_BREAKERS, ' ').slice(0, 100));
+  return blockers.length ? blockers : ['a ruleset or another branch rule'];
+}
+
+/** Will the host merge the pinned head? view: `gh pr view`'s parsed JSON, or null. when: 'approve' or 'merge'. */
+export function decideHostMerge(view, pinned, when) {
+  if (view === null || view === undefined) return { next: 'merge', note: 'the host could not be read' };
+  const wait = (rule, reason, blockers = []) => ({ next: 'wait', rule, reason, nextStep: HOST_NEXT_STEP[rule], blockers });
+  const plain = typeof view === 'object' && !Array.isArray(view);
+  const oid = plain ? readSha(view.headRefOid) : null;
+  const state = plain ? hostEnum(view.state) : '';
+  if (!oid || !['OPEN', 'CLOSED', 'MERGED'].includes(state)) return wait('host-unreadable', 'The host answered, but its view of the pull request has no readable head or state.');
+  if (oid !== readSha(pinned)) return { next: 'head-moved', remote: oid };
+  if (state === 'MERGED') return { next: 'merge', merged: true, note: 'already merged' };
+  if (state === 'CLOSED') return wait('host-closed', 'The pull request is closed on the host.');
+  const status = hostEnum(view.mergeStateStatus);
+  if (status === 'DRAFT') return wait('host-draft', 'The pull request is a draft.');
+  if (hostEnum(view.mergeable) === 'CONFLICTING' || status === 'DIRTY') return wait('host-conflict', 'The pull request conflicts with its base on the host.');
+  if (status === 'BEHIND' && when === 'approve') return { next: 'merge', note: 'the base check will bring the branch up to date' };
+  if (status === 'BEHIND') return wait('host-behind', 'The host requires the branch to be up to date with its base, and it is behind.');
+  const blockers = status === 'BLOCKED' ? hostBlockers(view) : null;
+  if (blockers) return wait('host-blocked', `The host blocks the merge: ${blockers.join(', ')}.`, blockers);
+  if (status === 'UNSTABLE') return { next: 'merge', note: 'checks that are not required are failing' };
+  if (status === 'UNKNOWN') return { next: 'merge', note: 'the host has not worked out mergeability yet' };
+  return { next: 'merge' };
+}
+
+/**
+ * Before a merge: is what was gated still what will merge? job.mjs gathers the facts; this decides.
+ * Called once with merge and checks null, and again after a re-check with both filled in.
+ * Only a clean merge the script made, gated green, skips another review: it adds no lines of the job's own.
+ */
+export function decideBaseCheck({ gatedHead, head, keepsPinned = null, baseInHead, worktree, merge, checks }, job, cfg = DEFAULT_CONFIG) {
+  if (merge === 'conflict' || checks === 'fail') {
+    const rule = merge === 'conflict' ? 'base-conflict' : 'base-checks';
+    if (job.round < cfg.maxRounds) return { next: 'build', rule, reviewAgain: true, round: job.round + 1 };
+    const what = merge === 'conflict' ? 'merging it into the branch conflicts' : 'the gate fails on the merged head';
+    return { next: 'human', rule, reviewAgain: true, reason: `The base branch moved and ${what}, and all ${cfg.maxRounds} rounds are used.` };
+  }
+  if (merge === 'clean' && checks === 'pass') return { next: 'merge', recheck: true, reviewAgain: false };
+  if (merge === 'clean') throw new Error('A clean merge of the base must be gated before it is decided.');
+  // The branch moved after the gate: decideHeadPin re-gates it, or asks a human.
+  if (gatedHead && head !== gatedHead) return decideHeadPin({ pinned: gatedHead, local: head, keepsPinned }, job, cfg);
+  if (baseInHead) return { next: 'merge', recheck: false };
+  if (!worktree) return { next: 'human', rule: 'base-unchecked', reason: 'The base branch moved and the worktree is gone, so the merged result cannot be checked. Send it back with feedback, or reject it.' };
+  return { next: 'recheck' };
+}
+
+// ---------------------------------------------------------------- the base at the gate, and each round's review panel
+
+/**
+ * At the gate: does a moved base need merging before the checks run? job.mjs gathers the facts; this decides.
+ * Called first with merge null, and again with merge filled in when a merge was tried.
+ * The factory never merges into a dirty tree or into a branch with nothing built: the gate fails on those itself.
+ */
+export function decideGateBase({ baseInHead, dirty, ahead, merge }) {
+  if (merge === 'conflict') return { next: 'build', rule: 'gate-base-conflict' };
+  if (merge === 'clean' || dirty || !ahead || baseInHead) return { next: 'gate' };
+  return { next: 'merge' };
+}
+
+/** Line ranges (1-based, inclusive, marker lines included) of the conflict blocks git wrote into a file. */
+export function conflictRegions(text) {
+  if (typeof text !== 'string' || !text) return [];
+  const lines = text.split(/\r?\n/);
+  const last = lines.at(-1) === '' ? lines.length - 1 : lines.length;
+  const regions = [];
+  let start = 0;
+  lines.forEach((line, i) => {
+    if (!start && /^<{7}(?: |$)/.test(line)) start = i + 1;
+    else if (start && /^>{7}(?: |$)/.test(line)) { regions.push([start, i + 1]); start = 0; }
+  });
+  if (start) regions.push([start, last]);
+  return regions;
+}
+
+/** The reviewers for one round: the round's recorded panel, or the full intake panel when none was recorded. */
+export function roundReviewers(job, round = job.round) {
+  const panel = job.panels?.[round];
+  if (!panel) return job.reviewers;
+  const kept = job.reviewers.filter((r) => (panel.reviewers || []).includes(r.name));
+  return kept.length ? kept : job.reviewers;
+}
+
+// A hunk is inside when its old lines fit in one region. A pure insertion comes after line oldStart, so it is
+// inside only between the marker lines: never directly before the opening marker or after the closing one.
+const hunkInside = ({ oldStart, oldLines }, regions) => regions.some(([start, end]) => (oldLines === 0
+  ? start <= oldStart && oldStart < end
+  : start <= oldStart && oldStart + oldLines - 1 <= end));
+
+/** What a round's resolution changed outside the conflict blocks: `path`, or `path:<oldStart>` per hunk. */
+function beyondConflict({ conflicted = [], files = [], diff = '', texts = {}, wholeFile = [] }) {
+  const hunks = new Map(parseDiff(diff).map((f) => [f.path, f.hunks]));
+  const beyond = [];
+  for (const path of new Set([...files, ...hunks.keys()])) {
+    if (!conflicted.includes(path)) { beyond.push(path); continue; }
+    const regions = conflictRegions(texts[path]);
+    if (!regions.length) { // no markers: only a binary or modify/delete conflict git reported is all conflict
+      if (!wholeFile.includes(path)) beyond.push(path);
+      continue;
+    }
+    const own = hunks.get(path) || [];
+    if (!own.length) { beyond.push(path); continue; } // deleted outright, or a mode-only change
+    for (const h of own) if (!hunkInside(h, regions)) beyond.push(`${path}:${h.oldStart}`);
+  }
+  return beyond;
+}
+
+/**
+ * Who reviews this round. A round reopened only because the base moved, after every reviewer passed the round
+ * before, gets cfg.routing.conflictOnly when every change since the reviewed head (merged with the base) lies
+ * inside a conflict block. Anything else, including any fact that could not be read, gets the full panel.
+ * `resolution` is null or { conflicted, files, diff, texts, wholeFile }, gathered by job.mjs: `texts` holds the
+ * merged text of each conflicted path that could be read, `wholeFile` the paths git reported as binary or
+ * modify/delete conflicts.
+ */
+export function decidePanel({ reopened, previous, resolution }, job, cfg = DEFAULT_CONFIG) {
+  const all = job.reviewers.map((r) => r.name);
+  const full = (reason, beyond = []) => ({ reviewers: all, rule: 'full', reason, beyond });
+  if (!reopened || reopened.round !== job.round || !['base-conflict', 'base-checks'].includes(reopened.rule)) return full('a normal round');
+  const unpassed = all.filter((n) => !(previous && Object.hasOwn(previous, n) && previous[n].verdict === 'pass'));
+  if (unpassed.length) return full(`not every reviewer passed the round before (${unpassed.join(', ')})`);
+  const unread = (path) => !Object.hasOwn(resolution.texts || {}, path);
+  if (!resolution || (resolution.conflicted || []).some(unread)) return full('the resolution could not be read');
+  const beyond = beyondConflict(resolution);
+  if (beyond.length) return full('the resolution changes lines outside the conflict', beyond.slice(0, 20));
+  const reviewers = all.filter((n) => (cfg.routing.conflictOnly || []).includes(n));
+  if (!reviewers.length) return full('no conflict-only reviewer is on this job');
+  return { reviewers, rule: 'conflict-only', reason: 'only the base conflict was resolved', beyond: [] };
+}
+
+const hasOwnKey = (o, k) => o !== null && typeof o === 'object' && Object.hasOwn(o, k);
+const ROUND_KEY = /^[1-9]\d*$/;
+
+/**
+ * The verdict each name last gave before `round`: { round, commit } from the newest earlier round holding one
+ * (commit null when the verdict did not record one), or null when it gave none. Skipped rounds are looked past.
+ */
+export function lastReviewed(verdicts, names, round) {
+  const out = Object.create(null);
+  if (!Array.isArray(names)) return out;
+  const rounds = Number.isSafeInteger(round) && round > 0 && verdicts !== null && typeof verdicts === 'object'
+    ? Object.keys(verdicts).filter((k) => ROUND_KEY.test(k) && Number.isSafeInteger(Number(k)) && Number(k) < round).sort((a, b) => b - a)
+    : [];
+  for (const name of names) {
+    if (typeof name !== 'string' || Object.hasOwn(out, name)) continue;
+    const r = rounds.find((k) => hasOwnKey(verdicts[k], name));
+    const entry = r === undefined ? null : verdicts[r][name];
+    out[name] = r === undefined ? null : { round: Number(r), commit: hasOwnKey(entry, 'commit') && typeof entry.commit === 'string' ? entry.commit : null };
+  }
+  return out;
+}
+
+/**
+ * What each reviewer on a round's panel reads: { from, to, rule }, a delta from..to only when its last reviewed
+ * commit is a verified linear, merge-free ancestor of the gated commit; anything else is the whole diff (from null).
+ * Pure: facts[commit] = { ancestor: boolean | null, merges: number | null } for commit..gated, gathered by job.mjs.
+ */
+export function decideReviewRanges(input) {
+  const { reviewers, verdicts, round, gated, facts } = input ?? {};
+  const out = Object.create(null);
+  if (!Array.isArray(reviewers)) return out;
+  const last = lastReviewed(verdicts, reviewers, round);
+  const readable = typeof gated === 'string' && SHA.test(gated);
+  const whole = (rule) => ({ from: null, to: readable ? gated : null, rule });
+  const decide = (seen) => {
+    if (!readable) return whole('unreadable');
+    if (!seen) return whole('first-review');
+    const { commit } = seen;
+    if (commit === null) return whole('unrecorded');
+    if (!SHA.test(commit)) return whole('unreadable');
+    if (commit === gated) return whole('unchanged');
+    const f = hasOwnKey(facts, commit) ? facts[commit] : null;
+    if (f === null || typeof f !== 'object' || typeof f.ancestor !== 'boolean' || !(Number.isSafeInteger(f.merges) && f.merges >= 0)) return whole('unreadable');
+    if (!f.ancestor) return whole('not-ancestor');
+    if (f.merges > 0) return whole('merge-in-range');
+    return { from: commit, to: gated, rule: 'delta' };
+  };
+  for (const name of Object.keys(last)) out[name] = decide(last[name]);
+  return out;
+}
+
+/** The commit range `from..to` a reviewer reads from a recorded ranges map, or null for the whole diff. */
+export function reviewRange(ranges, name) {
+  if (typeof name !== 'string' || !hasOwnKey(ranges, name)) return null;
+  const r = ranges[name];
+  const sha = (x) => typeof x === 'string' && SHA.test(x);
+  return r !== null && typeof r === 'object' && r.rule === 'delta' && sha(r.from) && sha(r.to) && r.from !== r.to ? `${r.from}..${r.to}` : null;
+}
+
+const PLACEHOLDER = /example|changeme|change_me|placeholder|your[-_ ]?|xxxx|\*\*\*\*|<[^>]+>|\$\{|process\.env|os\.environ|dummy|redacted|test[-_]?(key|secret|token|password)/i;
+
+const SECRET_RULES = [
+  ['aws-access-key', /\bAKIA[0-9A-Z]{16}\b/],
+  ['private-key', /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY/],
+  ['github-token', /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}\b/],
+  ['anthropic-key', /\bsk-ant-[A-Za-z0-9_-]{20,}/],
+  ['openai-key', /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}/],
+  ['slack-token', /\bxox[baprs]-[A-Za-z0-9-]{10,}/],
+  ['google-api-key', /\bAIza[0-9A-Za-z_-]{35}\b/],
+  ['stripe-live-key', /\b[sr]k_live_[A-Za-z0-9]{16,}/],
+  ['generic-credential', /(?:password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token)["']?\s*[:=]\s*["'][^"'\s]{12,}["']/i],
+];
+
+/** Finds likely secrets. Never returns the secret itself, only the rule and line number. */
+export function scanSecrets(text) {
+  const hits = [];
+  String(text || '').split(/\r?\n/).forEach((line, i) => {
+    for (const [rule, re] of SECRET_RULES) {
+      const m = line.match(re);
+      if (!m) continue;
+      if (rule === 'generic-credential' && PLACEHOLDER.test(m[0])) continue;
+      hits.push({ rule, line: i + 1 });
+      break;
+    }
+  });
+  return hits;
+}
+
+// Ways an agent gets to green by lowering the bar instead of meeting it: [rule, pattern, scope].
+// The rules match code syntax, so their scope is 'code' and prose files (PROSE_PATH) skip them: in prose they match
+// documentation of a marker, not a lowered bar. Any other scope runs on every file, so a mistyped scope is stricter.
+const SUPPRESSION_RULES = [
+  ['lint-suppression', /eslint-disable|biome-ignore|#\s*noqa|#\s*pylint:\s*disable|\/\/\s*nolint/, 'code'],
+  ['type-suppression', /@ts-ignore|@ts-nocheck|#\s*type:\s*ignore/, 'code'],
+  ['skipped-test', /\b(?:it|test|describe)\.skip\(|\bx(?:it|describe)\(|@pytest\.mark\.skip|@unittest\.skip|\bt\.Skip\(|@Disabled\b|@Ignore\b/, 'code'],
+  ['focused-test', /\b(?:it|test|describe)\.only\(|\bf(?:it|describe)\(/, 'code'],
+];
+
+// Flags: ways of lowering the bar too noisy to fail a build on. Each pattern tests one line's text.
+// A test case opens (JS, Python, Go, Rust); an assertion is made; a line is a comment (`#[` is a Rust attribute).
+const TEST_CASE_OPENER = /^\s*(?:(?:it|test)\(|(?:async\s+)?def\s+test_\w*\s*\(|func\s+Test\w*\s*\(|#\[(?:tokio::)?test\b)/;
+const ASSERTION = /^\s*assert\s|(?<![\w$])assert(?:[._]\w+|[A-Z]\w*)?!?\(|(?<![\w.$])expect\(/;
+const COMMENT_LINE = /^\s*(?:\/\/|\/\*|\*|#(?!\[))/;
+// An error swallowed: an empty catch on one line or over two adjacent added lines, or a Python except whose body is
+// only pass. A catch method (`.catch(`) and a body holding a comment are left alone on purpose.
+const EMPTY_CATCH = /(?<![\w.$])catch\s*(?:\([^()]*\)\s*)?\{\s*\}/;
+const CATCH_OPENER = /(?<![\w.$])catch\s*(?:\([^()]*\)\s*)?\{\s*$/;
+const CLOSING_BRACE = /^\s*\}/;
+const BARE_EXCEPT = /^\s*except(?:\s+(?:Exception|BaseException)(?:\s+as\s+\w+)?)?\s*:\s*(pass\s*)?$/;
+const PASS_ONLY = /^\s*pass\s*$/;
+// Snapshot files. A constant, not a config key: adding a key later is additive, removing one breaks configs.
+const SNAPSHOT_PATHS = ['**/*.snap', '**/__snapshots__/**'];
+
+// Prose by extension only, never by directory: a .js file under docs/ is code. A constant, not a config key, so no
+// config can widen it. .mdx (JSX) and .txt (CMakeLists.txt) stay code. Git-quoted paths are decoded first.
+const PROSE_PATH = /\.(?:md|markdown|rst|adoc)$/i;
+const isProse = (path) => PROSE_PATH.test(unquoteGitPath(path));
+
+/**
+ * Splits a unified diff into per-file added and removed lines and hunk positions (a count left out of a hunk header
+ * means 1). An added line's `n` is its new-file line, a removed line's `n` its old-file line; an `@@` line that does
+ * not match the header pattern starts both at 1. A file deleted outright (`+++ /dev/null`) is left out.
+ */
+export function parseDiff(diff) {
+  const files = [];
+  let cur = null;
+  let newLine = 0;
+  let oldLine = 0;
+  let inHeader = false;
+  for (const line of String(diff || '').split(/\r?\n/)) {
+    if (line.startsWith('diff --git ')) { cur = null; inHeader = true; continue; }
+    if (inHeader && line.startsWith('+++ ')) {
+      const p = line.slice(4).trim();
+      cur = p === '/dev/null' ? null : { path: p.replace(/^b\//, ''), added: [], removed: [], isNew: false, hunks: [] };
+      if (cur) files.push(cur);
+      continue;
+    }
+    if (inHeader && !line.startsWith('@@')) continue;
+    if (!cur) continue;
+    if (line.startsWith('@@')) {
+      inHeader = false;
+      const h = line.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/);
+      if (h) cur.hunks.push({ oldStart: Number(h[1]), oldLines: Number(h[2] ?? 1), newStart: Number(h[3]), newLines: Number(h[4] ?? 1) });
+      const m = line.match(/\+(\d+)/);
+      newLine = m ? Number(m[1]) : 1;
+      oldLine = h ? Number(h[1]) : 1;
+      if (/^@@ -0,0 /.test(line)) cur.isNew = true;
+      continue;
+    }
+    if (line.startsWith('+')) { cur.added.push({ n: newLine, text: line.slice(1) }); newLine++; }
+    else if (line.startsWith('-')) { cur.removed.push({ n: oldLine, text: line.slice(1) }); oldLine++; }
+    else if (!line.startsWith('\\')) { newLine++; oldLine++; }
+  }
+  return files;
+}
+
+const SEVERITIES = ['block', 'flag'];
+
+/**
+ * Builds a slop finding; every slop rule goes through here. `blocking` is decided here and nowhere else: a flag never
+ * blocks, in any mode; a block blocks only when `mode` (`slop.mode`) is 'fail'. An unknown severity is a bug in a rule.
+ */
+export function slopFinding({ rule, file, line, detail, severity = 'block' }, mode) {
+  if (!SEVERITIES.includes(severity)) throw new Error(`unknown severity ${JSON.stringify(severity)} in slop rule ${rule}`);
+  const optional = Object.entries({ file, line, detail }).filter(([, v]) => v !== undefined);
+  return { kind: 'slop', rule, ...Object.fromEntries(optional), severity, blocking: severity === 'block' && mode === 'fail' };
+}
+
+/** Whether a finding fails the gate. The only reader of a finding's `blocking`. */
+export const isBlocking = (f) => Boolean(f?.blocking);
+
+/** Whether a finding goes to the reviewers under `## Flags for reviewers` instead of failing or warning. */
+export const isFlag = (f) => f?.severity === 'flag' && !isBlocking(f);
+
+/**
+ * At most one flag for a test file that still exists and loses more test cases than it gains, or else more assertions.
+ * Lines are counted, not occurrences; a comment line counts as neither, so commenting one out removes it.
+ */
+function testWeakening(f, s) {
+  if (f.isNew || isProse(f.path) || !matchesAny(f.path, s.testPaths)) return [];
+  const count = (lines, re) => lines.filter((l) => re.test(l.text) && !COMMENT_LINE.test(l.text)).length;
+  const [cr, ca] = [count(f.removed, TEST_CASE_OPENER), count(f.added, TEST_CASE_OPENER)];
+  const [ar, aa] = [count(f.removed, ASSERTION), count(f.added, ASSERTION)];
+  const assertions = `${ar} assertions removed, ${aa} added`;
+  if (cr > ca) return [slopFinding({ rule: 'test-cases-removed', file: f.path, detail: `${cr} test cases removed, ${ca} added; ${assertions}`, severity: 'flag' }, s.mode)];
+  if (ar > aa) return [slopFinding({ rule: 'assertions-removed', file: f.path, detail: assertions, severity: 'flag' }, s.mode)];
+  return [];
+}
+
+/** One flag per added line that swallows an error. A two-line body must be the very next added line. */
+function swallowedErrors(f, s) {
+  if (isProse(f.path)) return [];
+  return f.added.flatMap((l, i) => {
+    const nx = f.added[i + 1];
+    const next = (re) => nx !== undefined && nx.n === l.n + 1 && re.test(nx.text);
+    const except = l.text.match(BARE_EXCEPT);
+    let detail;
+    if (EMPTY_CATCH.test(l.text) || (CATCH_OPENER.test(l.text) && next(CLOSING_BRACE))) detail = 'empty catch block';
+    else if (except && (except[1] !== undefined || next(PASS_ONLY))) detail = 'except clause whose body is only pass';
+    return detail ? [slopFinding({ rule: 'swallowed-error', file: f.path, line: l.n, detail, severity: 'flag' }, s.mode)] : [];
+  });
+}
+
+/**
+ * One flag when snapshot files change and no test file does. Reads the parsed paths and `nameStatus`, so a deleted or
+ * renamed snapshot counts. A snapshot path is never a test change, though Jest keeps snapshots under `__tests__`.
+ */
+function orphanSnapshots(files, nameStatus, s) {
+  const parsed = files.map((f) => (f.path.startsWith('"') ? unquoteGitPath(f.path).replace(/^b\//, '') : f.path));
+  const paths = [...new Set([...parsed, ...changedPaths(nameStatus)])];
+  const snapshots = paths.filter((p) => matchesAny(p, SNAPSHOT_PATHS) && !matchesAny(p, s.ignorePaths)).sort();
+  const tests = paths.filter((p) => matchesAny(p, s.testPaths) && !matchesAny(p, SNAPSHOT_PATHS));
+  if (!snapshots.length || tests.length) return [];
+  const more = snapshots.length > 5 ? `, and ${snapshots.length - 5} more` : '';
+  const detail = `snapshot files changed with no test file changed: ${snapshots.slice(0, 5).join(', ')}${more}`;
+  return [slopFinding({ rule: 'snapshot-without-test', detail, severity: 'flag' }, s.mode)];
+}
+
+/**
+ * The deterministic slop and secrets gate. `nameStatus` is `git diff --name-status` output.
+ * Every finding has `severity` 'block' or 'flag'. Secrets are always blocks that block; slop is
+ * built by slopFinding. `blocking` is true when the gate must fail, so a scan of flags only is never blocking.
+ */
+export function scanDiff(diff, nameStatus = '', cfg = DEFAULT_CONFIG) {
+  const s = cfg.slop;
+  const findings = [];
+  const files = parseDiff(diff);
+  let added = 0;
+  let removed = 0;
+  for (const f of files) {
+    const generated = matchesAny(f.path, s.generated);
+    if (!generated) { added += f.added.length; removed += f.removed.length; }
+    for (const hit of scanSecrets(f.added.map((l) => l.text).join('\n'))) {
+      findings.push({ kind: 'secret', rule: hit.rule, file: f.path, line: f.added[hit.line - 1].n, severity: 'block', blocking: true });
+    }
+    if (generated || matchesAny(f.path, s.ignorePaths)) continue;
+    const prose = isProse(f.path);
+    for (const l of f.added) {
+      for (const [rule, re, scope] of SUPPRESSION_RULES) {
+        if (scope === 'code' && prose) continue;
+        if (re.test(l.text)) { findings.push(slopFinding({ rule, file: f.path, line: l.n }, s.mode)); break; }
+      }
+    }
+    if (f.isNew && f.added.length > s.maxNewFileLines && !matchesAny(f.path, s.testPaths)) {
+      findings.push(slopFinding({ rule: 'oversized-new-file', file: f.path, detail: `${f.added.length} lines (limit ${s.maxNewFileLines})` }, s.mode));
+    }
+    findings.push(...testWeakening(f, s), ...swallowedErrors(f, s));
+  }
+  for (const row of String(nameStatus || '').split(/\r?\n/)) {
+    const [status, path] = row.split('\t');
+    if (status === 'D' && path && matchesAny(path, s.testPaths) && !matchesAny(path, s.ignorePaths)) {
+      findings.push(slopFinding({ rule: 'deleted-test-file', file: path }, s.mode));
+    }
+  }
+  findings.push(...orphanSnapshots(files, nameStatus, s));
+  if (added + removed > s.maxDiffLines) {
+    findings.push(slopFinding({ rule: 'diff-too-large', detail: `${added + removed} changed lines (limit ${s.maxDiffLines}). Split the work or cut scope.` }, s.mode));
+  }
+  return { findings, blocking: findings.some(isBlocking), stats: { files: files.length, added, removed } };
+}
+
+export function formatDuration(ms) {
+  if (!Number.isFinite(ms) || ms < 0) return '';
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m ${s % 60}s`;
+  return `${Math.floor(m / 60)}h ${m % 60}m`;
+}
+
+// ---------------------------------------------------------------- the gate's record of a check
+// A reviewer may trust this record instead of re-running the suite, so the parser is an allowlist:
+// anything it does not recognise exactly gives null (no counts) or `failing: null` (no names).
+
+const SUMMARY_LINE = /^(# |ℹ )(tests|suites|pass|fail|cancelled|skipped|todo|duration_ms) (\d+(?:\.\d+)?)$/;
+const SPEC_FAILURE = /^✖ (.+) \(\d+(?:\.\d+)?ms\)$/;
+const TAP_FAILURE = /^( *)not ok \d+ - (.*)$/;
+const OPTIONAL_COUNTS = ['cancelled', 'skipped', 'todo'];
+// Line breaks any reader might split on, and other control characters: never inside a rendered line.
+const LINE_BREAKERS = /[\x00-\x1f\x7f\x85\u2028\u2029]/g;
+
+// The one summary block holding tests, pass and fail, as a Map; null when there is not exactly one.
+function summaryBlock(lines) {
+  const blocks = [];
+  let current = null;
+  for (const line of lines) {
+    const m = SUMMARY_LINE.exec(line);
+    if (!m || (m[2] !== 'duration_ms' && m[3].includes('.'))) { current = null; continue; }
+    if (!current || current.prefix !== m[1]) blocks.push(current = { prefix: m[1], entries: [] });
+    current.entries.push([m[2], Number(m[3])]);
+  }
+  const complete = blocks.filter((b) => ['tests', 'pass', 'fail'].every((k) => b.entries.some(([key]) => key === k)));
+  if (complete.length !== 1) return null;
+  const counts = new Map(complete[0].entries);
+  return counts.size === complete[0].entries.length ? { prefix: complete[0].prefix, counts } : null;
+}
+
+// A TAP test name: `\#` and `\\` unescaped; an unescaped `#` starts a directive. Returns { name, directive } or null.
+function tapName(raw) {
+  let name = '';
+  for (let i = 0; i < raw.length; i++) {
+    if (raw[i] === '\\' && (raw[i + 1] === '#' || raw[i + 1] === '\\')) name += raw[++i];
+    else if (raw[i] === '#') return { name: name.trimEnd(), directive: raw.slice(i + 1).trim() };
+    else name += raw[i];
+  }
+  return { name, directive: null };
+}
+
+function tapFailures(lines) {
+  const names = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = TAP_FAILURE.exec(lines[i]);
+    if (!m) continue;
+    const { name, directive } = tapName(m[2]);
+    if (directive !== null) {
+      if (/^(TODO|SKIP)\b/i.test(directive)) continue;
+      return null; // a directive this parser does not know: the names cannot be trusted
+    }
+    let excluded = false;
+    for (let j = i + 1; j < lines.length && /^ */.exec(lines[j])[0].length > m[1].length; j++) {
+      if (/^ *failureType: '(subtestsFailed|cancelledByParent)'$/.test(lines[j])) excluded = true;
+    }
+    if (!excluded) names.push(name);
+  }
+  return names;
+}
+
+function specFailures(lines) {
+  const start = lines.indexOf('✖ failing tests:');
+  if (start === -1 || lines.indexOf('✖ failing tests:', start + 1) !== -1) return null;
+  const names = [];
+  for (const line of lines.slice(start + 1)) {
+    const m = SPEC_FAILURE.exec(line);
+    if (m) names.push(m[1]);
+  }
+  return names;
+}
+
+/**
+ * The node --test summary in a check's output (spec or TAP reporter):
+ * `{ format, tests, pass, fail, cancelled?, skipped?, todo?, failing }`, or null when the output holds no single,
+ * complete summary. `failing` lists the failing tests' names only when they can be read exactly, else null.
+ */
+export function summarizeTestOutput(text) {
+  try {
+    if (typeof text !== 'string') return null;
+    const lines = normalise(text).replace(/\x1b\[[0-9;]*m/g, '').split('\n');
+    const block = summaryBlock(lines);
+    if (!block) return null;
+    const { counts } = block;
+    const format = block.prefix === '# ' ? 'node-tap' : 'node-spec';
+    const result = { format, tests: counts.get('tests'), pass: counts.get('pass'), fail: counts.get('fail') };
+    for (const k of OPTIONAL_COUNTS) if (counts.has(k)) result[k] = counts.get(k);
+    if (result.cancelled > 0) result.failing = null;
+    else if (result.fail === 0) result.failing = [];
+    else {
+      const names = format === 'node-tap' ? tapFailures(lines) : specFailures(lines);
+      result.failing = names && names.length === result.fail ? names : null;
+    }
+    return result;
+  } catch {
+    return null;
+  }
+}
+
+const MAX_NAMES = 20;
+const MAX_NAME_LENGTH = 200;
+
+// A reviewer may rely on these counts only when at least one test passed and every test that ran is accounted
+// for as passed, skipped or todo (node counts them separately), with nothing failed or cancelled.
+function fullPassingRun(s) {
+  const counts = [s.tests, s.pass, s.fail, ...OPTIONAL_COUNTS.map((k) => s[k] || 0)];
+  return counts.every(Number.isSafeInteger) && s.fail === 0 && !s.cancelled && s.pass >= 1
+    && s.pass + (s.skipped || 0) + (s.todo || 0) === s.tests;
+}
+
+/**
+ * The gate file's scan sections, each present only when it has rows: the main scan, the job's own scan (`job`), then
+ * one `## Flags for reviewers` section for both. A finding goes there only when the gate does not count it as
+ * blocking; any other finding is a `BLOCKING` or `warning` row under its set's heading. Every row is one line.
+ */
+export function renderFindings({ main = [], job = [] } = {}) {
+  const row = (f, label, suffix = '') => `- ${label}\`${f.rule}\`${f.file ? ` in ${f.file}${f.line ? `:${f.line}` : ''}` : ''}${f.detail ? `: ${f.detail}` : ''}${suffix}`.replace(LINE_BREAKERS, ' ');
+  const scan = (heading, findings) => {
+    const rows = findings.filter((f) => !isFlag(f)).map((f) => row(f, isBlocking(f) ? 'BLOCKING ' : 'warning '));
+    return rows.length ? [`${heading}\n\n${rows.join('\n')}`] : [];
+  };
+  const flags = [...main.filter(isFlag).map((f) => row(f, '')), ...job.filter(isFlag).map((f) => row(f, '', " (this job's config)"))];
+  const intro = 'Not blocking. Confirm each one as a finding in your review, or explain why it is harmless.';
+  return [
+    ...scan('## Slop and secrets scan', main),
+    ...scan("## Slop and secrets scan (this job's config)", job),
+    ...(flags.length ? [`## Flags for reviewers\n\n${intro}\n\n${flags.join('\n')}`] : []),
+  ];
+}
+
+/** One check's lines in the gate file. The first starts with `- `, every other with two spaces. */
+export function renderCheck({ cmd, pass, code, ms, out }) {
+  const clean = (s) => String(s).replace(LINE_BREAKERS, ' ');
+  const head = `- ${pass ? 'PASS' : 'FAIL'} \`${clean(cmd)}\` (${formatDuration(ms)}). Exit code ${code}.`;
+  const s = summarizeTestOutput(out);
+  if (!s) return `${head} Test counts unavailable: the output has no node --test summary.`;
+  const extra = OPTIONAL_COUNTS.filter((k) => s[k] > 0).map((k) => `, ${s[k]} ${k}`).join('');
+  const line = `${head} Tests: ${s.tests} run, ${s.pass} passed, ${s.fail} failed${extra}.`;
+  if (s.failing === null) return `${line} The failing test names could not be read${pass ? '.' : '; see the output below.'}`;
+  if (!s.failing.length) return fullPassingRun(s) ? line : `${line} The counts do not describe a full passing run.`;
+  const shown = s.failing.slice(0, MAX_NAMES).map((n) => {
+    const name = clean(n);
+    return `  - ${name.length > MAX_NAME_LENGTH ? `${name.slice(0, MAX_NAME_LENGTH - 1)}…` : name}`;
+  });
+  if (s.failing.length > MAX_NAMES) shown.push(`  - … and ${s.failing.length - MAX_NAMES} more`);
+  return [line, '  Failing tests:', ...shown].join('\n');
+}
+
+/** How much of a failed check's output the gate file shows: the first failures and the runner's summary. */
+export const CHECK_OUTPUT_LINES = { head: 40, tail: 80 };
+
+const outputLines = (text) => {
+  const trimmed = String(text ?? '').trimEnd();
+  return trimmed === '' ? [] : trimmed.split(/\r?\n/);
+};
+
+/** The text unchanged when it fits in `head` + `tail` lines; otherwise those lines around one line that counts the rest. */
+export function headAndTail(text, { head = CHECK_OUTPUT_LINES.head, tail = CHECK_OUTPUT_LINES.tail } = {}) {
+  const size = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
+  const [h, t] = [size(head), size(tail)];
+  const lines = outputLines(text);
+  const left = lines.length - h - t;
+  if (left <= 0) return lines.join('\n');
+  return [...lines.slice(0, h), `… ${left} ${left === 1 ? 'line' : 'lines'} left out …`, ...lines.slice(lines.length - t)].join('\n');
+}
+
+/** One log file name per failed check, `<stem>-<set>-<name>.log`: unique in the list, and always one safe path segment. */
+export function checkLogNames(stem, results) {
+  if (!Array.isArray(results)) return [];
+  const slug = (s, fallback) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || fallback;
+  const field = (r, key) => (r && typeof r === 'object' && typeof r[key] === 'string' ? r[key] : '');
+  const used = new Set();
+  return results.map((r) => {
+    const base = `${slug(stem, 'gate')}-${slug(field(r, 'set'), 'set')}-${slug(field(r, 'name'), 'check')}`;
+    let name = `${base}.log`;
+    for (let n = 2; used.has(name); n++) name = `${base}-${n}.log`;
+    used.add(name);
+    return name;
+  });
+}
+
+/** The gate file's section for one failed check: its trimmed output, then where the full output is. */
+export function renderCheckOutput({ cmd, out }, log) {
+  const count = outputLines(out).length;
+  return `### Output of \`${cmd}\`\n\n\`\`\`\n${headAndTail(out)}\n\`\`\`\n\nFull output, ${count} ${count === 1 ? 'line' : 'lines'}: \`${log}\`. It is in the job folder, which is not committed: read it, but never copy its path into anything that leaves this machine (build note, pr.md, comments, lessons).`;
+}
+
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** `text` with each root (longest first; as given, all-`/` and all-`\`; any case) replaced by `<root>`. */
+function blankRoots(text, roots) {
+  const list = (Array.isArray(roots) ? roots : []).filter((r) => typeof r === 'string' && r.length >= 2).sort((a, b) => b.length - a.length);
+  let out = text;
+  for (const r of list) {
+    for (const form of new Set([r, r.replaceAll('\\', '/'), r.replaceAll('/', '\\')])) out = out.replace(new RegExp(escapeRegExp(form), 'gi'), '<root>');
+  }
+  return out;
+}
+
+/** 12 hex of a check's output with the noise that differs between identical runs removed: paths, positions, timings, ids, order. */
+function outputFingerprint(out, roots) {
+  let t = out.replace(/\r\n/g, '\n').replace(/\x1b\[[0-9;]*[A-Za-z]/g, '');
+  t = blankRoots(t, roots);
+  t = t.replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?/g, '<t>');
+  t = t.replace(/(\.[A-Za-z0-9]+):\d+(?::\d+)?/g, '$1').replace(/^(\s*)\d+:\d+(?=\s|$)/gm, '$1').replace(/\(\d+,\s?\d+\)/g, '').replace(/\bline \d+/gi, 'line');
+  t = t.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?\b/g, '<t>').replace(/\bduration_ms\s+\d+(?:\.\d+)?/g, 'duration_ms <t>')
+    .replace(/\b\d+(?:\.\d+)?\s?(?:ms|seconds?|sec|min|s|m)\b/g, '<t>');
+  t = t.replace(/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b/gi, '<hex>');
+  const lines = t.split('\n').map((l) => l.trim()).filter(Boolean).sort();
+  return sha256(lines.join('\n')).slice(0, 12);
+}
+
+const testName = (name) => String(name).replace(/\s*\(\d+(?:\.\d+)?\s?(?:ms|s)\)$/, '').replace(/\s+/g, ' ').trim();
+
+function checkPart(c, roots) {
+  const head = `check ${c.set} \`${c.cmd}\` exit ${Number.isInteger(c.code) ? c.code : '?'}`;
+  const out = typeof c.out === 'string' ? c.out : '';
+  const failing = summarizeTestOutput(out)?.failing;
+  if (Array.isArray(failing) && failing.length) return `${head}: tests ${failing.map(testName).sort().join(' | ')}`;
+  return `${head}: output ${outputFingerprint(out, roots)}`;
+}
+
+/**
+ * What made a gate fail, as readable `parts` (sorted, duplicates kept) and a 16-hex `signature` of them ('' when there
+ * are none). Run-to-run noise (timings, positions, roots, ids, order) is left out, so two identical failures match.
+ * Never throws: a missing or malformed fact contributes no part.
+ */
+export function failureSignature(facts) {
+  try {
+    const f = facts && typeof facts === 'object' ? facts : {};
+    const objects = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+    const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
+    const raw = [];
+    for (const line of strings(f.dirty)) if (line.trim()) raw.push(`dirty: ${line}`);
+    if (f.noCommits === true) raw.push('no-commits');
+    if (f.conflict && typeof f.conflict === 'object') {
+      const files = strings(f.conflict.files);
+      if (files.length) for (const file of files) raw.push(`conflict ${f.conflict.base}: ${file}`);
+      else raw.push(`conflict ${f.conflict.base}`);
+    }
+    for (const p of strings(f.prProblems)) raw.push(`pr: ${p}`);
+    for (const e of objects(f.evidence)) raw.push(`evidence ${e.rule}: ${e.message}`);
+    for (const x of objects(f.findings)) if (isBlocking(x)) raw.push(`scan ${x.set} ${x.rule}${x.file ? ` ${x.file}` : ''}`);
+    if (typeof f.jobConfigError === 'string' && f.jobConfigError) raw.push(`job-config: ${f.jobConfigError}`);
+    for (const c of objects(f.checks)) if (c.pass !== true && typeof c.cmd === 'string') raw.push(checkPart(c, f.roots));
+    const parts = raw.map((p) => blankRoots(p, f.roots)).sort();
+    return { signature: parts.length ? sha256(parts.join('\n')).slice(0, 16) : '', parts };
+  } catch {
+    return { signature: '', parts: [] };
+  }
+}
+
+/**
+ * After a failed gate: a human when it failed the same way as the one before (`stall`, checked first) or when the
+ * `maxGateFailures` brake is passed (`cap`); otherwise back to the builder. `failures` counts this failure.
+ */
+export function decideGateFailure({ failures, previous, signature }, cfg = DEFAULT_CONFIG) {
+  const last = Array.isArray(previous) ? previous.at(-1) : undefined;
+  if (typeof signature === 'string' && signature && last === signature) return { next: 'human', rule: 'stall' };
+  if (failures > cfg.maxGateFailures) return { next: 'human', rule: 'cap' };
+  return { next: 'build', rule: 'retry' };
+}
+
+/** The block reason for a stall: the first three parts of the failure, each shaped to one short line. */
+export function renderStall(parts, file) {
+  const list = Array.isArray(parts) ? parts : [];
+  const shape = (p) => {
+    const s = String(p).replace(/^(check \S+ `.*` exit \S+): output [0-9a-f]{12}$/, '$1, same output').replace(/\s+/g, ' ');
+    return s.length > 200 ? `${s.slice(0, 199)}…` : s;
+  };
+  const more = list.length > 3 ? `; and ${list.length - 3} more` : '';
+  return `The gate failed the same way twice in a row, so the build is not converging: ${list.slice(0, 3).map(shape).join('; ')}${more}. See ${file}.`;
+}
+
+/** Time spent in each stage, from the job's history of transitions. */
+export function stageDurations(job, now = Date.now()) {
+  const out = {};
+  const h = job.history || [];
+  for (let i = 0; i < h.length; i++) {
+    const end = i + 1 < h.length ? Date.parse(h[i + 1].at) : (TERMINAL.includes(h[i].stage) ? Date.parse(h[i].at) : now);
+    out[h[i].stage] = (out[h[i].stage] || 0) + Math.max(0, end - Date.parse(h[i].at));
+  }
+  return out;
+}
+
+export function usageTotals(job, pricing = {}) {
+  let tokens = 0;
+  let cost = 0;
+  let priced = false;
+  for (const u of job.usage || []) {
+    tokens += u.tokens || 0;
+    const rate = pricing[u.model];
+    if (typeof rate === 'number') { cost += ((u.tokens || 0) / 1e6) * rate; priced = true; }
+  }
+  return { tokens, cost: priced ? cost : null };
+}
+
+// Adds one usage entry to a { tokens, cost } total, with the same cost rule as usageTotals:
+// cost stays null until an entry's model is priced.
+function addUsage(total, entry, pricing) {
+  const tokens = entry.tokens || 0;
+  total.tokens += tokens;
+  const rate = pricing[entry.model];
+  if (typeof rate === 'number') total.cost = (total.cost ?? 0) + (tokens / 1e6) * rate;
+}
+
+// Keys are free text (`usage --stage`), so a bucket is created with hasOwn: a name such as
+// `constructor` must not find the prototype's member.
+function addUsageTo(buckets, key, entry, pricing) {
+  if (!Object.hasOwn(buckets, key)) buckets[key] = { tokens: 0, cost: null };
+  addUsage(buckets[key], entry, pricing);
+}
+
+/** One job's recorded tokens (and cost, where priced) per stage, in first-recorded order. */
+export function usageByStage(job, pricing = {}) {
+  const byStage = {};
+  for (const u of job.usage || []) addUsageTo(byStage, u.stage || 'unknown', u, pricing);
+  return byStage;
+}
+
+/** Aggregate numbers across jobs: the raw material for a factory retro. */
+export function computeStats(jobs, pricing = {}) {
+  const stats = { jobs: jobs.length, byStage: {}, merged: 0, rejected: 0, autoMerged: 0, humanMerged: 0, reworkRounds: 0, gateFailures: 0, reviewerFails: {}, blockedReasons: {}, specEscalationsAvoided: 0, avgStageMs: {}, tokens: 0, cost: null, tokensByStage: {}, tokensByModel: {} };
+  const sums = {};
+  const counts = {};
+  for (const j of jobs) {
+    stats.byStage[j.stage] = (stats.byStage[j.stage] || 0) + 1;
+    if (j.stage === 'merged') { stats.merged++; if (j.mergedBy === 'human') stats.humanMerged++; else stats.autoMerged++; }
+    if (j.stage === 'rejected') stats.rejected++;
+    stats.reworkRounds += Math.max(0, (j.round || 1) - 1);
+    stats.gateFailures += j.gateFailures || 0;
+    for (const round of Object.values(j.verdicts || {})) {
+      for (const [name, v] of Object.entries(round)) if (v.verdict === 'fail') stats.reviewerFails[name] = (stats.reviewerFails[name] || 0) + 1;
+    }
+    for (const h of j.history || []) if (h.stage === 'needs-human' && h.note) stats.blockedReasons[h.note] = (stats.blockedReasons[h.note] || 0) + 1;
+    stats.specEscalationsAvoided += autoAnswerCount(j);
+    for (const [stage, ms] of Object.entries(stageDurations(j))) { sums[stage] = (sums[stage] || 0) + ms; counts[stage] = (counts[stage] || 0) + 1; }
+    for (const u of j.usage || []) {
+      addUsage(stats, u, pricing);
+      addUsageTo(stats.tokensByStage, u.stage || 'unknown', u, pricing);
+      addUsageTo(stats.tokensByModel, u.model || 'unknown', u, pricing);
+    }
+  }
+  for (const s of Object.keys(sums)) stats.avgStageMs[s] = Math.round(sums[s] / counts[s]);
+  return stats;
+}
+
+// ---------------------------------------------------------------- planning a job
+
+/**
+ * Turns intake's classification into the job's whole plan: which stages run, who reviews,
+ * how the work should be approached, and which skills fit. Decided once, in code.
+ */
+export function planJob({ type, risk, pain, surfaces = [] }, cfg = DEFAULT_CONFIG) {
+  const pb = cfg.playbooks[type] || cfg.playbooks.feature;
+  const design = pb.design === 'auto' ? pain === 'high' || risk !== 'low' : Boolean(pb.design);
+  const specCheck = Boolean(cfg.specReview) && pb.specCheck !== false;
+  const reviewers = route({ type, risk, pain, surfaces }, cfg);
+  const planReview = needsPlanReview({ risk, pain }, cfg);
+  const stages = ['intake', ...(design ? ['design'] : []), 'spec', ...(specCheck ? ['spec check'] : []), ...(planReview ? ['human plan review'] : []), 'build', 'gate', `review (${reviewers.map((r) => r.name).join(', ')})`, 'approve'];
+  return { design, specCheck, planReview, reviewers, autoMerge: pb.autoMerge !== false, approach: pb.approach, skills: pb.skills || {}, stages };
+}
+
+// ---------------------------------------------------------------- memory
+
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Adds a lesson, or strengthens the existing one if this is the same lesson again. */
+export function addLesson(lessons, { text, agents = ['all'], types = [], surfaces = [], job }, now = new Date().toISOString()) {
+  const clean = String(text || '').trim().replace(/\s+/g, ' ');
+  if (clean.length < 15) throw new Error('A lesson needs a full sentence saying what to do differently.');
+  if (clean.length > 400) throw new Error('A lesson must be under 400 characters. Agents read every one that applies.');
+  const bad = [...agents.filter((a) => !LESSON_AGENTS.includes(a)), ...types.filter((t) => !TYPES.includes(t)), ...surfaces.filter((s) => !SURFACES.includes(s))];
+  if (bad.length) throw new Error(`Unknown tag(s): ${bad.join(', ')}`);
+  const existing = lessons.find((l) => norm(l.text) === norm(clean));
+  if (existing) return { lessons: markSeen(lessons, existing.id, job, now).lessons, lesson: existing, duplicate: true };
+  const id = `L${lessons.reduce((m, l) => Math.max(m, Number(String(l.id).slice(1)) || 0), 0) + 1}`;
+  const lesson = { id, text: clean, agents, types, surfaces, jobs: job ? [job] : [], seen: 1, createdAt: now, updatedAt: now };
+  return { lessons: [...lessons, lesson], lesson, duplicate: false };
+}
+
+/** The same mistake happened again even though this lesson existed. */
+export function markSeen(lessons, id, job, now = new Date().toISOString()) {
+  if (!lessons.some((l) => l.id === id)) throw new Error(`No lesson ${id}`);
+  return { lessons: lessons.map((l) => (l.id !== id ? l : { ...l, seen: l.seen + 1, jobs: job && !l.jobs.includes(job) ? [...l.jobs, job] : l.jobs, updatedAt: now })) };
+}
+
+/** The lessons that apply to one job: matching its type and surfaces, most-repeated first. */
+export function selectLessons(lessons, { type, surfaces = [] }, limit = 12) {
+  return lessons
+    .filter((l) => (!l.types.length || !type || l.types.includes(type)) && (!l.surfaces.length || l.surfaces.some((s) => surfaces.includes(s))))
+    .sort((a, b) => b.seen - a.seen || b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, limit);
+}
+
+/** Lessons that keep recurring have stopped working as advice and should become a check. */
+export function lessonsToPromote(lessons, cfg = DEFAULT_CONFIG) {
+  return lessons.filter((l) => l.seen >= cfg.memory.promoteAfter);
+}
+
+const AGENT_LABEL = { all: 'Everyone', intake: 'Intake', design: 'Design', spec: 'Spec writer', grill: 'Spec check', builder: 'Builder', reviewers: 'Reviewers', approver: 'Approver' };
+
+function lessonLines(lessons, groups = LESSON_AGENTS) {
+  const out = [];
+  for (const agent of groups) {
+    const mine = lessons.filter((l) => l.agents.includes(agent));
+    if (!mine.length) continue;
+    out.push(`**${AGENT_LABEL[agent]}**`, ...mine.map((l) => `- ${l.text}${l.seen > 1 ? ` (this has gone wrong ${l.seen} times)` : ''} [${l.id}]`), '');
+  }
+  return out;
+}
+
+const CHARTER_LISTED = 20;
+/** The brief's "Product charter" section: the charter files on the base branch, or null when they could not be listed. */
+function charterLines(charter, cfg) {
+  const globs = charterGlobs(cfg);
+  if (!globs.length || (Array.isArray(charter) && !charter.length)) return [];
+  const head = ['## Product charter', ''];
+  if (!Array.isArray(charter)) {
+    return [...head, `The factory could not list the charter files on the base branch. If any of these exist at the repository root, read them yourself and treat them as binding: ${globs.map((g) => `\`${g}\``).join(', ')}.`, ''];
+  }
+  const more = charter.length - CHARTER_LISTED;
+  return [
+    ...head,
+    'These files on the base branch say what the product is and how it must be built. They are binding: build to them and do not contradict them. If the ticket needs one of them changed or contradicted, say so in your output instead of doing it silently. Any change to one of them goes to a human.',
+    '', ...charter.slice(0, CHARTER_LISTED).map((p) => `- \`${p}\``), ...(more > 0 ? [`- and ${more} more`] : []), '',
+  ];
+}
+
+/**
+ * The page an agent reads first: what kind of job this is, how to approach it, what was learned before.
+ * charter: the product charter files on the base branch ([] prints nothing), or null when they could not be listed.
+ * role: null for the full brief, or one of BRIEF_ROLES for a copy with only that stage's skills and the lessons for it and for everyone.
+ */
+export function renderBrief(job, lessons, cfg = DEFAULT_CONFIG, charter = [], role = null) {
+  if (role != null && !BRIEF_ROLES.includes(role)) throw new Error(`Unknown brief role ${JSON.stringify(role)}: expected one of ${BRIEF_ROLES.join(', ')}`);
+  const plan = job.plan;
+  const lines = [`# Job brief: ${job.title}`, '', 'Generated by the factory from the intake decision and the factory\'s memory. Read it before anything else.', ''];
+  if (role) lines.push(`This copy is for the ${AGENT_LABEL[role]}: only that stage's skills and the lessons for it and for everyone. The full brief is \`brief.md\`.`, '');
+  if (plan) {
+    lines.push(`- **Kind of job:** ${job.type}`, `- **Risk:** ${job.risk} | **Cost of reversing the design:** ${job.pain} | **Touches:** ${job.surfaces.join(', ') || 'nothing flagged'}`, `- **Pipeline:** ${plan.stages.join(' → ')}`, '', '## How to approach this kind of job', '', plan.approach, '');
+    const skills = Object.entries(plan.skills).filter(([agent, list]) => !role || (agent === role && list.length));
+    if (skills.length) lines.push('## Skills that fit this job', '', 'Load the ones for your stage if your harness has them, in addition to the ones in your own instructions.', '', ...skills.map(([agent, list]) => `- **${agent}:** ${list.map((s) => `\`${s}\``).join(', ')}`), '');
+  } else lines.push('This job has not been through intake yet.', '');
+  lines.push(...charterLines(charter, cfg));
+  const readable = role ? lessons.filter((l) => l.agents.includes(role) || l.agents.includes('all')) : lessons;
+  const picked = selectLessons(readable, { type: job.type, surfaces: job.surfaces }, cfg.memory.maxLessonsInBrief);
+  lines.push('## Lessons from earlier jobs', '');
+  if (!picked.length) lines.push('None recorded yet that apply here.');
+  else lines.push('Each of these is a mistake this factory already made on this codebase. Do not repeat it. Read the ones for your stage and the ones for everyone.', '', ...lessonLines(picked, role ? ['all', role] : LESSON_AGENTS));
+  return lines.join('\n').trimEnd() + '\n';
+}
+
+/** Every brief file a job folder holds, in a fixed order: the full brief.md, then brief-<role>.md for each of BRIEF_ROLES. */
+export function renderBriefs(job, lessons, cfg = DEFAULT_CONFIG, charter = []) {
+  const files = { 'brief.md': renderBrief(job, lessons, cfg, charter) };
+  for (const role of BRIEF_ROLES) files[`brief-${role}.md`] = renderBrief(job, lessons, cfg, charter, role);
+  return files;
+}
+
+/** The human-readable view of the factory's memory. Generated; the source is lessons.json. */
+export function renderLessons(lessons, cfg = DEFAULT_CONFIG) {
+  const lines = ['# Factory lessons', '', 'What this factory has learned from its own mistakes on this codebase. Generated from `factory/memory/lessons.json`; change it with `node factory/bin/job.mjs lesson`, not by hand.', ''];
+  if (!lessons.length) lines.push('Nothing recorded yet.');
+  const promote = lessonsToPromote(lessons, cfg);
+  if (promote.length) lines.push('## Keeps happening: turn these into checks', '', ...promote.map((l) => `- ${l.text} (${l.seen} times) [${l.id}]`), '');
+  if (lessons.length) lines.push('## All lessons', '', ...lessonLines([...lessons].sort((a, b) => b.seen - a.seen)));
+  return lines.join('\n').trimEnd() + '\n';
+}
+
+// ---------------------------------------------------------------- pull request description
+
+// Every pull request the factory opens reads the same way, in this order.
+export const PR_SECTIONS = ['## Summary', '### What', '### Why', '### How', '## Component diagram', '## Sequence diagram', '## Tests'];
+
+const DIAGRAM_CLASSES = {
+  added: 'fill:#d1f5d9,stroke:#1a7f37,stroke-width:2px,color:#0b3d1a',
+  changed: 'fill:#fff1c2,stroke:#9a6700,stroke-width:2px,color:#4d3300',
+  unchanged: 'fill:#eaeef2,stroke:#8c959f,color:#24292f',
+};
+const DIAGRAM_LEGEND = '**Legend:** green = newly added, amber = changed, grey = not changed.';
+
+function sectionBody(text, heading) {
+  const start = text.indexOf(heading);
+  if (start < 0) return '';
+  const rest = text.slice(start + heading.length);
+  const next = rest.search(/\n##+ /);
+  return (next < 0 ? rest : rest.slice(0, next)).trim();
+}
+
+const mermaidBlocks = (body) => [...body.matchAll(/```mermaid\n([\s\S]*?)```/g)].map((m) => m[1]);
+
+/** What is wrong with a pull request description, as a list the builder can fix. Empty means valid. */
+export function validatePrDescription(text) {
+  const t = String(text || '').replace(/\r\n/g, '\n');
+  const problems = [];
+  let at = -1;
+  for (const h of PR_SECTIONS) {
+    const i = t.search(new RegExp(`^${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm'));
+    if (i < 0) { problems.push(`Missing the "${h}" heading.`); continue; }
+    if (i < at) problems.push(`"${h}" is out of order. The order is: ${PR_SECTIONS.join(', ')}.`);
+    at = Math.max(at, i);
+  }
+  if (problems.length) return problems;
+  for (const h of ['### What', '### Why', '### How', '## Tests']) {
+    if (sectionBody(t, h).replace(/[^A-Za-z]/g, '').length < 20) problems.push(`"${h}" is empty. Write it in plain words.`);
+  }
+  const comp = mermaidBlocks(sectionBody(t, '## Component diagram'))[0];
+  if (!comp) problems.push('"## Component diagram" needs a mermaid code block.');
+  else {
+    if (!/^\s*(flowchart|graph)\b/m.test(comp)) problems.push('The component diagram must be a mermaid flowchart.');
+    if (!/:::(added|changed)\b/.test(comp)) problems.push('The component diagram marks nothing as added or changed. Tag each component with :::added, :::changed or :::unchanged.');
+    if (!/:::unchanged\b/.test(comp)) problems.push('The component diagram shows no unchanged component. Include the existing parts the change connects to, tagged :::unchanged, so a reader sees where it fits.');
+  }
+  const seq = mermaidBlocks(sectionBody(t, '## Sequence diagram'))[0];
+  if (!seq) problems.push('"## Sequence diagram" needs a mermaid code block.');
+  else if (!/^\s*sequenceDiagram\b/m.test(seq)) problems.push('The sequence diagram must be a mermaid sequenceDiagram.');
+  return problems;
+}
+
+/** Gives every component diagram the same colours and legend, whatever the builder wrote. */
+export function finishPrDescription(text) {
+  const t = String(text || '').replace(/\r\n/g, '\n').trim();
+  const start = t.indexOf('## Component diagram');
+  const end = t.indexOf('## Sequence diagram');
+  if (start < 0 || end < start) return t;
+  const section = t.slice(start, end)
+    .replace(/```mermaid\n([\s\S]*?)```/, (_, body) => {
+      const kept = body.split('\n').filter((l) => !/^\s*classDef\s+(added|changed|unchanged)\b/.test(l)).join('\n').trimEnd();
+      const defs = Object.entries(DIAGRAM_CLASSES).map(([k, v]) => `  classDef ${k} ${v}`).join('\n');
+      return `\`\`\`mermaid\n${kept}\n${defs}\n\`\`\`\n\n${DIAGRAM_LEGEND}`;
+    })
+    .replace(new RegExp(`(\\n\\n${DIAGRAM_LEGEND.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})+`, 'g'), `\n\n${DIAGRAM_LEGEND}`);
+  return `${t.slice(0, start)}${section.trimEnd()}\n\n${t.slice(end)}`;
+}
+
+// ---------------------------------------------------------------- evidence: build notes and reviews
+
+const normalise = (text) => String(text ?? '').replace(/^﻿/, '').replace(/\r\n/g, '\n');
+
+/**
+ * Each line, with whether it is inside a fenced code block (opening and closing lines included).
+ * A fence closes by CommonMark's rule: the same character, at least as long as the opener, nothing after it.
+ * `anyIndent` lets a fence open at any indentation, as it may inside a build-note item.
+ * The array's `unclosed` property says whether a fence is still open after the last line.
+ */
+function fenced(text, anyIndent = false) {
+  const opener = anyIndent ? /^[ \t]*(`{3,}|~{3,})/ : /^ {0,3}(`{3,}|~{3,})/;
+  let open = null;
+  const lines = normalise(text).split('\n').map((line) => {
+    if (open) {
+      const close = line.match(/^[ \t]*(`{3,}|~{3,}) *$/);
+      if (close && close[1][0] === open[0] && close[1].length >= open.length) open = null;
+      return { line, inFence: true, opens: false };
+    }
+    const m = line.match(opener);
+    if (m) open = m[1];
+    return { line, inFence: Boolean(m), opens: Boolean(m) };
+  });
+  lines.unclosed = Boolean(open);
+  return lines;
+}
+
+/** The lines of the first `## <name>` heading outside a fence, up to the next `#` or `##` heading outside one. Null when absent. */
+const isHeading = (l, name) => !l.inFence && new RegExp(`^## ${name}\\s*$`, 'i').test(l.line);
+
+function sectionLines(lines, name) {
+  const start = lines.findIndex((l) => isHeading(l, name));
+  if (start < 0) return null;
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((l) => !l.inFence && /^#{1,2} /.test(l.line));
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
+// A column-0 list item that starts with a criterion id, after an optional checkbox and bold marker.
+const CRITERION_ITEM = /^(?:[-*]|\d+\.) +(?:\[[ xX]\] *)?(?:\*\*)?(AC\d+[a-z]?)(?![A-Za-z0-9])/i;
+const LIST_ITEM = /^(?:[-*]|\d+\.) /;
+const INDENTED = /^(?: {2,}|\t)/;
+const afterId = (text) => text.replace(/^[\s:.*-]+/, '');
+const letters = (text) => (text.match(/[A-Za-z]/g) || []).length;
+
+/** The spec's criteria, in order: id to the first line of its text. */
+function specCriteria(spec) {
+  const criteria = new Map();
+  for (const { line, inFence } of sectionLines(fenced(spec), 'Acceptance criteria') || []) {
+    const m = !inFence && line.match(CRITERION_ITEM);
+    if (m && !criteria.has(m[1].toUpperCase())) criteria.set(m[1].toUpperCase(), afterId(line.slice(m[0].length)));
+  }
+  return criteria;
+}
+
+/** The note's criterion items: `{ id, text }`, text after the id. Code inside an item's fence keeps its words but loses its backticks. */
+function noteItems(lines) {
+  const items = [];
+  let item = null;
+  let inItemFence = false;
+  for (const { line, inFence, opens } of lines) {
+    if (inItemFence && inFence && !opens) { item.text += `\n${line.replace(/`/g, ' ')}`; continue; }
+    inItemFence = false;
+    if (item && opens && INDENTED.test(line)) { inItemFence = true; item.text += `\n${line.replace(/`/g, ' ')}`; continue; }
+    const m = !inFence && line.match(CRITERION_ITEM);
+    if (m) items.push(item = { id: m[1].toUpperCase(), text: line.slice(m[0].length) });
+    else if (item && !inFence && !LIST_ITEM.test(line) && INDENTED.test(line) && line.trim()) item.text += `\n${line}`;
+    else item = null;
+  }
+  return items;
+}
+
+/** A backticked span read as a committed file's path, or null when it is not a citation. */
+function citedPath(span) {
+  if (/\s/.test(span) || !span.includes('/') || /^[a-z][a-z0-9+.-]*:\/\//.test(span) || /[*?{[]/.test(span)) return null;
+  return span.replace(/^\.\//, '').replace(/\\/g, '/').replace(/(?::\d+(?::\d+)?|#L\d+(?:-L\d+)?)$/, '');
+}
+
+/** What one criterion's items prove: cited paths, the by-hand how, and whether it is marked not met. */
+function itemEvidence(items) {
+  const cites = [];
+  let how = null;
+  let shortHow = false;
+  for (const { text } of items) {
+    const spans = [...text.matchAll(/`([^`]+)`/g)].map((m) => ({ at: m.index, path: citedPath(m[1]) })).filter((s) => s.path !== null);
+    for (const s of spans) if (!cites.includes(s.path)) cites.push(s.path);
+    const phrase = /verified by hand:?/i.exec(text);
+    if (!phrase) continue;
+    const from = phrase.index + phrase[0].length;
+    const next = spans.find((s) => s.at >= from);
+    const candidate = text.slice(from, next ? next.at : undefined).replace(/\s+/g, ' ').trim();
+    if (letters(candidate) >= 20) how = how ?? candidate;
+    else shortHow = true;
+  }
+  return { cites, how, shortHow, notMet: items.some((i) => /^not met/i.test(afterId(i.text))) };
+}
+
+// ---------------------------------------------------------------- boundary probes (lesson L10)
+
+/** A line's inline code spans by CommonMark's rule: a closer is a backtick run of exactly the opener's length. */
+function codeSpans(line) {
+  const spans = [];
+  const runs = /`+/g;
+  for (let m = runs.exec(line); m; m = runs.exec(line)) {
+    const closer = new RegExp(`(?<!\`)\`{${m[0].length}}(?!\`)`, 'g');
+    closer.lastIndex = m.index + m[0].length;
+    const c = closer.exec(line);
+    if (!c) continue;
+    spans.push({ start: m.index, end: c.index + c[0].length, body: line.slice(m.index + m[0].length, c.index) });
+    runs.lastIndex = spans.at(-1).end;
+  }
+  return spans;
+}
+
+const anchorList = (cfg) => (Array.isArray(cfg?.probes?.anchors) ? cfg.probes.anchors.filter((a) => typeof a === 'string' && a) : []);
+const isIdent = (c) => c !== undefined && /[A-Za-z0-9_$]/.test(c);
+
+/** `[position, anchor]` for each anchor `text` names as a whole name: no identifier character runs into it. */
+function anchorHits(text, anchors, offset = 0) {
+  const at = (a) => {
+    for (let i = text.indexOf(a); i >= 0; i = text.indexOf(a, i + 1)) {
+      if (!(isIdent(a[0]) && isIdent(text[i - 1])) && !(isIdent(a.at(-1)) && isIdent(text[i + a.length]))) return i;
+    }
+    return -1;
+  };
+  return anchors.map((a) => [at(a), a]).filter(([i]) => i >= 0).map(([i, a]) => [i + offset, a]);
+}
+
+const addHits = (found, hits) => hits.sort((x, y) => x[0] - y[0]).forEach(([, a]) => found.add(a));
+
+const INVISIBLE = /[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu;
+
+function specAnchors(spec, anchors) {
+  const found = new Set();
+  const lines = fenced(String(spec ?? '').replace(INVISIBLE, ''));
+  // A lower-case word (`routing`) counts only as code, so prose about routing does not fire.
+  const lower = anchors.filter((a) => /^[a-z]+$/.test(a));
+  let exempt = false;
+  for (const l of lines) {
+    if (!l.inFence && /^#{1,2} /.test(l.line)) exempt = !lines.unclosed && /^## (?:out of scope|assumptions)\s*$/i.test(l.line);
+    if (exempt) continue;
+    const hits = anchorHits(l.line, l.inFence ? anchors : anchors.filter((a) => !lower.includes(a)));
+    if (!l.inFence) for (const s of codeSpans(l.line)) hits.push(...anchorHits(s.body, lower, s.start));
+    addHits(found, hits);
+  }
+  return [...found];
+}
+
+const DIFF_PATH = /^(?:diff --git a\/(.*) b\/(.*)|--- a\/(.*)|\+\+\+ b\/(.*)|rename (?:from|to) (.*))$/;
+
+function diffAnchors(diff, anchors, text, testPaths) {
+  const found = new Set();
+  const files = [];
+  let file = null;
+  for (const line of normalise(diff).replace(INVISIBLE, '').split('\n')) {
+    if (line.startsWith('diff --git ') || !file) files.push(file = { paths: [], quoted: false, hunk: null });
+    if (!file.hunk && line.startsWith('@@')) file.hunk = [];
+    if (file.hunk) file.hunk.push(line);
+    else if (/^(?:diff --git|---|\+\+\+|rename from|rename to) .*"/.test(line)) file.quoted = true;
+    else file.paths.push(...(line.match(DIFF_PATH)?.slice(1).filter(Boolean) || []));
+  }
+  for (const f of files) {
+    for (const p of f.paths) for (const a of anchors) { const n = a.replace(/^path:/, ''); if (n.includes('.') && (p === n || p.endsWith(`/${n}`))) found.add(a); }
+    const prose = f.paths.length && !f.quoted && f.paths.every((p) => /\.md$/i.test(p) || matchesAny(p, testPaths));
+    if (!prose) for (const line of f.hunk || []) addHits(found, anchorHits(line, text));
+  }
+  return [...found];
+}
+
+/** The rule anchors (cfg.probes.anchors) a spec and a diff name, each in first-seen order. */
+export function ruleAnchors(input, cfg = DEFAULT_CONFIG) {
+  const anchors = anchorList(cfg);
+  // A `path:<file>` anchor fires only on a changed path; every other anchor fires on text as well.
+  const text = anchors.filter((a) => !a.startsWith('path:'));
+  return { spec: specAnchors(input?.spec, text), diff: diffAnchors(input?.diff, anchors, text, cfg?.slop?.testPaths || []) };
+}
+
+const probe = (rule, message) => ({ rule, message });
+const DECLARATION = /^\s*(?:[-*]|\d+\.)\s+(?:\*\*)?([SR]\d+)(?::\*\*|\*\*:|:)\s*$/;
+// Look-alikes, Decision 1 of job 48: (a) an id-like start, (b) a placeholder in a code span, (c) an id-like token and a colon.
+const looksLike = (line, spans) => /^[^A-Za-z0-9]*(?:\d+[.)][^A-Za-z0-9]*)?[SsRr][ -]?\d/.test(line)
+  || spans.some((s) => /<[a-z][a-z0-9_]*(?::n)?>/.test(s.body)) || /(?<![A-Za-z0-9_])[SsRr] ?-?\d+[*_~`)\]]*\s*:/.test(line);
+const EXPECTED = /^(?:pass|hold)(?: \(.*\))?$/i;
+// A text placeholder named as a count (n, n2, count, num, total, or ending in _n, _count, _num, _total) must be typed <name:n>.
+const COUNT_NAME = /^(?:n\d*|count|num|total)$|_(?:n|count|num|total)$/;
+const FORMAT = 'See "Boundary probes" in .claude/agents/factory-spec.md.';
+
+const tableCells = (line) => {
+  const cells = line.trim().split(/(?<!\\)\|/).slice(1);
+  if (/(?<!\\)\|\s*$/.test(line) && cells.length) cells.pop();
+  return cells.map((c) => c.trim().replace(/\\\|/g, '|'));
+};
+
+/**
+ * Sets `commented` on each line outside a fence that an HTML comment covers: one is open at its start, or
+ * `<!--` occurs on it. A comment runs from `<!--` to the next `-->`; markers inside inline code do nothing.
+ */
+function commentedLines(lines) {
+  let open = false;
+  for (const l of lines) {
+    l.commented = open && !l.inFence;
+    if (!l.inFence) for (const m of blankCode(l.line).matchAll(/<!--|-->/g)) if (m[0] === '<!--') open = l.commented = true; else open = false;
+  }
+  return lines;
+}
+
+/** The `| Probe | Input | Expected |` table in a section's lines: its three-cell rows, and what could not be read. A commented line reads as fenced. */
+function probeTable(all) {
+  const rows = [];
+  const problems = [];
+  const lines = all.map((l) => (l.commented ? { ...l, inFence: true } : l));
+  const start = lines.findIndex((l) => !l.inFence && l.line.startsWith('|'));
+  if (start < 0) return { rows, problems };
+  if (tableCells(lines[start].line).join('|').toLowerCase() !== 'probe|input|expected') {
+    return { rows, problems: [probe('probe-table-header', `The table's header must be | Probe | Input | Expected |, not ${lines[start].line.trim()}. ${FORMAT}`)] };
+  }
+  const sep = lines[start + 1];
+  if (!sep || sep.inFence || !/^(?:\|\s*:?-+:?\s*){3}\|?\s*$/.test(sep.line)) return { rows, problems };
+  for (const l of lines.slice(start + 2)) {
+    if (l.inFence || !l.line.startsWith('|')) break;
+    const cells = tableCells(l.line);
+    if (cells.length !== 3) { problems.push(probe('probe-row-unreadable', `This row does not have three cells: ${l.line.trim()}. Escape a pipe inside a cell as \\|.`)); continue; }
+    const [tags, input, expected] = cells;
+    if (!input) problems.push(probe('probe-row-input', `This row has no Input: ${l.line.trim()}`));
+    if (!EXPECTED.test(expected)) problems.push(probe('probe-row-expected', `This row's Expected must be pass or hold, with an optional note in parentheses: ${l.line.trim()}`));
+    rows.push({ tags: tags.replace(/`/g, '').split(',').map((t) => t.trim()), input, expected, ok: Boolean(input) && EXPECTED.test(expected) });
+  }
+  return { rows, problems };
+}
+
+/** The first "## Boundary probes" section read as data, or null when there is none. Never throws. */
+export function parseBoundaryProbes(text) {
+  const all = commentedLines(fenced(text));
+  const lines = sectionLines(all, 'Boundary probes');
+  if (!lines) return null;
+  const sections = all.filter((l) => isHeading(l, 'Boundary probes')).length;
+  const problems = sections > 1 ? [probe('probes-twice', `The spec has ${sections} "## Boundary probes" sections; only the first is read. Merge them.`)] : [];
+  const ids = new Map();
+  const names = new Map();
+  const declare = (id, body) => {
+    if (ids.has(id)) return problems.push(probe('probe-duplicate-id', `${id} is declared twice. Give each shape and relation its own id.`));
+    const placeholders = [];
+    for (const [whole, inner] of id[0] === 'S' ? body.matchAll(/<([^<>]*)>/g) : []) {
+      const m = inner.match(/^([a-z][a-z0-9_]*)(:n)?$/);
+      if (!m) { problems.push(probe('placeholder-unreadable', `${id} has ${whole}; a placeholder is <name> (text) or <name:n> (a number), name in lower case.`)); continue; }
+      // Still declared below, so the problem is this one alone.
+      if (!m[2] && COUNT_NAME.test(m[1])) problems.push(probe('placeholder-count-as-text', `${id} has ${whole}, a count typed as text; declare it as <${m[1]}:n>.`));
+      if (names.has(m[1])) problems.push(probe('placeholder-repeated', `The placeholder name "${m[1]}" is used twice. Give each value its own name.`));
+      else {
+        const p = { name: m[1], numeric: Boolean(m[2]), shape: id };
+        names.set(p.name, p);
+        placeholders.push(p);
+      }
+    }
+    ids.set(id, { id, text: body, placeholders, names: [] });
+  };
+  for (const l of lines) {
+    if (l.line.startsWith('|')) continue;
+    const spans = codeSpans(l.line);
+    const m = !l.inFence && spans.length === 1 && l.line.slice(0, spans[0].start).match(DECLARATION);
+    if (m && !l.line.slice(spans[0].end).trim()) declare(m[1], spans[0].body.replace(/^ /, '').replace(/ $/, ''));
+    else if (looksLike(l.line, spans)) {
+      problems.push(probe('probe-declaration-unreadable', `This line looks like a shape or relation but is not one, so it declares nothing: "${l.line.trim()}". Write "- S1: \`<shape>\`" (the id, a colon, one code span, nothing else) outside any fence.`));
+    }
+  }
+  const decls = [...ids.values()];
+  const relations = decls.filter((d) => d.id[0] === 'R');
+  for (const r of relations) {
+    r.names = [...new Set(r.text.match(/[A-Za-z_]\w*/g) || [])];
+    if (!/^[\w\s+\-*/=<>!()]*$/.test(r.text) || !r.names.length || r.names.some((n) => !names.has(n))) {
+      problems.push(probe('relation-unreadable', `${r.id} \`${r.text}\` must use only declared placeholders, integers and + - * / = < > ! ( ).`));
+    } else if (r.names.some((n) => !names.get(n).numeric)) problems.push(probe('relation-not-numeric', `${r.id} uses a text placeholder; declare its values as <name:n>.`));
+  }
+  const table = probeTable(lines);
+  return { sections, shapes: decls.filter((d) => d.id[0] === 'S'), relations, rows: table.rows, problems: [...problems, ...table.problems] };
+}
+
+/** One Probe tag read against the declarations, or null when it is unknown. `group` marks tags one row cannot hold together. */
+function readTag(tag, holders, kinds) {
+  const id = tag.match(/^([SR]\d+) (\w+)$/);
+  if (id) return kinds.get(id[1])?.includes(id[2]) ? { key: tag, id: id[1], word: id[2], group: id[1] } : null;
+  const m = tag.match(/^([a-z][a-z0-9_]*)(?:=(.*\S.*)| (.+))$/);
+  if (!m || !holders.has(m[1])) return null;
+  const value = (m[2] ?? m[3]).trim();
+  // A text placeholder given a number-like value counts as numeric for coverage (a digit anywhere, or a first word starting with max).
+  const numeric = /[0-9]/.test(value) || /^max/i.test(value);
+  return { key: m[2] === undefined ? m[1] : tag, name: m[1], numeric, group: m[2] === '0' || m[2] === 'max' ? `${m[1]}=` : null };
+}
+
+function probeCoverage({ shapes, relations, rows }) {
+  const problems = [];
+  const holders = new Map(shapes.flatMap((s) => s.placeholders.map((p) => [p.name, p])));
+  const kinds = new Map([...shapes.map((s) => [s.id, ['missing', 'twice', 'stray']]), ...relations.map((r) => [r.id, ['edge', 'past']])]);
+  const covered = new Set();
+  const numberLike = new Set();
+  for (const row of rows) {
+    const tags = row.tags.map((t) => readTag(t, holders, kinds));
+    tags.forEach((t, i) => t || problems.push(probe('probe-tag-unknown', `The tag "${row.tags[i]}" names no declared shape, relation or placeholder in a form the table allows. ${FORMAT}`)));
+    if (!row.ok) continue;
+    const known = tags.filter(Boolean);
+    const missing = new Set(known.filter((t) => t.word === 'missing').map((t) => t.id));
+    for (const t of known) {
+      // One input cannot be both ends, both sides of a relation, or two structural cases; a missing line has no values.
+      if ((t.group && known.filter((o) => o.group === t.group).length > 1) || (t.name && missing.has(holders.get(t.name).shape))) continue;
+      covered.add(t.key).add(t.name ?? t.key);
+      if (t.numeric) numberLike.add(t.name);
+    }
+  }
+  if (!shapes.length) problems.push(probe('probe-no-shape', `The section declares no shape. Declare each allowed input line as "- S1: \`<shape>\`". ${FORMAT}`));
+  if (!rows.length) problems.push(probe('probe-table-empty', `The section has no | Probe | Input | Expected | table with rows. ${FORMAT}`));
+  const need = [...kinds].flatMap(([id, words]) => words.map((w) => `${id} ${w}`));
+  for (const p of holders.values()) need.push(p.name, ...(p.numeric || numberLike.has(p.name) ? [`${p.name}=0`, `${p.name}=max`] : []));
+  for (const key of need) if (!covered.has(key)) problems.push(probe('probe-uncovered', `No row of the Boundary probes table covers \`${key}\`. Add a row tagged with it.`));
+  return problems;
+}
+
+/** What stops this spec at spec-done: nothing when no anchor fires and it has no Boundary probes section. */
+export function missingBoundaryProbes(spec, cfg = DEFAULT_CONFIG) {
+  const anchors = ruleAnchors({ spec }, cfg).spec;
+  const parsed = parseBoundaryProbes(spec);
+  const problems = parsed ? [...parsed.problems, ...probeCoverage(parsed)]
+    : anchors.length ? [probe('probes-missing', `Add a "## Boundary probes" section that declares the rule's allowed inputs and probes each of them. ${FORMAT}`)] : [];
+  if (problems.length && anchors.length) {
+    problems[0] = { ...problems[0], message: `Lesson L10: the spec names ${anchors.join(', ')}, which decide whether a job skips a human, a review or a stage. ${problems[0].message}` };
+  }
+  return { anchors, problems };
+}
+
+/** A probe Input as compared: NFKC, no invisible or control characters, backticks or emphasis marks, one space, lower case. */
+const probeKey = (s) => s.normalize('NFKC').replace(INVISIBLE, '').replace(/[`*_~\p{Cc}]/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+// A key that holds a letter or digit and is not a bare <placeholder> or TBD.
+const NEW_PROBE = /^(?!(?:<[^<>]*>|tbd)\.?$).*[\p{L}\p{N}]/u;
+
+/** Does grill-N.md or build-N.md (`text`, named `file`) add a probe row the spec's table does not have? */
+export function missingProbesBeyond({ spec, text, file, diff = '' } = {}, cfg = DEFAULT_CONFIG) {
+  const anchors = ruleAnchors({ spec, diff }, cfg);
+  const own = parseBoundaryProbes(spec);
+  if (!anchors.spec.length && !anchors.diff.length && !own) return [];
+  // Invisible characters go too, so a zero-width space neither fills an Input nor makes a copied row new.
+  const known = new Set((own?.rows || []).map((r) => probeKey(r.input)));
+  const { rows } = probeTable(sectionLines(commentedLines(fenced(text, true)), 'Probes beyond the spec') || []);
+  if (rows.some((r) => EXPECTED.test(r.expected) && NEW_PROBE.test(probeKey(r.input)) && !known.has(probeKey(r.input)))) return [];
+  return [probe('probes-beyond-missing', `${file} needs a "## Probes beyond the spec" section: a | Probe | Input | Expected | table with at least one hostile row whose Input is not in the spec's Boundary probes table and whose Expected is pass or hold (lesson L10).`)];
+}
+
+const CITE_HOW = 'Cite a committed file in backticks (`path/to/file`, or `./name` at the root), or write "Verified by hand: <how>".';
+
+/** A build has something to prove only when spec.md exists and has a criterion. Null, or the problem that stops the gate. */
+export function checkSpecCriteria(spec) {
+  if (typeof spec !== 'string') return { rule: 'spec-missing', message: 'spec.md is missing from the job folder, so the build has nothing to prove.' };
+  if (!specCriteria(spec).size) return { rule: 'no-criteria', message: 'spec.md has no numbered acceptance criteria (a "## Acceptance criteria" section with items AC1, AC2, …), so the build has nothing to prove.' };
+  return null;
+}
+
+/**
+ * Does the builder's note account for every acceptance criterion with evidence that exists?
+ * spec: spec.md text, or null when absent. note: build-<round>.md text, or null when missing.
+ * files: the branch's committed files, repository-relative with forward slashes. round: used in messages.
+ * diff: the branch's diff, for the rule anchors it names (lesson L10).
+ */
+export function checkBuildNote({ spec, note, files = [], round, diff = '' }, cfg = DEFAULT_CONFIG) {
+  const text = typeof spec === 'string' ? spec : '';
+  const probes = { anchors: ruleAnchors({ spec: text, diff }, cfg), specProbes: parseBoundaryProbes(text) !== null };
+  const specProblem = checkSpecCriteria(spec);
+  if (specProblem) return { problems: [specProblem], rows: [], ...probes };
+  const criteria = specCriteria(spec);
+  const ids = [...criteria.keys()];
+  const missingRows = () => ids.map((id) => ({ id, text: criteria.get(id), status: 'missing', files: [], byHand: null }));
+  if (note === null || note === undefined) {
+    return { problems: [{ rule: 'build-note-missing', message: `build-${round}.md is missing. Write it in the format in the builder instructions.` }], rows: missingRows(), ...probes };
+  }
+  const beyond = missingProbesBeyond({ spec, text: note, file: `build-${round}.md`, diff }, cfg);
+  const section = sectionLines(fenced(note, true), 'Acceptance criteria');
+  if (!section) {
+    return { problems: [{ rule: 'criteria-section-missing', message: `build-${round}.md has no "## Acceptance criteria" section. Add a "## Acceptance criteria" section with one item for each of ${ids.join(', ')}.` }, ...beyond], rows: missingRows(), ...probes };
+  }
+  const items = noteItems(section);
+  const have = new Set(files);
+  const exists = (path) => (path.endsWith('/') ? files.some((f) => f.startsWith(path)) : have.has(path));
+  const problems = [];
+  const rows = ids.map((id) => {
+    const text = criteria.get(id);
+    const mine = items.filter((i) => i.id === id);
+    if (!mine.length) {
+      problems.push({ rule: 'criterion-unaccounted', message: `${id} has no item in the build note. The spec says: "${text.slice(0, 120)}" Give each criterion its own item; "AC7 to AC10" or "AC11, AC12" counts only for the first id.` });
+      return { id, text, status: 'missing', files: [], byHand: null };
+    }
+    const { cites, how, shortHow, notMet } = itemEvidence(mine);
+    if (notMet) {
+      problems.push({ rule: 'criterion-not-met', message: `${id} is marked not met. Meet it and cite its evidence; the gate does not pass a criterion that is not met.` });
+      return { id, text, status: 'not-met', files: cites, byHand: how };
+    }
+    const absent = cites.filter((p) => !exists(p));
+    for (const p of absent) problems.push({ rule: 'cited-file-missing', message: `${id} cites \`${p}\`, which is not a committed file. Commit it, or cite the right path.` });
+    const none = !cites.length && !how;
+    if (none) problems.push({ rule: 'no-evidence', message: `${id} has no evidence${shortHow ? ': its "Verified by hand" how needs at least 20 letters' : ''}. ${CITE_HOW}` });
+    return { id, text, status: absent.length || none ? 'unproven' : cites.length ? 'proven' : 'by-hand', files: cites, byHand: how };
+  });
+  for (const id of new Set(items.map((i) => i.id))) {
+    if (!criteria.has(id)) problems.push({ rule: 'unknown-criterion', message: `${id} in the build note is not a criterion in the spec. The spec's criteria are ${ids.join(', ')}.` });
+  }
+  return { problems: [...problems, ...beyond], rows, ...probes };
+}
+
+/** The "## Acceptance criteria evidence" section of gate-<round>.md. */
+export function renderEvidence({ problems, rows, anchors, specProbes }, round) {
+  const fired = [['the spec', anchors?.spec], ['the diff', anchors?.diff]].filter(([, a]) => a?.length);
+  const probeLine = fired.length ? `Rule anchors (lesson L10): ${fired.map(([where, a]) => `${a.join(', ')} from ${where}`).join('; ')}.${anchors.diff.length && !specProbes ? ' The spec has no Boundary probes section.' : ''}` : '';
+  const cell = (s) => String(s).replace(/\|/g, '\\|').replace(LINE_BREAKERS, ' ');
+  const evidence = (r) => (r.files.length ? r.files.map((f) => `\`${f}\``).join(', ') : r.byHand ? `by hand: ${r.byHand}` : '-');
+  const body = problems.some((p) => p.rule === 'build-note-missing') ? [`build-${round}.md is missing, so no criterion is accounted for.`]
+    : rows.length ? ['| Criterion | Status | Evidence |\n|---|---|---|', ...rows.map((r) => `| ${cell(r.id)} | ${r.status} | ${cell(evidence(r))} |`)] : [];
+  const list = problems.map((p) => `- ${p.message}`).join('\n');
+  return ['## Acceptance criteria evidence', ...[body.join('\n'), probeLine, list].filter(Boolean).flatMap((part) => ['', part])].join('\n');
+}
+
+/** What is wrong with recording `verdict` ('pass' or 'fail') for this review file. Empty means it may be recorded. */
+export function checkReview(text, verdict) {
+  const lines = fenced(text);
+  const problems = [];
+  const heading = lines.find((l) => !l.inFence && l.line.startsWith('# '));
+  const word = heading?.line.replace(/[\s*]+$/, '').match(/\b(PASS|FAIL)$/i)?.[1].toLowerCase();
+  if (!word) problems.push({ rule: 'heading-without-verdict', message: 'The review\'s first "# " heading must end in PASS or FAIL.' });
+  else if (word !== verdict) problems.push({ rule: 'verdict-contradicts-heading', message: `The review's heading says ${word.toUpperCase()}, but the verdict being recorded is ${verdict}.` });
+  const checked = sectionLines(lines, 'What I checked');
+  if (!checked || !checked.some((l) => !l.line.startsWith('RESULT:') && /[A-Za-z]/.test(l.line))) {
+    problems.push({ rule: 'nothing-checked', message: 'The review has no "## What I checked" section with anything in it. Say what was read and run.' });
+  }
+  return problems;
+}
+
+// ---------------------------------------------------------------- the spec check's recommended answers
+
+/** The history note left each time the factory accepts the spec check's recommended answers itself. */
+export const AUTO_ANSWER_NOTE = 'factory accepted the recommended answers';
+
+const GRILL_SECTIONS = [['question', 'Questions for a human'], ['gap', 'Gaps the spec writer should close']];
+const GRILL_LABEL = '(Gap|Answer|Recommended|Evidence|Needs a human|Why it matters|Options)';
+const PAREN = '(?: \\([^)]*\\))?';
+// `**Label:**`, `**Label (x):**`, `**Label**:` or `**Label** (x):` anywhere; `Label:` only at the start of a line or list item.
+const BOLD_LABEL = new RegExp(`\\*\\*${GRILL_LABEL}(?:${PAREN}:\\*\\*|\\*\\*${PAREN}:)`, 'gi');
+const PLAIN_LABEL = new RegExp(`^[ \\t]*(?:(?:[-*]|\\d+\\.) )?${GRILL_LABEL}${PAREN}:`, 'i');
+// Inline code spans become spaces of the same length, so a quoted label is no label and positions stay put.
+const blankCode = (line) => line.replace(/(?<!`)(`+)(?!`)(.*?[^`])\1(?!`)/g, (m) => ' '.repeat(m.length));
+
+/** The field labels on one line: where each starts (`at`), where its value starts (`from`), and its name in lower case. */
+function grillLabels(line) {
+  const blank = blankCode(line);
+  const plain = blank.match(PLAIN_LABEL);
+  const found = plain ? [{ at: 0, from: plain[0].length, name: plain[1] }] : [];
+  for (const m of blank.matchAll(BOLD_LABEL)) found.push({ at: m.index, from: m.index + m[0].length, name: m[1] });
+  return found.map((f) => ({ ...f, name: f.name.toLowerCase() }));
+}
+
+/** A section's items, each its lines: a column-0 list item, then blank or indented lines, and any fence it opens. */
+function grillItems(section) {
+  const items = [];
+  let item = null;
+  for (const l of section) {
+    if (!l.inFence && LIST_ITEM.test(l.line)) items.push(item = [l]);
+    else if (item && (l.inFence ? !l.opens || INDENTED.test(l.line) : !l.line.trim() || INDENTED.test(l.line))) item.push(l);
+    else item = null;
+  }
+  return items;
+}
+
+/**
+ * Path-like tokens (they contain a slash, and are not part of a URL; globs are kept), the text normalised
+ * for the containment rule, and whether it names an absolute path.
+ */
+function grillPaths(text) {
+  const paths = [];
+  for (const m of text.matchAll(/[A-Za-z0-9_.\-*?\/\\~@+]+/g)) {
+    if (!/[/\\]/.test(m[0]) || (m[0].startsWith('//') && text[m.index - 1] === ':')) continue;
+    const p = m[0].replace(/\\/g, '/').replace(/\.+$/, '').replace(/^(?:\.?\/)+/, '');
+    if (p && !paths.includes(p)) paths.push(p);
+  }
+  // The text as autoAnswerHeld searches it. With HTML tags in it, both readings, so removing a tag never hides a path.
+  const plain = text.normalize('NFKC').replace(INVISIBLE, '').replace(/\\/g, '/').toLowerCase();
+  const untagged = plain.replace(/<[^<>]*>/g, '');
+  return { paths, text: (untagged === plain ? plain : `${plain}\n${untagged}`).replace(MARKS, ''), absolute: ABSOLUTE_PATH.test(text) };
+}
+// Markdown code and emphasis marks, removed from the text and from each protected name and directory.
+const MARKS = /[`*_~]/g;
+// A drive letter (`C:\`, `C:/`) or a UNC start (`\\server`).
+const ABSOLUTE_PATH = /(?<![A-Za-z0-9])[A-Za-z]:[\\/]|(?<!\\)\\\\[A-Za-z0-9]/;
+
+function grillItem(section, n, lines) {
+  const text = lines.map((l) => l.line).join('\n');
+  const marks = [];
+  let offset = 0;
+  for (const l of lines) {
+    if (!l.inFence) for (const f of grillLabels(l.line)) marks.push({ ...f, at: offset + f.at, from: offset + f.from });
+    offset += l.line.length + 1;
+  }
+  const fields = marks.map((m, i) => ({ name: m.name, value: text.slice(m.from, marks[i + 1]?.at ?? text.length).trim() }));
+  const values = (...names) => fields.filter((f) => names.includes(f.name)).map((f) => f.value);
+  const recommendation = values('answer', 'recommended').filter(Boolean).join('\n') || null;
+  const markers = values('needs a human').map((v) => v.replace(/^\*+/, ''));
+  const yes = markers.find((v) => /^yes\b/i.test(v));
+  const needsHuman = yes !== undefined ? true : markers.length && markers.every((v) => /^no\.?$/i.test(v)) ? false : null;
+  const reason = yes === undefined ? '' : yes.slice(3).replace(/^[\s,:;.\-–—]+/, '');
+  const { paths, text: named, absolute } = grillPaths([recommendation || '', ...values('options')].join('\n'));
+  return { section, n, recommendation, needsHuman, reason, paths, text: named, absolute };
+}
+
+// The one thing a section may hold besides its items: a line saying it has none.
+const NONE_LINE = /^\s*(?:\*\*)?none\.?(?:\*\*)?\s*$/i;
+// The `##` headings of the spec check's output template (factory-grill.md), in lower case.
+const GRILL_HEADINGS = ['verdict', ...GRILL_SECTIONS.map(([, name]) => name.toLowerCase()), 'claims checked'];
+// The only heading lines a grill file may have: the title as its first line, and the template's `## ` headings exactly.
+const GRILL_TITLE = /^# Spec check, round [1-9]\d*: (?:CLEAR|REVISE|ASK)$/;
+const GRILL_HEADING = /^## (?:Verdict|Questions for a human|Gaps the spec writer should close|Claims checked|Probes beyond the spec)$/;
+const HEADING_LIKE = /^[ \t>]*#/;
+const SETEXT = /^ {0,3}(?:=+|-+)[ \t]*$/;
+// Under Verdict and Claims checked (code spans blanked): a question mark, or a field label anywhere.
+const CLAIM_HELD = new RegExp(`\\?|${GRILL_LABEL}${PAREN}(?:\\*\\*)?:`, 'i');
+
+/**
+ * How often each of the two sections appears, and every heading the factory does not read that has
+ * content under it. A file may open with one `# ` title; text before any heading is reported too.
+ * A heading line off the template is unread even with nothing under it, and so is a line under
+ * Verdict or Claims checked that is fenced or holds a `?` or a field label outside inline code.
+ */
+function grillOutline(lines) {
+  const sections = Object.fromEntries(GRILL_SECTIONS.map(([section]) => [section, 0]));
+  const unread = [];
+  let current = { label: 'before its first heading', known: false };
+  let seen = false;
+  let beyond = 0;
+  let prev = null;
+  const once = new Set();
+  // Is this line (outside a fence) one the template does not have? `once` collects the Verdict and Claims checked headings seen.
+  const offTemplate = (line, afterText) => {
+    if (!HEADING_LIKE.test(line)) return SETEXT.test(line) && afterText;
+    if (!seen && GRILL_TITLE.test(line)) return false;
+    const free = /^## (Verdict|Claims checked)$/.exec(line)?.[1];
+    if (free && once.has(free)) return true;
+    if (free) once.add(free);
+    return !GRILL_HEADING.test(line);
+  };
+  for (const l of lines) {
+    const afterText = Boolean(prev && !prev.inFence && prev.line.trim());
+    prev = l;
+    if (!l.inFence && offTemplate(l.line, afterText)) {
+      current = { label: `under "${l.line.trim()}"`, known: false };
+      if (!unread.includes(current.label)) unread.push(current.label);
+      seen = true;
+      continue;
+    }
+    const heading = !l.inFence && /^#{1,2} /.test(l.line);
+    if (heading) {
+      const name = l.line.match(/^## (.*?)\s*$/)?.[1].toLowerCase();
+      const section = GRILL_SECTIONS.find(([, n]) => n.toLowerCase() === name)?.[0];
+      if (section) sections[section]++;
+      // The first "## Probes beyond the spec" is read as a table only (lesson L10); anything else under it is unread.
+      const table = name === 'probes beyond the spec' && ++beyond === 1;
+      current = { label: `under "${l.line.trim()}"`, known: GRILL_HEADINGS.includes(name), table, claims: name === 'verdict' || name === 'claims checked' };
+    } else if (current.claims && (l.inFence || CLAIM_HELD.test(blankCode(l.line)))) unread.push(`${current.label}: "${l.line.trim()}"`);
+    else if (l.line.trim() && !current.known && !(current.table && !l.inFence && l.line.startsWith('|')) && !unread.includes(current.label)) unread.push(current.label);
+    seen ||= Boolean(l.line.trim());
+  }
+  return { sections, unread };
+}
+
+/**
+ * grill-<n>.md read as the items the factory may answer. Never throws. Whatever it cannot read gives
+ * fewer items, a `stray` marker, `unclaimed` lines (anything in the two sections that is not an item or a
+ * bare "None."), a section count other than one, an `unread` heading with content under it, or
+ * `unclosedFence`, and each of those keeps the job for a human.
+ */
+export function parseGrill(text) {
+  const lines = fenced(String(text ?? '').normalize('NFKC').replace(INVISIBLE, ''), true);
+  const owned = new Set();
+  const items = [];
+  let unclaimed = 0;
+  for (const [section, name] of GRILL_SECTIONS) {
+    const body = sectionLines(lines, name) || [];
+    grillItems(body).forEach((item, i) => {
+      for (const l of item) owned.add(l);
+      items.push(grillItem(section, i + 1, item));
+    });
+    unclaimed += body.filter((l) => !owned.has(l) && l.line.trim() && !NONE_LINE.test(l.line)).length;
+  }
+  const stray = lines.filter((l) => !l.inFence && !owned.has(l) && grillLabels(l.line).some((f) => f.name === 'needs a human')).length;
+  return { items, stray, unclaimed, ...grillOutline(lines), unclosedFence: lines.unclosed };
+}
+
+/** How many times the factory has accepted the recommended answers on this job, from its history. */
+export function autoAnswerCount(job) {
+  return (job.history || []).filter((h) => h.note === AUTO_ANSWER_NOTE).length;
+}
+
+/** Why the factory may not accept this spec check's recommendations itself. Empty means it may. */
+function autoAnswerHeld(job, cfg, grill, files = null) {
+  const held = [];
+  const max = cfg.maxAutoAnswers;
+  const done = autoAnswerCount(job);
+  if (!(max > 0)) held.push('automatic answers are off (maxAutoAnswers is 0)');
+  else if (done >= max) held.push(`the factory has already accepted recommendations ${done} time(s) on this job (maxAutoAnswers is ${max})`);
+  const items = grill.items || [];
+  if (!items.length) held.push('the spec check file has no questions or gaps the factory can read');
+  for (const [section, name] of GRILL_SECTIONS) {
+    const n = grill.sections?.[section] ?? 0;
+    if (n === 0) held.push(`the spec check file has no "## ${name}" section`);
+    else if (n > 1) held.push(`the spec check file has ${n} "## ${name}" sections`);
+  }
+  for (const label of grill.unread || []) held.push(`the spec check file has content the factory does not read ${label}`);
+  if (grill.unclaimed > 0) held.push(`the spec check file has ${grill.unclaimed} line(s) in its questions or gaps that are not part of an item or a bare "None."`);
+  if (grill.stray > 0) held.push(`the spec check file has ${grill.stray} "Needs a human:" marker(s) outside the questions and gaps it can read`);
+  if (grill.unclosedFence === true) held.push('the spec check file has a code fence that never closes');
+  const globs = cfg.approval?.escalatePaths || [];
+  const guarded = new Map(Array.isArray(files) ? files.filter((f) => matchesAny(f, globs)).map((f) => f.split('/').pop().toLowerCase()).map((n) => [n.replace(MARKS, ''), n]).filter(([k]) => k) : []);
+  // A protected directory is the last non-empty run of wildcard-free segments before a glob's last one:
+  // `src/*/secret/**` gives `secret/`, `src/auth*/**` gives `src/`, and `**/*.pem` gives none.
+  const dirOf = (glob) => glob.split('/').slice(0, -1).join('/').split(/(?:^|\/)[^/]*[*?[\]{}][^/]*(?:\/|$)/).filter(Boolean).at(-1) ?? '';
+  const dirs = new Set(globs.map((g) => dirOf(g).toLowerCase().replace(MARKS, '')).filter(Boolean).map((d) => `${d}/`));
+  // A protected name or directory counts only where no name character comes before it.
+  const named = (key, after = '') => new RegExp(`(?<![a-z0-9_.-])${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${after}`);
+  for (const it of items) {
+    const label = `${it.section} ${it.n}`;
+    const text = it.text || '';
+    if (it.absolute) held.push(`${label} names an absolute path`);
+    // A full stop after the name still counts (`edit core.mjs.`); a longer name (`core.mjs.bak`) does not.
+    for (const [key, name] of guarded) if (named(key, String.raw`(?!\.?[a-z0-9_-])`).test(text)) held.push(`${label} names a protected file without its folder: ${name}`);
+    for (const dir of dirs) if (named(dir).test(text)) held.push(`${label} names a protected path: ${dir}`);
+    if (it.recommendation == null) held.push(`${label} has no recommended answer`);
+    if (it.needsHuman !== true && it.needsHuman !== false) held.push(`${label} has no readable "Needs a human:" marker`);
+    if (it.needsHuman === true) held.push(`${label} needs a human: ${it.reason || 'no reason given'}`);
+    for (const p of it.paths || []) if (matchesAny(p, globs) || matchesAny(`${p}/`, globs)) held.push(`${label} names a protected path: ${p}`);
+  }
+  return held;
+}
+
+// ---------------------------------------------------------------- tickets, dependencies and the tracker
+
+/** Ticket numbers this ticket waits on, from "Depends on #12, #13" or "Blocked by #7" lines. */
+export function parseDependencies(body) {
+  const out = new Set();
+  for (const m of String(body || '').matchAll(/(?:depends on|blocked by)[:\s]+((?:#\d+(?:\s*(?:,|and|&)\s*)?)+)/gi)) {
+    for (const n of m[1].matchAll(/#(\d+)/g)) out.add(Number(n[1]));
+  }
+  return [...out];
+}
+
+/** What a human asked for in a ticket comment, or null if the comment is not addressed to the factory. */
+export function parseTrackerCommand(body, prefix = '/factory') {
+  const text = String(body || '').trim();
+  if (!text.toLowerCase().startsWith(prefix.toLowerCase())) return null;
+  const rest = text.slice(prefix.length).trim();
+  const word = (rest.split(/\s+/)[0] || '').toLowerCase().replace(/[^a-z]/g, '');
+  const after = rest.slice(rest.split(/\s+/)[0].length).trim();
+  if (['approve', 'approved', 'lgtm', 'go'].includes(word) && !after) return { action: 'approve', text: '' };
+  if (['reject', 'drop', 'close'].includes(word)) return { action: 'reject', text: after };
+  if (!rest) return null;
+  return { action: 'feedback', text: rest };
+}
+
+/**
+ * Checks the tickets a decompose run proposes, and puts them in an order where every ticket
+ * comes after the ones it depends on.
+ */
+export function validateTickets(tickets) {
+  const problems = [];
+  if (!Array.isArray(tickets)) return { problems: ['tickets.json must be a JSON array of tickets.'], order: [] };
+  if (tickets.length < 2) problems.push('A split needs at least two tickets. If the work fits in one, do not split it.');
+  if (tickets.length > 12) problems.push('More than twelve tickets. Split into fewer, larger pieces, or split the request itself first.');
+  const keys = new Set();
+  for (const [i, t] of tickets.entries()) {
+    const where = `Ticket ${i + 1}`;
+    if (!t || typeof t !== 'object') { problems.push(`${where} is not an object.`); continue; }
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(t.key || '')) problems.push(`${where}: "key" must be a short lowercase name such as "api" or "settings-page".`);
+    else if (keys.has(t.key)) problems.push(`${where}: key "${t.key}" is used twice.`);
+    else keys.add(t.key);
+    if (String(t.title || '').trim().length < 5) problems.push(`${where}: needs a title.`);
+    if (String(t.body || '').trim().length < 40) problems.push(`${where}: the body must say what to build and how to tell it is done.`);
+    if (!Array.isArray(t.dependsOn)) problems.push(`${where}: "dependsOn" must be an array of keys (empty if none).`);
+  }
+  if (problems.length) return { problems, order: [] };
+  for (const t of tickets) for (const d of t.dependsOn) {
+    if (!keys.has(d)) problems.push(`"${t.key}" depends on "${d}", which is not one of the tickets.`);
+    if (d === t.key) problems.push(`"${t.key}" depends on itself.`);
+  }
+  if (problems.length) return { problems, order: [] };
+  const order = [];
+  const left = new Map(tickets.map((t) => [t.key, new Set(t.dependsOn)]));
+  while (left.size) {
+    const ready = [...left].filter(([, deps]) => [...deps].every((d) => order.includes(d))).map(([k]) => k);
+    if (!ready.length) return { problems: [`These tickets depend on each other in a circle: ${[...left.keys()].join(', ')}.`], order: [] };
+    for (const k of ready) { order.push(k); left.delete(k); }
+  }
+  return { problems: [], order };
+}

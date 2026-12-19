@@ -120,6 +120,20 @@ function buildTaskCard(task) {
     return card;
   }
 
+  const dots = getKanbanDots().filter(dot => Array.isArray(task.asignados) && task.asignados.includes(dot.id));
+  if (dots.length) {
+    const labels = document.createElement('div');
+    labels.className = 'flex flex-wrap gap-1 px-2 pb-2';
+    labels.setAttribute('aria-label', 'Dots asignados');
+    for (const dot of dots) {
+      const badge = document.createElement('span');
+      badge.className = 'rounded border border-indigo-700 bg-indigo-950 px-2 py-0.5 text-xs text-indigo-200';
+      badge.textContent = dot.label + ' · Dot';
+      labels.appendChild(badge);
+    }
+    cardEl.appendChild(labels);
+  }
+
   // An unresolved dependency is a visual and semantic state, not a faded
   // whole-card opacity that makes text and focus indicators inaccessible.
   const done = new Set(['OK', 'DONE', 'COMPLETED', 'FIXED', 'CLOSED', 'RESOLVED']);
@@ -165,6 +179,33 @@ function buildTaskCard(task) {
   });
   cardEl.addEventListener('dragend', () => cardEl.classList.remove('opacity-50'));
 
+  // The trusted TC instance owns authentication and private fields.
+  if (location.origin === 'https://dev.hypenosys.com' && task.organizationId === 'the-machine' &&
+      task.source?.repository === 'hypenosys/the_machine' && task.source.provider === 'github-issues') {
+    const number=task.source.issue_number;
+    const suffix=task.source.issue_item_key;
+    const key=String(number)+(suffix?':'+suffix:'');
+    if (/^[1-9]\d{0,8}(:[A-Za-z0-9-]{1,100})?$/.test(key)) {
+      const area=document.createElement('details');
+      area.dataset.noDrag='true';
+      area.addEventListener('click',e=>e.stopPropagation());
+      const label=document.createElement('summary');
+      label.textContent='Ficha compartida · TC';
+      area.append(label);
+      area.addEventListener('toggle',()=>{
+        if (!area.open || area.querySelector('iframe')) return;
+        const url='https://dev.tc.hypenosys.com/shared-card?key='+encodeURIComponent(key);
+        const link=document.createElement('a');
+        link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent='Abrir en TC ↗';
+        const frame=document.createElement('iframe');
+        frame.title='Ficha TC '+key;frame.src=url;frame.referrerPolicy='no-referrer';
+        frame.style.width='100%';frame.style.height='28rem';
+        area.append(link,frame);
+      });
+      cardEl.append(area);
+    }
+  }
   return cardEl;
 }
 

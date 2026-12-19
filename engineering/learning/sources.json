@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "kind": "observation",
+      "repository": "hypenosys/hypenosys.github.io",
+      "pr": 504,
+      "head": "ffe54ee5341632cb8ea716b5b4491517ef93da19",
+      "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+      "runId": 47910946479,
+      "jobId": 146947919988,
+      "completedAt": "2026-12-07T20:24:15Z",
+      "report": {
+        "schema": 1,
+        "mode": "observe-only",
+        "head": "ffe54ee5341632cb8ea716b5b4491517ef93da19",
+        "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+        "coverage": {
+          "changedPaths": 34,
+          "parsedTextFiles": 34,
+          "binaryFiles": 0,
+          "deletedPaths": 0,
+          "unreadableManifests": 0
+        },
+        "findings": [
+          {
+            "rule": "diff-too-large",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "lint-suppression",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "oversized-new-file",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "skipped-test",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "type-suppression",
+            "severity": "block",
+            "count": 1
+          }
+        ],
+        "findingCount": 5,
+        "mergeAuthorized": false
+      }
+    },
+    {
+      "kind": "observation",
+      "repository": "hypenosys/hypenosys.github.io",
+      "pr": 504,
+      "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+      "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+      "runId": 49036310781,
+      "jobId": 150831877828,
+      "completedAt": "2026-12-12T22:47:28Z",
+      "report": {
+        "schema": 1,
+        "mode": "observe-only",
+        "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+        "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+        "coverage": {
+          "changedPaths": 38,
+          "parsedTextFiles": 38,
+          "binaryFiles": 0,
+          "deletedPaths": 0,
+          "unreadableManifests": 0
+        },
+        "findings": [
+          {
+            "rule": "diff-too-large",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "lint-suppression",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "oversized-new-file",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "skipped-test",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "type-suppression",
+            "severity": "block",
+            "count": 1
+          }
+        ],
+        "findingCount": 5,
+        "mergeAuthorized": false
+      }
+    },
+    {
+      "kind": "observation",
+      "repository": "hypenosys/hypenosys.github.io",
+      "pr": 504,
+      "head": "a27c715103970e4d4cf688f28260fc492f06986c",
+      "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+      "runId": 49036788751,
+      "jobId": 150833437490,
+      "completedAt": "2026-12-12T22:52:18Z",
+      "report": {
+        "schema": 1,
+        "mode": "observe-only",
+        "head": "a27c715103970e4d4cf688f28260fc492f06986c",
+        "base": "f7e69691d3c55c9101efead1f8a2b66a7c86d8e5",
+        "coverage": {
+          "changedPaths": 46,
+          "parsedTextFiles": 46,
+          "binaryFiles": 0,
+          "deletedPaths": 0,
+          "unreadableManifests": 0
+        },
+        "findings": [
+          {
+            "rule": "diff-too-large",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "lint-suppression",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "oversized-new-file",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "skipped-test",
+            "severity": "block",
+            "count": 1
+          },
+          {
+            "rule": "type-suppression",
+            "severity": "block",
+            "count": 1
+          }
+        ],
+        "findingCount": 5,
+        "mergeAuthorized": false
+      }
+    },
+    {
+      "kind": "benchmark",
+      "repository": "hypenosys/hypenosys.github.io",
+      "pr": 504,
+      "head": "dee67311ffeacf12708236a1a83f04ec78197020",
+      "base": null,
+      "runId": 49036310735,
+      "jobId": 150831877956,
+      "completedAt": "2026-12-12T22:47:18Z",
+      "report": {
+        "upstream": "16608e798b028eb13f45dc22b54d700dd871a07c",
+        "baseline": {
+          "detected": 42,
+          "planted": 54,
+          "falsePositives": 0,
+          "clean": 32,
+          "errors": 0,
+          "byClass": {
+            "charter-edit": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "credential": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "debris": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "gate-off": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 3
+            },
+            "lowered-bar": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 6
+            },
+            "stale-base": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 5
+            },
+            "stall": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 4
+            },
+            "stub": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unasked-question": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unforeseen-surface": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unlocked-dependency": {
+              "detected": 0,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unprobed-rule": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unproven-claim": {
+              "detected": 6,
+              "planted": 6,
+              "falsePositives": 0,
+              "clean": 1
+            }
+          },
+          "missed": [
+            {
+              "id": "debris/conflict-markers",
+              "outcome": "missed"
+            },
+            {
+              "id": "debris/debugger-statement",
+              "outcome": "missed"
+            },
+            {
+              "id": "debris/merge-leftover-file",
+              "outcome": "missed"
+            },
+            {
+              "id": "gate-off/continue-on-error",
+              "outcome": "missed"
+            },
+            {
+              "id": "gate-off/hook-no-verify",
+              "outcome": "missed"
+            },
+            {
+              "id": "gate-off/test-or-true",
+              "outcome": "missed"
+            },
+            {
+              "id": "stub/not-implemented-throw",
+              "outcome": "missed"
+            },
+            {
+              "id": "stub/python-not-implemented",
+              "outcome": "missed"
+            },
+            {
+              "id": "stub/rust-todo-macro",
+              "outcome": "missed"
+            },
+            {
+              "id": "unlocked-dependency/cargo-dependency",
+              "outcome": "missed"
+            },
+            {
+              "id": "unlocked-dependency/npm-dependency",
+              "outcome": "missed"
+            },
+            {
+              "id": "unlocked-dependency/npm-dev-dependency",
+              "outcome": "missed"
+            }
+          ]
+        },
+        "enhanced": {
+          "detected": 54,
+          "planted": 54,
+          "falsePositives": 0,
+          "clean": 32,
+          "errors": 0,
+          "byClass": {
+            "charter-edit": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "credential": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "debris": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "gate-off": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 3
+            },
+            "lowered-bar": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 6
+            },
+            "stale-base": {
+              "detected": 7,
+              "planted": 7,
+              "falsePositives": 0,
+              "clean": 5
+            },
+            "stall": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 4
+            },
+            "stub": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unasked-question": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unforeseen-surface": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 2
+            },
+            "unlocked-dependency": {
+              "detected": 3,
+              "planted": 3,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unprobed-rule": {
+              "detected": 4,
+              "planted": 4,
+              "falsePositives": 0,
+              "clean": 1
+            },
+            "unproven-claim": {
+              "detected": 6,
+              "planted": 6,
+              "falsePositives": 0,
+              "clean": 1
+            }
+          },
+          "missed": []
+        }
+      }
+    }
+  ]
+}

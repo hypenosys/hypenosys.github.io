@@ -64,7 +64,7 @@ function openCreateTaskModal() {
   document.getElementById('task-status-input').value = 'Pending';
   document.getElementById('task-completion-input').value = '0';
   document.getElementById('task-resolver-input').value = '';
-  document.getElementById('task-detector-input').value = activeFilter || '';
+  document.getElementById('task-detector-input').value = KANBAN_DOTS.some(dot => dot.id === activeFilter) ? '' : (activeFilter || '');
   document.getElementById('task-email-responsable-input').value = '';
   document.getElementById('task-emails-asignados-input').value = '';
 
@@ -106,7 +106,7 @@ function openEditTaskModal(taskId) {
     if (!task) return;
 
     switchTaskModalTab('info');
-    populateMemberSelects();
+    populateMemberSelects(task);
     populateRepoSelect();
     document.getElementById('task-modal-title').textContent = `Editar Tarea #${taskId}`;
     document.getElementById('task-id-input').value = taskId;
@@ -179,8 +179,26 @@ function openEditTaskModal(taskId) {
  * Gestiona la creación o actualización de una tarea al pulsar Guardar.
  * Realiza la subida de imágenes y la escritura atómica en GitHub.
  */
+async function saveTheMachineDotRouting(task, selected) {
+    const dotIds = values => (values || []).filter(id => KANBAN_DOTS.some(dot => dot.id === id));
+    return window.githubApi.setTheMachineIssueDots(task.source.issue_number, dotIds(task.asignados), dotIds(selected));
+}
+
 async function handleCreateTask() {
   const taskId = document.getElementById('task-id-input').value;
+  const editing = taskId ? currentTasks.find(item => sameTaskId(item.id, taskId)) : null;
+  if (isTheMachineDotRoutingTask(editing)) {
+      const container = document.getElementById('task-asignados-container');
+      try {
+          await saveTheMachineDotRouting(editing, readKanbanAssignees(container, editing));
+          document.getElementById('create-task-modal').classList.add('hidden');
+          showToast('Etiquetas de Dots actualizadas en GitHub Issues', 'success');
+          await refreshDashboardData();
+      } catch (err) {
+          showToast(`No se guardaron las etiquetas: ${err.message}`, 'error');
+      }
+      return;
+  }
   const title = document.getElementById('task-title-input').value;
   const desc = document.getElementById('task-desc-input').value;
   const rama = document.getElementById('task-rama-input').value.trim();
@@ -195,7 +213,8 @@ async function handleCreateTask() {
   const completion = parseFloat(document.getElementById('task-completion-input').value) || 0;
   const resolver = document.getElementById('task-resolver-input').value || null;
   const detector = document.getElementById('task-detector-input').value || 'Unassigned';
-  const asignados = Array.from(document.querySelectorAll('#task-asignados-container input[name="asignados"]:checked')).map(cb => cb.value);
+  const task = taskId ? currentTasks.find(item => sameTaskId(item.id, taskId)) : null;
+  const asignados = readKanbanAssignees(document.getElementById('task-asignados-container'), task);
   const emailResponsable = document.getElementById('task-email-responsable-input').value || null;
   const emailsAsignados = (document.getElementById('task-emails-asignados-input').value || '').split(',').map(e => e.trim()).filter(e => e);
 

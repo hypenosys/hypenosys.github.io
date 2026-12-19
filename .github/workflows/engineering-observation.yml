@@ -1,0 +1,42 @@
+name: Engineering observation
+on:
+  pull_request:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test real Git observation
+        run: node --test engineering/tests/observe.test.mjs
+      - name: Observe PR range (non-blocking findings)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node engineering/observe.mjs "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/engineering-pr.json"
+          cat "$RUNNER_TEMP/engineering-pr.json"
+      - name: Observe last three first-parent changes on base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node engineering/observe.mjs --history "$BASE_SHA" > "$RUNNER_TEMP/engineering-history.json"
+          cat "$RUNNER_TEMP/engineering-history.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-observation
+          path: |
+            ${{ runner.temp }}/engineering-pr.json
+            ${{ runner.temp }}/engineering-history.json
+          retention-days: 7
+          if-no-files-found: error

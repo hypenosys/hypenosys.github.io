@@ -1,0 +1,51 @@
+name: Engineering Control UI
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'pages/engineering-control.html'
+      - '_includes/ecosystem_v2_shell.html'
+      - 'assets/javascript/engineering-control*.js'
+      - 'assets/data/engineering/**'
+      - 'tests/*engineering_control*'
+      - '.github/workflows/engineering-control-ui.yml'
+permissions:
+  contents: read
+jobs:
+  engineering-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Model and syntax
+        run: |
+          node --check assets/javascript/engineering-control.js
+          node --test tests/test_engineering_control.cjs
+      - run: npm ci
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec jekyll build --source . --destination ./_site --baseurl ""
+        env:
+          JEKYLL_ENV: production
+      - name: Verify published route and start local server
+        run: |
+          test -s _site/control/engineering/index.html
+          test -s _site/assets/data/engineering/pilot-snapshot.json
+          test -s _site/assets/data/engineering/extended-snapshot.json
+          test ! -d _site/engineering
+          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site > /tmp/engineering-ui.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:4000/control/engineering/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/verify_engineering_control.spec.js --reporter=list --workers=1

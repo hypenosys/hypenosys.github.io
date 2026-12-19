@@ -2,6 +2,41 @@
 
 ## [Unreleased]
 
+- **AFACES Music Lab:** workspace de lectura de incidencias privadas, con identificadores LAB estables, prioridades, dependencias, criterios de aceptación y filtros de Paco y BoinaBot. No se publican los cuerpos de las tareas ni se conceden permisos nuevos a los agentes.
+
+- **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
+
+- **Engineering Quality (R7):** benchmark propio de contratos, escenarios adversariales y legítimos por familia, scorecard reproducible separado del benchmark upstream; sin autoridad de merge.
+
+- **HAIS · deuda pública española (2026-12-13):** diez referencias de letras, bonos y obligaciones mediante widget TradingView y gráficos por plazo, sin cifras simuladas ni dependencia de FRED. Ingestión oficial del Banco de España pendiente de validación e integración en el backend.
+
+- **Engineering Quality (R6):** selección auditable de especialistas por cambios Git reales, riesgo, superficies y lecciones propuestas; sin asignación automática ni autorización de merge.
+
+- **Engineering Quality (R5):** registro persistente de evidencias históricas, lecciones propuestas con deduplicación y consultas de contexto por agente/superficie; sin promoción automática de políticas ni atribución de causas no verificadas.
+
+- **Engineering Quality (R4):** vista Engineering Control en HypenOS con checks públicos del HEAD actual y captura histórica de CI vinculada a SHA/run/job, estados no verificados y acceso al workspace Hypenosys. Sin acciones de escritura ni cambios de autenticación.
+
+- **Engineering Quality (R3):** contrato informativo de evidencias GitHub con asociación PR/base/head, workflow/intento/job/check, revisión candidata y distinción de merge y despliegue; sin autoridad de cierre ni de merge.
+
+- **Engineering Quality (R2):** observación de diffs reales vinculada a commits, informes saneados por regla, muestra histórica first-parent y detección semántica de cambios de dependencias. Sin bloqueos por hallazgos ni autorización de merges.
+
+- **Engineering Quality (R1):** benchmark reproducible de controles de ingeniería, procedencia de casos externos y cuatro familias adicionales de detección. CI de solo lectura; sin cambios en permisos, orquestación ni merges.
+
+- **Kanban de THE MACHINE:** Paco y BoinaBot aparecen en los filtros del tablero. Se filtran y editan solo sus etiquetas exactas en los Issues canónicos, sin cambiar otros campos, miembros ni permisos.
+
+- **Kanban y despliegues dev:** en HAIS, Paco supervisa y BoinaBot ejecuta en filtros de asignación, sin cambiar permisos. Editar tareas, sus archivos o las estadísticas del tablero ya no inicia el workflow de Pages dev.
+
+- **Kanban de Hypenosys:** la barra rápida muestra 🤖BoinaBot y 🤖Paco junto a los miembros. Las píldoras filtran solo por asignación, sin cambiar perfiles ni permisos.
+
+### Security
+- **Cloudflare Pages static headers (2026-11-18):** Add nosniff and strict-origin-when-cross-origin; Pages Functions, CSP and HSTS require separate verification.
+
+### Added
+- **Auditoría de misión y compliance (2026-11-18):** portada con misión, proyectos verificables, H1 accesible y navegación por teclado; pruebas y CI específicas; matriz de 23 riesgos documentada. No se proclama cumplimiento total.
+
+### Fixed
+- **Privacidad y seguridad (2026-11-18):** avisos explícitos de riesgos de localStorage/PAT, eliminación de garantías no verificadas sobre tráfico externo y test Matomo corregido para localhost.
+
 ### Changed
 - Updated Hypenosys visual identity v2: locally hosted pixel-art wordmark, browser favicon, mobile icons and header artwork (2026-11-18).
 - **Public identity and legal navigation (2026-11-18):** Clarified Hypenosys as a volunteer, experimental, non-revenue open-source initiative; added legal and cookie information and consistent public footer. Kept legal disclosure limitations explicit pending verification.
