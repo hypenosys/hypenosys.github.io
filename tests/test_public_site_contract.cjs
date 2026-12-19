@@ -95,8 +95,8 @@ function consentFixture(stored, hostname = 'dev.hypenosys.com') {
         : {},
       querySelectorAll: () => [],
       getElementsByTagName: () => [],
-      createElement: tag => ({ tag }),
-      head: { appendChild: el => scripts.push(el.src) },
+      createElement: tag => ({ tag, remove() {} }),
+      head: { appendChild: el => { if (el.tag === 'script') scripts.push(el); } },
     },
   };
   root.window = root;
@@ -107,7 +107,7 @@ for (const invalid of [undefined, encoded(false, now), encoded(true, now - maxAg
   encoded(true, now + 1), '{"version":1,"analytics":true}', encoded('true', now)]) {
   const { root, scripts } = consentFixture(invalid);
   assert.deepEqual(scripts, [], 'no Matomo script without valid acceptance');
-  assert.ok(!root._paq.some(call => call[0] === 'trackPageView'));
+  assert.ok(!root._paq?.some(call => call[0] === 'trackPageView'));
 }
 assert.equal(consentFixture(encoded(true, now - maxAge)).values.has(choiceKey), false);
 assert.equal(consentFixture(encoded(true, now - maxAge + 1)).scripts.length, 1);
@@ -118,8 +118,58 @@ assert.equal(lifecycle.scripts.length, 1);
 assert.equal(lifecycle.root.HypenosysConsent.getConsentState().analytics, true);
 lifecycle.root.HypenosysConsent.rejectAnalytics();
 assert.equal(lifecycle.root.HypenosysConsent.getConsentState().analytics, false);
-assert.equal(lifecycle.root._paq.at(-2)[0], 'forgetConsentGiven');
-assert.equal(lifecycle.root._paq.at(-1)[0], 'deleteCookies');
+
+// Model the startup priority relevant to Matomo 5.14.3's applyFirst and
+// capture outgoing pageviews instead of contacting the server.
+function finishTracker({ root, scripts }) {
+  const calls = [];
+  let pageviews = 0;
+  let consentGiven = false;
+  const apply = ([name]) => {
+    calls.push(name);
+    if (name === 'setConsentGiven') consentGiven = true;
+    if (name === 'requireConsent' || name === 'forgetConsentGiven') consentGiven = false;
+    if (name === 'trackPageView' && consentGiven) pageviews++;
+  };
+  const priority = ['setTrackerUrl', 'setSiteId', 'enableLinkTracking', 'requireConsent', 'setConsentGiven'];
+  const pending = Array.from(root._paq);
+  for (const name of priority) pending.filter(command => command[0] === name).forEach(apply);
+  pending.filter(command => !priority.includes(command[0])).forEach(apply);
+  root._paq = { push: apply };
+  scripts.at(-1).onload?.();
+  return { calls, pageviews: () => pageviews };
+}
+
+const freshAccept = consentFixture(undefined);
+freshAccept.root.HypenosysConsent.acceptAnalytics();
+assert.equal(finishTracker(freshAccept).pageviews(), 1, 'first accept records a pageview without reload');
+
+const previouslyRejected = consentFixture(encoded(false, now));
+previouslyRejected.root.HypenosysConsent.acceptAnalytics();
+assert.equal(finishTracker(previouslyRejected).pageviews(), 1, 'changing rejection works in the same document');
+
+const withSavedConsent = consentFixture(encoded(true, now));
+assert.equal(finishTracker(withSavedConsent).pageviews(), 1, 'reload with valid acceptance records once');
+
+const delayed = finishTracker(lifecycle);
+assert.equal(delayed.pageviews(), 0, 'withdrawal during download must not send a pageview');
+assert.ok(!delayed.calls.includes('trackPageView'), 'withdrawal must not even queue a pageview');
+assert.deepEqual(delayed.calls.slice(-3), ['disableLinkTracking', 'forgetConsentGiven', 'deleteCookies']);
+lifecycle.root.HypenosysConsent.acceptAnalytics();
+assert.equal(delayed.pageviews(), 1, 'accept after a withdrawn load records once');
+lifecycle.root.HypenosysConsent.rejectAnalytics();
+lifecycle.root.HypenosysConsent.acceptAnalytics();
+assert.equal(delayed.pageviews(), 1, 'no second pageview for the same document');
+assert.equal(delayed.calls.filter(call => call === 'enableLinkTracking').length, 1, 'no duplicate link listeners');
+
+const retry = consentFixture(undefined);
+retry.root.HypenosysConsent.acceptAnalytics();
+retry.scripts[0].onerror();
+retry.root.HypenosysConsent.acceptAnalytics();
+assert.equal(retry.scripts.length, 2, 'a new explicit acceptance can retry a failed load');
+assert.equal(retry.root._paq.filter(call => call[0] === 'requireConsent').length, 1);
+assert.equal(finishTracker(retry).pageviews(), 1);
+lifecycle.root.HypenosysConsent.rejectAnalytics();
 assert.deepEqual(consentFixture(lifecycle.values.get(choiceKey)).scripts, []);
 
 const consentStyles = read('assets/css/consent.css');
