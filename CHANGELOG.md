@@ -38,6 +38,7 @@
 - **Privacidad y seguridad (2026-11-18):** avisos explícitos de riesgos de localStorage/PAT, eliminación de garantías no verificadas sobre tráfico externo y test Matomo corregido para localhost.
 
 ### Changed
+- **HAIS · evidencias y gateway (2026-12-13):** documentados CI real de BdE, HTTP 404 y controles pendientes del gateway protegido; sin cambiar fases, permisos ni infraestructura.
 - Updated Hypenosys visual identity v2: locally hosted pixel-art wordmark, browser favicon, mobile icons and header artwork (2026-11-18).
 - **Public identity and legal navigation (2026-11-18):** Clarified Hypenosys as a volunteer, experimental, non-revenue open-source initiative; added legal and cookie information and consistent public footer. Kept legal disclosure limitations explicit pending verification.
 - **Compatibility:** Retained shared authentication/settings shell on existing default-layout pages; included legal navigation on HAIS layout.
