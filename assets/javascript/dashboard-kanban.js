@@ -179,6 +179,33 @@ function buildTaskCard(task) {
   });
   cardEl.addEventListener('dragend', () => cardEl.classList.remove('opacity-50'));
 
+  // The trusted TC instance owns authentication and private fields.
+  if (location.origin === 'https://dev.hypenosys.com' && task.organizationId === 'the-machine' &&
+      task.source?.repository === 'hypenosys/the_machine' && task.source.provider === 'github-issues') {
+    const number=task.source.issue_number;
+    const suffix=task.source.issue_item_key;
+    const key=String(number)+(suffix?':'+suffix:'');
+    if (/^[1-9]\d{0,8}(:[A-Za-z0-9-]{1,100})?$/.test(key)) {
+      const area=document.createElement('details');
+      area.dataset.noDrag='true';
+      area.addEventListener('click',e=>e.stopPropagation());
+      const label=document.createElement('summary');
+      label.textContent='Ficha compartida · TC';
+      area.append(label);
+      area.addEventListener('toggle',()=>{
+        if (!area.open || area.querySelector('iframe')) return;
+        const url='https://dev.tc.hypenosys.com/shared-card?key='+encodeURIComponent(key);
+        const link=document.createElement('a');
+        link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent='Abrir en TC ↗';
+        const frame=document.createElement('iframe');
+        frame.title='Ficha TC '+key;frame.src=url;frame.referrerPolicy='no-referrer';
+        frame.style.width='100%';frame.style.height='28rem';
+        area.append(link,frame);
+      });
+      cardEl.append(area);
+    }
+  }
   return cardEl;
 }
 
