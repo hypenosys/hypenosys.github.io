@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T14:10:40.470Z",
+  "last_updated": "2026-12-14T01:18:50Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -5886,9 +5886,374 @@
         }
       ],
       "acceptance_criteria": "Escape cierra el desplegable de escritorio y devuelve foco al botón. Enter y Tab conservan navegación, sin regresiones en móvil. Verificar en navegador antes de fusionar en un lote."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "feature",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": [],
+      "id": 116,
+      "integration_key": "afaces-zeroforge-r34-live-baseline",
+      "title": "[AFACES] ZeroForge R3.4 y HOME — revisión del baseline de directo",
+      "rama": "feat/zeroforge-r34-audiomatrix",
+      "descripcion": "DSP y HOME aceptados en CardputerZeroTwo. PR #11 abierto como borrador; preservar el pipeline existente y no fusionar sin revisar CI, alcance y aceptación audible remota en Discord.",
+      "estado": "In Review",
+      "completitud": 0.8,
+      "tags": [
+        "afaces",
+        "zeroforge",
+        "hardware"
+      ],
+      "external_links": [
+        {
+          "label": "PR #11 ZeroForge R3.4",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/11"
+        }
+      ],
+      "acceptance_criteria": "Revisar CI y diferencias; confirmar recepción remota de audio en Discord y mantener evidencia física y rollback."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "feature",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": [],
+      "id": 117,
+      "integration_key": "afaces-audiomatrix-r011-persistent",
+      "title": "[AFACES] AudioMatrix R0.1.1 — recuperación y aceptación persistente",
+      "rama": "feat/audiomatrix-r01-persistent",
+      "descripcion": "21/21 pruebas locales; topología PipeWire idempotente, servicio y timer de usuario activos y dos reconciliaciones automáticas comprobadas. PR #12 con CI general PASS. Quedan recuperación real del servidor de audio, Scarlett y audio remoto.",
+      "estado": "In Review",
+      "completitud": 0.8,
+      "tags": [
+        "afaces",
+        "audiomatrix",
+        "pipewire",
+        "systemd"
+      ],
+      "external_links": [
+        {
+          "label": "PR #12 AudioMatrix",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/12"
+        },
+        {
+          "label": "CI general",
+          "url": "https://github.com/hypenosys/afaces_music_forge/actions/runs/49178880408"
+        }
+      ],
+      "acceptance_criteria": "Verificar recuperación tras reinicio real de audio y desconexión de Scarlett; recepción audible de micrófono, sintetizador y Mixxx en Discord; revisar cobertura CI específica."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "feature",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [],
+      "blocks": [],
+      "blocked_by": [],
+      "id": 118,
+      "integration_key": "afaces-midi-forge-r010-persistent",
+      "title": "[AFACES] MIDI Forge R0.1.0 — puente persistente y revisión",
+      "rama": "feat/midi-forge-r01",
+      "descripcion": "Cardputer original: USB MIDI a UART 31250. Backup e integridad post-reset verificados; audio autónomo por Scarlett confirmado. PR #13 con CI general PASS. Panic controlado observado, sin afirmar recuperación ante desconexión física ni aceptación individual de ambos SAM2695.",
+      "estado": "In Review",
+      "completitud": 0.8,
+      "tags": [
+        "afaces",
+        "midi",
+        "cardputer",
+        "sam2695"
+      ],
+      "external_links": [
+        {
+          "label": "PR #13 MIDI Forge",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/13"
+        },
+        {
+          "label": "CI general",
+          "url": "https://github.com/hypenosys/afaces_music_forge/actions/runs/49178883252"
+        }
+      ],
+      "acceptance_criteria": "Revisar cobertura CI y rollback; probar límites del panic ante desconexión, aceptación individual de instrumentos y latencia."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "feature",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-13T23:57:22Z",
+          "field": "descripcion",
+          "old_value": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código aún no publicado.",
+          "new_value": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código publicado en PR #14, commit c3d6bb7a536780719758c898d1e19e2d23f6e682; fuentes instaladas coinciden con el candidato. CI y revisión pendientes."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-14T01:16:51Z",
+          "field": "descripcion",
+          "old_value": "15/15 tests locales. Interpretación real desde Arturia, heartbeat, watchdog audible R0.1.1, reconexión USB y recuperación ante suspensión SSH R0.1.2 comprobadas. Servicio systemd de usuario activo, habilitado y parada/reinicio validados. Audio bajo servicio y arranque real de Pepino pendientes de confirmar. Código publicado en PR #14, commit c3d6bb7a536780719758c898d1e19e2d23f6e682; fuentes instaladas coinciden con el candidato. CI y revisión pendientes.",
+          "new_value": "15/15 tests locales; servicio activo y habilitado, parada/reinicio validados. Recuperación real tras renumeración ALSA del Arturia (midiC8D0); sesión systemd 3081/3081 bytes y 1031/1031 heartbeats. PR #14 en borrador, CI específica Python 3.11/3.14 PASS. Sonido explícito bajo systemd, reboot, latencia y fallos físicos remotos pendientes."
+        }
+      ],
+      "blocks": [
+        "120"
+      ],
+      "blocked_by": [],
+      "id": 119,
+      "integration_key": "afaces-network-midi-r012",
+      "title": "[AFACES] Network MIDI R0.1.2 — publicación y aceptación systemd",
+      "descripcion": "15/15 tests locales; servicio activo y habilitado, parada/reinicio validados. Recuperación real tras renumeración ALSA del Arturia (midiC8D0); sesión systemd 3081/3081 bytes y 1031/1031 heartbeats. PR #14 en borrador, CI específica Python 3.11/3.14 PASS. Sonido explícito bajo systemd, reboot, latencia y fallos físicos remotos pendientes.",
+      "estado": "Working",
+      "completitud": 0.75,
+      "tags": [
+        "afaces",
+        "network-midi",
+        "ssh",
+        "systemd"
+      ],
+      "external_links": [
+        {
+          "label": "Dependencia MIDI Forge",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/13"
+        },
+        {
+          "label": "PR #14 Network MIDI R0.1.2",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/14"
+        },
+        {
+          "label": "CI específica",
+          "url": "https://github.com/hypenosys/afaces_music_forge/actions/runs/49182253061"
+        }
+      ],
+      "acceptance_criteria": "Confirmar sonido bajo systemd y arranque tras nueva sesión/reinicio; revisar CI y cobertura específica del PR #14; mantener pendiente medición de latencia, recuperación física de red y desconexión del destino MIDI."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "task_type": "feature",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-14T01:16:51Z",
+          "field": "descripcion",
+          "old_value": "U6MIDI Pro detectado en Pepino con tres puertos Raw MIDI. Inventariar rutas DIN, canales y cableado reales; seleccionar destinos sin competir por la captura del Arturia ni introducir bucles MIDI. No asumir conexión física de TD-3, Volca Beats o C64 Ultimate.",
+          "new_value": "Router R0.1: 23/23 tests offline, piloto USB1 123/123 bytes y cierre controlado. Retorno físico Cardputer DIN a U6 USB1 con notas reales; TD-3 audible por DIN OUT1 y USB directo. Volca sin respuesta estable, C64 pendiente. Errores USB recurrentes urb status -32 en hub 8-5.4; no concluir fallo de instrumentos. Consolidar parser/pedales tras aislar U6."
+        }
+      ],
+      "blocks": [],
+      "blocked_by": [
+        "119",
+        "121",
+        "122"
+      ],
+      "id": 120,
+      "integration_key": "afaces-midi-router-u6-r01",
+      "title": "[AFACES] MIDI Router R0.1 — U6MIDI Pro y rutas DIN",
+      "descripcion": "Router R0.1: 23/23 tests offline, piloto USB1 123/123 bytes y cierre controlado. Retorno físico Cardputer DIN a U6 USB1 con notas reales; TD-3 audible por DIN OUT1 y USB directo. Volca sin respuesta estable, C64 pendiente. Errores USB recurrentes urb status -32 en hub 8-5.4; no concluir fallo de instrumentos. Consolidar parser/pedales tras aislar U6.",
+      "estado": "Working",
+      "completitud": 35,
+      "tags": [
+        "afaces",
+        "midi",
+        "u6midi",
+        "routing"
+      ],
+      "external_links": [
+        {
+          "label": "Repositorio AFACES",
+          "url": "https://github.com/hypenosys/afaces_music_forge"
+        }
+      ],
+      "acceptance_criteria": "Identificar rutas reales; demostrar Note On/Off y panic por destino; evitar bucles y mensajes duplicados; conservar Network MIDI operativo; documentar rollback."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Major",
+      "milestone": "P1",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-14T01:18:50Z",
+          "field": "descripcion",
+          "old_value": "Elgato HID real CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 publicado. Hotplug físico aplazado por operador; recuperación solo offline. Despliegue persistente pendiente.",
+          "new_value": "Elgato HID CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 CI PASS. Instalado en Pepino 02:18:24 CET mediante drop-in reversible de systemd: SHA256 y 40/40 antes/después, teclado/pedal/gateway READY, active/enabled, R0.1.2 conservado. Pendientes audio bajo servicio, parada/reinicio R0.3 y arranque real; hotplug físico aplazado por operador."
+        }
+      ],
+      "blocks": [
+        "120"
+      ],
+      "blocked_by": [],
+      "id": 121,
+      "integration_key": "afaces-midi-pedal-r03",
+      "title": "[AFACES] MIDI Pedal R0.3 — piano de cola y servicio supervisado",
+      "rama": "feat/midi-pedal-r03",
+      "task_type": "feature",
+      "descripcion": "Elgato HID CC67/66/64 canal 12. R0.2 efectos audibles confirmados; R0.3 40/40 tests, 34 transiciones, 1674/1674 bytes, 240/240 heartbeats, panic y restauración PASS. PR #15 CI PASS. Instalado en Pepino 02:18:24 CET mediante drop-in reversible de systemd: SHA256 y 40/40 antes/después, teclado/pedal/gateway READY, active/enabled, R0.1.2 conservado. Pendientes audio bajo servicio, parada/reinicio R0.3 y arranque real; hotplug físico aplazado por operador.",
+      "estado": "Working",
+      "completitud": 85,
+      "tags": [
+        "afaces",
+        "midi",
+        "elgato",
+        "systemd"
+      ],
+      "external_links": [
+        {
+          "label": "PR #15 MIDI Pedal",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/15"
+        },
+        {
+          "label": "Aceptación",
+          "url": "https://github.com/hypenosys/afaces_music_forge/blob/feat/midi-pedal-r03/live/midi-pedal/r0.3/ACCEPTANCE.md"
+        },
+        {
+          "label": "CI R0.3 PASS",
+          "url": "https://github.com/hypenosys/afaces_music_forge/actions/runs/49190644706"
+        },
+        {
+          "label": "Evidencia despliegue",
+          "url": "https://github.com/hypenosys/afaces_music_forge/pull/15#issuecomment-7684428746"
+        }
+      ],
+      "acceptance_criteria": "CI específica, instalar conservando rollback R0.1.2; confirmar tres efectos bajo systemd, cierre/panic, arranque real. Hotplug físico pendiente sin bloquear piloto autorizado."
+    },
+    {
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "ver": true,
+      "fecha": "2026-12-14",
+      "tema_principal": "Tools / Automation",
+      "seccion": "AFACES Music Forge",
+      "prioridad": "Critical",
+      "milestone": "P1",
+      "resuelto_por": "",
+      "detectado_por": "",
+      "asignados": [
+        "axlfc"
+      ],
+      "comments": [],
+      "change_log": [],
+      "blocks": [
+        "120"
+      ],
+      "blocked_by": [],
+      "id": 122,
+      "integration_key": "afaces-u6midi-usb-incident",
+      "title": "[AFACES] Incidencia USB U6MIDI Pro — errores recurrentes de transferencia",
+      "task_type": "bug",
+      "descripcion": "VID:PID 7104:1600, hub 8-5.4; errores urb status -32 recurrentes, desaparición y errores de enumeración previos. TD-3 USB directo audible; U6 enumerado no garantiza transferencias. Causa raíz no confirmada. Aislar hub/cable/host antes de validar Volca y Commodore.",
+      "estado": "Working",
+      "completitud": 20,
+      "tags": [
+        "afaces",
+        "usb",
+        "u6midi",
+        "incident"
+      ],
+      "external_links": [
+        {
+          "label": "Repositorio AFACES",
+          "url": "https://github.com/hypenosys/afaces_music_forge"
+        }
+      ],
+      "acceptance_criteria": "Probar U6 fuera del hub con cable conocido, verificar estabilidad durante tráfico MIDI y ausencia de errores nuevos; si falla, comparar RPi5. Validar DIN por destino sin loops."
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore(afaces): registrar instalación persistente MIDI Pedal R0.3 y CI PASS #121",
+      "user": "Axlfc",
+      "timestamp": "2026-12-14T01:18:50Z"
+    },
+    {
+      "action": "chore(afaces): registrar MIDI Pedal R0.3 #121, incidencia USB #122 y evidencias #119/#120",
+      "user": "Axlfc",
+      "timestamp": "2026-12-14T01:16:51Z"
+    },
+    {
+      "action": "chore: vincular PR #14 de Network MIDI a tarea #119",
+      "user": "Axlfc",
+      "timestamp": "2026-12-13T23:57:22Z"
+    },
+    {
+      "action": "chore: registrar seguimiento AFACES Music Forge #116–#120 con evidencias y PRs",
+      "user": "Axlfc",
+      "timestamp": "2026-12-13T23:53:37Z"
+    },
     {
       "action": "chore: actualizar estado tarea #84 → OK",
       "user": "Axlfc",
@@ -5955,5 +6320,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Sistema"
+  "last_updated_by": "Axlfc"
 }
