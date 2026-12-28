@@ -248,36 +248,89 @@ function openAssignmentModal(taskId) {
     };
 }
 
-function populateRepoSelect() {
+// Treat the full owner/repo identity as case-insensitive, without collapsing
+// repositories owned by different accounts.
+function taskRepoKey(value) {
+    return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+function readTaskRepoSelection(select, task) {
+    // A missing option is not the same action as selecting "Sin asignar".
+    if (!select || select.selectedIndex < 0) return task?.repository ?? task?.repo ?? null;
+    return select.value || null;
+}
+
+function populateRepoSelect(task = null) {
     const repoSelect = document.getElementById('task-repo-input');
     if (!repoSelect) return;
 
-    // Use cached repos
-    const repos = window.userReposCache || [];
+    const original = task?.repository || task?.repo || '';
+    const originalKey = taskRepoKey(original);
+    const workspace = window.githubApi?.getActiveWorkspace?.();
+    // Invalidate asynchronous results from previous modal openings.
+    const generation = (repoSelect._repoGeneration || 0) + 1;
+    repoSelect._repoGeneration = generation;
+    const keys = new Set();
+    repoSelect.replaceChildren();
 
-    let html = '<option value="">-- Sin asignar --</option>';
+    const appendOption = (value, label) => {
+        const key = taskRepoKey(value);
+        if (keys.has(key)) return;
+        keys.add(key);
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        repoSelect.appendChild(option);
+    };
 
-    repos.forEach(repo => {
-        const fullName = repo.full_name; // owner/repo
-        const shortName = repo.name;
+    appendOption('', '-- Sin asignar --');
+    const addRepo = repo => {
+        const fullName = repo?.full_name;
+        if (typeof fullName !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(fullName)) return;
+        const value = taskRepoKey(fullName) === originalKey ? original : fullName;
+        appendOption(value, fullName);
+    };
 
-        // Use getRepoDisplayName to get alias if exists, otherwise fallback to shortName
-        const displayName = window.getRepoDisplayName ? window.getRepoDisplayName(fullName, shortName) : shortName;
+    for (const repo of window.userReposCache || []) addRepo(repo);
 
-        html += `<option value="${fullName}">${displayName}</option>`;
-    });
+    // Preserve the exact stored reference even if the cache is empty, stale or
+    // the current user cannot resolve it. This does not grant repository access.
+    if (original && !keys.has(originalKey)) {
+        appendOption(original, original + ' (actual; acceso no verificado)');
+    }
+    repoSelect.value = original;
 
-    repoSelect.innerHTML = html;
-
-    // Bug 2: Ensure branch listener is attached once
     if (!repoSelect._branchListenerAttached) {
         repoSelect.addEventListener('change', (e) => {
-            if (typeof updateBranchList === 'function') {
-                updateBranchList(e.target.value);
-            }
+            if (typeof updateBranchList === 'function') updateBranchList(e.target.value);
         });
         repoSelect._branchListenerAttached = true;
     }
+
+    // Discover only repositories referenced by visible tasks in this workspace.
+    // Never treat a task reference as proof of access; require the authenticated
+    // GitHub response to affirm read permission before offering a new option.
+    if (!workspace || workspace === 'personal' || !window.githubApi?.getRepo) return;
+    const candidates = new Map();
+    for (const visibleTask of (typeof currentTasks === 'undefined' ? [] : currentTasks)) {
+        if (visibleTask.organizationId !== workspace || visibleTask.source?.read_only) continue;
+        const name = visibleTask.repository || visibleTask.repo;
+        if (typeof name !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name)) continue;
+        const key = taskRepoKey(name);
+        if (!keys.has(key) && !candidates.has(key)) candidates.set(key, name);
+    }
+    return Promise.all([...candidates].map(async ([key, name]) => {
+        try {
+            const repo = await window.githubApi.getRepo(name);
+            if (repoSelect._repoGeneration !== generation ||
+                window.githubApi.getActiveWorkspace() !== workspace ||
+                taskRepoKey(repo?.full_name) !== key ||
+                repo.permissions?.pull !== true) return;
+            addRepo(repo);
+        } catch (_) {
+            // Denied/unavailable repositories must not become new choices.
+        }
+    }));
 }
 
 function createKanbanAssigneeControl({ id, label, isDot, disabled = false }, selected, cardStyle = false) {
