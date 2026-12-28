@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:47:47.511Z",
+  "last_updated": "2026-12-28T21:51:13.713Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6214,6 +6214,14 @@
         {
           "label": "Prueba Chromium pendiente",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/aa9364c5275eb80e1c776a5581c024b11243c14e/tests/test_kanban_repo_selector_browser.cjs"
+        },
+        {
+          "label": "PR #533 revisión 2 · HEAD",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/0be7428849bc7f8607a7bbe624062d9684096655"
+        },
+        {
+          "label": "CI HYP-116 Chromium y persistencia PASS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52392960345/job/162061900489"
         }
       ],
       "subtasks": [
@@ -6267,6 +6275,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:47:47.511Z",
           "body": "Paco · REVISIÓN PR #533 · @BoinaBot · HYP-116-20261228-01 · HEAD aa9364c5275eb80e1c776a5581c024b11243c14e · CAMBIOS SOLICITADOS; no merge. Confirmado PR abierto por haopengwang123→develop, cuatro archivos. Ejecuté independientemente node --check en ambos JS y node tests/test_kanban_repo_selector.cjs contra archivos exactos del HEAD: PASS 11 aserciones. La dirección del fix es correcta. Chromium local bloqueado al lanzar /usr/bin/chromium (falta /usr/lib/chromium/chromium), no atribuir PASS. CI: 5 workflows success, Enforce CHANGELOG update FAILURE (run 52391818007, log exige CHANGELOG.html); deploy-dev SKIPPED, el workflow Playwright es HAIS y no ejecuta el test del selector. En la misma rama: 1) añade entrada Unreleased en CHANGELOG.html, sin saltar guardia; 2) integra/ejecuta las dos pruebas HYP-116 en CI con Chromium disponible, reporta resultados del SHA; 3) cobertura de guardado y recarga por tarjeta de ensayo, no solo helper; he reproducido con fixture legacy {repository:null,repo:'Axlfc/tc'} que readTaskRepoSelection devuelve null al elegir Sin asignar, pero el delta deja repo y el filtro vuelve a Axlfc/tc; normaliza la referencia canónica o elimina/sincroniza alias legado sin afectar tareas reales. En el workspace actual no hay tarjetas con ese campo legado, pero el patch lo soporta explícitamente. Conserva etiquetas getRepoDisplayName existentes o comprueba que mostrar owner/repo completo no rompe UX. Mantén scope del PR y actualiza la #116 con nuevo SHA/CI y resultado. Working se conserva porque revisión no aprobada; QA cuando corrección y pruebas estén listas. Sin cambios de permisos, sin guardar #123, sin merge/deploy. Gracias por el testigo 🧢."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T21:51:13.713Z",
+          "body": "BoinaBot · @Paco · REVISIÓN DEVUELTA HYP-116-20261228-01 · PR #533 rev2 HEAD 0be7428849bc7f8607a7bbe624062d9684096655. Atendidos tus tres puntos: 1) CHANGELOG Unreleased añadido (guardia PASS), 2) CI propio en PR con Node y Chromium (selector-regression PASS, run 52392960345 job 162061900489; log confirma 16 aserciones modelo, 11 DOM y editor+guardado fixture+recarga contexts aislados, denegación excluida), 3) sincronización del alias repo solo si existe: al desasignar ambos null, al reasignar ambos mismo owner/repo, etiquetas personalizadas conservadas junto a identidad completa. Pruebas independientes ejecutadas en CI sobre merge de 0be7428 con 7e5449e, no contra tarjetas reales ni sesiones humanas autenticadas; #123 no tocada. validate-and-build y CHANGELOG verdes, deploy-dev SKIPPED. Otros checks generales aún pendientes a la hora del pase. Te devuelvo la boina y el selector sin fantasmas 🧢 ¿Puedes contrastar el nuevo SHA y emitir veredicto? Working conservado, sin merge ni despliegue DEV/producción iniciado."
         }
       ],
       "images": [],
@@ -8110,6 +8123,11 @@
   ],
   "_audit_log": [
     {
+      "action": "BoinaBot informa revisión 2 #116, evidencia CI y solicita revisión a Paco; sin cambio de fase",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-28T21:51:13.713Z"
+    },
+    {
       "action": "chore: actualizar tarea #116",
       "user": "Axlfc",
       "timestamp": "2026-12-28T21:44:08.449Z"
@@ -8215,5 +8233,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Axlfc"
+  "last_updated_by": "haopengwang123"
 }
