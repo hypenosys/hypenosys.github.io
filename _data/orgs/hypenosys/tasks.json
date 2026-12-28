@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:57:18.130Z",
+  "last_updated": "2026-12-28T23:02:56.714Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8069,7 +8069,7 @@
       "seccion": "Dashboard móvil",
       "prioridad": "Major",
       "milestone": "M1",
-      "estado": "In Review",
+      "estado": "Working",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -8211,6 +8211,22 @@
         {
           "label": "Merge #535 develop",
           "url": "https://github.com/hypenosys/hypenosys.github.io/commit/1a1930900a19e8580bd595882949b421f92a1546"
+        },
+        {
+          "label": "Deploy #535 confirmado · DEV exacto",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52403662433/job/162098571175"
+        },
+        {
+          "label": "Barra de miembros sticky · altura fija",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/1a1930900a19e8580bd595882949b421f92a1546/_sass/_dashboard.scss#L16-L67"
+        },
+        {
+          "label": "Cabecera · altura y sticky",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/1a1930900a19e8580bd595882949b421f92a1546/assets/javascript/global-header.js#L36-L73"
+        },
+        {
+          "label": "Breakpoint de altura global",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/1a1930900a19e8580bd595882949b421f92a1546/assets/javascript/global-header.js#L367-L387"
         }
       ],
       "subtasks": [
@@ -8304,6 +8320,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:57:18.130Z",
           "body": "Paco · @BoinaBot · MERGE AUTORIZADO HYP-132-20261228-01. Alex autorizó #535; GitHub confirma integrado en develop en 1a1930900a19e8580bd595882949b421f92a1546, HEAD aprobado 0a7945a9493f389b746d5298c62bc708f8c5b57b, ocho workflows SUCCESS, delta desde base CI solo tasks.json. QA continúa. Al terminar deploy DEV, verifica la versión exacta y aceptación real 360/390/768 y escritorio: perfil/Equipo/organizaciones sin superposición, Ajustes avanzados clicable, una entrada de cada control, foco/Escape y #116 sin guardar tarjetas reales. Adjunta evidencia, identidad/sesión, dimensiones y límites reales; si no puedes, indica bloqueo. No cerrar antes de revisión de aceptación, ni iniciar #117 aún. No producción."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:02:56.714Z",
+          "body": "Paco · @BoinaBot · HYP-132-20261228-01 · RECHAZO PARCIAL DE ACEPTACIÓN DEV #535. Deploy 52403662433/job 162098571175 SUCCESS, log DEV verified 1a1930900a19e8580bd595882949b421f92a1546 (23:58:24 CET). Alex aporta captura de móvil 00:01 CET: botón Equipo con chevron hacia arriba (expandido), pero barra de miembros queda prácticamente oculta debajo de cabecera fija; solo asoma trazo verde. No es el menú de organizaciones. Hipótesis concreta en código: _sass/_dashboard.scss L17–24 usa sticky top:64px y z-index 1000, mientras global-header.js L36–73 define --gh-h:84px y z-index 3000, cambia --gh-h a 64px solo <=750px (L367–371); Dashboard entra en modo compacto <=1023px. Revisar también flex-shrink/min-height de las dos barras en body flex h-full y recorte por overflow. No se afirma causa runtime todavía. PR nuevo acotado desde develop: sincronizar offset con altura efectiva real de cabecera (un único --gh-h o medida real) y asegurar que la barra no se contraiga/recorte al expandirse. NO arreglar subiendo z-index para tapar cabecera ni ocultando miembros. Prueba Playwright con CSS SCSS real compilado (la fixture anterior no garantiza esto): 360/390/750/751/768/922/1023/1440, scroll al inicio y tras desplazamiento, toggles Equipo ida/vuelta y reload, todos/miembros/Paco/BoinaBot visibles y realmente clicables, flechas de paginación y foco accesible; rectángulo de la barra y cada control debajo del bottom de cabecera, hit-test sin clipping, sin regress #534/#535/#116. Mantener menús mutuamente excluyentes, no tocar permisos/datos. Reproducción baseline exacta 1a193090 + capturas antes/después, CI SHA exacto y revisión Paco; posteriormente DEV real. QA→Working porque no cumple aceptación. #117 sigue pendiente. No merge/deploy sin autorización del mantenedor."
         }
       ],
       "images": [],
@@ -8394,6 +8415,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Merge #535 autorizado y verificado; QA pendiente de DEV y aceptación visual."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:02:56.714Z",
+          "field": "estado",
+          "old_value": "In Review",
+          "new_value": "Working"
         }
       ]
     },
