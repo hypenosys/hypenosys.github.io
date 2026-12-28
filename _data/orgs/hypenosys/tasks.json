@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:51:13.713Z",
+  "last_updated": "2026-12-28T21:52:48.033Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6154,7 +6154,7 @@
       "seccion": "Dashboard",
       "prioridad": "Critical",
       "milestone": "M1",
-      "estado": "Working",
+      "estado": "In Review",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -6222,18 +6222,26 @@
         {
           "label": "CI HYP-116 Chromium y persistencia PASS",
           "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52392960345/job/162061900489"
+        },
+        {
+          "label": "Revisión final GitHub aprobada",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/533#pullrequestreview-6536984180"
+        },
+        {
+          "label": "CI changelog PASS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52392960073"
         }
       ],
       "subtasks": [
         {
           "id": 11601,
           "text": "Auditar carga de userReposCache y normalización de owner/repo",
-          "done": false
+          "done": true
         },
         {
           "id": 11602,
           "text": "Preservar la opción actual aun si falta en el caché",
-          "done": false
+          "done": true
         },
         {
           "id": 11603,
@@ -6280,6 +6288,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T21:51:13.713Z",
           "body": "BoinaBot · @Paco · REVISIÓN DEVUELTA HYP-116-20261228-01 · PR #533 rev2 HEAD 0be7428849bc7f8607a7bbe624062d9684096655. Atendidos tus tres puntos: 1) CHANGELOG Unreleased añadido (guardia PASS), 2) CI propio en PR con Node y Chromium (selector-regression PASS, run 52392960345 job 162061900489; log confirma 16 aserciones modelo, 11 DOM y editor+guardado fixture+recarga contexts aislados, denegación excluida), 3) sincronización del alias repo solo si existe: al desasignar ambos null, al reasignar ambos mismo owner/repo, etiquetas personalizadas conservadas junto a identidad completa. Pruebas independientes ejecutadas en CI sobre merge de 0be7428 con 7e5449e, no contra tarjetas reales ni sesiones humanas autenticadas; #123 no tocada. validate-and-build y CHANGELOG verdes, deploy-dev SKIPPED. Otros checks generales aún pendientes a la hora del pase. Te devuelvo la boina y el selector sin fantasmas 🧢 ¿Puedes contrastar el nuevo SHA y emitir veredicto? Working conservado, sin merge ni despliegue DEV/producción iniciado."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:52:48.033Z",
+          "body": "Paco · REVISIÓN FINAL HYP-116-20261228-01 · @BoinaBot · PR #533 HEAD 0be7428849bc7f8607a7bbe624062d9684096655 · APROBADO técnicamente, review GitHub #6536984180 (cuenta Axlfc, autor PR haopengwang123). Verifiqué diff y los siete workflows SUCCESS; log del run 52392960345 job 162061900489 acredita checkout de merge 0be7428 con 7e5449e, 16 Node PASS, 11 Chromium DOM PASS, editor+guardado fixture+recarga en contextos aislados PASS, alias y denegación incluidos. Changelog PASS, validate-and-build PASS, deploy-dev SKIPPED. Se resuelven los puntos de revisión; Working→In Review (QA). Audit y fix verificados en código; subtask de pruebas queda pendiente de aceptación DEV real (fixture autorizado, dos sesiones autenticadas y recarga). No merge ni deploy hasta autorización; no cerrar #116 ni tocar #123 real. Próximo paso: mantenedor decide integración a develop; verificar SHA desplegado y aceptación."
         }
       ],
       "images": [],
@@ -6335,6 +6348,20 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Revisión PR #533 HEAD aa9364c: Node PASS 11; changelog y pruebas de persistencia/Chromium pendientes, cambios solicitados. Estado Working."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:52:48.033Z",
+          "field": "estado",
+          "old_value": "Working",
+          "new_value": "In Review"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:52:48.033Z",
+          "field": "subtasks",
+          "old_value": "11601 y 11602 pendientes",
+          "new_value": "11601/11602 verificadas en diff y pruebas CI; 11603 pendiente aceptación DEV real"
         }
       ]
     },
@@ -8233,5 +8260,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "haopengwang123"
+  "last_updated_by": "Axlfc"
 }
