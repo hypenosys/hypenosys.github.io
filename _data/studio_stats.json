@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-12-28T21:58:15.824Z",
+  "computed_at": "2026-12-28T22:01:43.927Z",
   "last_computed_milestone": "M1",
   "global": {
     "total_tasks": 67,
@@ -33,7 +33,7 @@
       "testing": 1,
       "devops": 3,
       "api": 3,
-      "feature": 8,
+      "feature": 7,
       "infraestructura": 1,
       "jules-panel": 1,
       "neural-chat": 1,
@@ -145,7 +145,8 @@
       "soberania": 1,
       "restore": 1,
       "auditoria": 1,
-      "develop": 1
+      "hyp-116": 1,
+      "qa-fixture": 1
     },
     "milestone_tasks_remaining": 18,
     "hall_of_fame_winners": {
@@ -182,7 +183,7 @@
       "collaborator": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 9
+        "value": 10
       }
     },
     "leaderboard": {
@@ -194,7 +195,7 @@
         "velocity": 3.515151515151515,
         "research_solved": 1,
         "art_tasks": 0,
-        "comments_left": 9
+        "comments_left": 10
       },
       "topperh4rley": {
         "member_name": "Alex",
@@ -308,7 +309,7 @@
         "estimated_start": true
       },
       "dependency_impact": 7,
-      "comment_activity": 9,
+      "comment_activity": 10,
       "volatility": {
         "reopens": 5,
         "reprioritizations": 35
@@ -581,7 +582,7 @@
         "collaborator": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 9
+          "value": 10
         }
       },
       "leaderboard": {
@@ -593,7 +594,7 @@
           "velocity": 3.515151515151515,
           "research_solved": 1,
           "art_tasks": 0,
-          "comments_left": 9
+          "comments_left": 10
         },
         "topperh4rley": {
           "member_name": "Alex",
@@ -643,7 +644,7 @@
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
       "user": "Axlfc",
-      "timestamp": "2026-12-28T21:58:16.769Z"
+      "timestamp": "2026-12-28T22:01:44.814Z"
     }
   ]
 }
