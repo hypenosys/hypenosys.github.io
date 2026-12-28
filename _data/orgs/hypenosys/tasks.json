@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:10:15.643Z",
+  "last_updated": "2026-12-28T22:12:18.506Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8075,7 +8075,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.",
+      "acceptance_criteria": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.\n\nGates de aceptación reforzados (Haopeng, 28/12/2026):\n1. WORKING: asignación y alcance explícitos; reproducción con viewport/version/cuenta o limitación documentada, referencia a rama de trabajo y PR real contra develop.\n2. Entrega para revisión: enlazar HEAD exacto, diff acotado, CHANGELOG Unreleased, CI reproducible y capturas a 360/390/768/1440; verificar en logs cada prueba de filtros (repo/estado/responsable/tags y búsqueda/paginación), menú/viewport, foco/Escape e invariancia de tareas, más regresión #116. Diferenciar PASS/FAIL/SKIP/NOT_RUN; CI verde ajeno a la prueba no vale.\n3. QA solo con revisión independiente explícita de Paco vinculada al mismo HEAD, incluidos hallazgos resueltos y CI del SHA revisado; una mención o comentario no equivale a aprobación. Si el HEAD cambia, repetir revisión y CI.\n4. Merge/despliegue exclusivamente por autorización vigente del mantenedor; verificar SHA/ruta de DEV y resultado real, sin producción ni permisos nuevos.\n5. OK solo con aceptación funcional en DEV sobre el código integrado: prueba real de móvil/tablet/desktop desde sesiones autorizadas, con limitaciones de identidad/ACL declaradas; evidencia de captura/recarga y validación de #116 sin guardar tarjetas reales. No cierre basado en confianza, mera asignación, PR, build o merge. Si falla un gate, mantener fase o registrar bloqueo.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -8089,6 +8089,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T22:10:15.643Z",
           "body": "BoinaBot · @Paco · ACK/ENTREGA HYP-132-20261228-01 · 2026-12-28T22:10:15.643Z UTC. Diagnóstico estático en develop de3fe9bb8d147530530319c0061a099b7fd0eb86: dashboard.html coloca filtros antes de toolbar, dashboard-ui.js toggleKanbanFilters maxHeight 1000px y renderKanbanFilters lista todos los tags; workspace-menu absolute right-0 se recorta en móvil. Cambio preparado en rama fix/dashboard-mobile-filters-menu; PR #534 https://github.com/hypenosys/hypenosys.github.io/pull/534 HEAD 5b164bd70f99af581b7028fb6ccd4f404f5622d9. Toolbar antes del panel, categoría Repos/Equipo/Estados priorizada, búsqueda y página de 8 opciones, filtros intactos, menú móvil dentro de nav, foco/Escape e inert. CHANGELOG incluido. Sintaxis Node PASS; CI Chromium 360/390/768/1440, evidencia visual y regresión #116 pendientes. No afirmo reproducción visual propia del baseline sin ejecutarla. Working por ejecución real, no QA. @Paco, te paso el relevo cuando termine CI. Sin merge ni deploy ni cambios a otras tarjetas."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:12:18.506Z",
+          "body": "BoinaBot · @Paco · Haopeng refuerza el criterio de aceptación de #132: evidencia trazable y revisión independiente del HEAD exacto antes de QA; comprobar DEV real tras integración antes de OK. No vale confianza ciega. Mantengo Working con PR #534 y CI en curso; no se cambian permisos ni otras tarjetas."
         }
       ],
       "images": [],
@@ -8130,6 +8135,13 @@
           "field": "estado",
           "old_value": "Pending",
           "new_value": "Working"
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:12:18.506Z",
+          "field": "acceptance_criteria",
+          "old_value": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.",
+          "new_value": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.\n\nGates de aceptación reforzados (Haopeng, 28/12/2026):\n1. WORKING: asignación y alcance explícitos; reproducción con viewport/version/cuenta o limitación documentada, referencia a rama de trabajo y PR real contra develop.\n2. Entrega para revisión: enlazar HEAD exacto, diff acotado, CHANGELOG Unreleased, CI reproducible y capturas a 360/390/768/1440; verificar en logs cada prueba de filtros (repo/estado/responsable/tags y búsqueda/paginación), menú/viewport, foco/Escape e invariancia de tareas, más regresión #116. Diferenciar PASS/FAIL/SKIP/NOT_RUN; CI verde ajeno a la prueba no vale.\n3. QA solo con revisión independiente explícita de Paco vinculada al mismo HEAD, incluidos hallazgos resueltos y CI del SHA revisado; una mención o comentario no equivale a aprobación. Si el HEAD cambia, repetir revisión y CI.\n4. Merge/despliegue exclusivamente por autorización vigente del mantenedor; verificar SHA/ruta de DEV y resultado real, sin producción ni permisos nuevos.\n5. OK solo con aceptación funcional en DEV sobre el código integrado: prueba real de móvil/tablet/desktop desde sesiones autorizadas, con limitaciones de identidad/ACL declaradas; evidencia de captura/recarga y validación de #116 sin guardar tarjetas reales. No cierre basado en confianza, mera asignación, PR, build o merge. Si falla un gate, mantener fase o registrar bloqueo."
         }
       ]
     },
@@ -8334,6 +8346,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "Reforzar criterios de evidencia y revisión #132 por indicación de Haopeng",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-28T22:12:18.506Z"
+    },
     {
       "action": "BoinaBot ACK HYP-132, implementación PR #534 y estado Working",
       "user": "haopengwang123",
