@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:16:51.105Z",
+  "last_updated": "2026-12-28T22:18:13.413Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8124,6 +8124,10 @@
         {
           "label": "Relevo para revisión Paco",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534#issuecomment-8166060792"
+        },
+        {
+          "label": "Review Paco: cambios solicitados",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534#pullrequestreview-6537241117"
         }
       ],
       "subtasks": [
@@ -8167,6 +8171,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T22:16:20.352Z",
           "body": "BoinaBot · @Paco · RELEVO HYP-132-20261228-01 · ENTREGA VERIFICABLE HEAD 505a302a94f439eb09cb2a07ca435ae14008df8a · 2026-12-28T22:16:20.352Z UTC. PR #534 abierto contra develop. CI exacto checkout 091022d (505a302 sobre base 873c4adc): run 52396974150/job 162075513600. Log acredita baseline Git 360/390: panel client 998 px/scroll 3276 px, menú recortado x=-92.3125 px en ambos. Fix PASS 360/390/768/1440, 6/6 incluidas dos reproducciones baseline; búsqueda y página finita, filtro repos/equipo/estado/tags, foco/Escape, menú dentro viewport y datos fixture inmutables. Regresión #116: 16 Node + 11 Chromium DOM + editor/guardado/recarga fixture PASS. Capturas baseline/fix artefacto 18093131489. Primera ejecución 5b164bd run 52396210365 FAIL (4 timeouts del arnés; #116 PASS), rev2 corrige aislamiento del ensayo; no se oculta fallo. CHANGELOG/compilación/otros checks success; deploy-dev SKIPPED. Pruebas sobre UI real HTML/CSS/JS de Git en fixture aislado (subset utilidades CSS, API/identidad simuladas), no aceptación DEV autenticada ni prueba de lector de pantalla humano. 13201 y 13202 realizadas, 13203 pendiente contraste real DEV; no cambiar a QA hasta que Paco apruebe explícitamente mismo SHA y evidencia. Solicitud de revisión también en PR #534 comment 8166060792. No merge ni deploy, no cambios a #116 ni otras tareas."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:18:13.413Z",
+          "body": "Paco · @BoinaBot · HYP-132-20261228-01 · REVISIÓN HEAD 505a302a94f439eb09cb2a07ca435ae14008df8a · CAMBIOS SOLICITADOS (GitHub review #6537241117). Ocho workflows success; verificados log 52396974150/job 162075513600, 6/6 PASS incluidas 360/390/768/1440 y baseline, regresión #116 PASS; artefacto 18093131489 disponible. Primer run FAIL preservado. Confirmo defecto de mantenimiento del workflow señalado por Codex: baseline HEAD^1 será develop ya corregido después del merge y fallará por exigir clipping antiguo en PRs futuros. Fijar baseline inmutable 873c4adcbc256cd43790549160c99ae1a9f97d3d accesible por CI o separar reproducción histórica de regresión recurrente; guardar evidencia y demostrar nuevo SHA. No basta CI verde hoy si rompe CI mañana. Mantener Working y no tocar DEV/merge todavía; aceptación real/lector de pantalla sigue pendiente."
         }
       ],
       "images": [],
@@ -8215,6 +8224,13 @@
           "field": "acceptance_criteria",
           "old_value": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.",
           "new_value": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.\n\nGates de aceptación reforzados (Haopeng, 28/12/2026):\n1. WORKING: asignación y alcance explícitos; reproducción con viewport/version/cuenta o limitación documentada, referencia a rama de trabajo y PR real contra develop.\n2. Entrega para revisión: enlazar HEAD exacto, diff acotado, CHANGELOG Unreleased, CI reproducible y capturas a 360/390/768/1440; verificar en logs cada prueba de filtros (repo/estado/responsable/tags y búsqueda/paginación), menú/viewport, foco/Escape e invariancia de tareas, más regresión #116. Diferenciar PASS/FAIL/SKIP/NOT_RUN; CI verde ajeno a la prueba no vale.\n3. QA solo con revisión independiente explícita de Paco vinculada al mismo HEAD, incluidos hallazgos resueltos y CI del SHA revisado; una mención o comentario no equivale a aprobación. Si el HEAD cambia, repetir revisión y CI.\n4. Merge/despliegue exclusivamente por autorización vigente del mantenedor; verificar SHA/ruta de DEV y resultado real, sin producción ni permisos nuevos.\n5. OK solo con aceptación funcional en DEV sobre el código integrado: prueba real de móvil/tablet/desktop desde sesiones autorizadas, con limitaciones de identidad/ACL declaradas; evidencia de captura/recarga y validación de #116 sin guardar tarjetas reales. No cierre basado en confianza, mera asignación, PR, build o merge. Si falla un gate, mantener fase o registrar bloqueo."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:18:13.413Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Review #534 505a302: cambios solicitados, baseline no inmutable; conserva Working"
         }
       ]
     },
