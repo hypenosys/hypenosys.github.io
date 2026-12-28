@@ -15,6 +15,8 @@ const fixture = [
 // utility subset used by this fragment (the deployed site loads these via CDN).
 const { execFileSync }=require('node:child_process');
 const root=process.cwd();
+// Immutable historical pre-fix source, never the moving PR parent.
+const BASELINE_REVISION='873c4adcbc256cd43790549160c99ae1a9f97d3d';
 const utility=`
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020617;color:#f1f5f9;font-family:Arial,sans-serif}
 main{padding:24px;width:100%;min-width:0}button,input,select{font:inherit}button{cursor:pointer;background:#1e293b;color:#f1f5f9}
@@ -149,9 +151,9 @@ for(const width of [360,390]){
     const context=await browser.newContext({viewport:{width,height:800},hasTouch:true,isMobile:true});
     try{
       const page=await context.newPage();
-      // On PR workflow checkout HEAD is the synthetic merge commit, HEAD^1 is
-      // the actual develop base; do not compare against an invented mock UI.
-      const revision=process.env.KANBAN_BASELINE_REF || 'HEAD^1';
+      // Fail explicitly if the historical Git object is unavailable.
+      const revision=execFileSync('git',['rev-parse','--verify',BASELINE_REVISION+'^{commit}'],{encoding:'utf8'}).trim();
+      expect(revision).toBe(BASELINE_REVISION);
       await loadFixture(page,revision);
       await page.locator('#kanban-filters-toggle').click();
       const clipped=await page.locator('#kanban-filter-container').evaluate(el=>({limit:el.style.maxHeight,scroll:el.scrollHeight,client:el.clientHeight}));
@@ -165,7 +167,7 @@ for(const width of [360,390]){
       const bounds=await page.locator('#workspace-menu').boundingBox();
       expect(bounds.x).toBeLessThan(0);
       await page.screenshot({path:path.join(evidence,'baseline-workspace-'+width+'.png')});
-      console.log('REPRO HYP-132 original',width,'px:',JSON.stringify({clipped,bounds}));
+      console.log('REPRO HYP-132 original',revision,width,'px:',JSON.stringify({clipped,bounds}));
     } finally {await context.close().catch(()=>{});}
   });
 }

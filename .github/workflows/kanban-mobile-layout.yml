@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0 # Historical baseline must remain available after the fix is merged.
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -37,6 +37,18 @@ jobs:
           node tests/test_kanban_repo_selector.cjs
           node tests/test_kanban_repo_selector_browser.cjs
           npx playwright test tests/verify_kanban_mobile_layout.spec.js --reporter=list --workers=1
+      - name: Prove historical reproduction survives a corrected parent
+        run: |
+          set -euo pipefail
+          original="$(git rev-parse HEAD)"
+          # Local synthetic commit with the corrected snapshot as its parent.
+          # No push, no changes to the remote branch, no deployment.
+          future="$(git -c user.name='CI fixture' -c user.email='ci@example.invalid' commit-tree "$(git rev-parse HEAD^{tree})" -p "$original" -m 'HYP-132 future corrected parent fixture')"
+          trap 'git checkout --detach "$original"' EXIT
+          git checkout --detach "$future"
+          test "$(git rev-parse HEAD^1)" = "$original"
+          echo "Synthetic future HEAD=$future corrected parent=$original"
+          KANBAN_BASELINE_REF=HEAD npx playwright test tests/verify_kanban_mobile_layout.spec.js --grep 'HYP-132 baseline repro' --reporter=list --workers=1
       - name: Upload visual evidence
         if: always()
         uses: actions/upload-artifact@v4
