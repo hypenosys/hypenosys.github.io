@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -29,14 +30,8 @@ jobs:
       - run: bundle exec jekyll build --source . --destination ./_site --baseurl ""
         env:
           JEKYLL_ENV: production
-      - name: Serve local build
-        run: |
-          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site > /tmp/kanban-site.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4000/dashboard.html >/dev/null && exit 0; sleep 1; done
-          cat /tmp/kanban-site.log
-          exit 1
       - run: npx playwright install --with-deps chromium
-      - name: Kanban responsive fixture and HYP-116 regression
+      - name: Kanban responsive fixture, baseline reproduction and HYP-116 regression
         run: |
           node --check assets/javascript/dashboard-ui.js
           node tests/test_kanban_repo_selector.cjs
