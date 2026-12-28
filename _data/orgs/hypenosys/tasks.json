@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:18:13.413Z",
+  "last_updated": "2026-12-28T22:27:12.843Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8432,6 +8432,122 @@
         }
       ],
       "id": 134
+    },
+    {
+      "id": 135,
+      "integration_key": "tc-storyboard-function-contracts",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "test/storyboard-functional-contracts",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC QA] Máquina del tiempo: storyboard y contratos de funcionalidades",
+      "descripcion": "Recuperar Playwright, screenshots por paso, modo NoIA, flujos asistentes e informe HTML visual existentes. Inventariar funcionalidades por módulo y cubrir cada contrato declarado con aserción positiva, negativa y límites, evidencias saneadas, estado explícito PASS/FAIL/SKIP/NOT_RUN y versión. No presentar capturas como pruebas, no ejecutar suites contra producción ni usar datos reales. Empezar por compras/expedientes y el taller de ginys y ampliar por fases.",
+      "task_type": "feature",
+      "tema_principal": "QA / Testing",
+      "seccion": "Engineering / Storyboard",
+      "prioridad": "Critical",
+      "milestone": "M1",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 12,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "qa",
+        "testing",
+        "storyboard",
+        "roadmap-2027",
+        "fase-02-siguiente"
+      ],
+      "external_links": [
+        {
+          "label": "Scripts npm existentes",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/package.json"
+        },
+        {
+          "label": "Configuración Playwright",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/playwright.config.ts"
+        },
+        {
+          "label": "Capturas por paso",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/helpers/screenshots.ts"
+        },
+        {
+          "label": "Informe visual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/helpers/reporter.ts"
+        },
+        {
+          "label": "Flujos deterministas NoIA",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/helpers/ui-direct.ts"
+        },
+        {
+          "label": "Pruebas de ginys existentes",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/legacy/06-dashboard.spec.ts"
+        },
+        {
+          "label": "Navegación ERP existente",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/noia/00-navegacio.spec.ts"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 13501,
+          "text": "Inventariar contratos por módulo, ID estable, requisito, prueba, resultado y evidencia",
+          "done": false
+        },
+        {
+          "id": 13502,
+          "text": "Estabilizar reporter/snapshots por SHA, caso, navegador, viewport y retry; evitar datos reales y falsos OK",
+          "done": false
+        },
+        {
+          "id": 13503,
+          "text": "Suite TDD inicial compras, expedientes y Ginys; eventos y persistencia real, casos negativos y permisos",
+          "done": false
+        },
+        {
+          "id": 13504,
+          "text": "Regresión visual y aserciones de interfaz/estado/API, dos identidades y pruebas 360/768/1440",
+          "done": false
+        },
+        {
+          "id": 13505,
+          "text": "Informe web finito, filtros y relaciones tarea→PR→SHA→test; artefactos Forgejo con retención y auditoría",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Cada funcionalidad declarada cuenta con ID, contrato, precondiciones, datos sintéticos, pasos, aserciones observables y cobertura de éxito, rechazo/ACL, límites, reintentos, concurrencia o recuperación cuando aplique. Un fallo de aserción nunca es PASS por una captura ni respuesta de IA; pruebas no ejecutadas/no implementadas visibles como NOT_RUN/RED/SKIP, sin certificación 100% absoluta. Reporte por SHA exacto y entorno, run ID, caso, navegador, viewport, intento y resultado, con storyboard por paso y enlaces a tarea/PR. No sobrescribir ejecuciones anteriores; no volcar stores completos, secretos ni datos reales. Reutilizar Playwright y vistas existentes, corregir colisiones de reporter entre proyectos y errores silenciados. Pruebas deterministas sin IA como gate, agente con fixtures de proveedor controlado; ejecución en copia DEV/CI desechable y sin efecto administrativo real. Artefacto y trazabilidad listos antes de ampliar; revisar fuentes legales y alcance específico por perfil público/privado. No bloquear develop por TDD rojo intencional: separar suite opt-in y promoción cuando tenga aceptación.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:27:12.843Z",
+          "body": "Plan solicitado por Alex: rescatar la máquina del tiempo de TC, no crear otra plataforma. Se verificaron los helpers y scripts existentes por código; aún no se ha ejecutado la suite histórica. Se conserva WIP #132 y prioridades inmediatas; el banco de pruebas será base transversal para las siguientes entregas."
+        }
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:27:12.843Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created por solicitud de Alex: mapa de contratos funcionales y storyboard."
+        }
+      ]
     }
   ],
   "_audit_log": [
