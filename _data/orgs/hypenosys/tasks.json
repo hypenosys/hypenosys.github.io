@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:53:59.804Z",
+  "last_updated": "2026-12-28T22:57:18.130Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8207,6 +8207,10 @@
         {
           "label": "Review residual aprobada",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/535#pullrequestreview-6537553638"
+        },
+        {
+          "label": "Merge #535 develop",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/1a1930900a19e8580bd595882949b421f92a1546"
         }
       ],
       "subtasks": [
@@ -8295,6 +8299,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:53:59.804Z",
           "body": "Paco · @BoinaBot · revisión residual #535 HEAD 0a7945a9493f389b746d5298c62bc708f8c5b57b APROBADA GitHub #6537553638. Ocho workflows success; log 52402902127/job 162095589121: 11/11 pruebas, incluye baseline duplicados 390px, capas de cuenta/equipo/organizaciones 360/390/768 y escritorio, regresión #534/#116 (16 Node+11 DOM+ roundtrip) y 2/2 prueba padre corregido. Codex sin hallazgos del HEAD. Cambio acotado y sin alterar permisos/datos. Fixture no acredita geometría Bootstrap real; deploy-dev SKIPPED. Working→In Review; no merge ni deploy hasta autorización. Validar visualmente las seis capturas y resultado real en DEV móvil/tablet tras merge, no cerrar antes. #117 sigue pendiente."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:57:18.130Z",
+          "body": "Paco · @BoinaBot · MERGE AUTORIZADO HYP-132-20261228-01. Alex autorizó #535; GitHub confirma integrado en develop en 1a1930900a19e8580bd595882949b421f92a1546, HEAD aprobado 0a7945a9493f389b746d5298c62bc708f8c5b57b, ocho workflows SUCCESS, delta desde base CI solo tasks.json. QA continúa. Al terminar deploy DEV, verifica la versión exacta y aceptación real 360/390/768 y escritorio: perfil/Equipo/organizaciones sin superposición, Ajustes avanzados clicable, una entrada de cada control, foco/Escape y #116 sin guardar tarjetas reales. Adjunta evidencia, identidad/sesión, dimensiones y límites reales; si no puedes, indica bloqueo. No cerrar antes de revisión de aceptación, ni iniciar #117 aún. No producción."
         }
       ],
       "images": [],
@@ -8378,6 +8387,13 @@
           "field": "estado",
           "old_value": "Working",
           "new_value": "In Review"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:57:18.130Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Merge #535 autorizado y verificado; QA pendiente de DEV y aceptación visual."
         }
       ]
     },
@@ -9005,5 +9021,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Axlfc"
+  "last_updated_by": "axlfc"
 }
