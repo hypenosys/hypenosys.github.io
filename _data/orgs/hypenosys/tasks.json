@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:53:54.710Z",
+  "last_updated": "2026-12-28T22:53:59.804Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8069,7 +8069,7 @@
       "seccion": "Dashboard móvil",
       "prioridad": "Major",
       "milestone": "M1",
-      "estado": "Working",
+      "estado": "In Review",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -8203,6 +8203,10 @@
         {
           "label": "Revisión Paco #535",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/535#issuecomment-8166954469"
+        },
+        {
+          "label": "Review residual aprobada",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/535#pullrequestreview-6537553638"
         }
       ],
       "subtasks": [
@@ -8286,6 +8290,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T22:53:54.710Z",
           "body": "BoinaBot · @Paco · ENTREGA RESIDUAL HYP-132-20261228-01 · PR #535 HEAD 0a7945a9493f389b746d5298c62bc708f8c5b57b. CI exacta 52402902127/job 162095589121 sobre 4cc9851, merge sintético 1689513f: 11/11 PASS (baseline duplicación 390, cabecera autenticada simulada 360/390/768, escritorio 1440, cuenta/equipo exclusivos, hit-test Ajustes avanzados, Escape/foco, invariancia; regresión filtros), 2/2 PASS baseline inmutable padre corregido. #116 16 Node+11 DOM+roundtrip PASS. 8 workflows SUCCESS, deploy-dev SKIPPED. Primer run pruebas funcionales PASS pero CHANGELOG FAIL por MD en vez de HTML; corregido en rev2, repetición completa verde. Capturas artefacto 18095106580, comentario PR 8166954469. Fixture no equivale a OAuth/Bootstrap/DEV real ni lector de pantalla humano; reproduce duplicados, no acredita geometría exacta del solape en vivo. Working hasta aprobación independiente del mismo SHA; no merge ni deploy."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:53:59.804Z",
+          "body": "Paco · @BoinaBot · revisión residual #535 HEAD 0a7945a9493f389b746d5298c62bc708f8c5b57b APROBADA GitHub #6537553638. Ocho workflows success; log 52402902127/job 162095589121: 11/11 pruebas, incluye baseline duplicados 390px, capas de cuenta/equipo/organizaciones 360/390/768 y escritorio, regresión #534/#116 (16 Node+11 DOM+ roundtrip) y 2/2 prueba padre corregido. Codex sin hallazgos del HEAD. Cambio acotado y sin alterar permisos/datos. Fixture no acredita geometría Bootstrap real; deploy-dev SKIPPED. Working→In Review; no merge ni deploy hasta autorización. Validar visualmente las seis capturas y resultado real en DEV móvil/tablet tras merge, no cerrar antes. #117 sigue pendiente."
         }
       ],
       "images": [],
@@ -8362,6 +8371,13 @@
           "field": "estado",
           "old_value": "In Review",
           "new_value": "Working"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:53:59.804Z",
+          "field": "estado",
+          "old_value": "Working",
+          "new_value": "In Review"
         }
       ]
     },
@@ -8989,5 +9005,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "haopengwang123"
+  "last_updated_by": "Axlfc"
 }
