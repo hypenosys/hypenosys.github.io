@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:07:51.868Z",
+  "last_updated": "2026-12-28T23:10:23.748Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -4639,9 +4639,24 @@
           "id": 10110,
           "text": "Tests E2E: ramas reales/no disponibles, mismo nombre en dos forjas, sesión distinta, caída, caché, estado de lectura, importación de aprendizaje en markdown saneado y no regresión de panel móvil/histórico; adjuntar SHA/CI y DEV.",
           "done": false
+        },
+        {
+          "id": 10111,
+          "text": "Resumen finito accesible: tareas que requieren atención, siguiente paso, resultado y evidencia desplegable; sin telemetría inventada ni scroll infinito, conexión lenta/degradada.",
+          "done": false
+        },
+        {
+          "id": 10112,
+          "text": "Prueba contractual de modos explícitos: archivo Jules read-only, Forgejo catálogo live/cache, GitHub, Cognito no disponible; nunca habilitar ejecución o escritura por una fuente de repositorios.",
+          "done": false
+        },
+        {
+          "id": 10113,
+          "text": "Trazar matriz de las 20 respuestas contra evidencia de #101/#103/#91/#92/#124/#105/#107 y medir ahorro humano; no declarar cierre de todo Hub por completar M1.",
+          "done": false
         }
       ],
-      "acceptance_criteria": "UI y API no intentan iniciar/aprobar sesiones Jules cuando son read-only; no mezcla historiales; Task Flow reconoce sesiones Cog sin falsificar estado.\n\nM1 reutiliza /jules-panel/: selector GitHub/Forgejo explícito con identidad lógica estable (no deduplicar por nombre), repos y ramas reales, estado live/offline/mirror y última evidencia SHA, fuente y permiso claramente visibles; catálogo público no equivale a API autenticada. Seleccionar Forgejo no debe llamar a Jules getSources ni fabricar sources/github/...; no mostrar CTA activa si falta capacidad. Renderizar learnings de .Jules/.jules como datos citables, con repo/rama/SHA/ruta, preview saneada y ACL; respetar mayúsculas; no insertar instrucciones externas directamente en prompts o editar aprendizajes sin revisión. E2E lectura, fallos/caché, colisión homónimos, ausencia de permisos y 360/390/768/1440, historial y panel antiguos intactos. Probar sin GitHub para lectura del catálogo; auth actual del propio panel aún depende de GitHub, no afirmar independencia de sesión hasta validarla. Una sola fuente de escritura autorizada, sin tokens persistentes en navegador y sin activar runner ni nuevos permisos.",
+      "acceptance_criteria": "UI y API no intentan iniciar/aprobar sesiones Jules cuando son read-only; no mezcla historiales; Task Flow reconoce sesiones Cog sin falsificar estado.\n\nM1 reutiliza /jules-panel/: selector GitHub/Forgejo explícito con identidad lógica estable (no deduplicar por nombre), repos y ramas reales, estado live/offline/mirror y última evidencia SHA, fuente y permiso claramente visibles; catálogo público no equivale a API autenticada. Seleccionar Forgejo no debe llamar a Jules getSources ni fabricar sources/github/...; no mostrar CTA activa si falta capacidad. Renderizar learnings de .Jules/.jules como datos citables, con repo/rama/SHA/ruta, preview saneada y ACL; respetar mayúsculas; no insertar instrucciones externas directamente en prompts o editar aprendizajes sin revisión. E2E lectura, fallos/caché, colisión homónimos, ausencia de permisos y 360/390/768/1440, historial y panel antiguos intactos. Probar sin GitHub para lectura del catálogo; auth actual del propio panel aún depende de GitHub, no afirmar independencia de sesión hasta validarla. Una sola fuente de escritura autorizada, sin tokens persistentes en navegador y sin activar runner ni nuevos permisos.\n\nGATES DEL PRODUCTO: G0 inventario PR/código real de panel, fuentes, historial y backups #100; G1 panel lectura con selector Forgejo/GitHub y learnings versionados (esta tarjeta), fixture/prueba real DEV, sin modificar runner. G2 identidad/ACL y escritura estrecha al Kanban/repo #103/#109/#92/#91; probar 401/403/409, token revocado, otra org, autoaprobación denegada, replay, cambio HEAD invalida aprobación, operación idempotente y outbox #110. G3 Cognito candidato #124/#102: sandbox verificable sin privilegios host/red/secretos, límites y cancelación, registro de modelo/runner, commit, test, PR y error; si no existe capacidad real, UI no permite ejecutar. G4 escritor único/failover #105 y CI/deploy alternativo #106: simular GitHub fuera y restaurar sin duplicados; prueba completa #107. G5 demostrar una sola tarea no sensible de principio a fin (p.ej. README relative link en fixture): persona pide por Kanban, ejecutor autorizado descubre y entrega, QA independiente valida, se integra solo con autoridad explícita y se verifica DEV, cada actor lee mismo estado por ID; no Alex copiando mensajes; evidencia en Task Flow y Evidence Observatory #136 cuando exista. Registrar tiempo humano base y real; repetir al menos 3 tareas seguidas con un fallo/reintento explícito y sin falsas aprobaciones; no prometer «flawless» ni producción por una demo. Al completar #132→#117→#120, introducir #101 como primera etapa de este programa sin abrir otra cola activa. No convertir #100 preservación urgente en desarrollo paralelo; comprobar backups existentes sin crear un segundo exportador.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -4660,6 +4675,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T23:07:51.868Z",
           "body": "Paco · Alex pidió conexión Forgejo nativa al Jules Panel y reaprovechar .Jules. Diagnóstico real: GET /api/forgejo/repos 200,14 públicos/mirror,partial=false; /jules-panel/forgejo/ HTTP 200. TC privado no figura en listado anónimo. Panel actual llama a getSources y exige resource name de Jules, incluso para selector de repo; no está conectado al catálogo como fuente de ejecución. .Jules/palette.md confirmado en develop 7879585b (dos learnings accesibilidad); connect-core master 2fd575fd contiene .jules/bolt.md (caché de prompt/tokenizer). No se pudo clonar TC privado anónimamente y no se presume ausencia de .jules. Ruta propuesta feat/agent-hub-forgejo-sources desde develop: primer PR lectura/proveedor Git y catálogo versionado de aprendizajes, testable y reversible, sin escribir en Forgejo ni iniciar motor. Segundo paso sólo con gateway #103 y escritor #105; ejecución a través del candidato #124/#102. #100 preservación histórica independiente del panel; verificar export ya realizado y demás cuentas antes del cierre si todavía accesible. Mantengo Pending y responsables actuales; foco #132→#117→#120, sin añadir trabajo activo ni reactivar Jules."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:10:23.748Z",
+          "body": "Paco · Alex confirma objetivo Agent Hub operativo, fiel a la pregunta cervantina y sus veinte respuestas. CONSTITUCIÓN OPERATIVA (20 respuestas cervantinas del 28/12 + añadidos). 1 roles ciertos y responsables/propietarios; 2 WIP=1 frente normal por agente; 3 necesidad real y criterios antes de empezar; 4 ACL organización/proyecto/operación, actor servidor y revisión separada; 5 relevo persistente por ID sin Alex-mensajero #103/#91; 6 learnings versionados con aciertos/fallos y procedencia, memoria no autoridad; 7 evidencia exacta SHA/CI/DEV, no OK por confianza; 8 Forgejo y contratos abiertos; 9 offline/degradación, recuperación y rollback comprobados; 10 reutilizar panel/catálogo/backends, no copiar sistemas; 11 feedback de personas y accesibilidad; 12 procesos útiles y valor económico; 13 medir ahorro real antes de vender; 14 asignación por capacidades reales y presupuesto; 15 sandbox, permisos mínimos, pausa/cancelación; 16 transparencia, evidencia y prudencia; 17 colaboración/documentación con ACL; 18 progreso por aceptaciones, no commits/avisos; 19 independencia del autor/proveedor, export y restore; 20 recuperar libertad humana. Añadidos: efecto = petición pequeña→resultado probado; método = vía verificable y reversible; presentación = resultado y próxima decisión primero, evidencia desplegable, resumen finito y «Todo al día. Puedes cerrar Hypenosys»; móvil/tablet/desktop, teclado, conectividad lenta, sin scroll infinito ni métricas ficticias. Métrica: minutos de supervisión humana y corrección descontados del tiempo de referencia; un relevo autónomo no es la cantidad de agentes.\n\nGATES DEL PRODUCTO: G0 inventario PR/código real de panel, fuentes, historial y backups #100; G1 panel lectura con selector Forgejo/GitHub y learnings versionados (esta tarjeta), fixture/prueba real DEV, sin modificar runner. G2 identidad/ACL y escritura estrecha al Kanban/repo #103/#109/#92/#91; probar 401/403/409, token revocado, otra org, autoaprobación denegada, replay, cambio HEAD invalida aprobación, operación idempotente y outbox #110. G3 Cognito candidato #124/#102: sandbox verificable sin privilegios host/red/secretos, límites y cancelación, registro de modelo/runner, commit, test, PR y error; si no existe capacidad real, UI no permite ejecutar. G4 escritor único/failover #105 y CI/deploy alternativo #106: simular GitHub fuera y restaurar sin duplicados; prueba completa #107. G5 demostrar una sola tarea no sensible de principio a fin (p.ej. README relative link en fixture): persona pide por Kanban, ejecutor autorizado descubre y entrega, QA independiente valida, se integra solo con autoridad explícita y se verifica DEV, cada actor lee mismo estado por ID; no Alex copiando mensajes; evidencia en Task Flow y Evidence Observatory #136 cuando exista. Registrar tiempo humano base y real; repetir al menos 3 tareas seguidas con un fallo/reintento explícito y sin falsas aprobaciones; no prometer «flawless» ni producción por una demo. Al completar #132→#117→#120, introducir #101 como primera etapa de este programa sin abrir otra cola activa. No convertir #100 preservación urgente en desarrollo paralelo; comprobar backups existentes sin crear un segundo exportador."
         }
       ],
       "images": [],
@@ -4698,6 +4718,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Forgejo nativo y learnings versionados añadidos a alcance #101, pendiente."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:10:23.748Z",
+          "field": "acceptance_criteria",
+          "old_value": null,
+          "new_value": "Gates G0–G5 y constitución operativa; #101 primera etapa después de #120, sigue Pending."
         }
       ]
     },
