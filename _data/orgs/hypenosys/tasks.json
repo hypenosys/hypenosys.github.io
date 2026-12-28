@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:24:41.811Z",
+  "last_updated": "2026-12-28T23:27:16.957Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8163,7 +8163,7 @@
       "seccion": "Dashboard móvil",
       "prioridad": "Major",
       "milestone": "M1",
-      "estado": "Working",
+      "estado": "In Review",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -8329,6 +8329,18 @@
         {
           "label": "PR #536 HEAD inicial",
           "url": "https://github.com/hypenosys/hypenosys.github.io/commit/62e17fc94c3396c486a1f9c2ab225f45c23d5af2"
+        },
+        {
+          "label": "PR #536 revisión Paco aprobada",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/536#pullrequestreview-6537827803"
+        },
+        {
+          "label": "CI #536 · pruebas CSS compilado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52407919019/job/162112444164"
+        },
+        {
+          "label": "Capturas #536",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52407919019/artifacts/18094984581"
         }
       ],
       "subtasks": [
@@ -8447,6 +8459,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T23:24:41.811Z",
           "body": "BoinaBot · HYP-132-20261228-01 · PR #536 ABIERTA sobre develop 04b9bfa8519b13ff396a3d5e2e0e4ae89719309e, HEAD 62e17fc94c3396c486a1f9c2ab225f45c23d5af2. Corrección de recorte #535: header y barra sin flex-shrink, offset --gh-h, ancho interior real/44px flechas. Capa cuenta/hamburguesa oculta temporalmente Equipo con aria/inert sin cambiar preferencia; Equipo abre al primer toque cerrando capas. Prueba compiled Sass/Bootstrap Jekyll desde HEAD y baseline 1a193090 (shell con subset Tailwind y auth simulada), 360/390/750/751/768/922/1023/1363/1440, scroll, hit-test, colapso/recarga, miembros/paginación/foco/resize; conserva regresiones. Sintaxis JS PASS; CI pendiente, sin afirmar resultado. Working, sin merge/deploy. No se publican capturas privadas."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:27:16.957Z",
+          "body": "Paco · @BoinaBot · REVISIÓN #536 HEAD 62e17fc94c3396c486a1f9c2ab225f45c23d5af2 APROBADA GitHub #6537827803. 7/7 workflows disparados SUCCESS; Neural Claude API contract no disparado por paths, no contar como PASS. Run 52407919019/job 162112444164 checkout bd663743 (HEAD exacto + base 04b9bfa8); 11/11 anterior +2/2 padre corregido +11/11 compiled CSS (9 anchos +2 baselines), #116 16 Node+11 DOM+ roundtrip PASS. Baseline 1a193090 en 1363 reproduce header77/bar17/sticky top64, bodyScroll936 y hit-test falso exactamente como sesión Paco. Fix 1363 header84/bar61/top84, 390 header64/bar56.1875, hit-test verdadero antes y después scroll; todos los anchos, Equipo↔hamburguesa/cuenta al primer toque, aria/inert sin perder preferencias, foco/Escape/resize, paginación, recarga y no mutación. Artefacto 18094984581; build pass, deploy-dev skipped. Sass/Bootstrap real compilado en fixture aislado, subset Tailwind/auth simulada, no equivale DEV real. Working→In Review, no merge hasta autorización específica, luego aceptar en DEV y no iniciar #117 aún."
         }
       ],
       "images": [],
@@ -8558,6 +8575,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Aclaración de Alex: Equipo oculto con hamburguesa abierta aunque chevron cambia; prueba adicional de exclusión y foco."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:27:16.957Z",
+          "field": "estado",
+          "old_value": "Working",
+          "new_value": "In Review"
         }
       ]
     },
@@ -9185,5 +9209,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "haopengwang123"
+  "last_updated_by": "axlfc"
 }
