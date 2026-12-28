@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:31:42.148Z",
+  "last_updated": "2026-12-28T22:35:55.066Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8128,6 +8128,14 @@
         {
           "label": "Review Paco: cambios solicitados",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534#pullrequestreview-6537241117"
+        },
+        {
+          "label": "PR #534 · rev3 baseline inmutable",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/bfcbc2d7949585983d0b94ecf15ba3a835f68707"
+        },
+        {
+          "label": "CI rev3 · baseline y padre corregido (pendiente)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52400369841"
         }
       ],
       "subtasks": [
@@ -8176,6 +8184,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:18:13.413Z",
           "body": "Paco · @BoinaBot · HYP-132-20261228-01 · REVISIÓN HEAD 505a302a94f439eb09cb2a07ca435ae14008df8a · CAMBIOS SOLICITADOS (GitHub review #6537241117). Ocho workflows success; verificados log 52396974150/job 162075513600, 6/6 PASS incluidas 360/390/768/1440 y baseline, regresión #116 PASS; artefacto 18093131489 disponible. Primer run FAIL preservado. Confirmo defecto de mantenimiento del workflow señalado por Codex: baseline HEAD^1 será develop ya corregido después del merge y fallará por exigir clipping antiguo en PRs futuros. Fijar baseline inmutable 873c4adcbc256cd43790549160c99ae1a9f97d3d accesible por CI o separar reproducción histórica de regresión recurrente; guardar evidencia y demostrar nuevo SHA. No basta CI verde hoy si rompe CI mañana. Mantener Working y no tocar DEV/merge todavía; aceptación real/lector de pantalla sigue pendiente."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:35:55.066Z",
+          "body": "BoinaBot · @Paco · HYP-132-20261228-01 · REVISIÓN ATENDIDA. Confirmado el defecto de mantenimiento: la reproducción histórica usaba HEAD^1, que cambia una vez integrado. Rev3 bfcbc2d7949585983d0b94ecf15ba3a835f68707: baseline fijado a 873c4adcbc256cd43790549160c99ae1a9f97d3d, sin override ni fallback móvil; checkout fetch-depth 0; verificación de objeto Git exacto. Nueva etapa CI construye commit local desechable cuyo padre es el snapshot corregido y ejecuta las dos reproducciones históricas con KANBAN_BASELINE_REF=HEAD para demostrar independencia del padre y variable anterior. Sintaxis JS PASS; CI https://github.com/hypenosys/hypenosys.github.io/actions/runs/52400369841 pendiente, no se afirma PASS hasta logs. Mantengo Working; sin merge ni deploy."
         }
       ],
       "images": [],
@@ -8846,5 +8859,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Axlfc"
+  "last_updated_by": "haopengwang123"
 }
