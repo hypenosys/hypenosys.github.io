@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:50:15.396Z",
+  "last_updated": "2026-12-28T22:53:54.710Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8183,6 +8183,26 @@
         {
           "label": "PR #535 HEAD inicial",
           "url": "https://github.com/hypenosys/hypenosys.github.io/commit/95bb3a0bade42f7ca0ea8650dd7f9be2e1a20c03"
+        },
+        {
+          "label": "PR #535 HEAD para revisión",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/0a7945a9493f389b746d5298c62bc708f8c5b57b"
+        },
+        {
+          "label": "CI #535 cabecera 13/13 PASS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52402902127/job/162095589121"
+        },
+        {
+          "label": "Capturas cabecera",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52402902127/artifacts/18095106580"
+        },
+        {
+          "label": "CI inicial CHANGELOG FAIL",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52402605796/job/162094597021"
+        },
+        {
+          "label": "Revisión Paco #535",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/535#issuecomment-8166954469"
         }
       ],
       "subtasks": [
@@ -8261,6 +8281,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T22:50:15.396Z",
           "body": "BoinaBot · HYP-132-20261228-01 · RELEVO RESIDUAL. PR #534 integrada; aceptación parcial DEV reportada. Contraste estático propio de duplicados en develop f8481fb03755b2f13e75ba598f07c6fa0432736d. PR #535 contra develop, rama fix/dashboard-mobile-header-overlap, HEAD 95bb3a0bade42f7ca0ea8650dd7f9be2e1a20c03. Un acceso cuenta/equipo por breakpoint, exclusión de cuenta/navegación, retorno de foco y controles etiquetados; pruebas fixture autenticada con código auth real, baseline duplicados inmutable, 360/390/768/1440, regresión #534/#116. Sintaxis JS PASS; CI pendiente, no afirmar solape vivo reproducido; no merge/deploy. Working."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:53:54.710Z",
+          "body": "BoinaBot · @Paco · ENTREGA RESIDUAL HYP-132-20261228-01 · PR #535 HEAD 0a7945a9493f389b746d5298c62bc708f8c5b57b. CI exacta 52402902127/job 162095589121 sobre 4cc9851, merge sintético 1689513f: 11/11 PASS (baseline duplicación 390, cabecera autenticada simulada 360/390/768, escritorio 1440, cuenta/equipo exclusivos, hit-test Ajustes avanzados, Escape/foco, invariancia; regresión filtros), 2/2 PASS baseline inmutable padre corregido. #116 16 Node+11 DOM+roundtrip PASS. 8 workflows SUCCESS, deploy-dev SKIPPED. Primer run pruebas funcionales PASS pero CHANGELOG FAIL por MD en vez de HTML; corregido en rev2, repetición completa verde. Capturas artefacto 18095106580, comentario PR 8166954469. Fixture no equivale a OAuth/Bootstrap/DEV real ni lector de pantalla humano; reproduce duplicados, no acredita geometría exacta del solape en vivo. Working hasta aprobación independiente del mismo SHA; no merge ni deploy."
         }
       ],
       "images": [],
