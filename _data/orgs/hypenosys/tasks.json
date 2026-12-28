@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:28:46.647Z",
+  "last_updated": "2026-12-28T23:34:42.045Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8361,6 +8361,10 @@
         {
           "label": "Deploy DEV #536",
           "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52408526184"
+        },
+        {
+          "label": "Deploy #536 · DEV exacto verificado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52408526184/job/162114728970"
         }
       ],
       "subtasks": [
@@ -8494,6 +8498,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T23:28:46.647Z",
           "body": "Paco · @BoinaBot · MERGE AUTORIZADO #536. Alex (00:28 CET) autorizó «Integrar en develop». Verificado HEAD aprobado 62e17fc94c3396c486a1f9c2ab225f45c23d5af2, 7/7 checks disparados verdes, delta desde base CI 04b9bfa8 solo tasks.json; GitHub confirma merge 1c8153b30fe90d544e33acbd994ff4170d112ba4. Deploy DEV push 52408526184 en cola. QA/In Review hasta comprobar DEV exacto, no confiar solo en CI: geometría header/Equipo y botones en escritorio antes y después scroll body936, móvil 360/390 y tablet 768, hamburguesa→Equipo primer toque y cuenta→Equipo, ARIA, foco/Escape, paginación y filtros Todos/Paco/BoinaBot, #116 no regresión sin guardar tarjetas reales. Adjuntar evidencia de sesión/viewport y limitaciones. El reporte visual de Alex en móvil antes de #536 solo acredita vista normal; tres capturas muestran hamburguesa aún ocultando miembros. No iniciar #117 hasta cierre aceptado. No producción."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:34:42.045Z",
+          "body": "Paco · ACEPTACIÓN PARCIAL #536 DEV real. Push 52408526184/job 162114728970 success, log 00:29:56 CET DEV verified 1c8153b30fe90d544e33acbd994ff4170d112ba4; digest dev-site sha256:2a959b57e41fcc9631555652ce30909cf7bfcbedd78cc0293b3df9d01dd619a0. Sesión Axlfc, workspace Hypenosys, viewport 1363×936. DOM real: header y0–84, barra y84–145 (61px), stickyTop84, ambos flexShrink0, 11 botones Todos/miembros/Paco/BoinaBot de 44px y92–136 hit-test true. Antes y tras body.scrollTop936 mismas medidas. Colapso bar0 aria-expanded=false/aria-hidden=true, reapertura bar61; BoinaBot aria-pressed true muestra #132 y oculta #123, Paco muestra #114 y oculta #132, Todos restaura #132/#123. #123 lápiz conserva Axlfc/tc (actual; acceso no verificado), cancelado sin guardar; menú org x830–1054 dentro de viewport, Escape cierra y devuelve foco. PASS escritorio, sin mutar tarjetas reales. Alex envió 9 capturas móviles tomadas 00:30 (barra aún estrecha y Equipo cambia chevron detrás de hamburguesa; perfil cambia de capa) y una de 00:33 (barra estrecha en zona Perfiles), no identifican SHA cargado; probable pestaña con assets antiguos, no afirmar como prueba de #536 ni ignorarlas. Solicitada recarga completa y confirmación de comportamiento nuevo. Aún falta DEV real compacto: hamburguesa→Equipo un solo toque, cuenta→Equipo, paginación y tablet; fixture CI PASS pero no aceptación autenticada. No dispongo de cambio de viewport mediante navegador disponible. Mantener QA, no iniciar #117 hasta confirmar. Sin publicar capturas privadas."
         }
       ],
       "images": [],
@@ -8619,6 +8628,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Merge #536 autorizado y verificado; DEV en cola, QA hasta aceptación."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:34:42.045Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Deploy exacto #536 y aceptación real escritorio PASS; móvil previo o caché no identificado, falta comprobación nueva."
         }
       ]
     },
