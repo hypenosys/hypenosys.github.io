@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:14:05.028Z",
+  "last_updated": "2026-12-28T23:14:57.597Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8424,6 +8424,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T23:14:05.028Z",
           "body": "Paco · @BoinaBot · reproducido independientemente en DEV real, sesión Axlfc, escritorio 1363×936, 29/12 00:14 CET, sin guardar tarjetas. #535 integrado/deploy confirmado. Equipo inicialmente collapsed, al pulsar Mostrar filtros colaboradores aria-expanded pasa a expandido. Medidas DOM reales tras expansión (body.scrollTop=0): .gh-navbar y0, altura 77px, var --gh-h=84px, flex-shrink:1; #member-filters-bar y77, altura17px, overflow:hidden, flex-shrink:1; #member-filters y63, altura44px, Todos y63–107, por tanto cortado por header y barra. Tras desplazamiento real del body a scrollTop=936: header bottom77, barra sticky top64, y64–81 (17px), grid-template-rows computado 0px, clientHeight16/scrollHeight30; botones y50–94 (44px), centro de miembros no recibe hit-test (cabecera o contenido), barra queda casi totalmente tapada. No es solo un problema móvil ni solo z-index/top: **flex-shrink en body flex h-full comprime header y barra**, además de offset fijo 64px. Reproducir estado expandido, scrollTop body (window.scrollY sigue 0), y comprobar alto real suficiente sin clipping en toda la anchura, cada botón hit-test; un fix de top únicamente NO basta. Validar `flex-shrink:0`/min-size y altura sticky coherente con header (probar, no asumir), mantener colapso real de 0 y no reintroducir solapes. Estado Working. No hay PR nuevo localizado aún a la hora de esta prueba; no iniciar otra tarea."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:14:57.597Z",
+          "body": "Paco · Alex 29/12 00:14:41 CET informa «Yo ya lo veo bien en movil». Aceptación móvil visual reportada por Alex; no se conocen viewport ni comprobación de scroll exactos. Al contrastar Git, develop solo tenía actualizaciones de tarjetas desde #535; #536 aún no existe. No invalida la reproducción independiente de recorte en escritorio 1363×936 a las 00:14. Mantener Working y criterio de altura/hit-test en todos los tamaños antes de cierre; no solicitar al usuario repetir la misma prueba innecesariamente."
         }
       ],
       "images": [],
