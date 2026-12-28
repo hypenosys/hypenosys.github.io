@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:57:53.011Z",
+  "last_updated": "2026-12-28T21:58:12.777Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8149,7 +8149,7 @@
     },
     {
       "title": "[ENSAYO QA #116] Persistencia de repositorio externo",
-      "descripcion": "Tarjeta sintética autorizada para validar HYP-116 en DEV. No ejecutar trabajo ni tocar repositorios; conservar ID, referencia y estado al guardar/recargar.",
+      "descripcion": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo.",
       "rama": "develop",
       "task_type": "feature",
       "tema_principal": "Programación / Engine",
@@ -8190,12 +8190,24 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:58:11.811Z",
+          "field": "descripcion",
+          "old_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. No ejecutar trabajo ni tocar repositorios; conservar ID, referencia y estado al guardar/recargar.",
+          "new_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo."
         }
       ],
       "id": 134
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: actualizar tarea #134",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:58:12.777Z"
+    },
     {
       "action": "feat: nueva tarea #1798495072092 añadida",
       "user": "Axlfc",
@@ -8312,5 +8324,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Unassigned"
+  "last_updated_by": "Axlfc"
 }
