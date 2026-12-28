@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-12-28T22:01:43.927Z",
+  "computed_at": "2026-12-28T22:02:23.798Z",
   "last_computed_milestone": "M1",
   "global": {
     "total_tasks": 67,
@@ -183,7 +183,7 @@
       "collaborator": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 10
+        "value": 11
       }
     },
     "leaderboard": {
@@ -195,7 +195,7 @@
         "velocity": 3.515151515151515,
         "research_solved": 1,
         "art_tasks": 0,
-        "comments_left": 10
+        "comments_left": 11
       },
       "topperh4rley": {
         "member_name": "Alex",
@@ -309,7 +309,7 @@
         "estimated_start": true
       },
       "dependency_impact": 7,
-      "comment_activity": 10,
+      "comment_activity": 11,
       "volatility": {
         "reopens": 5,
         "reprioritizations": 35
@@ -582,7 +582,7 @@
         "collaborator": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 10
+          "value": 11
         }
       },
       "leaderboard": {
@@ -594,7 +594,7 @@
           "velocity": 3.515151515151515,
           "research_solved": 1,
           "art_tasks": 0,
-          "comments_left": 10
+          "comments_left": 11
         },
         "topperh4rley": {
           "member_name": "Alex",
@@ -644,7 +644,7 @@
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
       "user": "Axlfc",
-      "timestamp": "2026-12-28T22:01:44.814Z"
+      "timestamp": "2026-12-28T22:02:24.735Z"
     }
   ]
 }
