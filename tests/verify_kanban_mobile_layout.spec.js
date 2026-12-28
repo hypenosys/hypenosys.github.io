@@ -171,3 +171,124 @@ for(const width of [360,390]){
     } finally {await context.close().catch(()=>{});}
   });
 }
+
+ 
+// Actual auth header rendering with no OAuth/network: reproduce the duplicates
+// on the integrated pre-residual revision, then exercise the fixed flow.
+const HEADER_BASELINE='f8481fb03755b2f13e75ba598f07c6fa0432736d';
+async function authenticateHeaderFixture(page,revision=null){
+  await page.addScriptTag({content:readSource('assets/javascript/auth.js',revision)});
+  await page.evaluate(()=>{
+    const storage=new Map();
+    Object.defineProperty(window,'localStorage',{configurable:true,value:{
+      getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,String(value))
+    }});
+    const bar=document.createElement('div');
+    bar.id='member-filters-bar';
+    bar.innerHTML='<div id="member-filters">Fixture team filters</div>';
+    document.body.appendChild(bar);
+    window.githubApi.getAuthToken=()=>null;
+    window.authManager=Object.create(AuthManager.prototype);
+    document.dispatchEvent(new CustomEvent('authReady',{detail:{user:{login:'test-maintainer'}}}));
+    initMemberFiltersToggle();
+  });
+}
+for(const width of [360,390,768]){
+  test('HYP-132 authenticated compact header layers at '+width+'px',async({browser})=>{
+    const context=await browser.newContext({viewport:{width,height:800},hasTouch:true,isMobile:width<768});
+    try{
+      const page=await context.newPage();
+      await loadFixture(page);
+      await authenticateHeaderFixture(page);
+      const account=page.locator('#gh-mobile-account-toggle');
+      const menu=page.locator('#gh-mobile-account-menu');
+      const nav=page.locator('#gh-mobile-toggle');
+      const workspace=page.locator('#workspace-menu-button');
+      const team=page.locator('#member-filters-toggle-mobile');
+      await expect(account).toBeVisible();
+      await expect(team).toBeVisible();
+      await expect(team).toHaveAttribute('aria-controls','member-filters-bar');
+      await expect(team).toHaveAttribute('aria-expanded','true');
+      await team.tap();
+      await expect(team).toHaveAttribute('aria-expanded','false');
+      await team.tap();
+      await expect(team).toHaveAttribute('aria-expanded','true');
+      await nav.tap();
+      await expect(nav).toHaveAttribute('aria-expanded','true');
+      await expect(page.locator('#userDropdown')).toBeHidden();
+      await expect(page.locator('#member-filters-toggle')).toBeHidden();
+      await workspace.scrollIntoViewIfNeeded();
+      await workspace.tap();
+      await expect(page.locator('#workspace-menu')).toBeVisible();
+      await expect(page.getByRole('button',{name:'Organización de prueba 7',exact:false})).toBeVisible();
+      fs.mkdirSync(evidence,{recursive:true});
+      await page.screenshot({path:path.join(evidence,'header-workspace-'+width+'.png')});
+      await account.tap();
+      await expect(menu).toBeVisible();
+      await expect(nav).toHaveAttribute('aria-expanded','false');
+      await expect(workspace).toHaveAttribute('aria-expanded','false');
+      await expect(page.locator('#workspace-menu')).toBeHidden();
+      const bounds=await menu.boundingBox();
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x+bounds.width).toBeLessThanOrEqual(width+1);
+      const option=page.getByRole('button',{name:'Ajustes avanzados',exact:true});
+      await expect(option).toBeVisible();
+      expect(await option.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
+      await page.screenshot({path:path.join(evidence,'header-account-'+width+'.png')});
+      await option.focus();
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(account).toBeFocused();
+      await account.tap();
+      await nav.tap();
+      await expect(menu).toBeHidden();
+      await expect(nav).toHaveAttribute('aria-expanded','true');
+      await workspace.scrollIntoViewIfNeeded();
+      await workspace.tap();
+      await page.locator('#workspace-menu button').first().focus();
+      await page.keyboard.press('Escape');
+      await expect(workspace).toBeFocused();
+      await expect(nav).toHaveAttribute('aria-expanded','true');
+      await page.keyboard.press('Escape');
+      await expect(nav).toBeFocused();
+      await expect(nav).toHaveAttribute('aria-expanded','false');
+      expect(await page.evaluate(()=>JSON.stringify(currentTasks)===window.__initialFixture)).toBe(true);
+      console.log('PASS HYP-132 header',width,'single account/team; exclusive layers; accessible options and escape focus');
+    }finally{await context.close().catch(()=>{});}
+  });
+}
+test('HYP-132 authenticated header baseline duplicate controls',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:800},hasTouch:true,isMobile:true});
+  try{
+    const page=await context.newPage();
+    await loadFixture(page,HEADER_BASELINE);
+    await authenticateHeaderFixture(page,HEADER_BASELINE);
+    await page.locator('#gh-mobile-toggle').tap();
+    await expect(page.locator('#gh-mobile-account-toggle')).toBeVisible();
+    await expect(page.locator('#userDropdown')).toBeVisible();
+    await expect(page.locator('#member-filters-toggle-mobile')).toBeVisible();
+    await expect(page.locator('#member-filters-toggle')).toBeVisible();
+    fs.mkdirSync(evidence,{recursive:true});
+    await page.locator('#userDropdown').scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(evidence,'header-baseline-duplicate-390.png')});
+    console.log('REPRO HYP-132 header duplicates',HEADER_BASELINE,'390px (account and team controls); fixture does not establish Bootstrap live overlap');
+  }finally{await context.close().catch(()=>{});}
+});
+
+test('HYP-132 desktop authenticated header controls preserved',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:1440,height:800}});
+  try{
+    const page=await context.newPage();
+    await loadFixture(page);
+    await authenticateHeaderFixture(page);
+    await expect(page.locator('#userDropdown')).toBeVisible();
+    await expect(page.locator('#member-filters-toggle')).toBeVisible();
+    await expect(page.locator('#gh-mobile-account-toggle')).toBeHidden();
+    await expect(page.locator('#member-filters-toggle-mobile')).toBeHidden();
+    await page.locator('#member-filters-toggle').click();
+    await expect(page.locator('#member-filters-toggle')).toHaveAttribute('aria-expanded','false');
+    await page.locator('#member-filters-toggle').click();
+    await expect(page.locator('#member-filters-toggle')).toHaveAttribute('aria-expanded','true');
+    console.log('PASS HYP-132 desktop account and team controls');
+  }finally{await context.close().catch(()=>{});}
+});

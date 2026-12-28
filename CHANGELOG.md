@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Kanban móvil (#132, aceptación DEV):** un único acceso a cuenta y filtros de colaboradores por breakpoint del Dashboard, paneles de cuenta/organizaciones mutuamente excluyentes, etiquetas accesibles y retorno de foco por Escape. Prueba de cabecera autenticada simulada a 360/390/768 px.
+
 - **AFACES Music Lab:** workspace de lectura de incidencias privadas, con identificadores LAB estables, prioridades, dependencias, criterios de aceptación y filtros de Paco y BoinaBot. No se publican los cuerpos de las tareas ni se conceden permisos nuevos a los agentes.
 
 - **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.

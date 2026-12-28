@@ -5,6 +5,8 @@ on:
     paths:
       - 'dashboard.html'
       - 'assets/javascript/dashboard-ui.js'
+      - 'assets/javascript/global-header.js'
+      - 'assets/javascript/auth.js'
       - 'tests/verify_kanban_mobile_layout.spec.js'
       - '.github/workflows/kanban-mobile-layout.yml'
 permissions:
