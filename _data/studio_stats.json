@@ -1,29 +1,29 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-12-13T14:10:43.428Z",
+  "computed_at": "2026-12-28T21:01:11.651Z",
   "last_computed_milestone": "M1",
   "global": {
-    "total_tasks": 48,
+    "total_tasks": 64,
     "total_ok": 3,
     "total_ko": 0,
     "total_uncertain": 8,
     "total_obsolete": 10,
     "fixed_found_ratio": 0.0526,
-    "verified_ratio": 0.0517
+    "verified_ratio": 0.0405
   },
   "group": {
     "velocity_trend": {
-      "2026-W43": 0,
-      "2026-W44": 0,
-      "2026-W45": 0,
       "2026-W46": 0,
       "2026-W47": 0,
       "2026-W48": 0,
       "2026-W49": 0,
-      "2026-W50": 0
+      "2026-W50": 0,
+      "2026-W51": 0,
+      "2026-W52": 0,
+      "2026-W53": 0
     },
-    "bug_rate": 0.1111,
-    "blocker_health": 21,
+    "bug_rate": 0.1148,
+    "blocker_health": 32,
     "tag_heatmap": {
       "brainstorm": 1,
       "chore": 5,
@@ -57,14 +57,14 @@
       "approvals": 1,
       "agents": 1,
       "m2": 2,
-      "knowledge": 1,
+      "knowledge": 2,
       "m3": 3,
       "org": 1,
-      "sandbox": 1,
+      "sandbox": 2,
       "m4": 2,
       "observatory": 1,
       "tcbridge": 1,
-      "qa": 2,
+      "qa": 3,
       "continuity-2026": 8,
       "cog-jules-forgejo": 8,
       "p0": 2,
@@ -80,7 +80,7 @@
       "p3": 1,
       "continuity-drills": 1,
       "interoperability": 4,
-      "tc": 4,
+      "tc": 14,
       "hypenosys": 4,
       "irc": 4,
       "identity-ledger": 4,
@@ -93,13 +93,56 @@
       "zimaboard2": 2,
       "irc-real-views": 1,
       "irc-zimaboard-cloudflare": 1,
-      "kanban": 1,
+      "kanban": 2,
       "dots": 1,
       "web": 1,
-      "accesibilidad": 1,
-      "teclado": 1
+      "accesibilidad": 3,
+      "teclado": 1,
+      "repos": 1,
+      "roadmap-2027": 16,
+      "ginys": 5,
+      "responsive": 1,
+      "persistencia": 1,
+      "proyectos": 1,
+      "mobile-first": 1,
+      "anti-scroll": 1,
+      "editor": 1,
+      "sdk": 1,
+      "store": 1,
+      "forgejo": 1,
+      "seguridad": 1,
+      "erp": 2,
+      "compras": 1,
+      "postgresql": 1,
+      "evidencia": 2,
+      "blood": 1,
+      "benchmark": 1,
+      "arm64": 1,
+      "cognito": 1,
+      "mcp": 3,
+      "agentes": 1,
+      "continuidad": 2,
+      "runescript": 1,
+      "local": 1,
+      "interoperabilidad": 1,
+      "offline": 1,
+      "afaces": 3,
+      "catalogo": 1,
+      "music-forge": 1,
+      "videoclip": 1,
+      "yue2": 1,
+      "comfyui": 1,
+      "gpu": 1,
+      "acl": 1,
+      "provenance": 1,
+      "labdeck": 1,
+      "telemetria": 1,
+      "read-only": 1,
+      "soberania": 1,
+      "restore": 1,
+      "auditoria": 1
     },
-    "milestone_tasks_remaining": 11,
+    "milestone_tasks_remaining": 15,
     "hall_of_fame_winners": {
       "mvp": {
         "handle": "axlfc",
@@ -134,7 +177,7 @@
       "collaborator": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 1
+        "value": 2
       }
     },
     "leaderboard": {
@@ -146,7 +189,7 @@
         "velocity": 3.515151515151515,
         "research_solved": 1,
         "art_tasks": 0,
-        "comments_left": 1
+        "comments_left": 2
       },
       "topperh4rley": {
         "member_name": "Alex",
@@ -199,14 +242,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W43": 0,
-        "2026-W44": 0,
-        "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
         "2026-W49": 0,
-        "2026-W50": 0
+        "2026-W50": 0,
+        "2026-W51": 0,
+        "2026-W52": 0,
+        "2026-W53": 0
       },
       "type_breakdown": {
         "feature": 33,
@@ -260,7 +303,7 @@
         "estimated_start": true
       },
       "dependency_impact": 7,
-      "comment_activity": 1,
+      "comment_activity": 2,
       "volatility": {
         "reopens": 5,
         "reprioritizations": 35
@@ -278,14 +321,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W43": 0,
-        "2026-W44": 0,
-        "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
         "2026-W49": 0,
-        "2026-W50": 0
+        "2026-W50": 0,
+        "2026-W51": 0,
+        "2026-W52": 0,
+        "2026-W53": 0
       },
       "type_breakdown": {
         "feature": 23,
@@ -350,14 +393,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W43": 0,
-        "2026-W44": 0,
-        "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
         "2026-W49": 0,
-        "2026-W50": 0
+        "2026-W50": 0,
+        "2026-W51": 0,
+        "2026-W52": 0,
+        "2026-W53": 0
       },
       "type_breakdown": {
         "feature": 4,
@@ -406,14 +449,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W43": 0,
-        "2026-W44": 0,
-        "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
         "2026-W49": 0,
-        "2026-W50": 0
+        "2026-W50": 0,
+        "2026-W51": 0,
+        "2026-W52": 0,
+        "2026-W53": 0
       },
       "type_breakdown": {
         "feature": 3,
@@ -456,14 +499,14 @@
         "week": 0
       },
       "weekly_velocity": {
-        "2026-W43": 0,
-        "2026-W44": 0,
-        "2026-W45": 0,
         "2026-W46": 0,
         "2026-W47": 0,
         "2026-W48": 0,
         "2026-W49": 0,
-        "2026-W50": 0
+        "2026-W50": 0,
+        "2026-W51": 0,
+        "2026-W52": 0,
+        "2026-W53": 0
       },
       "type_breakdown": {
         "feature": 3,
@@ -533,7 +576,7 @@
         "collaborator": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 1
+          "value": 2
         }
       },
       "leaderboard": {
@@ -545,7 +588,7 @@
           "velocity": 3.515151515151515,
           "research_solved": 1,
           "art_tasks": 0,
-          "comments_left": 1
+          "comments_left": 2
         },
         "topperh4rley": {
           "member_name": "Alex",
@@ -595,7 +638,7 @@
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
       "user": "Axlfc",
-      "timestamp": "2026-12-13T14:10:44.204Z"
+      "timestamp": "2026-12-28T21:01:12.467Z"
     }
   ]
 }
