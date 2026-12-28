@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:29:46.743Z",
+  "last_updated": "2026-12-28T22:31:42.148Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8449,7 +8449,7 @@
       "seccion": "Engineering / Storyboard",
       "prioridad": "Critical",
       "milestone": "M1",
-      "estado": "Pending",
+      "estado": "Working",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -8496,6 +8496,18 @@
         {
           "label": "Navegación ERP existente",
           "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/noia/00-navegacio.spec.ts"
+        },
+        {
+          "label": "PR borrador TC #952",
+          "url": "https://github.com/Axlfc/tc/pull/952"
+        },
+        {
+          "label": "Catálogo inicial (26 contratos)",
+          "url": "https://github.com/Axlfc/tc/blob/740cd9a5f155b5e6f7269c657786a31b7f4fca4b/e2e/storyboard/catalog.json"
+        },
+        {
+          "label": "Configuración aislada Playwright",
+          "url": "https://github.com/Axlfc/tc/blob/740cd9a5f155b5e6f7269c657786a31b7f4fca4b/playwright.storyboard.config.ts"
         }
       ],
       "subtasks": [
@@ -8533,6 +8545,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:27:12.843Z",
           "body": "Plan solicitado por Alex: rescatar la máquina del tiempo de TC, no crear otra plataforma. Se verificaron los helpers y scripts existentes por código; aún no se ha ejecutado la suite histórica. Se conserva WIP #132 y prioridades inmediatas; el banco de pruebas será base transversal para las siguientes entregas."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:31:42.148Z",
+          "body": "Paco · Primer corte real: draft PR Axlfc/tc #952 contra develop, HEAD 740cd9a5f155b5e6f7269c657786a31b7f4fca4b. Cuatro archivos verificados por lectura remota: config separada loopback sintético, catálogo 26 (8 navegación, 1 ERP RED opt-in, 17 contratos pendientes/skip explícito), pruebas y guía. Genera HTML/JSON/capturas Playwright por SHA/run y tres tamaños; no toca runtime, suite normal ni producción. No se ha ejecutado en instancia TC aislada todavía; no declarar PASS. Pendiente completar contratos, ejecutar y revisar independientemente antes de integrar. Cambio Pending→Working por entrega de borrador, sin asignar a BoinaBot ni interferir con #132."
         }
       ],
       "images": [],
@@ -8546,6 +8563,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created por solicitud de Alex: mapa de contratos funcionales y storyboard."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:31:42.148Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "Working"
         }
       ]
     },
@@ -8608,6 +8632,10 @@
         {
           "label": "Reporter visual TC existente",
           "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/helpers/reporter.ts"
+        },
+        {
+          "label": "Piloto inicial TC #952 (draft)",
+          "url": "https://github.com/Axlfc/tc/pull/952"
         }
       ],
       "subtasks": [
@@ -8649,6 +8677,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:29:46.743Z",
           "body": "Alex solicita fiscalización total: humanos, agentes y proyectos internos de TC deben poder descubrir y consultar evidencia sin que alguien reenvíe enlaces. Propuesta de subdominio evidence.hypenosys.com, aún no configurado. No duplicar Task Flow ni el Engineering Engine."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:31:42.148Z",
+          "body": "Ruta propuesta /control/evidence/ en HypenOS, con eventual vista pública evidence.hypenosys.com solo saneada/autorizada. Piloto de formato por SHA/run y catálogo en TC #952 (draft); aún no hay ingestión ni página. Tratar proyectos TC y workspaces como límites de ACL; consultar por ID en MCP. No modificar DNS ni publicar informes."
         }
       ],
       "images": [],
