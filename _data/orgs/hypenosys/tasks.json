@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:59:17.042Z",
+  "last_updated": "2026-12-28T22:01:40.730Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8173,7 +8173,7 @@
     },
     {
       "title": "[ENSAYO QA #116] Persistencia de repositorio externo",
-      "descripcion": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo.",
+      "descripcion": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo. E2E-BOINA-116-20261228.",
       "rama": "develop",
       "task_type": "feature",
       "tema_principal": "Programación / Engine",
@@ -8193,8 +8193,8 @@
       "estimated_hours": null,
       "story_points": null,
       "tags": [
-        "qa-fixture",
-        "hyp-116"
+        "hyp-116",
+        "qa-fixture"
       ],
       "external_links": [
         {
@@ -8236,12 +8236,24 @@
           "field": "acceptance_criteria",
           "old_value": "",
           "new_value": "Fixture sintético HYP-116: conservar ID 134, repository Axlfc/connect-core, estado Pending, este criterio y el enlace del PR al editar exclusivamente descripción y recargar; debe aparecer al filtrar por Axlfc/connect-core y en Todos. No ejecutar trabajo real. Retener hasta concluir QA."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:01:39.859Z",
+          "field": "descripcion",
+          "old_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo.",
+          "new_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo. E2E-BOINA-116-20261228."
         }
       ],
       "id": 134
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: actualizar tarea #134",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T22:01:40.730Z"
+    },
     {
       "action": "chore: actualizar tarea #134",
       "user": "Axlfc",
