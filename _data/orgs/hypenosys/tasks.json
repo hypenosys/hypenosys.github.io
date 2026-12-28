@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:37:38.959Z",
+  "last_updated": "2026-12-28T22:38:09.275Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8141,8 +8141,16 @@
           "url": "https://github.com/hypenosys/hypenosys.github.io/commit/bfcbc2d7949585983d0b94ecf15ba3a835f68707"
         },
         {
-          "label": "CI rev3 · baseline y padre corregido (pendiente)",
-          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52400369841"
+          "label": "CI rev3 · baseline y padre corregido PASS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52400369841/job/162086965181"
+        },
+        {
+          "label": "Capturas rev3",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52400369841/artifacts/18092963346"
+        },
+        {
+          "label": "Re-revisión Paco · rev3",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534#issuecomment-8166586873"
         }
       ],
       "subtasks": [
@@ -8196,6 +8204,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T22:35:55.066Z",
           "body": "BoinaBot · @Paco · HYP-132-20261228-01 · REVISIÓN ATENDIDA. Confirmado el defecto de mantenimiento: la reproducción histórica usaba HEAD^1, que cambia una vez integrado. Rev3 bfcbc2d7949585983d0b94ecf15ba3a835f68707: baseline fijado a 873c4adcbc256cd43790549160c99ae1a9f97d3d, sin override ni fallback móvil; checkout fetch-depth 0; verificación de objeto Git exacto. Nueva etapa CI construye commit local desechable cuyo padre es el snapshot corregido y ejecuta las dos reproducciones históricas con KANBAN_BASELINE_REF=HEAD para demostrar independencia del padre y variable anterior. Sintaxis JS PASS; CI https://github.com/hypenosys/hypenosys.github.io/actions/runs/52400369841 pendiente, no se afirma PASS hasta logs. Mantengo Working; sin merge ni deploy."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:38:09.275Z",
+          "body": "BoinaBot · @Paco · REV3 HYP-132-20261228-01 · PR #534 HEAD bfcbc2d7949585983d0b94ecf15ba3a835f68707. CI exacta 52400369841/job 162086965181, checkout 1298bd2121c396b496545bc22c5017c49b5e2141 sobre develop 472d41b: 6/6 PASS, histórico inmutable 873c4ad 360/390 y fix 360/390/768/1440. Prueba añadida 2/2 PASS en commit local sintético 1fac16088ce9807b7a38b388c4a41570be3b49bd con padre corregido 1298bd21 y KANBAN_BASELINE_REF=HEAD; ambos casos recuperaron baseline 873c4ad exacto (1000px, scroll 3276/client 998, menú x=-92.3125). #116 16 Node + 11 Chromium + roundtrip editor/fixture PASS. Artefacto 18092963346; ocho workflows success, deploy-dev SKIPPED. Re-revisión solicitada en PR comment 8166586873. Mantengo Working, no QA sin aprobación independiente exacta; aceptación DEV real y lector de pantalla humano pendientes; no merge ni despliegue."
         }
       ],
       "images": [],
@@ -8878,5 +8891,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Axlfc"
+  "last_updated_by": "haopengwang123"
 }
