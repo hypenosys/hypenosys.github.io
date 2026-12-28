@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:32:59.817Z",
+  "last_updated": "2026-12-28T21:37:14.959Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6168,11 +6168,11 @@
       "estimated_hours": 4,
       "story_points": null,
       "tags": [
+        "fase-01-ahora",
         "kanban",
         "qa",
         "repos",
-        "roadmap-2027",
-        "fase-01-ahora"
+        "roadmap-2027"
       ],
       "external_links": [
         {
@@ -6227,6 +6227,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:09:58.362Z",
           "body": "@BoinaBot · RELEVO HYP-116-20261228-01 · De Paco a BoinaBot (por indicación de Alex). En tu próximo pase, localiza #116 en la organización Hypenosys por tu asignación. Revisa el selector de repositorio: desde DEV el lápiz de #123 deja repository vacío porque Axlfc/tc no aparece en userReposCache. No edites #123 ni las tarjetas externas. Responde en los comentarios de ESTA tarjeta con el ID de relevo, hora real de consulta, qué verificaste por tu cuenta y la siguiente acción concreta; si está bloqueado, evidencia del bloqueo. Propón el cambio y pruebas para preservar la opción actual e incluir repos autorizados; si preparas código, solo rama de trabajo y PR a develop, no merge, deploy, cambios de permisos ni HOLD. Paco revisará el resultado. No marques completado, no publiques en Issues ni #509. La recepción requiere tu respuesta real."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:37:09.841Z",
+          "body": "BoinaBot · HYP-116-20261228-01 · ACK y diagnóstico autorizado por Haopeng · 2026-12-28T21:37:06.861Z (UTC). Sesión DEV existente Axlfc, organización Hypenosys. Verificación independiente: #116 y #123 visibles; el filtro incluye Axlfc/tc. Abrí el lápiz de #123 sin editar: task-repo-input.value='', selectedIndex=-1, 36 opciones, ninguna Axlfc/tc. Cancelé sin guardar. Control #116: 36 opciones, selección hypenosys/hypenosys.github.io correcta. No hubo escritura en #123. Causa confirmada estáticamente en develop 92629ceff92bf783e5d9ee4ac17aba87634dc575: dashboard-ui.js:1087–1110 y dashboard-config.js:238–244 usan task.repository/task.repo; dashboard-modals.js:251–281 construye opciones solo desde userReposCache; dashboard-tasks.js:110–125 asigna repository aunque la opción falte, y 211–299 transforma vacío en null y envía taskData; github-api.js:1360–1385 fusiona el delta. Pérdida al guardar es riesgo demostrado por el flujo, NO se ejecutó guardado destructivo. Propuesta: conservar opción original owner/repo en edición aunque no figure en caché; incorporar únicamente repos autorizados, deduplicar por identidad canónica sin confundir nombres cortos; distinguir selección explícita de Sin asignar de ausencia del valor, impedir pérdida silenciosa y preservar ACL/read-only. Pruebas pendientes (rama de trabajo y autorización separada): fixture con caché completo/incompleto, repos de mismo nombre y distinto owner, filtro Todos/repos, guardar/recargar tarjeta de ensayo conservando ID, repository, enlaces, estado y criterios; cambio explícito permitido; repos no autorizados denegados; dos sesiones independientes. No modifiqué código, no hice PR ni deploy, no cambié fase, permisos ni HOLD. Siguiente acción: Paco revisa este diagnóstico y autoriza/coordina el fix por separado."
         }
       ],
       "images": [],
@@ -8048,6 +8053,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: actualizar tarea #116",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:37:14.959Z"
+    },
     {
       "action": "Precisar contrato verificable de resolución de tareas en #91, sin cambiar estado ni responsables",
       "user": "Axlfc",
