@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:16:20.352Z",
+  "last_updated": "2026-12-28T22:16:51.105Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -3035,6 +3035,18 @@
         {
           "label": "HypenOS Mission/Task Flow (draft)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/470"
+        },
+        {
+          "label": "Caso real #116 cerrado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/6551e007de3c3e11d01b1438b26f1f5315468279"
+        },
+        {
+          "label": "Inspector del relevo #116",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=116"
+        },
+        {
+          "label": "PR #533 integrado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/533"
         }
       ],
       "subtasks": [
@@ -3069,7 +3081,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Mission Control no inventa datos/estado verde; muestra bloqueos y fuentes verificadas; navegación contextual, ACL, móvil y pruebas E2E.",
+      "acceptance_criteria": "Mission Control no inventa datos/estado verde; muestra bloqueos y fuentes verificadas; navegación contextual, ACL, móvil y pruebas E2E.\n\nObjetivo de producto: Presentación por efecto: primero mostrar el resultado útil y verificable (qué se pidió, qué cambió y dónde usarlo); después las decisiones humanas realmente necesarias, responsables y próximo paso. Resumen finito por prioridad, sin scroll infinito ni avisos repetidos; estado vacío explícito «Todo al día. Puedes cerrar Hypenosys». Profundización voluntaria en Task Flow con un clic; móvil para decisiones rápidas, tablet para coordinación, escritorio para evidencia detallada, teclado y lector de pantalla. Medir tareas aceptadas y relevos sin reenvío humano, nunca actividad por actividad. Usar #116 como caso real: no prometer automatización total ni identidad de servicio separada.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -3090,6 +3102,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T21:03:42.000Z",
           "body": "[HYPENOS MERGE 2026-11-06] PR #470 merged to develop (d068e9c7). Mission Control cola priorizada, dependencias y actividad de tareas GitHub. CI Node+Playwright passed. Faltan conectores TC/HAIS, alertas/estado remoto y pruebas de reconciliación; no marcar fase completada."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:16:51.105Z",
+          "body": "Paco · Alex 28/12/2026: efecto/método/presentación accesible, aprovechando HypenOS ya existente. #116 demuestra la traza funcional; el objetivo de producto queda registrado, no implementado. No duplicar el tablero ni interrumpir #132."
         }
       ],
       "images": [],
@@ -3100,6 +3117,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:16:51.105Z",
+          "field": "acceptance_criteria",
+          "old_value": "Mission Control no inventa datos/estado verde; muestra bloqueos y fuentes verificadas; navegación contextual, ACL, móvil y pruebas E2E.",
+          "new_value": "Mission Control no inventa datos/estado verde; muestra bloqueos y fuentes verificadas; navegación contextual, ACL, móvil y pruebas E2E.\n\nObjetivo de producto: Presentación por efecto: primero mostrar el resultado útil y verificable (qué se pidió, qué cambió y dónde usarlo); después las decisiones humanas realmente necesarias, responsables y próximo paso. Resumen finito por prioridad, sin scroll infinito ni avisos repetidos; estado vacío explícito «Todo al día. Puedes cerrar Hypenosys». Profundización voluntaria en Task Flow con un clic; móvil para decisiones rápidas, tablet para coordinación, escritorio para evidencia detallada, teclado y lector de pantalla. Medir tareas aceptadas y relevos sin reenvío humano, nunca actividad por actividad. Usar #116 como caso real: no prometer automatización total ni identidad de servicio separada."
         }
       ]
     },
@@ -3191,6 +3215,18 @@
         {
           "label": "Caso real #108: ancestry hasta develop actual",
           "url": "https://github.com/Axlfc/tc/compare/29f02d5843733731ada0a6ff9dbf3ea58bac8cf5...c9c13dca37f266a7c1ad58c9b27516d690595b56"
+        },
+        {
+          "label": "Caso real #116 cerrado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/6551e007de3c3e11d01b1438b26f1f5315468279"
+        },
+        {
+          "label": "Inspector del relevo #116",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=116"
+        },
+        {
+          "label": "PR #533 integrado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/533"
         }
       ],
       "subtasks": [
@@ -3225,7 +3261,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.",
+      "acceptance_criteria": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -3252,6 +3288,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:29:05.434Z",
           "body": "Paco · 28/12/2026: propuesta de traza de resolución solicitada por Alex. El Inspector Task Flow ya muestra enlaces e historial declarado, pero no verifica por sí solo el merge/CI. Caso real: #108 permanece Working aunque PR TC #851 se fusionó a develop y el commit 29f02d5843733731ada0a6ff9dbf3ea58bac8cf5 es ancestro de c9c13dca37f266a7c1ad58c9b27516d690595b56 (compare ahead 217, behind 0). No se acredita aceptación ni despliegue con esta comparación; no cambiar estado. Reusar Engineering Control, Task Flow y observación de despliegues sin activar reconciliador Jules ni crear cola paralela."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:16:51.105Z",
+          "body": "Paco · Alex 28/12/2026: efecto/método/presentación accesible, aprovechando HypenOS ya existente. #116 demuestra la traza funcional; el objetivo de producto queda registrado, no implementado. No duplicar el tablero ni interrumpir #132."
         }
       ],
       "images": [],
@@ -3290,6 +3331,13 @@
           "field": "acceptance_criteria",
           "old_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta.",
           "new_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:16:51.105Z",
+          "field": "acceptance_criteria",
+          "old_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.",
+          "new_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido."
         }
       ]
     },
