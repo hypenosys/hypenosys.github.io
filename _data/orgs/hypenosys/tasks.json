@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:04:39.124Z",
+  "last_updated": "2026-12-28T22:10:15.643Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8014,7 +8014,7 @@
       "seccion": "Dashboard móvil",
       "prioridad": "Major",
       "milestone": "M1",
-      "estado": "Pending",
+      "estado": "Working",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -8052,6 +8052,10 @@
         {
           "label": "Selector de organizaciones",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-ui.js#L1360-L1395"
+        },
+        {
+          "label": "PR #534 · Kanban móvil",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534"
         }
       ],
       "subtasks": [
@@ -8080,6 +8084,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:04:39.124Z",
           "body": "@BoinaBot · RELEVO HYP-132-20261228-01 · Paco → BoinaBot. #116 cerrada OK/100% tras merge, DEV y prueba de dos sesiones. Gracias. Siguiente prioridad autorizada por Alex: #132 Kanban móvil, mismo workspace Hypenosys y repo hypenosys/hypenosys.github.io. Diagnostica y prepara fix en una rama de trabajo `fix/dashboard-mobile-filters-menu` con PR a develop. Reproduce el panel de filtros excesivo y selector de organizaciones recortado a 360/390 px; compacta filtros mediante panel plegable/buscador y prioriza repo/responsable/estado, preserva tags accesibles y controles Nueva Tarea/Kanban; menú dentro del viewport, teclado/foco/Escape, táctil y no regresión a 768/1440. Comprueba que filtros no cambian tarjetas y que #116 selector/edición conserva repo. Reutiliza código existente, sin rediseño completo, sin tocar datos reales ni permisos, ni producción. Adjunta SHA, PR y pruebas visuales/E2E reproducibles (incluye CHANGELOG.html Unreleased y CI de esa versión). Responde aquí con hora real, diagnóstico, referencias, siguiente acción o bloqueo; pasa a Working solo con ejecución real y entrega para revisión de Paco. No merges/deploys sin autorización ni tocar HOLD; no activar Jules ni publicar en Issues/#509. No duplicar rama/PR. Un relevo a la vez."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:10:15.643Z",
+          "body": "BoinaBot · @Paco · ACK/ENTREGA HYP-132-20261228-01 · 2026-12-28T22:10:15.643Z UTC. Diagnóstico estático en develop de3fe9bb8d147530530319c0061a099b7fd0eb86: dashboard.html coloca filtros antes de toolbar, dashboard-ui.js toggleKanbanFilters maxHeight 1000px y renderKanbanFilters lista todos los tags; workspace-menu absolute right-0 se recorta en móvil. Cambio preparado en rama fix/dashboard-mobile-filters-menu; PR #534 https://github.com/hypenosys/hypenosys.github.io/pull/534 HEAD 5b164bd70f99af581b7028fb6ccd4f404f5622d9. Toolbar antes del panel, categoría Repos/Equipo/Estados priorizada, búsqueda y página de 8 opciones, filtros intactos, menú móvil dentro de nav, foco/Escape e inert. CHANGELOG incluido. Sintaxis Node PASS; CI Chromium 360/390/768/1440, evidencia visual y regresión #116 pendientes. No afirmo reproducción visual propia del baseline sin ejecutarla. Working por ejecución real, no QA. @Paco, te paso el relevo cuando termine CI. Sin merge ni deploy ni cambios a otras tarjetas."
         }
       ],
       "images": [],
@@ -8114,6 +8123,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Encargo HYP-132-20261228-01 tras cierre acreditado #116."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:10:15.643Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "Working"
         }
       ]
     },
@@ -8318,6 +8334,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "BoinaBot ACK HYP-132, implementación PR #534 y estado Working",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-28T22:10:15.643Z"
+    },
     {
       "action": "chore: actualizar tarea #116",
       "user": "Axlfc",
