@@ -13,10 +13,18 @@ $dashboard-danger: #ff5555;  // Dracula Red
     margin-top: 2rem;
 }
 
+// Dashboard is a full-height flex column; neither sticky bar may shrink.
+body.dashboard-page > .gh-navbar {
+    flex: 0 0 var(--gh-h, 84px);
+    min-height: var(--gh-h, 84px);
+}
+
 // Member Filters Bar custom styling
 .member-filters-bar {
     position: sticky;
-    top: 64px; // Directly under global header
+    top: var(--gh-h, 64px); // Same height as the global header
+    flex: 0 0 auto;
+    min-height: 0;
     z-index: 1000;
     display: grid;
     grid-template-rows: 1fr;
@@ -34,6 +42,28 @@ $dashboard-danger: #ff5555;  // Dracula Red
 
     & > div {
         min-height: 0;
+        min-width: 0;
+    }
+
+    #member-filters {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        button {
+            flex: 0 0 auto;
+            min-height: 44px;
+            white-space: nowrap;
+        }
+        .member-filter-page {
+            width: 44px;
+            min-width: 44px;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
     }
 
     @media (max-width: 768px) {
@@ -49,8 +79,9 @@ $dashboard-danger: #ff5555;  // Dracula Red
 
         #member-filters {
             flex-wrap: nowrap !important;
-            overflow: hidden !important;
-            gap: 0.375rem !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            gap: 6px !important;
             width: 100%;
 
             button {

@@ -589,6 +589,11 @@ class GlobalHeader {
         const content = document.getElementById('gh-nav-content');
         const dashboardCompact = () => document.body.classList.contains('dashboard-page') &&
             window.matchMedia('(max-width: 1023px)').matches;
+        const notifyDashboardLayer = () => {
+            if (document.body.classList.contains('dashboard-page')) {
+                document.dispatchEvent(new CustomEvent('dashboard:header-layer-change'));
+            }
+        };
         const closeAccount = () => {
             const menu = document.getElementById('gh-mobile-account-menu');
             if (menu) menu.hidden = true;
@@ -605,11 +610,12 @@ class GlobalHeader {
             toggle.addEventListener('click', () => {
                 if (dashboardCompact()) {
                     closeAccount();
-                    if (content.classList.contains('open')) { closeNavigation(); return; }
+                    if (content.classList.contains('open')) { closeNavigation(); notifyDashboardLayer(); return; }
                 }
                 const isOpen = content.classList.toggle('open');
                 toggle.setAttribute('aria-expanded', String(isOpen));
                 toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+                notifyDashboardLayer();
             });
         }
         // A breakpoint crossing must not retain an invisible open compact layer.
@@ -618,7 +624,14 @@ class GlobalHeader {
             if (document.body.classList.contains('dashboard-page')) {
                 closeAccount();
                 closeNavigation();
+                notifyDashboardLayer();
             }
+        });
+        document.addEventListener('dashboard:close-header-layers', () => {
+            if (!dashboardCompact()) return;
+            closeAccount();
+            closeNavigation();
+            notifyDashboardLayer();
         });
 
         document.addEventListener('click', (event) => {
@@ -635,6 +648,7 @@ class GlobalHeader {
                 menu.hidden = true;
                 accountToggle.setAttribute('aria-expanded', 'false');
             }
+            notifyDashboardLayer();
         });
 
         document.addEventListener('keydown', (event) => {
@@ -645,6 +659,7 @@ class GlobalHeader {
                 menu.hidden = true;
                 accountToggle?.setAttribute('aria-expanded', 'false');
                 accountToggle?.focus();
+                notifyDashboardLayer();
                 if (dashboardCompact()) { event.preventDefault(); event.stopPropagation(); }
                 return;
             }
@@ -653,6 +668,7 @@ class GlobalHeader {
                 if (event.defaultPrevented) return;
                 closeNavigation();
                 toggle?.focus();
+                notifyDashboardLayer();
                 event.preventDefault();
             }
         });

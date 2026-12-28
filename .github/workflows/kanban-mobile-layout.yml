@@ -7,6 +7,8 @@ on:
       - 'assets/javascript/dashboard-ui.js'
       - 'assets/javascript/global-header.js'
       - 'assets/javascript/auth.js'
+      - '_sass/_dashboard.scss'
+      - 'tests/verify_kanban_team_bar.spec.js'
       - 'tests/verify_kanban_mobile_layout.spec.js'
       - '.github/workflows/kanban-mobile-layout.yml'
 permissions:
@@ -51,6 +53,18 @@ jobs:
           test "$(git rev-parse HEAD^1)" = "$original"
           echo "Synthetic future HEAD=$future corrected parent=$original"
           KANBAN_BASELINE_REF=HEAD npx playwright test tests/verify_kanban_mobile_layout.spec.js --grep 'HYP-132 baseline repro' --reporter=list --workers=1
+      - name: Build exact pre-fix site for compiled CSS baseline
+        run: |
+          set -euo pipefail
+          baseline=1a1930900a19e8580bd595882949b421f92a1546
+          baseline_dir="$RUNNER_TEMP/hyp132-team-baseline-src"
+          git worktree add --detach "$baseline_dir" "$baseline"
+          trap 'git worktree remove --force "$baseline_dir"' EXIT
+          bundle exec jekyll build --source "$baseline_dir" --destination "$RUNNER_TEMP/hyp132-team-baseline-site" --baseurl ""
+      - name: Team bar compiled CSS geometry and interaction
+        env:
+          HYP132_BASELINE_SITE: ${{ runner.temp }}/hyp132-team-baseline-site
+        run: npx playwright test tests/verify_kanban_team_bar.spec.js --reporter=list --workers=1
       - name: Upload visual evidence
         if: always()
         uses: actions/upload-artifact@v4
