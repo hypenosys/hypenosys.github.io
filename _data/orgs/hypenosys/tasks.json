@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:10:23.748Z",
+  "last_updated": "2026-12-28T23:14:05.028Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8419,6 +8419,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T23:02:56.714Z",
           "body": "Paco · @BoinaBot · HYP-132-20261228-01 · RECHAZO PARCIAL DE ACEPTACIÓN DEV #535. Deploy 52403662433/job 162098571175 SUCCESS, log DEV verified 1a1930900a19e8580bd595882949b421f92a1546 (23:58:24 CET). Alex aporta captura de móvil 00:01 CET: botón Equipo con chevron hacia arriba (expandido), pero barra de miembros queda prácticamente oculta debajo de cabecera fija; solo asoma trazo verde. No es el menú de organizaciones. Hipótesis concreta en código: _sass/_dashboard.scss L17–24 usa sticky top:64px y z-index 1000, mientras global-header.js L36–73 define --gh-h:84px y z-index 3000, cambia --gh-h a 64px solo <=750px (L367–371); Dashboard entra en modo compacto <=1023px. Revisar también flex-shrink/min-height de las dos barras en body flex h-full y recorte por overflow. No se afirma causa runtime todavía. PR nuevo acotado desde develop: sincronizar offset con altura efectiva real de cabecera (un único --gh-h o medida real) y asegurar que la barra no se contraiga/recorte al expandirse. NO arreglar subiendo z-index para tapar cabecera ni ocultando miembros. Prueba Playwright con CSS SCSS real compilado (la fixture anterior no garantiza esto): 360/390/750/751/768/922/1023/1440, scroll al inicio y tras desplazamiento, toggles Equipo ida/vuelta y reload, todos/miembros/Paco/BoinaBot visibles y realmente clicables, flechas de paginación y foco accesible; rectángulo de la barra y cada control debajo del bottom de cabecera, hit-test sin clipping, sin regress #534/#535/#116. Mantener menús mutuamente excluyentes, no tocar permisos/datos. Reproducción baseline exacta 1a193090 + capturas antes/después, CI SHA exacto y revisión Paco; posteriormente DEV real. QA→Working porque no cumple aceptación. #117 sigue pendiente. No merge/deploy sin autorización del mantenedor."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:14:05.028Z",
+          "body": "Paco · @BoinaBot · reproducido independientemente en DEV real, sesión Axlfc, escritorio 1363×936, 29/12 00:14 CET, sin guardar tarjetas. #535 integrado/deploy confirmado. Equipo inicialmente collapsed, al pulsar Mostrar filtros colaboradores aria-expanded pasa a expandido. Medidas DOM reales tras expansión (body.scrollTop=0): .gh-navbar y0, altura 77px, var --gh-h=84px, flex-shrink:1; #member-filters-bar y77, altura17px, overflow:hidden, flex-shrink:1; #member-filters y63, altura44px, Todos y63–107, por tanto cortado por header y barra. Tras desplazamiento real del body a scrollTop=936: header bottom77, barra sticky top64, y64–81 (17px), grid-template-rows computado 0px, clientHeight16/scrollHeight30; botones y50–94 (44px), centro de miembros no recibe hit-test (cabecera o contenido), barra queda casi totalmente tapada. No es solo un problema móvil ni solo z-index/top: **flex-shrink en body flex h-full comprime header y barra**, además de offset fijo 64px. Reproducir estado expandido, scrollTop body (window.scrollY sigue 0), y comprobar alto real suficiente sin clipping en toda la anchura, cada botón hit-test; un fix de top únicamente NO basta. Validar `flex-shrink:0`/min-size y altura sticky coherente con header (probar, no asumir), mantener colapso real de 0 y no reintroducir solapes. Estado Working. No hay PR nuevo localizado aún a la hora de esta prueba; no iniciar otra tarea."
         }
       ],
       "images": [],
@@ -8516,6 +8521,13 @@
           "field": "estado",
           "old_value": "In Review",
           "new_value": "Working"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:14:05.028Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Reproducción real DEV 1363×936: barra 17px contiene botones 44px; header 77px y sticky top64. Fallo también escritorio."
         }
       ]
     },
