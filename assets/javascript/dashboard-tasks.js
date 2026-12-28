@@ -235,7 +235,7 @@ async function handleCreateTask() {
     task_type: taskType,
     tema_principal: topic,
     seccion: seccion,
-    repository: repository,
+    ...taskRepoPatch(repository, editing),
     prioridad: priority,
     milestone,
     estado: status,

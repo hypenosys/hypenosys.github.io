@@ -256,8 +256,16 @@ function taskRepoKey(value) {
 
 function readTaskRepoSelection(select, task) {
     // A missing option is not the same action as selecting "Sin asignar".
-    if (!select || select.selectedIndex < 0) return task?.repository ?? task?.repo ?? null;
+    if (!select || select.selectedIndex < 0) return task?.repository || task?.repo || null;
     return select.value || null;
+}
+
+// Legacy cards may still carry repo. The filter falls back to it, so keeping a
+// stale alias would undo an explicit unassignment or re-assignment on reload.
+function taskRepoPatch(repository, task) {
+    return task && Object.prototype.hasOwnProperty.call(task, 'repo')
+        ? { repository, repo: repository }
+        : { repository };
 }
 
 function populateRepoSelect(task = null) {
@@ -288,7 +296,14 @@ function populateRepoSelect(task = null) {
         const fullName = repo?.full_name;
         if (typeof fullName !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(fullName)) return;
         const value = taskRepoKey(fullName) === originalKey ? original : fullName;
-        appendOption(value, fullName);
+        const shortName = repo.name || fullName.split('/').pop();
+        const displayName = window.getRepoDisplayName
+            ? window.getRepoDisplayName(fullName, shortName)
+            : shortName;
+        const label = displayName && displayName !== fullName && displayName !== shortName
+            ? displayName + ' · ' + fullName
+            : fullName;
+        appendOption(value, label);
     };
 
     for (const repo of window.userReposCache || []) addRepo(repo);
