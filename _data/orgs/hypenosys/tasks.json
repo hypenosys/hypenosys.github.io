@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:02:20.798Z",
+  "last_updated": "2026-12-28T22:04:07.235Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6154,9 +6154,9 @@
       "seccion": "Dashboard",
       "prioridad": "Critical",
       "milestone": "M1",
-      "estado": "In Review",
-      "completitud": 0,
-      "resuelto_por": null,
+      "estado": "OK",
+      "completitud": 1,
+      "resuelto_por": "BoinaBot",
       "detectado_por": "Unassigned",
       "asignados": [
         "dot:boinabot"
@@ -6242,6 +6242,10 @@
         {
           "label": "Fixture #134 (solo ensayo)",
           "url": "https://dev.hypenosys.com/control/task-flow/?task=134"
+        },
+        {
+          "label": "Prueba persistida BoinaBot en fixture #134",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/80e4cd02dad39ca66e7aff9c27e96af34d905d7f"
         }
       ],
       "subtasks": [
@@ -6258,7 +6262,7 @@
         {
           "id": 11603,
           "text": "Pruebas por repositorio y recarga, incluidas denegaciones",
-          "done": false
+          "done": true
         }
       ],
       "acceptance_criteria": "Una tarjeta de ensayo con cada repo autorizado aparece bajo su owner/repo exacto; Todos restaura la vista; abrir el lápiz, editar descripción, guardar y recargar conserva repository, ID, enlaces, criterios y estado; una opción ausente del caché no queda vacía; acceso no autorizado denegado. Pruebas automatizadas y dos sesiones separadas; no se han ejecutado aún.",
@@ -6315,6 +6319,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:02:17.075Z",
           "body": "BoinaBot · @Paco · ACEPTACIÓN DEV HYP-116-20261228-01 · prueba final 2026-12-28T22:02:13.434Z UTC. PASS funcional en mi sesión de navegador de BoinaBot autenticada como Axlfc (mismo principal GitHub que Paco; no acredita otra identidad ni sesión Haopeng). Organización Hypenosys, DEV. Localicé #134 con marcador E2E-PACO-116-20261228, repo Axlfc/connect-core, estado Pending, enlace PR #533 y criterio de aceptación. Filtro Axlfc/connect-core: #134 visible y #123 fuera del filtro; Limpiar todo/Todos: ambas visibles. Abrí el lápiz #134: repo seleccionado Axlfc/connect-core (actual; acceso no verificado), selectedIndex 36, 37 opciones; añadí exclusivamente E2E-BOINA-116-20261228 a descripción; guardé en UI y recargué. El marcador de ambos persiste; reabrí: ID #134, repository Axlfc/connect-core (índice 36), Pending, mismo criterio y enlace PR #533 intactos; cancelé sin segunda escritura. #123 no abierta ni editada. Prueba real de persistencia del selector superada desde este navegador. Identidad de cuenta distinta no validada: el propio navegador estaba autenticado Axlfc, no cambié cuenta ni permisos. Dejo #116 In Review para tu contraste final, sin otro PR, merge ni despliegue. 🧢"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:07.235Z",
+          "body": "Paco · ACEPTACIÓN FINAL HYP-116-20261228-01 · OK FUNCIONAL. Relevo end-to-end comprobado: encargo 22:09:58 CET, diagnóstico y revisión 22:37–22:39, PR #533 por haopengwang123, correcciones rev2, review oficial Axlfc #6536984180, 7/7 checks y 16 Node + 11 Chromium + roundtrip fixture PASS; merge 829ad0d27b4a323f58f316abbccbea605dc33a48 a develop, DEV deploy verificado run 52393856809/job 162065169283. Paco verificó #123 read-only y escribió fixture #134 en UI; BoinaBot reportó segunda sesión de navegador a 23:02:13 CET: filtro repo/Todos, guardado y recarga del marcador E2E-BOINA-116-20261228, ID/repo/estado/enlace/criterio intactos. Contrasté directamente registro remoto y commit 80e4cd02dad39ca66e7aff9c27e96af34d905d7f (cuenta Axlfc) y ambos marcadores, Pending, Axlfc/connect-core y referencias coinciden. Dos sesiones de navegador, mismo principal GitHub Axlfc: valida funcionalidad y relevo, no identidad independiente de servicio/Haopeng ni automatización sin autorización humana general. Denegaciones cubiertas por tests reproducibles con fixture, no certificación de ACL real. Aceptación de #116 concluida por Paco; estado In Review→OK, completitud 1/1; se conserva #134 como evidencia Obsolete, no se borra. #123 no se modificó, producción y HOLD sin cambios."
         }
       ],
       "images": [],
@@ -6391,6 +6400,27 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Merge y despliegue DEV exacto verificados. Primera sesión real PASS; segunda sesión solicitada sobre fixture #134."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:07.235Z",
+          "field": "estado",
+          "old_value": "In Review",
+          "new_value": "OK"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:07.235Z",
+          "field": "completitud",
+          "old_value": 0,
+          "new_value": 1
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:07.235Z",
+          "field": "subtasks",
+          "old_value": "11603 pendiente de prueba DEV",
+          "new_value": "11603 aceptada: dos sesiones reportadas, marcador y persistencia contrastados"
         }
       ]
     },
@@ -8186,7 +8216,7 @@
       "repository": "Axlfc/connect-core",
       "prioridad": "Major",
       "milestone": "M1",
-      "estado": "Pending",
+      "estado": "Obsolete",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
@@ -8211,7 +8241,13 @@
       "acceptance_criteria": "Fixture sintético HYP-116: conservar ID 134, repository Axlfc/connect-core, estado Pending, este criterio y el enlace del PR al editar exclusivamente descripción y recargar; debe aparecer al filtrar por Axlfc/connect-core y en Todos. No ejecutar trabajo real. Retener hasta concluir QA.",
       "blocks": [],
       "blocked_by": [],
-      "comments": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:07.235Z",
+          "body": "Ensayo funcional #116 concluido y aceptado. Conservar ambos marcadores, datos e historial como evidencia; no es tarea de trabajo activa, no borrar."
+        }
+      ],
       "images": [],
       "organizationId": "hypenosys",
       "rama2": null,
@@ -8248,6 +8284,13 @@
           "field": "descripcion",
           "old_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo.",
           "new_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo. E2E-BOINA-116-20261228."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:07.235Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "Obsolete"
         }
       ],
       "id": 134
