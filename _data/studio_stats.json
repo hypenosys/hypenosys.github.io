@@ -1,15 +1,15 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-12-28T21:01:11.651Z",
+  "computed_at": "2026-12-28T21:37:18.260Z",
   "last_computed_milestone": "M1",
   "global": {
-    "total_tasks": 64,
+    "total_tasks": 66,
     "total_ok": 3,
     "total_ko": 0,
     "total_uncertain": 8,
     "total_obsolete": 10,
     "fixed_found_ratio": 0.0526,
-    "verified_ratio": 0.0405
+    "verified_ratio": 0.0395
   },
   "group": {
     "velocity_trend": {
@@ -22,8 +22,8 @@
       "2026-W52": 0,
       "2026-W53": 0
     },
-    "bug_rate": 0.1148,
-    "blocker_health": 32,
+    "bug_rate": 0.127,
+    "blocker_health": 33,
     "tag_heatmap": {
       "brainstorm": 1,
       "chore": 5,
@@ -54,9 +54,11 @@
       "mission": 1,
       "m1": 3,
       "flow": 1,
+      "fase-02-siguiente": 12,
       "approvals": 1,
       "agents": 1,
       "m2": 2,
+      "fase-03-consolidar": 11,
       "knowledge": 2,
       "m3": 3,
       "org": 1,
@@ -80,7 +82,7 @@
       "p3": 1,
       "continuity-drills": 1,
       "interoperability": 4,
-      "tc": 14,
+      "tc": 15,
       "hypenosys": 4,
       "irc": 4,
       "identity-ledger": 4,
@@ -93,19 +95,20 @@
       "zimaboard2": 2,
       "irc-real-views": 1,
       "irc-zimaboard-cloudflare": 1,
-      "kanban": 2,
+      "kanban": 3,
       "dots": 1,
       "web": 1,
-      "accesibilidad": 3,
+      "accesibilidad": 4,
       "teclado": 1,
+      "fase-01-ahora": 4,
       "repos": 1,
-      "roadmap-2027": 16,
-      "ginys": 5,
-      "responsive": 1,
-      "persistencia": 1,
-      "proyectos": 1,
-      "mobile-first": 1,
-      "anti-scroll": 1,
+      "roadmap-2027": 18,
+      "ginys": 6,
+      "responsive": 2,
+      "persistencia": 2,
+      "proyectos": 2,
+      "mobile-first": 2,
+      "anti-scroll": 2,
       "editor": 1,
       "sdk": 1,
       "store": 1,
@@ -118,6 +121,7 @@
       "blood": 1,
       "benchmark": 1,
       "arm64": 1,
+      "fase-04-laboratorio": 2,
       "cognito": 1,
       "mcp": 3,
       "agentes": 1,
@@ -133,7 +137,7 @@
       "yue2": 1,
       "comfyui": 1,
       "gpu": 1,
-      "acl": 1,
+      "acl": 2,
       "provenance": 1,
       "labdeck": 1,
       "telemetria": 1,
@@ -142,7 +146,7 @@
       "restore": 1,
       "auditoria": 1
     },
-    "milestone_tasks_remaining": 15,
+    "milestone_tasks_remaining": 17,
     "hall_of_fame_winners": {
       "mvp": {
         "handle": "axlfc",
@@ -177,7 +181,7 @@
       "collaborator": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 2
+        "value": 5
       }
     },
     "leaderboard": {
@@ -189,7 +193,7 @@
         "velocity": 3.515151515151515,
         "research_solved": 1,
         "art_tasks": 0,
-        "comments_left": 2
+        "comments_left": 5
       },
       "topperh4rley": {
         "member_name": "Alex",
@@ -303,7 +307,7 @@
         "estimated_start": true
       },
       "dependency_impact": 7,
-      "comment_activity": 2,
+      "comment_activity": 5,
       "volatility": {
         "reopens": 5,
         "reprioritizations": 35
@@ -576,7 +580,7 @@
         "collaborator": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 2
+          "value": 5
         }
       },
       "leaderboard": {
@@ -588,7 +592,7 @@
           "velocity": 3.515151515151515,
           "research_solved": 1,
           "art_tasks": 0,
-          "comments_left": 2
+          "comments_left": 5
         },
         "topperh4rley": {
           "member_name": "Alex",
@@ -638,7 +642,7 @@
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
       "user": "Axlfc",
-      "timestamp": "2026-12-28T21:01:12.467Z"
+      "timestamp": "2026-12-28T21:37:19.609Z"
     }
   ]
 }
