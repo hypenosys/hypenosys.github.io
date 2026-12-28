@@ -1,15 +1,15 @@
 {
   "schema_version": "1.1.0",
-  "computed_at": "2026-12-28T21:44:11.506Z",
+  "computed_at": "2026-12-28T21:57:56.158Z",
   "last_computed_milestone": "M1",
   "global": {
-    "total_tasks": 66,
+    "total_tasks": 67,
     "total_ok": 3,
     "total_ko": 0,
-    "total_uncertain": 8,
+    "total_uncertain": 9,
     "total_obsolete": 10,
     "fixed_found_ratio": 0.0526,
-    "verified_ratio": 0.0395
+    "verified_ratio": 0.039
   },
   "group": {
     "velocity_trend": {
@@ -22,7 +22,7 @@
       "2026-W52": 0,
       "2026-W53": 0
     },
-    "bug_rate": 0.127,
+    "bug_rate": 0.125,
     "blocker_health": 33,
     "tag_heatmap": {
       "brainstorm": 1,
@@ -33,7 +33,7 @@
       "testing": 1,
       "devops": 3,
       "api": 3,
-      "feature": 7,
+      "feature": 8,
       "infraestructura": 1,
       "jules-panel": 1,
       "neural-chat": 1,
@@ -144,9 +144,10 @@
       "read-only": 1,
       "soberania": 1,
       "restore": 1,
-      "auditoria": 1
+      "auditoria": 1,
+      "develop": 1
     },
-    "milestone_tasks_remaining": 17,
+    "milestone_tasks_remaining": 18,
     "hall_of_fame_winners": {
       "mvp": {
         "handle": "axlfc",
@@ -181,7 +182,7 @@
       "collaborator": {
         "handle": "axlfc",
         "name": "Axel",
-        "value": 7
+        "value": 9
       }
     },
     "leaderboard": {
@@ -193,7 +194,7 @@
         "velocity": 3.515151515151515,
         "research_solved": 1,
         "art_tasks": 0,
-        "comments_left": 7
+        "comments_left": 9
       },
       "topperh4rley": {
         "member_name": "Alex",
@@ -307,7 +308,7 @@
         "estimated_start": true
       },
       "dependency_impact": 7,
-      "comment_activity": 7,
+      "comment_activity": 9,
       "volatility": {
         "reopens": 5,
         "reprioritizations": 35
@@ -580,7 +581,7 @@
         "collaborator": {
           "handle": "axlfc",
           "name": "Axel",
-          "value": 7
+          "value": 9
         }
       },
       "leaderboard": {
@@ -592,7 +593,7 @@
           "velocity": 3.515151515151515,
           "research_solved": 1,
           "art_tasks": 0,
-          "comments_left": 7
+          "comments_left": 9
         },
         "topperh4rley": {
           "member_name": "Alex",
@@ -642,7 +643,7 @@
     {
       "action": "chore: recalcular studio_stats.json (Layer A & B)",
       "user": "Axlfc",
-      "timestamp": "2026-12-28T21:44:12.477Z"
+      "timestamp": "2026-12-28T21:57:57.027Z"
     }
   ]
 }
