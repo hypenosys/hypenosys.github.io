@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:02:56.714Z",
+  "last_updated": "2026-12-28T23:07:51.868Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -4508,8 +4508,8 @@
       "continuity_key": "jules-readonly-adapter",
       "organizationId": "hypenosys",
       "repository": "hypenosys/hypenosys.github.io",
-      "title": "[CONTINUIDAD P0] Desacoplar Jules: provider neutral, read-only y selector Cog",
-      "descripcion": "Desacoplar el motor de jules-api.js, Jules Panel y Neural Chat mediante CodingAgentProvider. Después de 11/11 Jules es histórico/solo lectura; Cog se selecciona explícitamente como sustituto solo si el runner está operativo.",
+      "title": "[CONTINUIDAD P0] Agent Control Hub: Jules histórico, Forgejo nativo y selector Cognito",
+      "descripcion": "Desacoplar el motor de jules-api.js, Jules Panel y Neural Chat mediante CodingAgentProvider. Después de 11/11 Jules es histórico/solo lectura; Cog se selecciona explícitamente como sustituto solo si el runner está operativo.\n\n29/12/2026 · Alex solicita reutilizar /jules-panel/ integrando Forgejo como fuente nativa de repositorios y conservando los learnings de .Jules/.jules, no reconstruir el panel. Mantener compatibilidad de rutas e historial; separar proveedor Git (GitHub/Forgejo) de proveedor ejecutor (Jules legacy/Cognito/otros). El catálogo público real funciona (14 repos, todos espejo, partial=false a fecha del diagnóstico); no acredita identidad, acceso privado, capacidad de escribir ni existencia del TC privado allí. Primera entrega lectura real, selector org/repo/rama/SHA y panel de aprendizajes trazables; escritura solo tras #103/#105, ejecución solo tras #124/#102. No iniciar automáticamente ni reactivar Google Jules.",
       "rama": "feat/cog-jules-provider-cutover",
       "rama2": null,
       "ver": true,
@@ -4559,6 +4559,34 @@
         {
           "label": "Cognito documentado",
           "url": "https://github.com/Axlfc/connect-core/blob/2fd575fd717a0d73cabb437e31e10f9c2b01e5ca/very-simplified-stack/README.md"
+        },
+        {
+          "label": "Panel Jules actual",
+          "url": "https://dev.hypenosys.com/jules-panel/"
+        },
+        {
+          "label": "Catálogo Forgejo DEV (lectura pública)",
+          "url": "https://dev.hypenosys.com/jules-panel/forgejo/"
+        },
+        {
+          "label": "API catálogo DEV verificada",
+          "url": "https://dev.hypenosys.com/api/forgejo/repos"
+        },
+        {
+          "label": "Código adaptador catálogo Forgejo",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/7879585b6e0db648439fd3a3ff1e7912bb2b4e8e/functions/api/forgejo/repos.js"
+        },
+        {
+          "label": "Selector actual de fuentes Jules",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/7879585b6e0db648439fd3a3ff1e7912bb2b4e8e/assets/javascript/jules-panel-repo.js#L117-L138"
+        },
+        {
+          "label": "Learning Palette · accessibility",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/7879585b6e0db648439fd3a3ff1e7912bb2b4e8e/.Jules/palette.md"
+        },
+        {
+          "label": "Learning Bolt · caching",
+          "url": "https://github.com/Axlfc/connect-core/blob/2fd575fd717a0d73cabb437e31e10f9c2b01e5ca/.jules/bolt.md"
         }
       ],
       "subtasks": [
@@ -4591,9 +4619,29 @@
           "id": 10106,
           "text": "Probar inputs/errores, exports legibles, backwards compatibility y recuperación de UI si Jules desaparece.",
           "done": false
+        },
+        {
+          "id": 10107,
+          "text": "Reutilizar catálogo /jules-panel/forgejo/ y API /api/forgejo/repos; integrar selector nativo GitHub/Forgejo con repoRef, rama/SHA, estado real, reload, caché identificada y límites de solo lectura.",
+          "done": false
+        },
+        {
+          "id": 10108,
+          "text": "Auditar .Jules/.jules por repo y rama; mostrar entradas versionadas con fuente exacta y filtrado por proyecto; conservar originales, evitar ingestión automática de secretos/instrucciones y validar ACL.",
+          "done": false
+        },
+        {
+          "id": 10109,
+          "text": "Separar los adaptadores GitBackendProvider del CodingAgentProvider; no convertir un repo Forgejo en source de Jules. Definir puente al gateway #103 y escritor único #105; Cognito candidato #124/#102 sólo tras pruebas de sandbox.",
+          "done": false
+        },
+        {
+          "id": 10110,
+          "text": "Tests E2E: ramas reales/no disponibles, mismo nombre en dos forjas, sesión distinta, caída, caché, estado de lectura, importación de aprendizaje en markdown saneado y no regresión de panel móvil/histórico; adjuntar SHA/CI y DEV.",
+          "done": false
         }
       ],
-      "acceptance_criteria": "UI y API no intentan iniciar/aprobar sesiones Jules cuando son read-only; no mezcla historiales; Task Flow reconoce sesiones Cog sin falsificar estado.",
+      "acceptance_criteria": "UI y API no intentan iniciar/aprobar sesiones Jules cuando son read-only; no mezcla historiales; Task Flow reconoce sesiones Cog sin falsificar estado.\n\nM1 reutiliza /jules-panel/: selector GitHub/Forgejo explícito con identidad lógica estable (no deduplicar por nombre), repos y ramas reales, estado live/offline/mirror y última evidencia SHA, fuente y permiso claramente visibles; catálogo público no equivale a API autenticada. Seleccionar Forgejo no debe llamar a Jules getSources ni fabricar sources/github/...; no mostrar CTA activa si falta capacidad. Renderizar learnings de .Jules/.jules como datos citables, con repo/rama/SHA/ruta, preview saneada y ACL; respetar mayúsculas; no insertar instrucciones externas directamente en prompts o editar aprendizajes sin revisión. E2E lectura, fallos/caché, colisión homónimos, ausencia de permisos y 360/390/768/1440, historial y panel antiguos intactos. Probar sin GitHub para lectura del catálogo; auth actual del propio panel aún depende de GitHub, no afirmar independencia de sesión hasta validarla. Una sola fuente de escritura autorizada, sin tokens persistentes en navegador y sin activar runner ni nuevos permisos.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -4607,7 +4655,12 @@
           "timestamp": "2026-11-06T19:05:01.000Z",
           "body": "[ARCHIVO IMPORTADO] Reutilizar ZIP producidos por el botón Exportar de Jules Panel y diseñar un importador read-only; el código actual no garantiza cierre sin errores ni conservación en servidor. No vincular sesiones sin organización/identidad verificada."
         },
-        "28/12/2026 · Paco (planificación solicitada por Alex): Recuperar la función de ejecutor mediante candidato Cognito #124, no el servicio Jules desaparecido ni suponer que el runner está operativo. Mantener el histórico y validar capacidades reales mediante trabajo aislado."
+        "28/12/2026 · Paco (planificación solicitada por Alex): Recuperar la función de ejecutor mediante candidato Cognito #124, no el servicio Jules desaparecido ni suponer que el runner está operativo. Mantener el histórico y validar capacidades reales mediante trabajo aislado.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:07:51.868Z",
+          "body": "Paco · Alex pidió conexión Forgejo nativa al Jules Panel y reaprovechar .Jules. Diagnóstico real: GET /api/forgejo/repos 200,14 públicos/mirror,partial=false; /jules-panel/forgejo/ HTTP 200. TC privado no figura en listado anónimo. Panel actual llama a getSources y exige resource name de Jules, incluso para selector de repo; no está conectado al catálogo como fuente de ejecución. .Jules/palette.md confirmado en develop 7879585b (dos learnings accesibilidad); connect-core master 2fd575fd contiene .jules/bolt.md (caché de prompt/tokenizer). No se pudo clonar TC privado anónimamente y no se presume ausencia de .jules. Ruta propuesta feat/agent-hub-forgejo-sources desde develop: primer PR lectura/proveedor Git y catálogo versionado de aprendizajes, testable y reversible, sin escribir en Forgejo ni iniciar motor. Segundo paso sólo con gateway #103 y escritor #105; ejecución a través del candidato #124/#102. #100 preservación histórica independiente del panel; verificar export ya realizado y demás cuentas antes del cierre si todavía accesible. Mantengo Pending y responsables actuales; foco #132→#117→#120, sin añadir trabajo activo ni reactivar Jules."
+        }
       ],
       "images": [],
       "change_log": [
@@ -4631,6 +4684,20 @@
           "field": "tags",
           "old_value": "[\"continuity-2026\",\"cog-jules-forgejo\",\"epic\",\"p0\",\"jules-readonly-adapter\"]",
           "new_value": "[\"continuity-2026\",\"cog-jules-forgejo\",\"epic\",\"p0\",\"jules-readonly-adapter\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:07:51.868Z",
+          "field": "title",
+          "old_value": "[CONTINUIDAD P0] Desacoplar Jules: provider neutral, read-only y selector Cog",
+          "new_value": "[CONTINUIDAD P0] Agent Control Hub: Jules histórico, Forgejo nativo y selector Cognito"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:07:51.868Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Forgejo nativo y learnings versionados añadidos a alcance #101, pendiente."
         }
       ]
     },
