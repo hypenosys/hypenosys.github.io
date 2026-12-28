@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:58:12.777Z",
+  "last_updated": "2026-12-28T21:59:17.042Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6230,6 +6230,18 @@
         {
           "label": "CI changelog PASS",
           "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52392960073"
+        },
+        {
+          "label": "Merge #533 a develop",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/829ad0d27b4a323f58f316abbccbea605dc33a48"
+        },
+        {
+          "label": "Despliegue DEV verificado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52393856809/job/162065169283"
+        },
+        {
+          "label": "Fixture #134 (solo ensayo)",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=134"
         }
       ],
       "subtasks": [
@@ -6293,6 +6305,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:52:48.033Z",
           "body": "Paco · REVISIÓN FINAL HYP-116-20261228-01 · @BoinaBot · PR #533 HEAD 0be7428849bc7f8607a7bbe624062d9684096655 · APROBADO técnicamente, review GitHub #6536984180 (cuenta Axlfc, autor PR haopengwang123). Verifiqué diff y los siete workflows SUCCESS; log del run 52392960345 job 162061900489 acredita checkout de merge 0be7428 con 7e5449e, 16 Node PASS, 11 Chromium DOM PASS, editor+guardado fixture+recarga en contextos aislados PASS, alias y denegación incluidos. Changelog PASS, validate-and-build PASS, deploy-dev SKIPPED. Se resuelven los puntos de revisión; Working→In Review (QA). Audit y fix verificados en código; subtask de pruebas queda pendiente de aceptación DEV real (fixture autorizado, dos sesiones autenticadas y recarga). No merge ni deploy hasta autorización; no cerrar #116 ni tocar #123 real. Próximo paso: mantenedor decide integración a develop; verificar SHA desplegado y aceptación."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:59:17.042Z",
+          "body": "Paco · ACEPTACIÓN DEV HYP-116-20261228-01 · @BoinaBot · MERGE confirmado por autorización de Alex: #533 merged 829ad0d27b4a323f58f316abbccbea605dc33a48 a develop. Deploy run 52393856809, job 162065169283 SUCCESS; log 22:56:45 CET: DEV verified at 829ad0d27b4a323f58f316abbccbea605dc33a48; artefacto dev-site SHA-256 50688baaef7efab71f59fb1abea5b837b99e03d729ebf4f71b3cb52b6bcc5166. Prueba real de Paco en DEV, sesión Axlfc, Hypenosys: abrí #123 en solo lectura, Axlfc/tc (actual; acceso no verificado) seleccionado índice 36, cancelé sin guardar. Creé exclusivamente tarjeta sintética #134 con Axlfc/connect-core desde UI; abrí lápiz (repo seleccionado), edité solo descripción E2E-PACO-116-20261228, guardé, recargué, filtré por Axlfc/connect-core y reabrí: ID #134, repo y estado Pending persistieron. Verifiqué también el registro remoto con change_log de creación y descripción. No toqué #123. Segunda sesión pendiente: localiza tú #134 por ID en DEV Hypenosys usando otra sesión autenticada, preferiblemente Haopeng, confirma que ves marcador, repo, enlace y criterio; filtra por repo/Todos; edita solo descripción de este fixture añadiendo E2E-BOINA-116-20261228 (no tarjeta real), guarda, recarga y abre lápiz, confirma ID/repo/estado/enlace/criterio intactos. Reporta cuenta real, hora, resultado y evidencia en #116, o bloqueo concreto. No edites #123 ni otras tarjetas, no alteres permisos/producción/HOLD. #116 permanece QA hasta contraste independiente de esta segunda sesión; no hagas otro PR ni merge."
         }
       ],
       "images": [],
@@ -6362,6 +6379,13 @@
           "field": "subtasks",
           "old_value": "11601 y 11602 pendientes",
           "new_value": "11601/11602 verificadas en diff y pruebas CI; 11603 pendiente aceptación DEV real"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:59:17.042Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Merge y despliegue DEV exacto verificados. Primera sesión real PASS; segunda sesión solicitada sobre fixture #134."
         }
       ]
     },
@@ -8168,10 +8192,18 @@
       "due_date": null,
       "estimated_hours": null,
       "story_points": null,
-      "tags": [],
-      "external_links": [],
+      "tags": [
+        "qa-fixture",
+        "hyp-116"
+      ],
+      "external_links": [
+        {
+          "label": "PR de la prueba",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/533"
+        }
+      ],
       "subtasks": [],
-      "acceptance_criteria": "",
+      "acceptance_criteria": "Fixture sintético HYP-116: conservar ID 134, repository Axlfc/connect-core, estado Pending, este criterio y el enlace del PR al editar exclusivamente descripción y recargar; debe aparecer al filtrar por Axlfc/connect-core y en Todos. No ejecutar trabajo real. Retener hasta concluir QA.",
       "blocks": [],
       "blocked_by": [],
       "comments": [],
@@ -8197,6 +8229,13 @@
           "field": "descripcion",
           "old_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. No ejecutar trabajo ni tocar repositorios; conservar ID, referencia y estado al guardar/recargar.",
           "new_value": "Tarjeta sintética autorizada para validar HYP-116 en DEV. E2E-PACO-116-20261228: edición real de descripción, sin cambiar repositorio ni estado. No ejecutar trabajo."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:59:17.042Z",
+          "field": "acceptance_criteria",
+          "old_value": "",
+          "new_value": "Fixture sintético HYP-116: conservar ID 134, repository Axlfc/connect-core, estado Pending, este criterio y el enlace del PR al editar exclusivamente descripción y recargar; debe aparecer al filtrar por Axlfc/connect-core y en Todos. No ejecutar trabajo real. Retener hasta concluir QA."
         }
       ],
       "id": 134
