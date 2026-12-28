@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-13T14:10:40.470Z",
+  "last_updated": "2026-12-28T20:58:08.312Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -3154,6 +3154,14 @@
         {
           "label": "HypenOS Mission/Task Flow (draft)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/470"
+        },
+        {
+          "label": "Filtro de repositorios",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-config.js#L238-L244"
+        },
+        {
+          "label": "Editor de tarjetas",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-tasks.js#L231-L299"
         }
       ],
       "subtasks": [
@@ -3209,7 +3217,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T21:03:42.000Z",
           "body": "[HYPENOS MERGE 2026-11-06] PR #470 merged to develop: Task Flow Kanban, inspector, deep-link y change_log/PR referenciada sin simular merge. Node y Playwright passed. No implementa ledger TC, ciclo de aprobación Claude/Cog ni CI/merge confirmado. Pendiente #88/#89."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Primer criterio operativo: desde una tarjeta de ensayo, BoinaBot entrega, Rabbit contrasta evidencias y Paco emite revisión de la versión; todos encuentran el mismo ID sin que Axel retransmita enlaces. Distinguir prueba manual y programada. No activar Jules. Depende de escritura acotada #103; no cambiar el estado de tareas reales."
       ],
       "images": [],
       "change_log": [
@@ -3219,6 +3228,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -3374,6 +3390,10 @@
         {
           "label": "Repositorio objetivo (develop)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/tree/develop"
+        },
+        {
+          "label": "Cognito documentado",
+          "url": "https://github.com/Axlfc/connect-core/blob/2fd575fd717a0d73cabb437e31e10f9c2b01e5ca/very-simplified-stack/README.md"
         }
       ],
       "subtasks": [
@@ -3419,7 +3439,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Agent Studio: identificar principal autenticado, ámbito, permisos, presupuesto y resultado efectivo. Separar agente/proveedor/ejecutor, con Cognito como candidato local #124. No ampliar privilegios ni reactivar Jules por esta planificación."
       ],
       "images": [],
       "change_log": [
@@ -3429,6 +3450,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -3601,6 +3629,14 @@
         {
           "label": "Organization Hub THE MACHINE phase 0 (review)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+        },
+        {
+          "label": "Selector repos de tarjeta",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-modals.js#L251-L281"
+        },
+        {
+          "label": "Adaptador TC: condicionado por broker",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/api/projects/dashboard-tasks/route.ts"
         }
       ],
       "subtasks": [
@@ -3669,7 +3705,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-07T13:00:00.000Z",
           "body": "[THE MACHINE PHASE 0 2026-11-07] TC PR #852 merged to develop: binding explícito read-only de proyecto existente con owner accepted, GitHub Issues canónicas y árbol de archivos master, journal revocable. CI focalizada passing; no evidencia de despliegue de #852 en dev.tc. Hypenosys PR #474 añade navegación contextual en Org Hub con enlaces GitHub/TC. NO equivale a ledger durable (#110), gateway write (#103), editor Git ni Forgejo espejo (#104). Estado tarea permanece Pending."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Revisar el catálogo compartido antes de consolidar organizaciones: repositorios owner/repo, proyectos y referencias de tareas, con ACL y no duplicación; #116 prueba el selector y #98 el vínculo TC. No crear organizaciones automáticamente."
       ],
       "images": [],
       "change_log": [
@@ -3679,6 +3716,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -3955,6 +3999,14 @@
         {
           "label": "Organization Hub THE MACHINE phase 0 (review)",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+        },
+        {
+          "label": "Adaptador existente",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/api/projects/dashboard-tasks/route.ts"
+        },
+        {
+          "label": "Contrato de veracidad",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
         }
       ],
       "subtasks": [
@@ -4022,7 +4074,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-07T13:00:00.000Z",
           "body": "[THE MACHINE PHASE 0 2026-11-07] TC PR #852 merged to develop: binding explícito read-only de proyecto existente con owner accepted, GitHub Issues canónicas y árbol de archivos master, journal revocable. CI focalizada passing; no evidencia de despliegue de #852 en dev.tc. Hypenosys PR #474 añade navegación contextual en Org Hub con enlaces GitHub/TC. NO equivale a ledger durable (#110), gateway write (#103), editor Git ni Forgejo espejo (#104). Estado tarea permanece Pending."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): El adaptador TC actual condiciona la lectura a configuración y broker y usa GitHub Contents. Confirmar despliegue y acceso autenticado, no quitar broker ni crear otra autoridad de tareas. Prueba separada de dos sesiones, lectura y futura escritura solo autorizada."
       ],
       "images": [],
       "change_log": [
@@ -4032,6 +4085,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -4352,6 +4412,10 @@
         {
           "label": "Integración Jules actual",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/assets/javascript/jules-api.js"
+        },
+        {
+          "label": "Cognito documentado",
+          "url": "https://github.com/Axlfc/connect-core/blob/2fd575fd717a0d73cabb437e31e10f9c2b01e5ca/very-simplified-stack/README.md"
         }
       ],
       "subtasks": [
@@ -4399,7 +4463,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T19:05:01.000Z",
           "body": "[ARCHIVO IMPORTADO] Reutilizar ZIP producidos por el botón Exportar de Jules Panel y diseñar un importador read-only; el código actual no garantiza cierre sin errores ni conservación en servidor. No vincular sesiones sin organización/identidad verificada."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Recuperar la función de ejecutor mediante candidato Cognito #124, no el servicio Jules desaparecido ni suponer que el runner está operativo. Mantener el histórico y validar capacidades reales mediante trabajo aislado."
       ],
       "images": [],
       "change_log": [
@@ -4409,6 +4474,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via Cog/Forgejo continuity plan"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -4580,6 +4652,18 @@
         {
           "label": "TC THE MACHINE fase 0 read-only binding #852",
           "url": "https://github.com/Axlfc/tc/pull/852"
+        },
+        {
+          "label": "Editor y contrato de guardado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-tasks.js#L231-L299"
+        },
+        {
+          "label": "API actual de tareas",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/github-api.js#L1335-L1385"
+        },
+        {
+          "label": "PR #517 (abierto; lectura estática)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/517"
         }
       ],
       "subtasks": [
@@ -4634,7 +4718,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-07T11:17:41.000Z",
           "body": "[THE MACHINE P0 2026-11-07] PR TC #852: vínculo aprobado por owner entre TC Project.id (real, aún sin identificar en instancia) y repo hypenosys/the_machine master, Issues GitHub canónicas de solo lectura, árbol y preview textual con SHA, journal local enlace/revocación, ACL y suite Vitest. Se corrige auth en hidratación de proyectos TC. No se ha creado copia de Issues, Git commit, ledger ACID, mirror Forgejo ni vínculo real en Oracle; mantener pendiente y revisar CI/deploy."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Alcance de diciembre: reutilizar esta tarjeta como escritura autenticada de entregas/revisiones del Kanban; gateway MCP expone lectura y escritura acotadas por ID, rol e intento idempotente. El #517 es registro de lectura estático, no persistencia del editor. Primera prueba exclusivamente en workspace/tarjeta de ensayo autorizada, sin tocar THE MACHINE/HAIS."
       ],
       "images": [],
       "change_log": [
@@ -4644,6 +4729,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via Cog/Forgejo continuity plan"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -5430,6 +5522,10 @@
         {
           "label": "TC THE MACHINE fase 0 read-only binding #852",
           "url": "https://github.com/Axlfc/tc/pull/852"
+        },
+        {
+          "label": "Contrato de veracidad",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
         }
       ],
       "subtasks": [
@@ -5484,7 +5580,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-07T11:17:41.000Z",
           "body": "[THE MACHINE P0 2026-11-07] PR TC #852: vínculo aprobado por owner entre TC Project.id (real, aún sin identificar en instancia) y repo hypenosys/the_machine master, Issues GitHub canónicas de solo lectura, árbol y preview textual con SHA, journal local enlace/revocación, ACL y suite Vitest. Se corrige auth en hidratación de proyectos TC. No se ha creado copia de Issues, Git commit, ledger ACID, mirror Forgejo ni vínculo real en Oracle; mantener pendiente y revisar CI/deploy."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Usar el ledger/outbox TC como proyección de eventos autorizados para proyectos y ERP. Nunca inferir resultado por aviso Matrix, ni duplicar fuentes canónicas. Dependencias de ERP-001 #122 y Ginys #118."
       ],
       "images": [],
       "change_log": [
@@ -5494,6 +5591,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created for TC/Hypenosys/IRC integration"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -5546,6 +5650,10 @@
         {
           "label": "TC PR #849 (draft)",
           "url": "https://github.com/Axlfc/tc/pull/849"
+        },
+        {
+          "label": "Per a tu / dashboard",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/page.tsx"
         }
       ],
       "subtasks": [
@@ -5592,7 +5700,8 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T19:36:46.000Z",
           "body": "Tarea abierta tras revisión de develop 2026-11-06: el contrato y riesgos están especificados, ninguna ejecución o API unificada se declara terminada. PR documentación TC #849 pendiente de review."
-        }
+        },
+        "28/12/2026 · Paco (planificación solicitada por Alex): Las notificaciones de Per a tu #119 son agrupadas, finitas y accionables; no scroll infinito. Los eventos críticos y revisiones deben conservarse en ledger, no depender de Matrix como fuente de verdad."
       ],
       "images": [],
       "change_log": [
@@ -5602,6 +5711,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created for TC/Hypenosys/IRC integration"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:58:08.312Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
         }
       ]
     },
@@ -5886,9 +6002,1462 @@
         }
       ],
       "acceptance_criteria": "Escape cierra el desplegable de escritorio y devuelve foco al botón. Enter y Tab conservan navegación, sin regresiones en móvil. Verificar en navegador antes de fusionar en un lote."
+    },
+    {
+      "id": 116,
+      "integration_key": "kanban-repository-editor-integrity",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": "fix/kanban-repo-selector-persistence",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Kanban] Preservar el repositorio al filtrar y editar tarjetas",
+      "descripcion": "El filtro obtiene repositorios de las tareas, pero el selector de edición depende de userReposCache; si falta el repositorio al cargar, el lápiz puede perder su valor al guardar. Validar en Hypenosys DEV sin tocar tareas externas de solo lectura. Rama propuesta; base develop. Responsable pendiente de designación.",
+      "task_type": "bug",
+      "tema_principal": "QA / Testing",
+      "seccion": "Dashboard",
+      "prioridad": "Critical",
+      "milestone": "M1",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 4,
+      "story_points": null,
+      "tags": [
+        "kanban",
+        "repos",
+        "qa",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Código del selector",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-modals.js#L251-L281"
+        },
+        {
+          "label": "Código de inventario y filtros",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-ui.js#L1087-L1110"
+        },
+        {
+          "label": "Filtro de repositorios",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-config.js#L238-L244"
+        },
+        {
+          "label": "Campos y guardado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-tasks.js#L211-L299"
+        },
+        {
+          "label": "API de tareas",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/github-api.js#L1335-L1385"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 11601,
+          "text": "Auditar carga de userReposCache y normalización de owner/repo",
+          "done": false
+        },
+        {
+          "id": 11602,
+          "text": "Preservar la opción actual aun si falta en el caché",
+          "done": false
+        },
+        {
+          "id": 11603,
+          "text": "Pruebas por repositorio y recarga, incluidas denegaciones",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Una tarjeta de ensayo con cada repo autorizado aparece bajo su owner/repo exacto; Todos restaura la vista; abrir el lápiz, editar descripción, guardar y recargar conserva repository, ID, enlaces, criterios y estado; una opción ausente del caché no queda vacía; acceso no autorizado denegado. Pruebas automatizadas y dos sesiones separadas; no se han ejecutado aún.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "integration_key": "tc-responsive-grid",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "fix/dashboard-responsive-grid",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC Ginys] Normalizar redimensionado y persistencia multidispositivo",
+      "descripcion": "La cuadrícula utiliza 12 columnas fijas y rowHeight 30; Agenda y Acciones Rápidas tienen alturas iniciales inferiores a sus mínimos; la rehidratación de pestañas predeterminadas sustituye su layout guardado. Rama propuesta sobre develop. Mantener el diseño existente, sin crear otro dashboard.",
+      "task_type": "bug",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Per a tu / Ginys",
+      "prioridad": "Critical",
+      "milestone": "M1",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 8,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "ginys",
+        "responsive",
+        "accesibilidad",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Grid actual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/page.tsx#L288-L301"
+        },
+        {
+          "label": "Mínimos actuales",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/config/widget-config.ts"
+        },
+        {
+          "label": "Layouts predeterminados",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/lib/config/dashboard-defaults.ts"
+        },
+        {
+          "label": "Rehidratación",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/lib/stores/dashboardStore.ts#L342-L375"
+        },
+        {
+          "label": "Suite dashboard existente (ampliar)",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/legacy/06-dashboard.spec.ts"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 11701,
+          "text": "Normalizar medidas de los 21 componentes registrados y límites",
+          "done": false
+        },
+        {
+          "id": 11702,
+          "text": "Separar layouts por ancho y conservar migración desde localStorage",
+          "done": false
+        },
+        {
+          "id": 11703,
+          "text": "Probar cambio de tamaño, ocultación, restauración y touch",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Presets compacto/normal/ampliado y mínimos derivados del contenido; 12/8/1 columnas por ancho de contenedor; layouts separados por clase de dispositivo; rehidratar preferencias sin reset; ocultar/mostrar conserva tamaño; teclado y táctil permiten editar sin arrastre accidental; probar 360/768/1440 px, 2 sesiones, recarga y no clipping. El test legacy es punto de partida, no resultado de este cambio.",
+      "blocks": [
+        "118",
+        "119"
+      ],
+      "blocked_by": [],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "integration_key": "tc-widget-registry-instances",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "feat/ginys-registry-instances",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC Ginys] Registro versionado e instancias compartidas por proyecto",
+      "descripcion": "Evolucionar el registro estático de componentes y las preferencias locales hacia definiciones, versiones e instancias servidor por organización/proyecto/usuario. Reutilizar identidades TC y estrategia de #95/#98; sin segundo Kanban ni acceso genérico a DB. Rama propuesta sobre develop.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ginys",
+      "prioridad": "Major",
+      "milestone": "M1",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 12,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "ginys",
+        "persistencia",
+        "proyectos",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Registro actual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/components/dashboard/widget-registry.tsx"
+        },
+        {
+          "label": "Preferencias locales",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/lib/stores/widgetStore.ts"
+        },
+        {
+          "label": "Gestor actual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/widgets/page.tsx"
+        },
+        {
+          "label": "Contrato de veracidad",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 11801,
+          "text": "Inventariar registro actual y contrato de instancias",
+          "done": false
+        },
+        {
+          "id": 11802,
+          "text": "Añadir API/persistencia con ACL y migración reversible",
+          "done": false
+        },
+        {
+          "id": 11803,
+          "text": "Vincular instancia a proyecto y Per a tu; prueba de dos sesiones",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Dos identidades autorizadas ven la misma definición y versión; configuración personal no altera otra instancia ni otra organización; persistencia tras reiniciar; migración compatible de ginys actuales; permisos servidor, errores de guardado y caché sin falsa persistencia; test de aislamiento y reversión.",
+      "blocks": [
+        "119",
+        "120",
+        "126",
+        "127",
+        "130"
+      ],
+      "blocked_by": [
+        "117",
+        "108",
+        "109",
+        "110"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "integration_key": "tc-per-a-tu-finite",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "feat/per-a-tu-finite-dashboard",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC Per a tu] Escritorio finito, accesible y de bajo consumo",
+      "descripcion": "Convertir Per a tu en resumen accionable y finito: pendientes, aprobaciones, bloqueos y ginys favoritos autorizados; no feed infinito, notificaciones agrupadas y modo bajo consumo. Diseñar para móvil modesto, conectividad intermitente, tablet y desktop. Rama propuesta sobre develop.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Per a tu",
+      "prioridad": "Major",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 8,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "ginys",
+        "mobile-first",
+        "anti-scroll",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Per a tu / dashboard actual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/page.tsx"
+        },
+        {
+          "label": "Navegación y etiquetas",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/public/locales/ca/layout.json"
+        },
+        {
+          "label": "Design Truth Contract",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 11901,
+          "text": "Diseñar resumen finito y estados vacío/offline",
+          "done": false
+        },
+        {
+          "id": 11902,
+          "text": "Conectar eventos y preferencias al backend existente",
+          "done": false
+        },
+        {
+          "id": 11903,
+          "text": "Validar UX móvil/tablet/desktop y ausencia de scroll infinito",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Una lista paginada o limitada con final explícito; estado Todo al día verificable; al volver tras desconexión no muestra falsa sincronización; no carga datos de otra organización; preferencias independientes por dispositivo, navegación táctil, teclado, lector de pantalla y conexión lenta; comprobación con dos sesiones.",
+      "blocks": [],
+      "blocked_by": [
+        "117",
+        "118",
+        "111"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "integration_key": "tc-ginys-studio",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "feat/ginys-studio-declarative",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC Ginys Studio] Crear, editar y previsualizar extensiones declarativas",
+      "descripcion": "Reutilizar editor existente para crear un giny declarativo con manifest, esquema de configuración, fuentes permitidas, componentes visuales, preview sobre datos sintéticos y versiones de borrador dentro del proyecto; Cognito solo propone cambios versionados cuando se autorice. Rama propuesta sobre develop.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ginys Studio",
+      "prioridad": "Major",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 16,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "ginys",
+        "editor",
+        "sdk",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Registro de partida",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/components/dashboard/widget-registry.tsx"
+        },
+        {
+          "label": "Gestor Ginys",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/widgets/page.tsx"
+        },
+        {
+          "label": "Veracidad de UI",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12001,
+          "text": "Contrato manifest y catálogo de componentes seguros",
+          "done": false
+        },
+        {
+          "id": 12002,
+          "text": "Editor/preview y revisiones de borrador",
+          "done": false
+        },
+        {
+          "id": 12003,
+          "text": "Prueba reproducible y revisión independiente",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Crear/editar/guardar/reabrir y previsualizar un giny de compras pendientes sin recompilar TC; validar manifest y acceso por usuario; fuente editable y diff revisable; preview claramente identificado; sin eval, secretos, acceso directo a DB ni ejecución de código arbitrario; test de errores y aislamiento.",
+      "blocks": [
+        "121"
+      ],
+      "blocked_by": [
+        "118",
+        "124"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "integration_key": "tc-ginys-store",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "feat/ginys-store-reviewed-releases",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC Ginys Store] Catálogo privado, autorización, instalación y rollback",
+      "descripcion": "Publicar extensiones revisadas por organización: código, licencia, versión, manifest de permisos, artefacto con digest y aprobación independiente. Comenzar declarativo; código personalizado solo en una fase separada con runtime aislado y broker. Rama propuesta sobre develop.",
+      "task_type": "feature",
+      "tema_principal": "Build / Deploy",
+      "seccion": "Ginys Store",
+      "prioridad": "Major",
+      "milestone": "M3",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 16,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "ginys",
+        "store",
+        "forgejo",
+        "seguridad",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Registro a evolucionar",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/components/dashboard/widget-registry.tsx"
+        },
+        {
+          "label": "Gestor de instalación a evolucionar",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/widgets/page.tsx"
+        },
+        {
+          "label": "Contrato de verdad",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12101,
+          "text": "Definir pipeline Forgejo y metadatos de publicación",
+          "done": false
+        },
+        {
+          "id": 12102,
+          "text": "Implementar instalación por instancia y controles de permisos",
+          "done": false
+        },
+        {
+          "id": 12103,
+          "text": "Probar revocación, rollback y autoaprobación denegada",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Una versión aprobada por revisor distinto del autor se instala en un proyecto de ensayo; publicación e instalación no conceden permisos extra; digest y pruebas corresponden al commit; revocación y rollback por instancia; actualización no rompe TC, aislamiento entre organizaciones probado. No marketplace público ni ejecución arbitraria.",
+      "blocks": [],
+      "blocked_by": [
+        "120",
+        "92"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "integration_key": "tc-erp-purchase-request",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "feat/erp-purchase-request",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC ERP-001] Solicitud interna de compra persistente y verificable",
+      "descripcion": "Sustituir el mock de expedientes y presupuesto únicamente en este flujo vertical: draft → revisión → decisión, con datos ficticios en DEV. TypeScript/PostgreSQL son autoridad. Perfil empresa permite reserva simulada; perfil público termina preparado para revisión sin efectos administrativos ni contables. Rama propuesta sobre develop.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "ERP",
+      "prioridad": "Major",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 16,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "erp",
+        "compras",
+        "postgresql",
+        "evidencia",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "ERP con KPI de ejemplo",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/erp/page.tsx"
+        },
+        {
+          "label": "Expedientes mock",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/erp/procurement/components/ExpedientesView.tsx"
+        },
+        {
+          "label": "Presupuesto estático",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/erp/finances/components/BudgetView.tsx"
+        },
+        {
+          "label": "E2E navegación existente",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/noia/00-navegacio.spec.ts"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12201,
+          "text": "Inventariar API y modelo real, no replicar mock",
+          "done": false
+        },
+        {
+          "id": 12202,
+          "text": "Persistir solicitud/documentos/decisión con ACL",
+          "done": false
+        },
+        {
+          "id": 12203,
+          "text": "Añadir E2E, concurrencia, idempotencia y auditoría",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Dos sesiones observan misma solicitud y versión; €800 sobre €1000 ficticios, documentos obligatorios, decisión independiente; reintentos no duplican; dos reservas simultáneas solo una gana y quedan €200; aislamiento entre organizaciones; evento/decisión y reserva atómicos; perfil público no adjudica ni reserva crédito oficial. Navegación existente no acredita funcionalidad; añadir E2E.",
+      "blocks": [
+        "123"
+      ],
+      "blocked_by": [
+        "108",
+        "109",
+        "110"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "integration_key": "tc-erp-blood-shadow",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "experiment/erp-blood-shadow",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC ERP-002] Blood: motor experimental de reglas e informes en paralelo",
+      "descripcion": "Crear experimento aislado en experiments/erp-blood con compilador fijado, ejecutable JSON stdin/stdout, datos sintéticos y cero acceso a red, DB o credenciales. Comparar con reglas TypeScript y medir resultados en ARM64. No sustituir autoridad de producción ni utilizar crypto/TLS de Blood. Rama propuesta sobre develop.",
+      "task_type": "research",
+      "tema_principal": "QA / Testing",
+      "seccion": "ERP / Blood",
+      "prioridad": "Medium",
+      "milestone": "M3",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 12,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "erp",
+        "blood",
+        "benchmark",
+        "arm64",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Punto de aplicación",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/erp/finances/components/BudgetView.tsx"
+        },
+        {
+          "label": "Veracidad y evidencia",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        },
+        {
+          "label": "Advertencia de seguridad upstream",
+          "url": "https://github.com/anomalyco/blood/security"
+        },
+        {
+          "label": "Precedente de binarios aislados",
+          "url": "https://github.com/ShareX/ShareX-Blood"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12301,
+          "text": "Definir contrato puro y fixtures comunes",
+          "done": false
+        },
+        {
+          "id": 12302,
+          "text": "Compilar en CI aislada ARM64 y probar paridad",
+          "done": false
+        },
+        {
+          "id": 12303,
+          "text": "Medir y documentar decisión go/no-go independiente",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Paridad exacta sobre casos válidos, no válidos, límites y datos hostiles; benchmark reproducible de latencia, memoria, CPU y binario; fallo/timeout aislado; ejecución shadow no muta datos; desactivar sin afectar ERP; informe con SHA, versión, resultados FAIL/NOT RUN cuando corresponda. Sin despliegue LIVE.",
+      "blocks": [],
+      "blocked_by": [
+        "122"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "integration_key": "cognito-controlled-executor",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/connect-core",
+      "rama": "feat/cognito-task-handoff-dev",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Cognito] Recuperar ejecución de tareas con worktrees y evidencia verificable",
+      "descripcion": "Auditar y probar Cognito Backend/Worker en entorno desechable del very-simplified-stack. Confirmar recursos, red, HMAC, antireplay, worktrees, límites de tiempo y presupuestos; adaptar por contrato a tarea HypenOS sin activar Jules ni entregar SSH/root. Rama propuesta desde master verificado; PR a rama de desarrollo acordada antes de cambios.",
+      "task_type": "feature",
+      "tema_principal": "QA / Testing",
+      "seccion": "Very Simplified Stack",
+      "prioridad": "Critical",
+      "milestone": "M1",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 12,
+      "story_points": null,
+      "tags": [
+        "cognito",
+        "mcp",
+        "agentes",
+        "sandbox",
+        "continuidad",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Arquitectura documentada (no ejecución)",
+          "url": "https://github.com/Axlfc/connect-core/blob/2fd575fd717a0d73cabb437e31e10f9c2b01e5ca/very-simplified-stack/README.md"
+        },
+        {
+          "label": "Continuidad y desacoplamiento Jules",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/docs/COG_JULES_CONTINUITY_2026.md"
+        },
+        {
+          "label": "Contrato actual de tareas",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/github-api.js#L1335-L1385"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12401,
+          "text": "Inventariar código/contratos y permisos reales",
+          "done": false
+        },
+        {
+          "id": 12402,
+          "text": "Probar límites negativos en entorno disposable",
+          "done": false
+        },
+        {
+          "id": 12403,
+          "text": "Conectar entrega de ensayo a HypenOS sin copiar mensajes",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Una tarea de ensayo llega por identidad autorizada, se ejecuta en worktree aislado y devuelve diff, SHA, logs y pruebas; no toca checkout real ni lee secretos; reintento idempotente, cancelación, timeout, denegación cross-org, comprobación independiente. No afirmar aislamiento solo por README ni acceso production.",
+      "blocks": [
+        "120",
+        "127"
+      ],
+      "blocked_by": [
+        "101",
+        "103",
+        "91"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "integration_key": "runescript-baseline-adapter",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/RuneScript",
+      "rama": "audit/runescript-local-baseline",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[RuneScript] Recuperar baseline y definir cliente local interoperable",
+      "descripcion": "Auditar rama ancient, versión Python y dependencias; verificar abrir/editar/guardar/ejecutar script inocuo, terminal, Git y scheduler en Linux/Windows disponibles. Evitar otro Kanban: su cliente local debe consultar misma tarea HypenOS mediante contrato autorizado. Rama propuesta desde ancient, no cambiar default ni ejecutar tareas del host sin permiso.",
+      "task_type": "research",
+      "tema_principal": "QA / Testing",
+      "seccion": "Editor local",
+      "prioridad": "Medium",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 8,
+      "story_points": null,
+      "tags": [
+        "runescript",
+        "local",
+        "interoperabilidad",
+        "offline",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Runner actual",
+          "url": "https://github.com/Axlfc/RuneScript/blob/d0f6c6510af99551b9f67e7002a049dbdfb28f54/src/core/ai_runner.py"
+        },
+        {
+          "label": "Utilidad de pruebas",
+          "url": "https://github.com/Axlfc/RuneScript/blob/d0f6c6510af99551b9f67e7002a049dbdfb28f54/src/core/automated_testing.py"
+        },
+        {
+          "label": "Planificación actual",
+          "url": "https://github.com/Axlfc/RuneScript/blob/d0f6c6510af99551b9f67e7002a049dbdfb28f54/src/controllers/scheduled_tasks.py"
+        },
+        {
+          "label": "Kanban local actual",
+          "url": "https://github.com/Axlfc/RuneScript/blob/d0f6c6510af99551b9f67e7002a049dbdfb28f54/src/window/KanbanWindow.py"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12501,
+          "text": "Auditar editor, runner y scheduler",
+          "done": false
+        },
+        {
+          "id": 12502,
+          "text": "Prueba reproducible de baseline en entorno aislado",
+          "done": false
+        },
+        {
+          "id": 12503,
+          "text": "Proponer adaptador con identidad y scope limitados",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Informe reproducible por sistema, commit y dependencias; prueba de script inofensivo timeout y cancelación, git worktree de prueba y agenda simulada; ningún cambio de producción; si baseline no arranca, registrar bloqueo; diseño de adaptador de lectura/entrega sin cola propia.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "integration_key": "afaces-web-tc-catalogue",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/afaces_web",
+      "rama": "test/tc-catalogue-read-model",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[EL AFACES Web] Verificar contrato editorial y consulta de catálogo desde TC",
+      "descripcion": "Preparar conexión de solo lectura de TC/Ginys al catálogo público de EL AFACES, preservando sitio estático, derechos de contenido y workflow TINET. Separar radio de álbumes y LP; reutilizar puente Music Forge y sus tareas LAB-037/038 sin duplicar publicación. Rama propuesta desde master; ensayar fuera de producción.",
+      "task_type": "research",
+      "tema_principal": "QA / Testing",
+      "seccion": "Catálogo web",
+      "prioridad": "Medium",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 6,
+      "story_points": null,
+      "tags": [
+        "afaces",
+        "catalogo",
+        "tc",
+        "accesibilidad",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Contrato y licencias",
+          "url": "https://github.com/Axlfc/afaces_web/blob/decb652abf23ec6a9b16f0f58164a4d4f0983e5a/README.md"
+        },
+        {
+          "label": "Contrato radio",
+          "url": "https://github.com/Axlfc/afaces_web/blob/decb652abf23ec6a9b16f0f58164a4d4f0983e5a/docs/radio-compartida.md"
+        },
+        {
+          "label": "Pruebas de aislamiento",
+          "url": "https://github.com/Axlfc/afaces_web/blob/decb652abf23ec6a9b16f0f58164a4d4f0983e5a/tests/test_fetch_youtube_isolation.py"
+        },
+        {
+          "label": "Build de publicación",
+          "url": "https://github.com/Axlfc/afaces_web/blob/decb652abf23ec6a9b16f0f58164a4d4f0983e5a/scripts/build_tinet.py"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12601,
+          "text": "Contrastar contrato del catálogo y radio",
+          "done": false
+        },
+        {
+          "id": 12602,
+          "text": "Definir read model consumible por TC",
+          "done": false
+        },
+        {
+          "id": 12603,
+          "text": "Probar fixture y vista con enlaces a catálogo real",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Leer catálogo real con procedencia/SHA y distinguir tipos de lanzamiento; fallo de fuente se muestra como no disponible; no copiar audio ni modificar catálogo, sin credenciales FTPS; pruebas actuales y nuevas validaciones de teclado, móvil, errores y datos. No publicar ni afirmar conformidad WCAG.",
+      "blocks": [],
+      "blocked_by": [
+        "118"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "integration_key": "music-forge-tc-production",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/afaces_music_forge",
+      "rama": "feat/tc-production-read-model",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Music Forge] Exponer estado de producción y evidencias a TC sin duplicar el pipeline",
+      "descripcion": "Diseñar manifiesto de consulta de proyecto audiovisual, versiones de candidatos, presupuesto de clips, gates humanos y estado de render. Reusar pipeline Music Forge, FFmpeg y subs-letras; evaluar edit-movie solo como utilidad aislada. No duplicar LAB-037/038 ni disparar generación de pago o publicación. Rama propuesta desde base default actual; determinar rama de integración acordada.",
+      "task_type": "feature",
+      "tema_principal": "Tools / Automation",
+      "seccion": "Producción audiovisual",
+      "prioridad": "Medium",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 10,
+      "story_points": null,
+      "tags": [
+        "afaces",
+        "music-forge",
+        "videoclip",
+        "tc",
+        "evidencia",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Gates musicales",
+          "url": "https://github.com/hypenosys/afaces_music_forge/blob/44b4eb0ef53b0bc4ee5bef9188aca9342efa7846/docs/MUSIC_PRODUCTION.md"
+        },
+        {
+          "label": "Contratos videoclip",
+          "url": "https://github.com/hypenosys/afaces_music_forge/blob/44b4eb0ef53b0bc4ee5bef9188aca9342efa7846/docs/CONTROLLED_VIDEO_PRODUCTION.md"
+        },
+        {
+          "label": "Publicación editorial",
+          "url": "https://github.com/hypenosys/afaces_music_forge/blob/44b4eb0ef53b0bc4ee5bef9188aca9342efa7846/docs/PUBLICATION_BRIDGE.md"
+        },
+        {
+          "label": "Dependencia subtítulos",
+          "url": "https://github.com/Axlfc/subs-letras"
+        },
+        {
+          "label": "Candidato montaje, por validar",
+          "url": "https://github.com/Axlfc/edit-movie"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12701,
+          "text": "Revisar contrato de audio, clips y reanudación",
+          "done": false
+        },
+        {
+          "id": 12702,
+          "text": "Definir proyección solo lectura y eventos de QC",
+          "done": false
+        },
+        {
+          "id": 12703,
+          "text": "Verificar IDs/hashes y estado desde un giny",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Una producción de ensayo autorizada existente se consulta por ID con estado, hashes, versiones y gates sin cambiar masters; reanudación no duplica jobs ni cargos; si no hay recursos de GPU registrar NOT RUN; TC presenta resultado sin inventar ningún estado y no publica automáticamente.",
+      "blocks": [],
+      "blocked_by": [
+        "118",
+        "124"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "integration_key": "yue2-studio-mcp-check",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/YuE2-Studio",
+      "rama": "test/mcp-local-status-contract",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[YuE2] Verificar servidor MCP local y consulta de trabajos para Music Forge",
+      "descripcion": "Confirmar servidor MCP local, tools/list, studio_status y consulta de trabajos sin generar audio ni usar claves de proveedores. Verificar compatibilidad con Music Forge; no duplicar el catálogo ni compartir material artístico privado. Rama propuesta desde main, sin tocar upstream.",
+      "task_type": "research",
+      "tema_principal": "QA / Testing",
+      "seccion": "YuE2 / MCP",
+      "prioridad": "Medium",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 6,
+      "story_points": null,
+      "tags": [
+        "yue2",
+        "mcp",
+        "comfyui",
+        "gpu",
+        "afaces",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Contrato MCP documentado",
+          "url": "https://github.com/hypenosys/YuE2-Studio/blob/23e51862a246be3ed1a93e35b95f019560af868a/docs/mcp-skill.md"
+        },
+        {
+          "label": "Guía de automatización",
+          "url": "https://github.com/hypenosys/YuE2-Studio/blob/23e51862a246be3ed1a93e35b95f019560af868a/guides/en/automation-and-development.md"
+        },
+        {
+          "label": "Contratos de Music Forge",
+          "url": "https://github.com/hypenosys/afaces_music_forge/blob/44b4eb0ef53b0bc4ee5bef9188aca9342efa7846/docs/MUSIC_PRODUCTION.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12801,
+          "text": "Inventariar MCP y runtime instalado",
+          "done": false
+        },
+        {
+          "id": 12802,
+          "text": "Probar estado local sin producción de música",
+          "done": false
+        },
+        {
+          "id": 12803,
+          "text": "Definir adaptador de estado para Music Forge/TC",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Read-only desde máquina autorizada; identificar versión y motores disponibles, contrato de estado, errores y scope, sin exponer puerto ni secretos; probar salud/desconexión con evidencias; si no disponible, BLOCKED con requisito concreto. Ninguna generación o publicación en esta tarjeta.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "integration_key": "knowledge-acl-read-contract",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/knowledge",
+      "rama": "feat/knowledge-scope-acl",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Knowledge] Aislar documentación por organización antes de conectar agentes",
+      "descripcion": "El README v0.1 indica que permisos documentales multi-tenant no están implementados. Añadir ACL por fuente/workspace en REST y MCP, sin exponer repos privados ni indexar sin autorización; coordinar con #94. Rama propuesta desde master; integración por rama acordada.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Knowledge",
+      "prioridad": "Critical",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 10,
+      "story_points": null,
+      "tags": [
+        "knowledge",
+        "mcp",
+        "acl",
+        "provenance",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Límite multi-tenant documentado",
+          "url": "https://github.com/hypenosys/knowledge/blob/8daa86b39695c02e2b97766fe091baa16e6e8855/README.md"
+        },
+        {
+          "label": "Arquitectura transversal (referencia)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/docs/ECOSYSTEM_2_0_ARCHITECTURE.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 12901,
+          "text": "Mapear autorización actual por fuente",
+          "done": false
+        },
+        {
+          "id": 12902,
+          "text": "Implementar ACL coherente REST/MCP",
+          "done": false
+        },
+        {
+          "id": 12903,
+          "text": "Pruebas negativas y registro de referencia exacta",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Dos principales reciben solo fuentes permitidas; búsqueda, documentos y links aplican ACL antes de mostrar resultados; revocación y errores no filtran existencia; prueba de traversal y symlinks, hashes de versión, sin copiar contenido privado. Despliegue no supuesto.",
+      "blocks": [],
+      "blocked_by": [
+        "88",
+        "109"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "integration_key": "labdeck-tc-observability",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys-labdeck",
+      "rama": "docs/tc-observability-contract",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[LabDeck] Proyectar telemetría autorizada de solo lectura hacia TC",
+      "descripcion": "Diseñar y validar contrato de proyección del baseline LabDeck v0.1 para ginys TC, usando evidencia aceptada y estado de frescura explícito. No cambiar Core, VM ni HOLD de H3B; sin acceso remoto o reejecución de suite. Rama propuesta solo documentación/fixture aislado.",
+      "task_type": "research",
+      "tema_principal": "QA / Testing",
+      "seccion": "Monitoraje",
+      "prioridad": "Medium",
+      "milestone": "M3",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 6,
+      "story_points": null,
+      "tags": [
+        "labdeck",
+        "tc",
+        "telemetria",
+        "read-only",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Aceptación histórica",
+          "url": "https://github.com/hypenosys/hypenosys-labdeck/blob/054b951477203618d35beb9bb75fa8f5df03f0c0/docs/acceptance/stack-2026-12-08.md"
+        },
+        {
+          "label": "Alcance de baseline",
+          "url": "https://github.com/hypenosys/hypenosys-labdeck/blob/054b951477203618d35beb9bb75fa8f5df03f0c0/docs/releases/v0.1.0.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 13001,
+          "text": "Revisar contrato aceptado de baseline",
+          "done": false
+        },
+        {
+          "id": 13002,
+          "text": "Definir read model, autoridad y frescura",
+          "done": false
+        },
+        {
+          "id": 13003,
+          "text": "Validar fixture y registrar límites sin tocar Core",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Mapeo de series y timestamps a giny de monitoreo; dato ausente se muestra desconocido, stale explícito; ninguna escritura o capacidad SSH; prueba con fixture etiquetado y autorización antes de consumo de API real, sin interferir con H3B-0 pendiente.",
+      "blocks": [],
+      "blocked_by": [
+        "118"
+      ],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "integration_key": "continuity-ratification-workflow",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/continuity",
+      "rama": "docs/continuity-operational-acceptance",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Continuity] Ratificar checklist operativo y evidencia de recuperación",
+      "descripcion": "Revisar borrador de continuidad, alimentar con las evidencias reales de CI/CD y rollback aportadas por Axel, distinguiendo lo confirmado por operador de pruebas verificadas. No duplicar #104–107 ni modificar infraestructura. Rama propuesta desde master, revisión humana.",
+      "task_type": "chore",
+      "tema_principal": "QA / Testing",
+      "seccion": "Continuidad",
+      "prioridad": "Major",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 6,
+      "story_points": null,
+      "tags": [
+        "continuidad",
+        "soberania",
+        "restore",
+        "auditoria",
+        "roadmap-2027"
+      ],
+      "external_links": [
+        {
+          "label": "Borrador de continuidad",
+          "url": "https://github.com/hypenosys/continuity/blob/e3eae85e92b1bde3975554e933835e9f128bdf83/README.md"
+        },
+        {
+          "label": "Plan de continuidad",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/docs/COG_JULES_CONTINUITY_2026.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 13101,
+          "text": "Contrastar #104–107 y documentos de continuidad",
+          "done": false
+        },
+        {
+          "id": 13102,
+          "text": "Preparar evidencias y faltantes sin secretos",
+          "done": false
+        },
+        {
+          "id": 13103,
+          "text": "Proponer aceptación y ensayo independiente",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Checklist versionado con propietario confirmado, inventario de componentes, backup/restore, RPO/RTO propuestos y pruebas pendientes; evidencia exacta de qué funciona sin GitHub; restauración en entorno desechable, no LIVE; aprobación del mantenedor antes de convertir borrador en política.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T20:57:24.975Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        }
+      ]
     }
   ],
   "_audit_log": [
+    {
+      "action": "Plan de coordinación 2027: añadir 16 tarjetas Pending y aclarar 8 existentes sin cambiar sus estados; referencias a código y pruebas pendientes.",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T20:58:08.312Z"
+    },
     {
       "action": "chore: actualizar estado tarea #84 → OK",
       "user": "Axlfc",
@@ -5955,5 +7524,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Sistema"
+  "last_updated_by": "Axlfc"
 }
