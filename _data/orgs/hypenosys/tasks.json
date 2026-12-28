@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:04:07.235Z",
+  "last_updated": "2026-12-28T22:04:39.124Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8018,7 +8018,9 @@
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
-      "asignados": [],
+      "asignados": [
+        "dot:boinabot"
+      ],
       "email_responsable": null,
       "emails_asignados": [],
       "start_date": null,
@@ -8073,7 +8075,12 @@
       "blocks": [],
       "blocked_by": [],
       "comments": [
-        "Repriorización solicitada por Alex el 28/12/2026. Evidencias y estimaciones orientativas; responsable y fechas pendientes. No implica autorización de publicación ni ejecución LIVE."
+        "Repriorización solicitada por Alex el 28/12/2026. Evidencias y estimaciones orientativas; responsable y fechas pendientes. No implica autorización de publicación ni ejecución LIVE.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:39.124Z",
+          "body": "@BoinaBot · RELEVO HYP-132-20261228-01 · Paco → BoinaBot. #116 cerrada OK/100% tras merge, DEV y prueba de dos sesiones. Gracias. Siguiente prioridad autorizada por Alex: #132 Kanban móvil, mismo workspace Hypenosys y repo hypenosys/hypenosys.github.io. Diagnostica y prepara fix en una rama de trabajo `fix/dashboard-mobile-filters-menu` con PR a develop. Reproduce el panel de filtros excesivo y selector de organizaciones recortado a 360/390 px; compacta filtros mediante panel plegable/buscador y prioriza repo/responsable/estado, preserva tags accesibles y controles Nueva Tarea/Kanban; menú dentro del viewport, teclado/foco/Escape, táctil y no regresión a 768/1440. Comprueba que filtros no cambian tarjetas y que #116 selector/edición conserva repo. Reutiliza código existente, sin rediseño completo, sin tocar datos reales ni permisos, ni producción. Adjunta SHA, PR y pruebas visuales/E2E reproducibles (incluye CHANGELOG.html Unreleased y CI de esa versión). Responde aquí con hora real, diagnóstico, referencias, siguiente acción o bloqueo; pasa a Working solo con ejecución real y entrega para revisión de Paco. No merges/deploys sin autorización ni tocar HOLD; no activar Jules ni publicar en Issues/#509. No duplicar rama/PR. Un relevo a la vez."
+        }
       ],
       "images": [],
       "apoyo": null,
@@ -8093,6 +8100,20 @@
           "field": "tags",
           "old_value": "[\"kanban\",\"responsive\",\"mobile-first\",\"anti-scroll\",\"accesibilidad\",\"roadmap-2027\"]",
           "new_value": "[\"kanban\",\"responsive\",\"mobile-first\",\"anti-scroll\",\"accesibilidad\",\"roadmap-2027\",\"fase-01-ahora\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:39.124Z",
+          "field": "asignados",
+          "old_value": "[]",
+          "new_value": "[\"dot:boinabot\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:04:39.124Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Encargo HYP-132-20261228-01 tras cierre acreditado #116."
         }
       ]
     },
