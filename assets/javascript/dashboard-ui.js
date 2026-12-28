@@ -300,6 +300,10 @@ function initMemberFiltersToggle() {
   });
 
   const updateUI = (collapsed) => {
+    toggleBtns.forEach(btn => {
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.setAttribute('aria-label', collapsed ? 'Mostrar filtros de colaboradores' : 'Ocultar filtros de colaboradores');
+    });
     if (collapsed) {
       filtersContainer.classList.add('collapsed');
       if (bar) bar.classList.add('collapsed');
@@ -1330,7 +1334,7 @@ async function renderWorkspaceSelector() {
         });
         btn.addEventListener('keydown',event => {
             if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
-                event.preventDefault();close(true);
+                event.preventDefault();event.stopPropagation();close(true);
             }
             if (event.key === 'ArrowDown') {
                 event.preventDefault();

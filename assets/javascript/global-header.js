@@ -457,8 +457,8 @@ class GlobalHeader {
 
                 <div class="gh-mobile-actions">
                     <div class="gh-mobile-auth" id="gh-mobile-auth" aria-label="Acceso con GitHub"></div>
-                    <button id="member-filters-toggle-mobile" class="member-filters-toggle-btn" style="display: none;">
-                        <i class="member-filters-toggle-icon fa-solid fa-chevron-up"></i>
+                    <button type="button" id="member-filters-toggle-mobile" class="member-filters-toggle-btn" style="display: none;" aria-controls="member-filters-bar" aria-expanded="true" aria-label="Ocultar filtros de colaboradores">
+                        <span class="gh-member-label">Equipo</span><i class="member-filters-toggle-icon fa-solid fa-chevron-up" aria-hidden="true"></i>
                     </button>
 
                     <button type="button" class="gh-mobile-toggle" id="gh-mobile-toggle" aria-label="Abrir menú" aria-controls="gh-nav-content" aria-expanded="false">
@@ -500,8 +500,8 @@ class GlobalHeader {
 
                     <div class="gh-status-badge-slot" id="header-status-slot"></div>
 
-                    <button id="member-filters-toggle" class="member-filters-toggle-btn" style="display: none;">
-                        <i id="member-filters-toggle-icon" class="member-filters-toggle-icon fa-solid fa-chevron-up"></i>
+                    <button type="button" id="member-filters-toggle" class="member-filters-toggle-btn" style="display: none;" aria-controls="member-filters-bar" aria-expanded="true" aria-label="Ocultar filtros de colaboradores">
+                        <span class="gh-member-label">Equipo</span><i id="member-filters-toggle-icon" class="member-filters-toggle-icon fa-solid fa-chevron-up" aria-hidden="true"></i>
                     </button>
 
                     <div class="gh-auth-section">
@@ -587,13 +587,39 @@ class GlobalHeader {
     bindEvents() {
         const toggle = document.getElementById('gh-mobile-toggle');
         const content = document.getElementById('gh-nav-content');
+        const dashboardCompact = () => document.body.classList.contains('dashboard-page') &&
+            window.matchMedia('(max-width: 1023px)').matches;
+        const closeAccount = () => {
+            const menu = document.getElementById('gh-mobile-account-menu');
+            if (menu) menu.hidden = true;
+            document.getElementById('gh-mobile-account-toggle')?.setAttribute('aria-expanded', 'false');
+        };
+        const closeNavigation = () => {
+            content?.classList.remove('open');
+            toggle?.setAttribute('aria-expanded', 'false');
+            toggle?.setAttribute('aria-label', 'Abrir menú');
+            document.getElementById('workspace-menu')?.classList.add('hidden');
+            document.getElementById('workspace-menu-button')?.setAttribute('aria-expanded', 'false');
+        };
         if (toggle && content) {
             toggle.addEventListener('click', () => {
+                if (dashboardCompact()) {
+                    closeAccount();
+                    if (content.classList.contains('open')) { closeNavigation(); return; }
+                }
                 const isOpen = content.classList.toggle('open');
                 toggle.setAttribute('aria-expanded', String(isOpen));
                 toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
             });
         }
+        // A breakpoint crossing must not retain an invisible open compact layer.
+        const compactQuery = window.matchMedia('(max-width: 1023px)');
+        compactQuery.addEventListener('change', () => {
+            if (document.body.classList.contains('dashboard-page')) {
+                closeAccount();
+                closeNavigation();
+            }
+        });
 
         document.addEventListener('click', (event) => {
             const account = document.getElementById('gh-mobile-auth');
@@ -601,8 +627,10 @@ class GlobalHeader {
             const accountToggle = document.getElementById('gh-mobile-account-toggle');
             if (!account || !menu || !accountToggle) return;
             if (event.target.closest('#gh-mobile-account-toggle')) {
-                menu.hidden = !menu.hidden;
-                accountToggle.setAttribute('aria-expanded', String(!menu.hidden));
+                const opening = menu.hidden;
+                if (opening && dashboardCompact()) closeNavigation();
+                menu.hidden = !opening;
+                accountToggle.setAttribute('aria-expanded', String(opening));
             } else if (!account.contains(event.target) || event.target.closest('.gh-mobile-account-menu button')) {
                 menu.hidden = true;
                 accountToggle.setAttribute('aria-expanded', 'false');
@@ -617,6 +645,15 @@ class GlobalHeader {
                 menu.hidden = true;
                 accountToggle?.setAttribute('aria-expanded', 'false');
                 accountToggle?.focus();
+                if (dashboardCompact()) { event.preventDefault(); event.stopPropagation(); }
+                return;
+            }
+            if (dashboardCompact() && content?.classList.contains('open')) {
+                // Workspace handles Escape locally first; next Escape exits navigation.
+                if (event.defaultPrevented) return;
+                closeNavigation();
+                toggle?.focus();
+                event.preventDefault();
             }
         });
 
