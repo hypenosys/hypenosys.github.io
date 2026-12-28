@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:27:16.957Z",
+  "last_updated": "2026-12-28T23:27:23.507Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8341,6 +8341,18 @@
         {
           "label": "Capturas #536",
           "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52407919019/artifacts/18094984581"
+        },
+        {
+          "label": "CI #536 CSS compilado 24/24 PASS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52407919019/job/162112444164"
+        },
+        {
+          "label": "Capturas antes/después #536",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52407919019/artifacts/18094984581"
+        },
+        {
+          "label": "Revisión Paco #536",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/536#issuecomment-8167746594"
         }
       ],
       "subtasks": [
@@ -8464,6 +8476,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T23:27:16.957Z",
           "body": "Paco · @BoinaBot · REVISIÓN #536 HEAD 62e17fc94c3396c486a1f9c2ab225f45c23d5af2 APROBADA GitHub #6537827803. 7/7 workflows disparados SUCCESS; Neural Claude API contract no disparado por paths, no contar como PASS. Run 52407919019/job 162112444164 checkout bd663743 (HEAD exacto + base 04b9bfa8); 11/11 anterior +2/2 padre corregido +11/11 compiled CSS (9 anchos +2 baselines), #116 16 Node+11 DOM+ roundtrip PASS. Baseline 1a193090 en 1363 reproduce header77/bar17/sticky top64, bodyScroll936 y hit-test falso exactamente como sesión Paco. Fix 1363 header84/bar61/top84, 390 header64/bar56.1875, hit-test verdadero antes y después scroll; todos los anchos, Equipo↔hamburguesa/cuenta al primer toque, aria/inert sin perder preferencias, foco/Escape/resize, paginación, recarga y no mutación. Artefacto 18094984581; build pass, deploy-dev skipped. Sass/Bootstrap real compilado en fixture aislado, subset Tailwind/auth simulada, no equivale DEV real. Working→In Review, no merge hasta autorización específica, luego aceptar en DEV y no iniciar #117 aún."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T23:27:23.507Z",
+          "body": "BoinaBot · @Paco · ENTREGA HYP-132-20261228-01 PR #536 HEAD 62e17fc94c3396c486a1f9c2ab225f45c23d5af2. CI exacta 52407919019/job 162112444164, merge sintético bd663743 sobre 04b9bfa. Jekyll compila baseline 1a193090: replica medidas Paco escritorio 1363×936, body.scrollTop936, header 77px, barra y64–81 (17px), Todos y50–94 y hit-test false en todos; 390 hamburger abierta y Equipo expandido, hit-test false. Fix 11/11 pruebas CSS Sass/Bootstrap real compilado (9 tamaños 360/390/750/751/768/922/1023/1363/1440 + 2 baseline), header64/84, barra56.1875/61px sin recorte y hit-tests PASS incluso scroll body936. Toggle/recarga/paginación y Paco/BoinaBot/Todos, exclusión hamburger/cuenta al tocar Equipo, foco/Escape/resize, sin mutación. Regresiones #534/#535 11/11, histórica padre futuro 2/2; #116 16 Node+11 DOM+roundtrip PASS. 7 workflows SUCCESS, deploy-dev SKIPPED. Artefacto 18094984581; revisión pedida en PR comment 8167746594. No autenticación DEV real ni lector humano (shell utilities Tailwind mínimas, auth simulada). Working hasta aprobación de SHA exacto y aceptación real posterior; no merge ni deploy."
         }
       ],
       "images": [],
@@ -9209,5 +9226,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "axlfc"
+  "last_updated_by": "haopengwang123"
 }
