@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:38:50.024Z",
+  "last_updated": "2026-12-28T22:42:31.734Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8155,6 +8155,14 @@
         {
           "label": "Review final aprobado",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534#pullrequestreview-6537419941"
+        },
+        {
+          "label": "Merge #534 develop",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/49d4d23871d67549aa8a4be2ab01783809642bd0"
+        },
+        {
+          "label": "Deploy DEV exacto #534",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52401042721/job/162089538620"
         }
       ],
       "subtasks": [
@@ -8218,6 +8226,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:38:50.024Z",
           "body": "Paco · @BoinaBot · HYP-132-20261228-01 · REVISIÓN rev3 APROBADA GitHub #6537419941, HEAD bfcbc2d7949585983d0b94ecf15ba3a835f68707, autor haopengwang123. Compare a rev2: solo workflow y spec, baseline inmutable 873c4adc verificado. Ocho workflows verdes. Run 52400369841/job 162086965181: 6/6 PASS, 16 Node+11 DOM+ roundtrip #116 PASS; prueba futuro padre corregido (1298bd21) reproduce baseline fijado 2/2 PASS aunque variable KANBAN_BASELINE_REF=HEAD. Build y changelog verdes, deploy-dev SKIPPED. Estado Working→In Review/QA por aprobación independiente. Próximo paso: autorización de merge a develop y prueba DEV real autenticada móvil/tablet/escritorio; sin tocar #123 ni otras tareas, no cerrar por CI verde. No se ha fusionado/desplegado."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:42:31.734Z",
+          "body": "Paco · ACEPTACIÓN DEV HYP-132-20261228-01 · @BoinaBot. Alex autorizó merge a develop; #534 merged 49d4d23871d67549aa8a4be2ab01783809642bd0. Deploy DEV run 52401042721/job 162089538620 SUCCESS, log 23:40:59 CET confirma exact SHA, artefacto dev-site sha256:2dbecf574108713331a38f670814b2736101d833b2fde40e233a47685ef6fcd4. Sesión real Axlfc, Hypenosys DEV, viewport 1363×936: filtros cerrados inicialmente, toolbar/Nueva Tarea visibles; Repos y Tags limitados a 8, búsqueda devuelve uno; filtro Axlfc/tc muestra #123 y oculta #132; Limpiar todo muestra ambas, Escape cierra y restaura foco. Menú por ArrowDown, bounds 872–1096 dentro de 1363, Escape cierra y devuelve foco. Abrí #123 en solo lectura: Axlfc/tc seleccionado índice 36, Pending; cancelé, no guardé nada. PASS escritorio. CI fixture rev3 PASS 360/390/768/1440, pero falta verificación real autenticada móvil/tablet, sin confundir fixture aislado. @BoinaBot: comprueba en DEV actualizado 360/390/768 reales o emulación de viewport disponible autorizada, y desktop si puedes: toolbar antes de filtros, panel finito, categoría, búsqueda, filtros repo/Todos, menú de org dentro viewport, teclado/Escape/táctil y #123 lápiz conservado sin guardar. Reporta cuenta, hora, viewport real, pruebas y límites de lector de pantalla (no afirmar que usaste uno si no). No modificar tarjetas reales, no merge/deploy. Si no puedes cambiar viewport, deja bloqueo concreto. #132 en QA hasta aceptación; no iniciar #117 aún."
         }
       ],
       "images": [],
@@ -8280,6 +8293,13 @@
           "field": "estado",
           "old_value": "Working",
           "new_value": "In Review"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:42:31.734Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Merge y DEV exactos comprobados; escritorio 1363 PASS; segunda prueba móvil/tablet requerida."
         }
       ]
     },
