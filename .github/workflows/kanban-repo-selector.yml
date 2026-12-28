@@ -1,0 +1,33 @@
+name: Kanban repository selector
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'assets/javascript/dashboard-modals.js'
+      - 'assets/javascript/dashboard-tasks.js'
+      - 'tests/test_kanban_repo_selector*.cjs'
+      - '.github/workflows/kanban-repo-selector.yml'
+permissions:
+  contents: read
+jobs:
+  selector-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Syntax and isolated selection model
+        run: |
+          node --check assets/javascript/dashboard-modals.js
+          node --check assets/javascript/dashboard-tasks.js
+          node tests/test_kanban_repo_selector.cjs
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser fixture and two-context persistence regression
+        run: node tests/test_kanban_repo_selector_browser.cjs

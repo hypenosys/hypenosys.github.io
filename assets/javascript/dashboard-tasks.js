@@ -107,7 +107,7 @@ function openEditTaskModal(taskId) {
 
     switchTaskModalTab('info');
     populateMemberSelects(task);
-    populateRepoSelect();
+    populateRepoSelect(task);
     document.getElementById('task-modal-title').textContent = `Editar Tarea #${taskId}`;
     document.getElementById('task-id-input').value = taskId;
     document.getElementById('task-title-input').value = task.title || '';
@@ -115,14 +115,14 @@ function openEditTaskModal(taskId) {
 
     const branch = task.rama || '';
     document.getElementById('task-rama-input').value = branch;
-    updateBranchList(task.repository);
+    updateBranchList(task.repository || task.repo);
 
     document.getElementById('task-type-input').value = task.task_type || 'feature';
     document.getElementById('task-priority-input').value = task.prioridad || 'Major';
     document.getElementById('task-milestone-input').value = task.milestone || 'M1';
     document.getElementById('task-topic-input').value = task.tema_principal || 'Programación / Engine';
     document.getElementById('task-section-input').value = task.seccion || '';
-    document.getElementById('task-repo-input').value = task.repository || '';
+    document.getElementById('task-repo-input').value = task.repository || task.repo || '';
     let status = task.estado || 'Pending';
     if (status === '?') status = 'In Review';
     document.getElementById('task-status-input').value = status;
@@ -208,7 +208,7 @@ async function handleCreateTask() {
   const milestone = document.getElementById('task-milestone-input').value;
   const topic = document.getElementById('task-topic-input').value;
   const seccion = document.getElementById('task-section-input').value.trim();
-  const repository = document.getElementById('task-repo-input').value || null;
+  const repository = readTaskRepoSelection(document.getElementById('task-repo-input'), editing);
   const status = document.getElementById('task-status-input').value;
   const completion = parseFloat(document.getElementById('task-completion-input').value) || 0;
   const resolver = document.getElementById('task-resolver-input').value || null;
@@ -235,7 +235,7 @@ async function handleCreateTask() {
     task_type: taskType,
     tema_principal: topic,
     seccion: seccion,
-    repository: repository,
+    ...taskRepoPatch(repository, editing),
     prioridad: priority,
     milestone,
     estado: status,
