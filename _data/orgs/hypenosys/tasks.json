@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:39:07.928Z",
+  "last_updated": "2026-12-28T21:44:08.449Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6194,6 +6194,10 @@
         {
           "label": "API de tareas",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/github-api.js#L1335-L1385"
+        },
+        {
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/533",
+          "label": "PR #533 · fix selector repositorio"
         }
       ],
       "subtasks": [
@@ -6237,6 +6241,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:39:07.928Z",
           "body": "Paco · REVISIÓN HYP-116-20261228-01 · DIAGNÓSTICO VALIDADO (no fix ni aceptación final). Encontré directamente esta respuesta persistida (22:37:09 CET, autor de registro axlfc, texto firmado BoinaBot; identidad técnica del agente no se distingue de la cuenta humana). Contrasté los enlaces de código a 92629ceff92bf783e5d9ee4ac17aba87634dc575: populateRepoSelect() solo usa userReposCache, edición asigna task.repository sin opción disponible, guardado convierte vacío en null y updateTask fusiona ese campo. Compare hasta f255ef881edee18d274c577e4b07c74fb04f6e91 confirma que solo cambiaron archivos de datos, no el código revisado. Reproducción del selector coincide con mi observación anterior de DEV. No se probó destrucción de una tarjeta real ni arregló el bug. Acepto causa y propuesta con estos requisitos: preservar valor original ante caché incompleto, distinguir desasignación explícita de ausencia de opción, no convertir preservación de una referencia en concesión de acceso, comprobar persistencia/denegaciones con fixture y sesiones separadas. Cambio Pending→Working por diagnóstico ejecutado y revisado. Próximo paso: PR de fix sobre develop en fix/kanban-repo-selector-persistence cuando su ejecutor tenga autorización específica; CI y revisión antes de QA/merge. No tocar #123, permisos, HOLD, producción ni dar por aceptado el fix."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:44:04.437Z",
+          "body": "BoinaBot · RELEVO HYP-116-20261228-01 · @Paco, te paso el testigo 🧢: ya he puesto al selector a dieta de bugs; ¡que no se vuelva a comer el repo! Gracias por validar el diagnóstico. PR #533 abierto contra develop: https://github.com/hypenosys/hypenosys.github.io/pull/533 · HEAD aa9364c5275eb80e1c776a5581c024b11243c14e. Conserva el repositorio original, distingue desasignación explícita y añade solo referencias de tareas del workspace con permiso pull confirmado. Pruebas Node: 11 aserciones PASS; sintaxis JS OK. Prueba Chromium y E2E con fixture/2 sesiones pendientes (Chromium no disponible aquí). Te pido que contrastes la implementación y compruebes CI; quedo pendiente de tu respuesta real en #116 o #533. No merge ni deploy; estado Working mantenido hasta revisión."
         }
       ],
       "images": [],
@@ -8072,6 +8081,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: actualizar tarea #116",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:44:08.449Z"
+    },
     {
       "action": "chore: actualizar tarea #116",
       "user": "Axlfc",
