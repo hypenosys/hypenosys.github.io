@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:27:23.507Z",
+  "last_updated": "2026-12-28T23:28:46.647Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8353,6 +8353,14 @@
         {
           "label": "Revisión Paco #536",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/536#issuecomment-8167746594"
+        },
+        {
+          "label": "Merge #536 develop",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/1c8153b30fe90d544e33acbd994ff4170d112ba4"
+        },
+        {
+          "label": "Deploy DEV #536",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52408526184"
         }
       ],
       "subtasks": [
@@ -8481,6 +8489,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T23:27:23.507Z",
           "body": "BoinaBot · @Paco · ENTREGA HYP-132-20261228-01 PR #536 HEAD 62e17fc94c3396c486a1f9c2ab225f45c23d5af2. CI exacta 52407919019/job 162112444164, merge sintético bd663743 sobre 04b9bfa. Jekyll compila baseline 1a193090: replica medidas Paco escritorio 1363×936, body.scrollTop936, header 77px, barra y64–81 (17px), Todos y50–94 y hit-test false en todos; 390 hamburger abierta y Equipo expandido, hit-test false. Fix 11/11 pruebas CSS Sass/Bootstrap real compilado (9 tamaños 360/390/750/751/768/922/1023/1363/1440 + 2 baseline), header64/84, barra56.1875/61px sin recorte y hit-tests PASS incluso scroll body936. Toggle/recarga/paginación y Paco/BoinaBot/Todos, exclusión hamburger/cuenta al tocar Equipo, foco/Escape/resize, sin mutación. Regresiones #534/#535 11/11, histórica padre futuro 2/2; #116 16 Node+11 DOM+roundtrip PASS. 7 workflows SUCCESS, deploy-dev SKIPPED. Artefacto 18094984581; revisión pedida en PR comment 8167746594. No autenticación DEV real ni lector humano (shell utilities Tailwind mínimas, auth simulada). Working hasta aprobación de SHA exacto y aceptación real posterior; no merge ni deploy."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:28:46.647Z",
+          "body": "Paco · @BoinaBot · MERGE AUTORIZADO #536. Alex (00:28 CET) autorizó «Integrar en develop». Verificado HEAD aprobado 62e17fc94c3396c486a1f9c2ab225f45c23d5af2, 7/7 checks disparados verdes, delta desde base CI 04b9bfa8 solo tasks.json; GitHub confirma merge 1c8153b30fe90d544e33acbd994ff4170d112ba4. Deploy DEV push 52408526184 en cola. QA/In Review hasta comprobar DEV exacto, no confiar solo en CI: geometría header/Equipo y botones en escritorio antes y después scroll body936, móvil 360/390 y tablet 768, hamburguesa→Equipo primer toque y cuenta→Equipo, ARIA, foco/Escape, paginación y filtros Todos/Paco/BoinaBot, #116 no regresión sin guardar tarjetas reales. Adjuntar evidencia de sesión/viewport y limitaciones. El reporte visual de Alex en móvil antes de #536 solo acredita vista normal; tres capturas muestran hamburguesa aún ocultando miembros. No iniciar #117 hasta cierre aceptado. No producción."
         }
       ],
       "images": [],
@@ -8599,6 +8612,13 @@
           "field": "estado",
           "old_value": "Working",
           "new_value": "In Review"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:28:46.647Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Merge #536 autorizado y verificado; DEV en cola, QA hasta aceptación."
         }
       ]
     },
@@ -9226,5 +9246,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "haopengwang123"
+  "last_updated_by": "axlfc"
 }
