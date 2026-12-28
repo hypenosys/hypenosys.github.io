@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:11:57.561Z",
+  "last_updated": "2026-12-28T21:27:04.962Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -3140,7 +3140,8 @@
         "roadmap",
         "epic",
         "flow",
-        "m1"
+        "m1",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -3235,6 +3236,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"flow\",\"m1\"]",
+          "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"flow\",\"m1\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -3275,7 +3283,8 @@
         "roadmap",
         "epic",
         "approvals",
-        "m1"
+        "m1",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -3340,6 +3349,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"approvals\",\"m1\"]",
+          "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"approvals\",\"m1\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -3380,7 +3396,8 @@
         "roadmap",
         "epic",
         "agents",
-        "m2"
+        "m2",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -3457,6 +3474,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"agents\",\"m2\"]",
+          "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"agents\",\"m2\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -3603,7 +3627,8 @@
         "roadmap",
         "epic",
         "org",
-        "m3"
+        "m3",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -3723,6 +3748,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"org\",\"m3\"]",
+          "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"org\",\"m3\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -3973,7 +4005,8 @@
         "roadmap",
         "epic",
         "tcbridge",
-        "m3"
+        "m3",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -4092,6 +4125,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"tcbridge\",\"m3\"]",
+          "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"tcbridge\",\"m3\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -4398,7 +4438,8 @@
         "cog-jules-forgejo",
         "epic",
         "p0",
-        "jules-readonly-adapter"
+        "jules-readonly-adapter",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -4481,6 +4522,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"continuity-2026\",\"cog-jules-forgejo\",\"epic\",\"p0\",\"jules-readonly-adapter\"]",
+          "new_value": "[\"continuity-2026\",\"cog-jules-forgejo\",\"epic\",\"p0\",\"jules-readonly-adapter\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -4634,7 +4682,8 @@
         "cog-jules-forgejo",
         "epic",
         "p1",
-        "secure-write-gateway"
+        "secure-write-gateway",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -4736,6 +4785,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"continuity-2026\",\"cog-jules-forgejo\",\"epic\",\"p1\",\"secure-write-gateway\"]",
+          "new_value": "[\"continuity-2026\",\"cog-jules-forgejo\",\"epic\",\"p1\",\"secure-write-gateway\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -5224,7 +5280,8 @@
         "hypenosys",
         "irc",
         "identity-ledger",
-        "tc-auth-guards"
+        "tc-auth-guards",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -5356,6 +5413,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created for TC/Hypenosys/IRC integration"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-auth-guards\"]",
+          "new_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-auth-guards\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -5398,7 +5462,8 @@
         "hypenosys",
         "irc",
         "identity-ledger",
-        "unified-identity"
+        "unified-identity",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -5462,6 +5527,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created for TC/Hypenosys/IRC integration"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"unified-identity\"]",
+          "new_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"unified-identity\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -5504,7 +5576,8 @@
         "hypenosys",
         "irc",
         "identity-ledger",
-        "tc-durable-ledger"
+        "tc-durable-ledger",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -5598,6 +5671,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-durable-ledger\"]",
+          "new_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-durable-ledger\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -5640,7 +5720,8 @@
         "hypenosys",
         "irc",
         "identity-ledger",
-        "matrix-irc-project-bridge"
+        "matrix-irc-project-bridge",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -5718,6 +5799,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Nota de planificación y referencias de código (Paco). Sin alterar fase ni responsables."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"matrix-irc-project-bridge\"]",
+          "new_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"matrix-irc-project-bridge\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -6036,7 +6124,8 @@
         "kanban",
         "qa",
         "repos",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-01-ahora"
       ],
       "external_links": [
         {
@@ -6118,6 +6207,13 @@
           "field": "comments",
           "old_value": "Encargo HYP-116-20261228-01 dirigido a BoinaBot",
           "new_value": "Mención textual @BoinaBot añadida al mismo encargo; sin duplicar."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"kanban\",\"qa\",\"repos\",\"roadmap-2027\"]",
+          "new_value": "[\"kanban\",\"qa\",\"repos\",\"roadmap-2027\",\"fase-01-ahora\"]"
         }
       ]
     },
@@ -6153,7 +6249,8 @@
         "ginys",
         "responsive",
         "accesibilidad",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-01-ahora"
       ],
       "external_links": [
         {
@@ -6197,7 +6294,8 @@
       "acceptance_criteria": "Presets compacto/normal/ampliado y mínimos derivados del contenido; 12/8/1 columnas por ancho de contenedor; layouts separados por clase de dispositivo; rehidratar preferencias sin reset; ocultar/mostrar conserva tamaño; teclado y táctil permiten editar sin arrastre accidental; probar 360/768/1440 px, 2 sesiones, recarga y no clipping. El test legacy es punto de partida, no resultado de este cambio.",
       "blocks": [
         "118",
-        "119"
+        "119",
+        "120"
       ],
       "blocked_by": [],
       "comments": [
@@ -6214,6 +6312,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"ginys\",\"responsive\",\"accesibilidad\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"ginys\",\"responsive\",\"accesibilidad\",\"roadmap-2027\",\"fase-01-ahora\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocks",
+          "old_value": "[\"118\",\"119\"]",
+          "new_value": "[\"118\",\"119\",\"120\"]"
         }
       ]
     },
@@ -6249,7 +6361,8 @@
         "ginys",
         "persistencia",
         "proyectos",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -6289,10 +6402,10 @@
       "acceptance_criteria": "Dos identidades autorizadas ven la misma definición y versión; configuración personal no altera otra instancia ni otra organización; persistencia tras reiniciar; migración compatible de ginys actuales; permisos servidor, errores de guardado y caché sin falsa persistencia; test de aislamiento y reversión.",
       "blocks": [
         "119",
-        "120",
         "126",
         "127",
-        "130"
+        "130",
+        "133"
       ],
       "blocked_by": [
         "117",
@@ -6314,6 +6427,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"ginys\",\"persistencia\",\"proyectos\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"ginys\",\"persistencia\",\"proyectos\",\"roadmap-2027\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocks",
+          "old_value": "[\"119\",\"120\",\"126\",\"127\",\"130\"]",
+          "new_value": "[\"119\",\"126\",\"127\",\"130\",\"133\"]"
         }
       ]
     },
@@ -6349,7 +6476,8 @@
         "ginys",
         "mobile-first",
         "anti-scroll",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -6403,6 +6531,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"ginys\",\"mobile-first\",\"anti-scroll\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"ginys\",\"mobile-first\",\"anti-scroll\",\"roadmap-2027\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -6415,13 +6550,13 @@
       "rama2": null,
       "ver": true,
       "fecha": "2026-12-28",
-      "title": "[TC Ginys Studio] Crear, editar y previsualizar extensiones declarativas",
-      "descripcion": "Reutilizar editor existente para crear un giny declarativo con manifest, esquema de configuración, fuentes permitidas, componentes visuales, preview sobre datos sintéticos y versiones de borrador dentro del proyecto; Cognito solo propone cambios versionados cuando se autorice. Rama propuesta sobre develop.",
+      "title": "[TC Ginys Studio I] Taller visual inmediato: crear, personalizar, guardar y previsualizar",
+      "descripcion": "Adelantar el taller visual ahora, sin esperar al relevo completo de agentes. Reutilizar editor y registry actuales; plantilla segura declarativa, selección de estilo/tamaño y contenido de ensayo, preview, versión de borrador y guardado local explícitamente identificado. Añadir a Per a tu o proyecto de ensayo en la misma sesión, sin presentarlo como persistencia compartida. La persistencia real, ACL y vinculación de proyectos entre sesiones pasan a #133. No código ejecutable arbitrario ni Store público. Rama propuesta sobre develop.",
       "task_type": "feature",
       "tema_principal": "Programación / Engine",
       "seccion": "Ginys Studio",
       "prioridad": "Major",
-      "milestone": "M2",
+      "milestone": "M1",
       "estado": "Pending",
       "completitud": 0,
       "resuelto_por": null,
@@ -6431,14 +6566,15 @@
       "emails_asignados": [],
       "start_date": null,
       "due_date": null,
-      "estimated_hours": 16,
+      "estimated_hours": 8,
       "story_points": null,
       "tags": [
         "tc",
         "ginys",
         "editor",
         "sdk",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-01-ahora"
       ],
       "external_links": [
         {
@@ -6452,32 +6588,39 @@
         {
           "label": "Veracidad de UI",
           "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        },
+        {
+          "label": "Layout y guardado existente",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/lib/stores/dashboardStore.ts"
+        },
+        {
+          "label": "Suite de dashboard (ampliar)",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/legacy/06-dashboard.spec.ts"
         }
       ],
       "subtasks": [
         {
           "id": 12001,
-          "text": "Contrato manifest y catálogo de componentes seguros",
+          "text": "Plantillas declarativas seguras y opciones de estilo/tamaño",
           "done": false
         },
         {
           "id": 12002,
-          "text": "Editor/preview y revisiones de borrador",
+          "text": "Editor, preview y guardado local explícito con recarga",
           "done": false
         },
         {
           "id": 12003,
-          "text": "Prueba reproducible y revisión independiente",
+          "text": "Añadir a vista de ensayo y probar tres tamaños de pantalla",
           "done": false
         }
       ],
-      "acceptance_criteria": "Crear/editar/guardar/reabrir y previsualizar un giny de compras pendientes sin recompilar TC; validar manifest y acceso por usuario; fuente editable y diff revisable; preview claramente identificado; sin eval, secretos, acceso directo a DB ni ejecución de código arbitrario; test de errores y aislamiento.",
+      "acceptance_criteria": "Crear un giny de ensayo desde plantilla; cambiar título, tamaño y contenido, previsualizarlo, guardar y reabrir borrador local tras recarga; añadir al escritorio/proyecto de ensayo claramente etiquetado. Funciona en móvil/tablet/desktop sin scroll infinito ni clipping; estados locales explícitos; validar manifest declarativo, sin acceso de red libre, DB, secretos ni eval. No depender de Cognito y no afirmar persistencia multiusuario: #133 la acredita. Ampliar pruebas existentes.",
       "blocks": [
-        "121"
+        "133"
       ],
       "blocked_by": [
-        "118",
-        "124"
+        "117"
       ],
       "comments": [
         "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
@@ -6493,6 +6636,76 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "title",
+          "old_value": "[TC Ginys Studio] Crear, editar y previsualizar extensiones declarativas",
+          "new_value": "[TC Ginys Studio I] Taller visual inmediato: crear, personalizar, guardar y previsualizar"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "descripcion",
+          "old_value": "Reutilizar editor existente para crear un giny declarativo con manifest, esquema de configuración, fuentes permitidas, componentes visuales, preview sobre datos sintéticos y versiones de borrador dentro del proyecto; Cognito solo propone cambios versionados cuando se autorice. Rama propuesta sobre develop.",
+          "new_value": "Adelantar el taller visual ahora, sin esperar al relevo completo de agentes. Reutilizar editor y registry actuales; plantilla segura declarativa, selección de estilo/tamaño y contenido de ensayo, preview, versión de borrador y guardado local explícitamente identificado. Añadir a Per a tu o proyecto de ensayo en la misma sesión, sin presentarlo como persistencia compartida. La persistencia real, ACL y vinculación de proyectos entre sesiones pasan a #133. No código ejecutable arbitrario ni Store público. Rama propuesta sobre develop."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "acceptance_criteria",
+          "old_value": "Crear/editar/guardar/reabrir y previsualizar un giny de compras pendientes sin recompilar TC; validar manifest y acceso por usuario; fuente editable y diff revisable; preview claramente identificado; sin eval, secretos, acceso directo a DB ni ejecución de código arbitrario; test de errores y aislamiento.",
+          "new_value": "Crear un giny de ensayo desde plantilla; cambiar título, tamaño y contenido, previsualizarlo, guardar y reabrir borrador local tras recarga; añadir al escritorio/proyecto de ensayo claramente etiquetado. Funciona en móvil/tablet/desktop sin scroll infinito ni clipping; estados locales explícitos; validar manifest declarativo, sin acceso de red libre, DB, secretos ni eval. No depender de Cognito y no afirmar persistencia multiusuario: #133 la acredita. Ampliar pruebas existentes."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "milestone",
+          "old_value": "M2",
+          "new_value": "M1"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "estimated_hours",
+          "old_value": "16",
+          "new_value": "8"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocked_by",
+          "old_value": "[\"118\",\"124\"]",
+          "new_value": "[\"117\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "subtasks",
+          "old_value": "[{\"id\":12001,\"text\":\"Contrato manifest y catálogo de componentes seguros\",\"done\":false},{\"id\":12002,\"text\":\"Editor/preview y revisiones de borrador\",\"done\":false},{\"id\":12003,\"text\":\"Prueba reproducible y revisión independiente\",\"done\":false}]",
+          "new_value": "[{\"id\":12001,\"text\":\"Plantillas declarativas seguras y opciones de estilo/tamaño\",\"done\":false},{\"id\":12002,\"text\":\"Editor, preview y guardado local explícito con recarga\",\"done\":false},{\"id\":12003,\"text\":\"Añadir a vista de ensayo y probar tres tamaños de pantalla\",\"done\":false}]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "external_links",
+          "old_value": "[{\"label\":\"Registro de partida\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/components/dashboard/widget-registry.tsx\"},{\"label\":\"Gestor Ginys\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/widgets/page.tsx\"},{\"label\":\"Veracidad de UI\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md\"}]",
+          "new_value": "[{\"label\":\"Registro de partida\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/components/dashboard/widget-registry.tsx\"},{\"label\":\"Gestor Ginys\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/widgets/page.tsx\"},{\"label\":\"Veracidad de UI\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md\"},{\"label\":\"Layout y guardado existente\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/lib/stores/dashboardStore.ts\"},{\"label\":\"Suite de dashboard (ampliar)\",\"url\":\"https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/tests/legacy/06-dashboard.spec.ts\"}]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"ginys\",\"editor\",\"sdk\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"ginys\",\"editor\",\"sdk\",\"roadmap-2027\",\"fase-01-ahora\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocks",
+          "old_value": "[\"121\"]",
+          "new_value": "[\"133\"]"
         }
       ]
     },
@@ -6529,7 +6742,8 @@
         "store",
         "forgejo",
         "seguridad",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -6565,7 +6779,7 @@
       "acceptance_criteria": "Una versión aprobada por revisor distinto del autor se instala en un proyecto de ensayo; publicación e instalación no conceden permisos extra; digest y pruebas corresponden al commit; revocación y rollback por instancia; actualización no rompe TC, aislamiento entre organizaciones probado. No marketplace público ni ejecución arbitraria.",
       "blocks": [],
       "blocked_by": [
-        "120",
+        "133",
         "92"
       ],
       "comments": [
@@ -6582,6 +6796,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocked_by",
+          "old_value": "[\"120\",\"92\"]",
+          "new_value": "[\"133\",\"92\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"ginys\",\"store\",\"forgejo\",\"seguridad\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"ginys\",\"store\",\"forgejo\",\"seguridad\",\"roadmap-2027\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -6618,7 +6846,8 @@
         "compras",
         "postgresql",
         "evidencia",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -6678,6 +6907,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"erp\",\"compras\",\"postgresql\",\"evidencia\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"erp\",\"compras\",\"postgresql\",\"evidencia\",\"roadmap-2027\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -6714,7 +6950,8 @@
         "blood",
         "benchmark",
         "arm64",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-04-laboratorio"
       ],
       "external_links": [
         {
@@ -6770,6 +7007,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"erp\",\"blood\",\"benchmark\",\"arm64\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"erp\",\"blood\",\"benchmark\",\"arm64\",\"roadmap-2027\",\"fase-04-laboratorio\"]"
         }
       ]
     },
@@ -6806,7 +7050,8 @@
         "agentes",
         "sandbox",
         "continuidad",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -6841,7 +7086,6 @@
       ],
       "acceptance_criteria": "Una tarea de ensayo llega por identidad autorizada, se ejecuta en worktree aislado y devuelve diff, SHA, logs y pruebas; no toca checkout real ni lee secretos; reintento idempotente, cancelación, timeout, denegación cross-org, comprobación independiente. No afirmar aislamiento solo por README ni acceso production.",
       "blocks": [
-        "120",
         "127"
       ],
       "blocked_by": [
@@ -6863,6 +7107,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"cognito\",\"mcp\",\"agentes\",\"sandbox\",\"continuidad\",\"roadmap-2027\"]",
+          "new_value": "[\"cognito\",\"mcp\",\"agentes\",\"sandbox\",\"continuidad\",\"roadmap-2027\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocks",
+          "old_value": "[\"120\",\"127\"]",
+          "new_value": "[\"127\"]"
         }
       ]
     },
@@ -6898,7 +7156,8 @@
         "local",
         "interoperabilidad",
         "offline",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -6952,6 +7211,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"runescript\",\"local\",\"interoperabilidad\",\"offline\",\"roadmap-2027\"]",
+          "new_value": "[\"runescript\",\"local\",\"interoperabilidad\",\"offline\",\"roadmap-2027\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -6987,7 +7253,8 @@
         "catalogo",
         "tc",
         "accesibilidad",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -7043,6 +7310,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"afaces\",\"catalogo\",\"tc\",\"accesibilidad\",\"roadmap-2027\"]",
+          "new_value": "[\"afaces\",\"catalogo\",\"tc\",\"accesibilidad\",\"roadmap-2027\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -7079,7 +7353,8 @@
         "videoclip",
         "tc",
         "evidencia",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -7140,6 +7415,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"afaces\",\"music-forge\",\"videoclip\",\"tc\",\"evidencia\",\"roadmap-2027\"]",
+          "new_value": "[\"afaces\",\"music-forge\",\"videoclip\",\"tc\",\"evidencia\",\"roadmap-2027\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -7176,7 +7458,8 @@
         "comfyui",
         "gpu",
         "afaces",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -7226,6 +7509,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"yue2\",\"mcp\",\"comfyui\",\"gpu\",\"afaces\",\"roadmap-2027\"]",
+          "new_value": "[\"yue2\",\"mcp\",\"comfyui\",\"gpu\",\"afaces\",\"roadmap-2027\",\"fase-03-consolidar\"]"
         }
       ]
     },
@@ -7261,7 +7551,8 @@
         "mcp",
         "acl",
         "provenance",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-02-siguiente"
       ],
       "external_links": [
         {
@@ -7310,6 +7601,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"knowledge\",\"mcp\",\"acl\",\"provenance\",\"roadmap-2027\"]",
+          "new_value": "[\"knowledge\",\"mcp\",\"acl\",\"provenance\",\"roadmap-2027\",\"fase-02-siguiente\"]"
         }
       ]
     },
@@ -7345,7 +7643,8 @@
         "tc",
         "telemetria",
         "read-only",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-04-laboratorio"
       ],
       "external_links": [
         {
@@ -7393,6 +7692,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"labdeck\",\"tc\",\"telemetria\",\"read-only\",\"roadmap-2027\"]",
+          "new_value": "[\"labdeck\",\"tc\",\"telemetria\",\"read-only\",\"roadmap-2027\",\"fase-04-laboratorio\"]"
         }
       ]
     },
@@ -7428,7 +7734,8 @@
         "soberania",
         "restore",
         "auditoria",
-        "roadmap-2027"
+        "roadmap-2027",
+        "fase-03-consolidar"
       ],
       "external_links": [
         {
@@ -7474,11 +7781,231 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created (Paco, solicitud de planificación Hypenosys)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"continuidad\",\"soberania\",\"restore\",\"auditoria\",\"roadmap-2027\"]",
+          "new_value": "[\"continuidad\",\"soberania\",\"restore\",\"auditoria\",\"roadmap-2027\",\"fase-03-consolidar\"]"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "integration_key": "hypenosys-mobile-filter-menu",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": "fix/dashboard-mobile-filters-menu",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Kanban móvil] Filtros finitos y selector de organizaciones dentro de pantalla",
+      "descripcion": "Capturas de Alex del 28/12/2026 en Dashboard DEV móvil muestran panel de tags que ocupa varias pantallas, lista parcialmente recortada y selector de organizaciones desplazado fuera del margen izquierdo. Priorizar repositorio/responsable/estado mediante panel plegable y buscador; mantener Nueva Tarea y Kanban accesibles. No modificar datos ni permisos; rama propuesta desde develop.",
+      "task_type": "bug",
+      "tema_principal": "QA / Testing",
+      "seccion": "Dashboard móvil",
+      "prioridad": "Major",
+      "milestone": "M1",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 6,
+      "story_points": null,
+      "tags": [
+        "kanban",
+        "responsive",
+        "mobile-first",
+        "anti-scroll",
+        "accesibilidad",
+        "roadmap-2027",
+        "fase-01-ahora"
+      ],
+      "external_links": [
+        {
+          "label": "Estructura filtros y tablero",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/dashboard.html#L180-L220"
+        },
+        {
+          "label": "Render de filtros",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-ui.js#L1052-L1114"
+        },
+        {
+          "label": "Filtro de repos",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-ui.js#L1188-L1199"
+        },
+        {
+          "label": "Selector de organizaciones",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-ui.js#L1360-L1395"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 13201,
+          "text": "Reproducir filtro y menú en 360/390 px",
+          "done": false
+        },
+        {
+          "id": 13202,
+          "text": "Implementar panel compacto, buscador y ajuste al viewport",
+          "done": false
+        },
+        {
+          "id": 13203,
+          "text": "Probar móvil/tablet/desktop, teclado y filtros sin cambiar tareas",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "En viewport 360/390/768/1440 px, menú de organización completo dentro del viewport, scroll único cuando no haya modal, filtros plegables con límites y búsqueda, selección de repo/estado/responsable sin recorrer lista de tags; Kanban y Nueva Tarea visibles sin scroll de filtros; teclado/foco/escape, táctil y lector de pantalla; prueba E2E y verificación real en DEV con sesión autorizada; no regresión escritorio ni edición de tarjetas.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        "Repriorización solicitada por Alex el 28/12/2026. Evidencias y estimaciones orientativas; responsable y fechas pendientes. No implica autorización de publicación ni ejecución LIVE."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, priorización solicitada)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"kanban\",\"responsive\",\"mobile-first\",\"anti-scroll\",\"accesibilidad\",\"roadmap-2027\"]",
+          "new_value": "[\"kanban\",\"responsive\",\"mobile-first\",\"anti-scroll\",\"accesibilidad\",\"roadmap-2027\",\"fase-01-ahora\"]"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "integration_key": "tc-ginys-studio-project-persistence",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": "feat/ginys-studio-project-persistence",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[TC Ginys Studio II] Vincular ginys creados a proyectos y persistirlos en servidor",
+      "descripcion": "Completar la integración del taller visual #120 con registro e instancias de #118. Vincular el giny a proyecto u organización por referencias verificadas; datos de servidor, edición concurrente, identidad y ACL; solo después integrar propuestas de Cognito #124 cuando exista autorización. No ejecutar código libre ni publicar extensiones automáticamente. Rama propuesta desde develop.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ginys Studio",
+      "prioridad": "Major",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 12,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "ginys",
+        "persistencia",
+        "proyectos",
+        "acl",
+        "roadmap-2027",
+        "fase-02-siguiente"
+      ],
+      "external_links": [
+        {
+          "label": "Registro actual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/components/dashboard/widget-registry.tsx"
+        },
+        {
+          "label": "Store local",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/lib/stores/widgetStore.ts"
+        },
+        {
+          "label": "Gestor actual",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/dashboard/widgets/page.tsx"
+        },
+        {
+          "label": "Contrato de veracidad",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/docs/design/design-truth-contract-v1.md"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 13301,
+          "text": "Adaptar definición e instancias al registro compartido",
+          "done": false
+        },
+        {
+          "id": 13302,
+          "text": "Vincular al proyecto con permisos explícitos",
+          "done": false
+        },
+        {
+          "id": 13303,
+          "text": "Probar dos sesiones, conflictos y accesos denegados",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Crear giny de ensayo, añadirlo al proyecto y al dashboard propio; otro principal autorizado recupera la misma definición/revisión tras recargar, con preferencias personales aisladas; ACL negativa y conflicto de versión; edición y guardado transaccional; los fallos no afirman éxito; pruebas por dispositivo; Cognito no bloquea la primera integración manual ni obtiene acceso implícito.",
+      "blocks": [
+        "121"
+      ],
+      "blocked_by": [
+        "120",
+        "118"
+      ],
+      "comments": [
+        "Repriorización solicitada por Alex el 28/12/2026. Evidencias y estimaciones orientativas; responsable y fechas pendientes. No implica autorización de publicación ni ejecución LIVE."
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created (Paco, priorización solicitada)"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "tags",
+          "old_value": "[\"tc\",\"ginys\",\"persistencia\",\"proyectos\",\"acl\",\"roadmap-2027\"]",
+          "new_value": "[\"tc\",\"ginys\",\"persistencia\",\"proyectos\",\"acl\",\"roadmap-2027\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2026-12-28T21:27:04.962Z",
+          "field": "blocks",
+          "old_value": "[]",
+          "new_value": "[\"121\"]"
         }
       ]
     }
   ],
   "_audit_log": [
+    {
+      "action": "Repriorización roadmap: fase 01 inmediata (116/132/117/120); separar Studio I y II; corrección móvil documentada. Fases por tags, sin cambios de estados, asignaciones o HOLD.",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:27:04.962Z"
+    },
     {
       "action": "Añadir mención textual de BoinaBot al relevo #116 (sin notificación acreditada)",
       "user": "Axlfc",
