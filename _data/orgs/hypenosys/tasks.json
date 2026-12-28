@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T20:58:08.312Z",
+  "last_updated": "2026-12-28T21:01:08.772Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6032,8 +6032,8 @@
       "story_points": null,
       "tags": [
         "kanban",
-        "repos",
         "qa",
+        "repos",
         "roadmap-2027"
       ],
       "external_links": [
@@ -6079,7 +6079,12 @@
       "blocks": [],
       "blocked_by": [],
       "comments": [
-        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas."
+        "Planificación inicial solicitada por Alex; estimación orientativa, responsable y fechas pendientes de confirmar. Enlaces son referencias de código o documentación, no pruebas de ejecución superadas.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:01:01.028Z",
+          "body": "Evidencia DEV 28/12/2026 22:00 CET, sesión Axlfc, organización Hypenosys: las 16 tarjetas #116–#131 se renderizan; roadmap-2027 + Axlfc/tc muestra #117–#123. Abrí el lápiz de #123: rama, prioridad, criterios, enlaces y dependencia #122 correctos; Repositorio quedó vacío, con 36 opciones (35 repos de Hypenosys + Sin asignar); Axlfc/tc no estaba en el selector. Cancelé sin guardar. Reproducción confirmada; no cambiar estado ni borrar el repo. Fix pendiente: conservar repository actual y cargar repos autorizados externos al workspace. Commit de datos d4647dda37c0b5491390d0b1b2d864bc7ee3d2fa."
+        }
       ],
       "images": [],
       "apoyo": null,
@@ -7453,6 +7458,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: actualizar tarea #116",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:01:08.772Z"
+    },
     {
       "action": "Plan de coordinación 2027: añadir 16 tarjetas Pending y aclarar 8 existentes sin cambiar sus estados; referencias a código y pruebas pendientes.",
       "user": "Axlfc",
