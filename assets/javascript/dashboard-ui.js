@@ -64,8 +64,8 @@ window._memberPaginationState = {
  * de cada píldora y el ancho disponible en el contenedor #member-filters.
  */
 function computeMemberPagination(containerWidth, todosWidth, memberItems) {
-  const gap = 6; // gap de 6px para optimizar espacio táctil
-  const arrowWidth = 30; // Ancho del botón compacto de flecha (< o >)
+  const gap = 6; // Same measured spacing as the member bar CSS.
+  const arrowWidth = 44; // Actual touch target, including padding.
   const availableWidth = containerWidth - todosWidth - gap;
 
   if (availableWidth <= 0 || memberItems.length === 0) {
@@ -186,9 +186,8 @@ function renderMemberToggles() {
     measuredMembers.push({ ...item, width });
   }
 
-  const parentContainer = document.getElementById('member-filters-bar');
-  const barPadding = 24; // Padding horizontal de #member-filters-bar (0.75rem x 2 en móvil)
-  const availableContainerWidth = (parentContainer ? parentContainer.clientWidth - barPadding : container.clientWidth) || 350;
+  // Measure the actual inner width, not an assumed mobile padding.
+  const availableContainerWidth = container.clientWidth || 350;
 
   const result = computeMemberPagination(availableContainerWidth, todosWidth, measuredMembers);
 
@@ -223,7 +222,9 @@ function renderMemberToggles() {
     const prevBtn = document.createElement('button');
     prevBtn.innerHTML = '‹';
     prevBtn.title = 'Página anterior';
-    prevBtn.className = `${baseClasses} ${mobileClasses} ${desktopClasses} bg-slate-800 text-indigo-400 hover:bg-indigo-600 hover:text-white font-black text-sm px-2.5`;
+    prevBtn.type = 'button';
+    prevBtn.setAttribute('aria-label','Página anterior de colaboradores');
+    prevBtn.className = `${baseClasses} ${mobileClasses} ${desktopClasses} bg-slate-800 text-indigo-400 hover:bg-indigo-600 hover:text-white font-black text-sm member-filter-page`;
     prevBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       window._memberPaginationState.currentPage--;
@@ -262,7 +263,9 @@ function renderMemberToggles() {
     const nextBtn = document.createElement('button');
     nextBtn.innerHTML = '›';
     nextBtn.title = 'Página siguiente';
-    nextBtn.className = `${baseClasses} ${mobileClasses} ${desktopClasses} bg-slate-800 text-indigo-400 hover:bg-indigo-600 hover:text-white font-black text-sm px-2.5`;
+    nextBtn.type = 'button';
+    nextBtn.setAttribute('aria-label','Página siguiente de colaboradores');
+    nextBtn.className = `${baseClasses} ${mobileClasses} ${desktopClasses} bg-slate-800 text-indigo-400 hover:bg-indigo-600 hover:text-white font-black text-sm member-filter-page`;
     nextBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       window._memberPaginationState.currentPage++;
@@ -299,7 +302,13 @@ function initMemberFiltersToggle() {
     btn.style.display = 'flex';
   });
 
-  const updateUI = (collapsed) => {
+  const headerLayerOpen = () => window.matchMedia('(max-width: 1023px)').matches &&
+      (document.getElementById('gh-nav-content')?.classList.contains('open') ||
+       document.getElementById('gh-mobile-account-menu')?.hidden === false);
+  const savedCollapsed = () => localStorage.getItem('member_filters_collapsed') === 'true';
+  const updateUI = () => {
+    const collapsed = savedCollapsed() || headerLayerOpen();
+    if (bar) { bar.inert = !!collapsed; bar.setAttribute('aria-hidden', String(!!collapsed)); }
     toggleBtns.forEach(btn => {
       btn.setAttribute('aria-expanded', String(!collapsed));
       btn.setAttribute('aria-label', collapsed ? 'Mostrar filtros de colaboradores' : 'Ocultar filtros de colaboradores');
@@ -320,8 +329,11 @@ function initMemberFiltersToggle() {
   };
 
   // Cargar estado inicial (por defecto expandido, es decir, collapsed = false)
-  let isCollapsed = localStorage.getItem('member_filters_collapsed') === 'true';
-  updateUI(isCollapsed);
+  updateUI();
+  if (!window._memberHeaderLayerListener) {
+    document.addEventListener('dashboard:header-layer-change', updateUI);
+    window._memberHeaderLayerListener = true;
+  }
 
   // Evitar añadir múltiples listeners de evento si renderDashboard se vuelve a llamar.
   toggleBtns.forEach(btn => {
@@ -331,10 +343,12 @@ function initMemberFiltersToggle() {
     btn.dataset.listenerInitialized = "true";
 
     btn.addEventListener('click', () => {
-      isCollapsed = localStorage.getItem('member_filters_collapsed') === 'true';
-      isCollapsed = !isCollapsed;
-      localStorage.setItem('member_filters_collapsed', isCollapsed);
-      updateUI(isCollapsed);
+      const openingFromLayer = headerLayerOpen();
+      const nextCollapsed = openingFromLayer ? false : !savedCollapsed();
+      localStorage.setItem('member_filters_collapsed', String(nextCollapsed));
+      if (openingFromLayer) document.dispatchEvent(new CustomEvent('dashboard:close-header-layers'));
+      updateUI();
+      if (!nextCollapsed) renderMemberToggles();
     });
   });
 }
