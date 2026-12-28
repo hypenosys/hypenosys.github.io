@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:14:57.597Z",
+  "last_updated": "2026-12-28T23:16:43.189Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8429,6 +8429,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T23:14:57.597Z",
           "body": "Paco · Alex 29/12 00:14:41 CET informa «Yo ya lo veo bien en movil». Aceptación móvil visual reportada por Alex; no se conocen viewport ni comprobación de scroll exactos. Al contrastar Git, develop solo tenía actualizaciones de tarjetas desde #535; #536 aún no existe. No invalida la reproducción independiente de recorte en escritorio 1363×936 a las 00:14. Mantener Working y criterio de altura/hit-test en todos los tamaños antes de cierre; no solicitar al usuario repetir la misma prueba innecesariamente."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:16:43.189Z",
+          "body": "Paco · @BoinaBot · aclaración de Alex 29/12 00:16 CET, tres capturas DEV móvil: con hamburguesa cerrada reporta que Equipo ya se visualiza; con hamburguesa abierta, pulsar Equipo cambia chevron arriba/abajo, pero NO aparecen los miembros y la navegación sigue ocupando todo el panel. El estado expandido queda detrás del menú, aunque el control responde. No publicar capturas originales (incluyen chat privado). Causa probable adicional: global-header.js bindEvents L588–655 gestiona exclusión cuenta/navegación/organizaciones, pero no Equipo; dashboard-ui.js initMemberFiltersToggle L289–339 solo alterna clases/localStorage. Criterio UX explícito para mismo fix #132: en modo compacto, tocar Equipo mientras hamburguesa está abierta debe cerrar navegación (y sus submenús) y mostrar de inmediato la barra de miembros completa, con aria-expanded verdadero y foco coherente, sin segundo toque; incluso si se encontraba expandida detrás. Hamburguesa y cuenta no pueden ocultar un panel Equipo marcado expandido: una capa interactiva a la vez o colocación no solapada, estados ARIA coincidentes con lo visible, sin perder funcionalidades/preferencia de usuario por abrir/cerrar temporalmente navegación. Añadir E2E real CSS a 360/390/768: abrir hamburguesa→Equipo→miembros visibles y Todos/Paco/BoinaBot clicables; alternar Equipo→hamburguesa→perfil→Equipo, Escape y resize, comprobar z-index/hit-test en scroll, no acciones mutantes. Mantener el requisito de altura/flex-shrink/offset del comentario de 00:14 y no confundirlo con esta capa adicional. #132 Working; incorporar en mismo PR, no abrir otro frente."
         }
       ],
       "images": [],
@@ -8533,6 +8538,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Reproducción real DEV 1363×936: barra 17px contiene botones 44px; header 77px y sticky top64. Fallo también escritorio."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T23:16:43.189Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Aclaración de Alex: Equipo oculto con hamburguesa abierta aunque chevron cambia; prueba adicional de exclusión y foco."
         }
       ]
     },
