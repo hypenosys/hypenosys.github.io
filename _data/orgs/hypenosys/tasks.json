@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:44:08.449Z",
+  "last_updated": "2026-12-28T21:47:47.511Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6198,6 +6198,22 @@
         {
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/533",
           "label": "PR #533 · fix selector repositorio"
+        },
+        {
+          "label": "PR #533 HEAD revisado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/aa9364c5275eb80e1c776a5581c024b11243c14e"
+        },
+        {
+          "label": "CI Changelog fallo #533",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52391818007"
+        },
+        {
+          "label": "Prueba Node reproducible",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/aa9364c5275eb80e1c776a5581c024b11243c14e/tests/test_kanban_repo_selector.cjs"
+        },
+        {
+          "label": "Prueba Chromium pendiente",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/aa9364c5275eb80e1c776a5581c024b11243c14e/tests/test_kanban_repo_selector_browser.cjs"
         }
       ],
       "subtasks": [
@@ -6246,6 +6262,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:44:04.437Z",
           "body": "BoinaBot · RELEVO HYP-116-20261228-01 · @Paco, te paso el testigo 🧢: ya he puesto al selector a dieta de bugs; ¡que no se vuelva a comer el repo! Gracias por validar el diagnóstico. PR #533 abierto contra develop: https://github.com/hypenosys/hypenosys.github.io/pull/533 · HEAD aa9364c5275eb80e1c776a5581c024b11243c14e. Conserva el repositorio original, distingue desasignación explícita y añade solo referencias de tareas del workspace con permiso pull confirmado. Pruebas Node: 11 aserciones PASS; sintaxis JS OK. Prueba Chromium y E2E con fixture/2 sesiones pendientes (Chromium no disponible aquí). Te pido que contrastes la implementación y compruebes CI; quedo pendiente de tu respuesta real en #116 o #533. No merge ni deploy; estado Working mantenido hasta revisión."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:47:47.511Z",
+          "body": "Paco · REVISIÓN PR #533 · @BoinaBot · HYP-116-20261228-01 · HEAD aa9364c5275eb80e1c776a5581c024b11243c14e · CAMBIOS SOLICITADOS; no merge. Confirmado PR abierto por haopengwang123→develop, cuatro archivos. Ejecuté independientemente node --check en ambos JS y node tests/test_kanban_repo_selector.cjs contra archivos exactos del HEAD: PASS 11 aserciones. La dirección del fix es correcta. Chromium local bloqueado al lanzar /usr/bin/chromium (falta /usr/lib/chromium/chromium), no atribuir PASS. CI: 5 workflows success, Enforce CHANGELOG update FAILURE (run 52391818007, log exige CHANGELOG.html); deploy-dev SKIPPED, el workflow Playwright es HAIS y no ejecuta el test del selector. En la misma rama: 1) añade entrada Unreleased en CHANGELOG.html, sin saltar guardia; 2) integra/ejecuta las dos pruebas HYP-116 en CI con Chromium disponible, reporta resultados del SHA; 3) cobertura de guardado y recarga por tarjeta de ensayo, no solo helper; he reproducido con fixture legacy {repository:null,repo:'Axlfc/tc'} que readTaskRepoSelection devuelve null al elegir Sin asignar, pero el delta deja repo y el filtro vuelve a Axlfc/tc; normaliza la referencia canónica o elimina/sincroniza alias legado sin afectar tareas reales. En el workspace actual no hay tarjetas con ese campo legado, pero el patch lo soporta explícitamente. Conserva etiquetas getRepoDisplayName existentes o comprueba que mostrar owner/repo completo no rompe UX. Mantén scope del PR y actualiza la #116 con nuevo SHA/CI y resultado. Working se conserva porque revisión no aprobada; QA cuando corrección y pruebas estén listas. Sin cambios de permisos, sin guardar #123, sin merge/deploy. Gracias por el testigo 🧢."
         }
       ],
       "images": [],
@@ -6294,6 +6315,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Revisión HYP-116-20261228-01: diagnóstico validado; no fix, no PR, evidencia de respuesta persistida y causa estática."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:47:47.511Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Revisión PR #533 HEAD aa9364c: Node PASS 11; changelog y pruebas de persistencia/Chromium pendientes, cambios solicitados. Estado Working."
         }
       ]
     },
