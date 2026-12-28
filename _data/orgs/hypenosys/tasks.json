@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:27:04.962Z",
+  "last_updated": "2026-12-28T21:29:05.434Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -3163,6 +3163,34 @@
         {
           "label": "Editor de tarjetas",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-tasks.js#L231-L299"
+        },
+        {
+          "label": "Inspector Task Flow existente",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=91"
+        },
+        {
+          "label": "Código inspector y artefactos",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/aba9107d0afbc055dccef42586305d34a06d2fa6/assets/javascript/ecosystem-v2.js#L100-L181"
+        },
+        {
+          "label": "Engineering Control: límites y contrato de evidencias",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/aba9107d0afbc055dccef42586305d34a06d2fa6/engineering/README.md#r3--contrato-de-evidencias-piloto-pr-de-ingeniería"
+        },
+        {
+          "label": "Reconciliación Forgejo/GitHub TC: CI y merge exacto",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/scripts/tc_branch_reconcile.py#L44-L62"
+        },
+        {
+          "label": "API observación despliegues TC",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/api/projects/deployments/route.ts"
+        },
+        {
+          "label": "Caso real #108: PR TC #851 merged a develop",
+          "url": "https://github.com/Axlfc/tc/pull/851"
+        },
+        {
+          "label": "Caso real #108: ancestry hasta develop actual",
+          "url": "https://github.com/Axlfc/tc/compare/29f02d5843733731ada0a6ff9dbf3ea58bac8cf5...c9c13dca37f266a7c1ad58c9b27516d690595b56"
         }
       ],
       "subtasks": [
@@ -3197,7 +3225,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos.",
+      "acceptance_criteria": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -3219,7 +3247,12 @@
           "timestamp": "2026-11-06T21:03:42.000Z",
           "body": "[HYPENOS MERGE 2026-11-06] PR #470 merged to develop: Task Flow Kanban, inspector, deep-link y change_log/PR referenciada sin simular merge. Node y Playwright passed. No implementa ledger TC, ciclo de aprobación Claude/Cog ni CI/merge confirmado. Pendiente #88/#89."
         },
-        "28/12/2026 · Paco (planificación solicitada por Alex): Primer criterio operativo: desde una tarjeta de ensayo, BoinaBot entrega, Rabbit contrasta evidencias y Paco emite revisión de la versión; todos encuentran el mismo ID sin que Axel retransmita enlaces. Distinguir prueba manual y programada. No activar Jules. Depende de escritura acotada #103; no cambiar el estado de tareas reales."
+        "28/12/2026 · Paco (planificación solicitada por Alex): Primer criterio operativo: desde una tarjeta de ensayo, BoinaBot entrega, Rabbit contrasta evidencias y Paco emite revisión de la versión; todos encuentran el mismo ID sin que Axel retransmita enlaces. Distinguir prueba manual y programada. No activar Jules. Depende de escritura acotada #103; no cambiar el estado de tareas reales.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:29:05.434Z",
+          "body": "Paco · 28/12/2026: propuesta de traza de resolución solicitada por Alex. El Inspector Task Flow ya muestra enlaces e historial declarado, pero no verifica por sí solo el merge/CI. Caso real: #108 permanece Working aunque PR TC #851 se fusionó a develop y el commit 29f02d5843733731ada0a6ff9dbf3ea58bac8cf5 es ancestro de c9c13dca37f266a7c1ad58c9b27516d690595b56 (compare ahead 217, behind 0). No se acredita aceptación ni despliegue con esta comparación; no cambiar estado. Reusar Engineering Control, Task Flow y observación de despliegues sin activar reconciliador Jules ni crear cola paralela."
+        }
       ],
       "images": [],
       "change_log": [
@@ -3243,6 +3276,13 @@
           "field": "tags",
           "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"flow\",\"m1\"]",
           "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"flow\",\"m1\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:29:05.434Z",
+          "field": "acceptance_criteria",
+          "old_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos.",
+          "new_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta."
         }
       ]
     },
@@ -8001,6 +8041,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "Precisar contrato verificable de resolución de tareas en #91, sin cambiar estado ni responsables",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:29:05.434Z"
+    },
     {
       "action": "Repriorización roadmap: fase 01 inmediata (116/132/117/120); separar Studio I y II; corrección móvil documentada. Fases por tags, sin cambios de estados, asignaciones o HOLD.",
       "user": "Axlfc",
