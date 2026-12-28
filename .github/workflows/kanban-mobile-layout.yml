@@ -1,0 +1,52 @@
+name: Kanban mobile layout
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'dashboard.html'
+      - 'assets/javascript/dashboard-ui.js'
+      - 'tests/verify_kanban_mobile_layout.spec.js'
+      - '.github/workflows/kanban-mobile-layout.yml'
+permissions:
+  contents: read
+jobs:
+  mobile-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec jekyll build --source . --destination ./_site --baseurl ""
+        env:
+          JEKYLL_ENV: production
+      - name: Serve local build
+        run: |
+          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site > /tmp/kanban-site.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4000/dashboard.html >/dev/null && exit 0; sleep 1; done
+          cat /tmp/kanban-site.log
+          exit 1
+      - run: npx playwright install --with-deps chromium
+      - name: Kanban responsive fixture and HYP-116 regression
+        run: |
+          node --check assets/javascript/dashboard-ui.js
+          node tests/test_kanban_repo_selector.cjs
+          node tests/test_kanban_repo_selector_browser.cjs
+          npx playwright test tests/verify_kanban_mobile_layout.spec.js --reporter=list --workers=1
+      - name: Upload visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kanban-mobile-evidence
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 7

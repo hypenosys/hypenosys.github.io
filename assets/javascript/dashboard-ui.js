@@ -932,51 +932,36 @@ function togglePipelineCollapse() {
 /**
  * Alterna la visibilidad de los filtros avanzados del Kanban.
  */
-function toggleKanbanFilters() {
-    const container = document.getElementById('kanban-filter-container');
-    const arrow = document.getElementById('kanban-filters-arrow');
-    const toggleBtn = document.getElementById('kanban-filters-toggle');
-    const label = document.getElementById('kanban-filters-label');
-    const badge = document.getElementById('active-filters-count');
-
-    const isCollapsed = container.style.maxHeight === '0px' || container.style.maxHeight === '' || container.classList.contains('max-h-0');
-    const totalActive = kanbanFilters.tags.length + kanbanFilters.members.length + (kanbanFilters.agents?.length || 0) + kanbanFilters.repos.length + kanbanFilters.states.length +
-                        kanbanFilters.milestones.length + kanbanFilters.themes.length + kanbanFilters.priorities.length + kanbanFilters.sections.length;
-
-    if (isCollapsed) {
-        container.classList.remove('max-h-0', 'opacity-0');
-        container.style.maxHeight = '1000px';
-        container.style.opacity = '1';
-        container.style.marginBottom = '1.5rem';
-        if (arrow) arrow.textContent = '▲';
-        if (toggleBtn) toggleBtn.classList.add('bg-slate-700');
-        if (label) label.textContent = 'Filtros';
-        if (badge) badge.classList.add('hidden');
-    } else {
-        container.style.maxHeight = '0px';
-        container.style.opacity = '0';
-        container.style.marginBottom = '0px';
-        if (arrow) arrow.textContent = '▼';
-        if (toggleBtn) toggleBtn.classList.remove('bg-slate-700');
-
-        if (totalActive > 0) {
-            if (label) label.textContent = `Filtros · ${totalActive}`;
-            if (badge) {
-                badge.innerHTML = '';
-                badge.classList.remove('hidden');
-            }
-        } else {
-            if (label) label.textContent = 'Filtros';
-            if (badge) badge.classList.add('hidden');
-        }
-
-        setTimeout(() => {
-            if (container.style.maxHeight === '0px') {
-                container.classList.add('max-h-0', 'opacity-0');
-            }
-        }, 300);
-    }
+function countKanbanFilters() {
+    return ['tags','members','agents','repos','states','milestones','themes','priorities','sections','orgs']
+        .reduce((sum, key) => sum + (kanbanFilters[key]?.length || 0), 0);
 }
+
+function syncKanbanFilterPanel() {
+    const panel = document.getElementById('kanban-filter-container');
+    const toggle = document.getElementById('kanban-filters-toggle');
+    const label = document.getElementById('kanban-filters-label');
+    const arrow = document.getElementById('kanban-filters-arrow');
+    const badge = document.getElementById('active-filters-count');
+    if (!panel || !toggle) return;
+    const expanded = !panel.hidden;
+    const total = countKanbanFilters();
+    panel.inert = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.classList.toggle('bg-slate-700', expanded);
+    if (arrow) arrow.textContent = expanded ? '▲' : '▼';
+    if (label) label.textContent = total ? `Filtros · ${total}` : 'Filtros';
+    if (badge) badge.classList.toggle('hidden', expanded || !total);
+}
+
+function toggleKanbanFilters() {
+    const panel = document.getElementById('kanban-filter-container');
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    syncKanbanFilterPanel();
+    if (panel.hidden) document.getElementById('kanban-filters-toggle')?.focus();
+}
+
 
 /**
  * Alterna la visibilidad de la sección de Operaciones Jules.
@@ -1051,250 +1036,189 @@ window.handleDashboardLogin = function() {
 /**
  * Renderiza la barra de filtros del Kanban con todas las dimensiones disponibles (Tags, Equipo, Repos, etc.).
  */
+// Keep paging/search local to the filter UI, never in task data.
+const kanbanFilterView = { group: 'repos', groups: {}, workspace: null };
+const KANBAN_FILTER_PAGE_SIZE = 8;
+
 function renderKanbanFilters() {
     const container = document.getElementById('kanban-filter-bar');
-    if (!container) return;
-
-    const arrow = document.getElementById('kanban-filters-arrow');
-    const filterContainer = document.getElementById('kanban-filter-container');
-    const label = document.getElementById('kanban-filters-label');
-    const badge = document.getElementById('active-filters-count');
-
-    const totalActive = kanbanFilters.tags.length + kanbanFilters.members.length + (kanbanFilters.agents?.length || 0) + kanbanFilters.repos.length + kanbanFilters.states.length +
-                        kanbanFilters.milestones.length + kanbanFilters.themes.length + kanbanFilters.priorities.length + (kanbanFilters.orgs ? kanbanFilters.orgs.length : 0);
-    const isCollapsed = filterContainer.style.maxHeight === '0px' || filterContainer.classList.contains('max-h-0');
-
-    if (!filterContainer.dataset.initialized) {
-        filterContainer.style.maxHeight = '0px';
-        filterContainer.style.opacity = '0';
-        filterContainer.style.marginBottom = '0px';
-        if (arrow) arrow.textContent = '▼';
-        filterContainer.dataset.initialized = "true";
+    const panel = document.getElementById('kanban-filter-container');
+    if (!container || !panel) return;
+    const workspace = window.githubApi.getActiveWorkspace();
+    if (kanbanFilterView.workspace !== workspace) {
+        kanbanFilterView.workspace = workspace;
+        kanbanFilterView.group = 'repos';
+        kanbanFilterView.groups = {};
     }
 
-    if (isCollapsed && totalActive > 0) {
-        if (label) label.textContent = `Filtros · ${totalActive}`;
-        if (badge) {
-            badge.innerHTML = '';
-            badge.classList.remove('hidden');
-        }
-    } else {
-        if (label) label.textContent = 'Filtros';
-        if (badge) badge.classList.add('hidden');
-    }
-
-    const allTags = new Set();
-    const allRepos = new Set();
-    const allMilestones = new Set();
-    const allThemes = new Set();
-    const allPriorities = new Set();
-    const allSections = new Set();
-    const allOrgs = new Set();
-
-    currentTasks.forEach(t => {
-        if (t.tags) t.tags.forEach(tag => allTags.add(tag));
-        const repo = t.repository || t.repo || 'Sin asignar';
-        allRepos.add(repo);
-        allMilestones.add(t.milestone || 'Sin Milestone');
-        allThemes.add(t.tema_principal || 'Sin Tema');
-        allPriorities.add(t.prioridad || 'Sin Prioridad');
-
-        const sections = (t.seccion || 'Sin Sección').split(',').map(s => s.trim()).filter(s => s);
-        sections.forEach(s => allSections.add(s));
-
-        const orgId = t.organizationId || 'personal';
-        allOrgs.add(orgId);
-    });
-
-    const sortedTags = Array.from(allTags).sort();
-    const sortedRepos = Array.from(allRepos).sort();
-    const sortedMilestones = Array.from(allMilestones).sort();
-    const sortedThemes = Array.from(allThemes).sort();
-    const sortedPriorities = Array.from(allPriorities).sort();
-    const sortedSections = Array.from(allSections).sort();
-    const allStates = ['PENDING', 'WORKING', 'IN REVIEW', 'OK', 'CRITICAL', 'TODO'];
-
-    container.innerHTML = '';
-
-    const createPill = (label, active, onClick, customActiveClass = '') => {
-        const btn = document.createElement('button');
-        btn.textContent = label;
-        let classes = 'filter-pill px-3 py-1 text-xs font-bold rounded-full border transition-all ';
-        if (active) {
-            classes += customActiveClass ? `${customActiveClass} border-transparent` : 'bg-emerald-500 text-slate-950 border-emerald-500';
-        } else {
-            classes += 'text-slate-400 border-slate-800 hover:border-slate-600';
-        }
-        btn.className = classes;
-        btn.onclick = onClick;
-        return btn;
+    const focusKey = container.contains(document.activeElement) ? document.activeElement.dataset.filterFocus : null;
+    const values = {
+        tags: new Set(), repos: new Set(), milestones: new Set(), themes: new Set(),
+        priorities: new Set(), sections: new Set(), orgs: new Set()
     };
-
-    const createRow = (title, icon) => {
-        const row = document.createElement('div');
-        row.className = 'flex flex-wrap items-center gap-3';
-        const label = document.createElement('div');
-        label.className = 'text-[10px] font-black text-slate-500 uppercase tracking-widest min-w-[70px] flex items-center gap-2';
-        label.innerHTML = `<i class="${icon} text-slate-600"></i> ${title}`;
-        row.appendChild(label);
-        const content = document.createElement('div');
-        content.className = 'flex flex-wrap gap-2 flex-1';
-        row.appendChild(content);
-        return { row, content };
-    };
-
-    // Fila 1: Tags
-    const tagsRow = createRow('Tags', 'fa-solid fa-tags');
-    sortedTags.forEach(tag => {
-        const active = kanbanFilters.tags.includes(tag);
-        const pill = createPill(tag, active, () => {
-            if (active) kanbanFilters.tags = kanbanFilters.tags.filter(t => t !== tag);
-            else kanbanFilters.tags.push(tag);
-            renderDashboard();
-        });
-        tagsRow.content.appendChild(pill);
+    currentTasks.forEach(task => {
+        (task.tags || []).forEach(tag => values.tags.add(tag));
+        values.repos.add(task.repository || task.repo || 'Sin asignar');
+        values.milestones.add(task.milestone || 'Sin Milestone');
+        values.themes.add(task.tema_principal || 'Sin Tema');
+        values.priorities.add(task.prioridad || 'Sin Prioridad');
+        (task.seccion || 'Sin Sección').split(',').map(s => s.trim()).filter(Boolean).forEach(s => values.sections.add(s));
+        values.orgs.add(task.organizationId || 'personal');
     });
-    container.appendChild(tagsRow.row);
 
-    // Fila 2: Personas
-    const membersRow = createRow('Equipo', 'fa-solid fa-users');
-    MEMBERS.forEach(member => {
-        const active = kanbanFilters.members.includes(member);
-        const pill = createPill(member, active, () => {
-            if (active) kanbanFilters.members = kanbanFilters.members.filter(m => m !== member);
-            else kanbanFilters.members.push(member);
-            renderDashboard();
-        });
-        membersRow.content.appendChild(pill);
-    });
-    container.appendChild(membersRow.row);
-
-    const dots = getKanbanDots();
-    if (dots.length) {
-        const dotsRow = createRow('Dots', 'fa-solid fa-robot');
-        dots.forEach(dot => {
-            const active = (kanbanFilters.agents || []).includes(dot.id);
-            const pill = createPill(dot.label, active, () => {
-                const agents = kanbanFilters.agents || [];
-                kanbanFilters.agents = active ? agents.filter(id => id !== dot.id) : [...agents, dot.id];
-                renderDashboard();
-            });
-            pill.setAttribute('aria-pressed', String(active));
-            dotsRow.content.appendChild(pill);
-        });
-        container.appendChild(dotsRow.row);
+    const options = key => [...values[key]].sort().map(value => ({ value, label: value }));
+    const groups = [
+        { key:'repos', label:'Repos', options:options('repos') },
+        { key:'members', label:'Equipo', options:MEMBERS.map(value => ({value, label:value})) },
+        { key:'states', label:'Estados', options:['PENDING','WORKING','IN REVIEW','OK','CRITICAL','TODO'].map(value => ({value, label:value, color:STATE_CONFIG[value]?.color})) },
+        { key:'agents', label:'Dots', options:getKanbanDots().map(dot => ({value:dot.id, label:dot.label})) },
+        { key:'tags', label:'Tags', options:options('tags') },
+        { key:'milestones', label:'Milestone', options:options('milestones') },
+        { key:'themes', label:'Tema', options:options('themes') },
+        { key:'priorities', label:'Prioridad', options:options('priorities') },
+        { key:'sections', label:'Sección', options:options('sections') }
+    ];
+    if (workspace === 'personal' && values.orgs.size) {
+        groups.push({key:'orgs',label:'Orgs',options:options('orgs').map(option => ({
+            value:option.value, label:option.value === 'personal' ? 'PERSONAL' : option.value.replace(/-/g,' ').toUpperCase()
+        }))});
     }
+    const availableGroups = groups.filter(group => group.key !== 'agents' || group.options.length);
+    if (!availableGroups.some(group => group.key === kanbanFilterView.group)) kanbanFilterView.group = 'repos';
 
-    // Fila 3: Repos
-    const reposRow = createRow('Repos', 'fa-solid fa-code-fork');
-    sortedRepos.forEach(repo => {
-        const active = kanbanFilters.repos.includes(repo);
-        const pill = createPill(repo, active, () => {
-            if (active) kanbanFilters.repos = kanbanFilters.repos.filter(r => r !== repo);
-            else kanbanFilters.repos.push(repo);
-            renderDashboard();
-        });
-        reposRow.content.appendChild(pill);
-    });
-    container.appendChild(reposRow.row);
-
-    // Fila 4: Milestones
-    const milestonesRow = createRow('Milestone', 'fa-solid fa-flag-checkered');
-    sortedMilestones.forEach(milestone => {
-        const active = kanbanFilters.milestones.includes(milestone);
-        const pill = createPill(milestone, active, () => {
-            if (active) kanbanFilters.milestones = kanbanFilters.milestones.filter(m => m !== milestone);
-            else kanbanFilters.milestones.push(milestone);
-            renderDashboard();
-        });
-        milestonesRow.content.appendChild(pill);
-    });
-    container.appendChild(milestonesRow.row);
-
-    // Fila 5: Tema Principal
-    const themesRow = createRow('Tema', 'fa-solid fa-layer-group');
-    sortedThemes.forEach(theme => {
-        const active = kanbanFilters.themes.includes(theme);
-        const pill = createPill(theme, active, () => {
-            if (active) kanbanFilters.themes = kanbanFilters.themes.filter(t => t !== theme);
-            else kanbanFilters.themes.push(theme);
-            renderDashboard();
-        });
-        themesRow.content.appendChild(pill);
-    });
-    container.appendChild(themesRow.row);
-
-    // Fila 6: Prioridad
-    const prioritiesRow = createRow('Prioridad', 'fa-solid fa-bolt');
-    sortedPriorities.forEach(priority => {
-        const active = kanbanFilters.priorities.includes(priority);
-        const pill = createPill(priority, active, () => {
-            if (active) kanbanFilters.priorities = kanbanFilters.priorities.filter(p => p !== priority);
-            else kanbanFilters.priorities.push(priority);
-            renderDashboard();
-        });
-        prioritiesRow.content.appendChild(pill);
-    });
-    container.appendChild(prioritiesRow.row);
-
-    // Fila 7: Secciones
-    const sectionsRow = createRow('Sección', 'fa-solid fa-puzzle-piece');
-    sortedSections.forEach(section => {
-        const active = kanbanFilters.sections.includes(section);
-        const pill = createPill(section, active, () => {
-            if (active) kanbanFilters.sections = kanbanFilters.sections.filter(s => s !== section);
-            else kanbanFilters.sections.push(section);
-            renderDashboard();
-        });
-        sectionsRow.content.appendChild(pill);
-    });
-    container.appendChild(sectionsRow.row);
-
-    // Fila 7.5: Organizaciones de origen (SÓLO en el Kanban Personal)
-    const ws = window.githubApi.getActiveWorkspace();
-    if (ws === 'personal' && allOrgs.size > 0) {
-        const orgsRow = createRow('Orgs', 'fa-solid fa-building');
-        Array.from(allOrgs).sort().forEach(orgId => {
-            const active = kanbanFilters.orgs && kanbanFilters.orgs.includes(orgId);
-            const displayLabel = orgId === 'personal' ? 'PERSONAL' : orgId.replace(/-/g, ' ').toUpperCase();
-            const pill = createPill(displayLabel, active, () => {
-                if (!kanbanFilters.orgs) kanbanFilters.orgs = [];
-                if (active) kanbanFilters.orgs = kanbanFilters.orgs.filter(o => o !== orgId);
-                else kanbanFilters.orgs.push(orgId);
-                renderDashboard();
-            });
-            orgsRow.content.appendChild(pill);
-        });
-        container.appendChild(orgsRow.row);
+    container.replaceChildren();
+    const tools = document.createElement('div');
+    tools.className = 'kanban-filter-tools';
+    const category = document.createElement('label');
+    category.className = 'kanban-filter-category';
+    category.textContent = 'Tipo de filtro';
+    const selector = document.createElement('select');
+    selector.setAttribute('aria-label','Tipo de filtro');
+    selector.dataset.filterFocus = 'category';
+    for (const group of availableGroups) {
+        const option = document.createElement('option');
+        option.value = group.key;
+        const count = kanbanFilters[group.key]?.length || 0;
+        option.textContent = group.label + (count ? ` (${count})` : '');
+        selector.appendChild(option);
     }
+    selector.value = kanbanFilterView.group;
+    category.appendChild(selector);
+    tools.appendChild(category);
 
-    // Fila 8: Estados y Botón Limpiar
-    const lastRowWrapper = document.createElement('div');
-    lastRowWrapper.className = 'flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2 border-t border-slate-800/50';
-
-    const statesRow = createRow('Estados', 'fa-solid fa-list-check');
-    allStates.forEach(state => {
-        const active = kanbanFilters.states.includes(state);
-        const config = STATE_CONFIG[state];
-        const pill = createPill(state, active, () => {
-            if (active) kanbanFilters.states = kanbanFilters.states.filter(s => s !== state);
-            else kanbanFilters.states.push(state);
-            renderDashboard();
-        }, config.color);
-        statesRow.content.appendChild(pill);
-    });
-    lastRowWrapper.appendChild(statesRow.row);
-
-    const clearBtn = document.createElement('button');
-    clearBtn.className = 'text-[10px] font-black text-slate-500 hover:text-red-400 uppercase tracking-widest transition-all flex items-center gap-2 px-3 py-2 bg-slate-950 rounded-lg border border-slate-800 hover:border-red-900/50';
-    clearBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Limpiar todo';
-    clearBtn.onclick = () => {
-        kanbanFilters = { tags: [], members: [], agents: [], repos: [], states: [], milestones: [], themes: [], priorities: [], sections: [], orgs: [] };
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'text-xs font-bold text-slate-300 px-3 py-2 bg-slate-950 rounded-lg border border-slate-700';
+    clear.textContent = 'Limpiar todo';
+    clear.dataset.filterFocus = 'clear';
+    clear.onclick = () => {
+        for (const key of ['tags','members','agents','repos','states','milestones','themes','priorities','sections','orgs']) kanbanFilters[key] = [];
+        kanbanFilterView.groups = {};
         renderDashboard();
     };
-    lastRowWrapper.appendChild(clearBtn);
+    tools.appendChild(clear);
+    container.appendChild(tools);
 
-    container.appendChild(lastRowWrapper);
+    for (const group of availableGroups) {
+        const state = kanbanFilterView.groups[group.key] ||= {query:'',page:0};
+        const row = document.createElement('section');
+        row.className = 'kanban-filter-group';
+        row.dataset.filterGroup = group.key;
+        row.dataset.current = String(group.key === kanbanFilterView.group);
+        const title = document.createElement('h3');
+        title.className = 'kanban-filter-group-title';
+        title.id = 'kanban-filter-title-' + group.key;
+        const selected = kanbanFilters[group.key] || [];
+        title.textContent = group.label + (selected.length ? ` · ${selected.length} seleccionados` : '');
+        row.setAttribute('aria-labelledby',title.id);
+        row.appendChild(title);
+
+        const search = document.createElement('input');
+        search.type = 'search';
+        search.className = 'kanban-filter-search';
+        search.placeholder = 'Buscar ' + group.label.toLowerCase();
+        search.setAttribute('aria-label','Buscar ' + group.label.toLowerCase());
+        search.dataset.filterFocus = 'search:' + group.key;
+        search.value = state.query;
+        row.appendChild(search);
+
+        const list = document.createElement('div');
+        list.className = 'kanban-filter-results';
+        row.appendChild(list);
+
+        const paging = document.createElement('div');
+        paging.className = 'kanban-filter-pages';
+        const prev = document.createElement('button');
+        const next = document.createElement('button');
+        for (const button of [prev,next]) button.type='button';
+        prev.textContent = 'Anterior';
+        next.textContent = 'Siguiente';
+        prev.setAttribute('aria-label','Página anterior de ' + group.label);
+        next.setAttribute('aria-label','Página siguiente de ' + group.label);
+        const count = document.createElement('span');
+        count.className = 'text-xs text-slate-400';
+        count.setAttribute('aria-live','polite');
+        paging.append(prev,count,next);
+        row.appendChild(paging);
+
+        const renderOptions = () => {
+            const query = state.query.trim().toLocaleLowerCase();
+            const hits = group.options.filter(option => option.label.toLocaleLowerCase().includes(query)
+                || option.value.toLocaleLowerCase().includes(query));
+            const pages = Math.max(1,Math.ceil(hits.length/KANBAN_FILTER_PAGE_SIZE));
+            state.page = Math.min(Math.max(0,state.page),pages-1);
+            const first = state.page*KANBAN_FILTER_PAGE_SIZE;
+            list.replaceChildren();
+            for (const option of hits.slice(first,first+KANBAN_FILTER_PAGE_SIZE)) {
+                const active = selected.includes(option.value);
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = option.label;
+                button.dataset.filterFocus = group.key + ':' + option.value;
+                button.setAttribute('aria-pressed',String(active));
+                button.className = 'filter-pill px-3 py-1 text-xs font-bold rounded-full border transition-all ' +
+                    (active ? (option.color || 'bg-emerald-500 text-slate-950 border-emerald-500') : 'text-slate-300 border-slate-700 hover:border-slate-500');
+                button.onclick = () => {
+                    const choices = kanbanFilters[group.key] || [];
+                    kanbanFilters[group.key] = active ? choices.filter(value => value !== option.value) : [...choices,option.value];
+                    renderDashboard();
+                };
+                list.appendChild(button);
+            }
+            count.textContent = hits.length ? `${first+1}–${Math.min(first+KANBAN_FILTER_PAGE_SIZE,hits.length)} de ${hits.length}` : 'Sin resultados';
+            prev.disabled = state.page === 0;
+            next.disabled = state.page >= pages-1;
+        };
+        search.addEventListener('input', () => {state.query=search.value;state.page=0;renderOptions();});
+        prev.onclick = () => {state.page--;renderOptions();};
+        next.onclick = () => {state.page++;renderOptions();};
+        renderOptions();
+        container.appendChild(row);
+    }
+    selector.onchange = () => {
+        kanbanFilterView.group = selector.value;
+        for (const row of container.querySelectorAll('[data-filter-group]')) row.dataset.current = String(row.dataset.filterGroup === selector.value);
+    };
+    if (!panel.dataset.escapeListener) {
+        panel.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !panel.hidden) {
+                event.preventDefault();
+                toggleKanbanFilters();
+            }
+        });
+        document.getElementById('kanban-filters-toggle')?.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !panel.hidden) {
+                event.preventDefault();
+                toggleKanbanFilters();
+            }
+        });
+        panel.dataset.escapeListener = 'true';
+    }
+    syncKanbanFilterPanel();
+    if (focusKey && !panel.hidden) {
+        const target = [...container.querySelectorAll('[data-filter-focus]')].find(el => el.dataset.filterFocus === focusKey);
+        target?.focus({preventScroll:true});
+    }
 }
 
 let __workspaces__ = [];
@@ -1365,14 +1289,14 @@ async function renderWorkspaceSelector() {
 
     slot.innerHTML = `
         <div class="relative inline-block text-left" id="workspace-selector-container" style="z-index: 4000; max-width: min(100%, 90vw);">
-            <button type="button" class="flex items-center gap-2 px-3 py-1.5 bg-slate-900/60 border border-slate-800 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:border-slate-700 transition-all focus:outline-none" id="workspace-menu-button">
+            <button type="button" class="flex items-center gap-2 px-3 py-1.5 bg-slate-900/60 border border-slate-800 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:border-slate-700 transition-all focus:outline-none" id="workspace-menu-button" aria-controls="workspace-menu" aria-expanded="false">
                 <i class="fa-solid ${currentWs === 'personal' ? 'fa-user' : 'fa-building'} text-indigo-400"></i>
                 <span>${currentWsName}</span>
                 <i class="fa-solid fa-chevron-down text-slate-500 text-[10px]"></i>
             </button>
 
-            <div id="workspace-menu" class="hidden absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl bg-slate-950 border border-slate-800 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none overflow-y-auto" style="max-width:min(90vw,19rem); max-height:min(65dvh,420px); overscroll-behavior:contain;" role="menu">
-                <div class="py-1" role="none">
+            <div id="workspace-menu" class="hidden absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl bg-slate-950 border border-slate-800 shadow-2xl ring-1 ring-black ring-opacity-5 focus:outline-none overflow-y-auto" style="max-width:min(90vw,19rem); max-height:min(65dvh,420px); overscroll-behavior:contain;" role="group" aria-label="Organizaciones">
+                <div class="py-1">
                     ${itemsHtml}
                 </div>
             </div>
@@ -1382,16 +1306,55 @@ async function renderWorkspaceSelector() {
     const btn = document.getElementById('workspace-menu-button');
     const menu = document.getElementById('workspace-menu');
     if (btn && menu) {
-        btn.onclick = (e) => {
-            e.stopPropagation();
-            menu.classList.toggle('hidden');
+        const fit = () => {
+            menu.style.transform = '';
+            if (window.matchMedia('(max-width: 1023px)').matches) return;
+            const rect = menu.getBoundingClientRect();
+            const offset = rect.left < 8 ? 8 - rect.left : Math.min(0, window.innerWidth - 8 - rect.right);
+            menu.style.transform = offset ? `translateX(${offset}px)` : '';
         };
+        const close = (restoreFocus = false) => {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded','false');
+            if (restoreFocus) btn.focus();
+        };
+        btn.onclick = event => {
+            event.stopPropagation();
+            if (!menu.classList.contains('hidden')) { close(); return; }
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded','true');
+            fit();
+        };
+        menu.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {event.preventDefault();event.stopPropagation();close(true);}
+        });
+        btn.addEventListener('keydown',event => {
+            if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+                event.preventDefault();close(true);
+            }
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (menu.classList.contains('hidden')) btn.click();
+                menu.querySelector('button')?.focus();
+            }
+        });
         if (!window._workspaceMenuOutsideListener) {
-            document.addEventListener('click', event => {
+            const closeOutside = event => {
                 const currentButton = document.getElementById('workspace-menu-button');
                 const currentMenu = document.getElementById('workspace-menu');
                 if (currentButton && currentMenu && !currentButton.contains(event.target) && !currentMenu.contains(event.target)) {
                     currentMenu.classList.add('hidden');
+                    currentButton.setAttribute('aria-expanded','false');
+                }
+            };
+            document.addEventListener('click', closeOutside);
+            document.addEventListener('focusin',closeOutside);
+            window.addEventListener('resize', () => {
+                const currentMenu = document.getElementById('workspace-menu');
+                const currentButton = document.getElementById('workspace-menu-button');
+                if (currentMenu && currentButton && !currentMenu.classList.contains('hidden')) {
+                    currentMenu.classList.add('hidden');
+                    currentButton.setAttribute('aria-expanded','false');
                 }
             });
             window._workspaceMenuOutsideListener = true;

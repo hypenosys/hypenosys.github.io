@@ -106,6 +106,63 @@ layout: null
             display: none;
         }
 
+
+        /* HYP-132: bounded, searchable filters; one group on narrow screens. */
+        #kanban-filter-container[hidden], #workspace-menu.hidden { display: none !important; }
+        #kanban-filter-container { margin-bottom: 1rem; min-width: 0; }
+        #kanban-toolbar, #kanban-toolbar-actions { min-width: 0; flex-wrap: wrap; }
+        #kanban-toolbar-actions { max-width: 100%; }
+        #kanban-toolbar-actions button { min-height: 44px; }
+        #kanban-filter-bar { display: grid; gap: .75rem; min-width: 0; }
+        .kanban-filter-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; }
+        .kanban-filter-category { display: none; }
+        .kanban-filter-group { border: 1px solid #334155; border-radius: .65rem; padding: .6rem; min-width: 0; }
+        .kanban-filter-group-title { font-size: .75rem; font-weight: 700; color: #cbd5e1; margin: 0 0 .45rem; }
+        .kanban-filter-search, .kanban-filter-category select {
+            width: 100%; max-width: 100%; min-width: 0; padding: .55rem;
+            border: 1px solid #475569; border-radius: .4rem; background: #020617; color: #f1f5f9;
+        }
+        .kanban-filter-results { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; min-width: 0; }
+        .kanban-filter-results button { min-height: 36px; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+        .kanban-filter-pages { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+        .kanban-filter-pages button { border: 1px solid #475569; border-radius: .35rem; padding: .35rem .65rem; min-height: 36px; }
+        .kanban-filter-pages button:disabled { opacity: .45; }
+        #kanban-filter-container button:focus-visible, #kanban-filter-container input:focus-visible,
+        #kanban-filter-container select:focus-visible, #kanban-toolbar button:focus-visible,
+        #workspace-menu button:focus-visible, #workspace-menu-button:focus-visible {
+            outline: 2px solid #8be9fd !important; outline-offset: 2px;
+        }
+        #workspace-menu { box-sizing: border-box; }
+        #workspace-menu button { white-space: normal; overflow-wrap: anywhere; min-height: 36px; min-width: 0; }
+        @media (min-width: 1024px) {
+            #kanban-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .kanban-filter-tools { grid-column: 1 / -1; }
+        }
+        @media (max-width: 1023px) {
+            .dashboard-page .gh-mobile-toggle { display: inline-flex; }
+            .dashboard-page .gh-mobile-actions { display: flex; }
+            .dashboard-page .gh-nav-content {
+                display: none; position: absolute; top: var(--gh-h); left: 0; right: 0;
+                background: #0f172a; flex-direction: column; padding: .75rem;
+                border-bottom: 1px solid var(--gh-border); gap: .75rem; align-items: stretch;
+                min-width: 0;
+            }
+            .dashboard-page .gh-nav-content.open { display: flex; max-height: calc(100dvh - var(--gh-h)); overflow-y: auto; overscroll-behavior: contain; }
+            .dashboard-page .gh-nav-groups { flex-direction: column; align-items: stretch; width: 100%; }
+            .dashboard-page .gh-dropdown-content { position: static; box-shadow: none; border: 0; display: block; min-width: 0; padding-left: .5rem; }
+            .dashboard-page .gh-auth-section { border-left: none; padding-left: 0; width: 100%; justify-content: flex-start; }
+            .dashboard-page #header-status-slot, #workspace-selector-container { width: 100%; min-width: 0; max-width: 100% !important; }
+            #workspace-menu-button { min-height: 44px; max-width: 100%; }
+            #workspace-menu { position: static !important; left: auto !important; right: auto !important; width: 100%; max-width: 100% !important; max-height: none !important; overflow: visible !important; transform: none !important; }
+            #workspace-menu button { min-height: 44px; }
+            .kanban-filter-category { display: block; flex: 1 1 12rem; min-width: 0; }
+            .kanban-filter-group:not([data-current="true"]) { display: none; }
+            .kanban-filter-results button, .kanban-filter-pages button, .kanban-filter-tools button { min-height: 44px; }
+        }
+        @media (max-width: 480px) {
+            body.dashboard-page > main { padding-left: .75rem; padding-right: .75rem; min-width: 0; }
+        }
+
         /* Chips horizontal scroll */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -115,7 +172,7 @@ layout: null
         }
     </style>
 </head>
-<body class="h-full text-slate-100 flex flex-col">
+<body class="dashboard-page h-full text-slate-100 flex flex-col">
     <div id="member-filters-bar" class="member-filters-bar bg-slate-900 border-b border-slate-800 px-6 py-2">
         <div class="max-w-[1600px] mx-auto w-full flex items-center justify-between gap-4">
             <div id="member-filters" class="flex flex-wrap items-center gap-2 transition-all duration-300 max-h-[1000px] overflow-hidden"></div>
@@ -194,33 +251,30 @@ layout: null
 
         <!-- Kanban Board -->
         <section>
-            <!-- Kanban Filter Bar -->
-            <div id="kanban-filter-container" class="mb-6 bg-slate-900 border border-slate-800 rounded-2xl shadow-sm overflow-hidden transition-all duration-300 max-h-0 opacity-0" style="margin-bottom: 0;">
-                <div id="kanban-filter-bar" class="p-4 space-y-4">
-                    <!-- Filters will be injected here -->
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+            <div id="kanban-toolbar" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
                 <h2 class="text-xl font-bold flex items-center gap-2">
                     <i class="fa-solid fa-table-columns text-emerald-400"></i> Kanban de Operaciones
                 </h2>
-                <div class="flex items-center gap-2">
-                    <button id="kanban-filters-toggle" onclick="toggleKanbanFilters()" class="relative bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2" title="Mostrar/Ocultar filtros">
+                <div id="kanban-toolbar-actions" class="flex items-center gap-2">
+                    <button id="kanban-filters-toggle" type="button" aria-controls="kanban-filter-container" aria-expanded="false" onclick="toggleKanbanFilters()" class="relative bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2" title="Mostrar/Ocultar filtros">
                         <i class="fa-solid fa-filter text-emerald-400"></i>
                         <span id="kanban-filters-label">Filtros</span>
                         <span id="kanban-filters-arrow">▼</span>
-                        <div id="active-filters-count" class="hidden bg-emerald-500 w-2.5 h-2.5 rounded-full border border-slate-900 ml-1"></div>
+                        <div id="active-filters-count" aria-hidden="true" class="hidden bg-emerald-500 w-2.5 h-2.5 rounded-full border border-slate-900 ml-1"></div>
                     </button>
                     <button id="global-kanban-toggle" onclick="toggleAllTasks()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 px-3 rounded-lg text-sm transition-all flex items-center gap-2" title="Contraer/Expandir todas las tareas">
                         <i class="fa-solid fa-chevron-up"></i>
                     </button>
                     <!-- Custom Local Actions Container -->
                     <div id="local-kanban-actions" class="flex items-center gap-2"></div>
-                    <button onclick="openCreateTaskModal()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2">
+                    <button id="kanban-new-task" type="button" onclick="openCreateTaskModal()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i> Nueva Tarea
                     </button>
                 </div>
+            </div>
+            <!-- Filters follow the toolbar so Nueva Tarea never sits below the filter list. -->
+            <div id="kanban-filter-container" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-sm" hidden inert>
+                <div id="kanban-filter-bar" class="p-3 sm:p-4"></div>
             </div>
             <div id="kanban-board" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Columns -->
