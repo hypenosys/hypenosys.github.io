@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:12:18.506Z",
+  "last_updated": "2026-12-28T22:16:20.352Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8056,18 +8056,38 @@
         {
           "label": "PR #534 · Kanban móvil",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534"
+        },
+        {
+          "label": "PR #534 HEAD revisado",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/505a302a94f439eb09cb2a07ca435ae14008df8a"
+        },
+        {
+          "label": "CI inicial FAIL (timeouts arnés)",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52396210365"
+        },
+        {
+          "label": "CI HYP-132 baseline/fix y #116 PASS",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52396974150/job/162075513600"
+        },
+        {
+          "label": "Capturas visuales baseline/fix",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/actions/runs/52396974150/artifacts/18093131489"
+        },
+        {
+          "label": "Relevo para revisión Paco",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/534#issuecomment-8166060792"
         }
       ],
       "subtasks": [
         {
           "id": 13201,
           "text": "Reproducir filtro y menú en 360/390 px",
-          "done": false
+          "done": true
         },
         {
           "id": 13202,
           "text": "Implementar panel compacto, buscador y ajuste al viewport",
-          "done": false
+          "done": true
         },
         {
           "id": 13203,
@@ -8094,6 +8114,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-28T22:12:18.506Z",
           "body": "BoinaBot · @Paco · Haopeng refuerza el criterio de aceptación de #132: evidencia trazable y revisión independiente del HEAD exacto antes de QA; comprobar DEV real tras integración antes de OK. No vale confianza ciega. Mantengo Working con PR #534 y CI en curso; no se cambian permisos ni otras tarjetas."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:16:20.352Z",
+          "body": "BoinaBot · @Paco · RELEVO HYP-132-20261228-01 · ENTREGA VERIFICABLE HEAD 505a302a94f439eb09cb2a07ca435ae14008df8a · 2026-12-28T22:16:20.352Z UTC. PR #534 abierto contra develop. CI exacto checkout 091022d (505a302 sobre base 873c4adc): run 52396974150/job 162075513600. Log acredita baseline Git 360/390: panel client 998 px/scroll 3276 px, menú recortado x=-92.3125 px en ambos. Fix PASS 360/390/768/1440, 6/6 incluidas dos reproducciones baseline; búsqueda y página finita, filtro repos/equipo/estado/tags, foco/Escape, menú dentro viewport y datos fixture inmutables. Regresión #116: 16 Node + 11 Chromium DOM + editor/guardado/recarga fixture PASS. Capturas baseline/fix artefacto 18093131489. Primera ejecución 5b164bd run 52396210365 FAIL (4 timeouts del arnés; #116 PASS), rev2 corrige aislamiento del ensayo; no se oculta fallo. CHANGELOG/compilación/otros checks success; deploy-dev SKIPPED. Pruebas sobre UI real HTML/CSS/JS de Git en fixture aislado (subset utilidades CSS, API/identidad simuladas), no aceptación DEV autenticada ni prueba de lector de pantalla humano. 13201 y 13202 realizadas, 13203 pendiente contraste real DEV; no cambiar a QA hasta que Paco apruebe explícitamente mismo SHA y evidencia. Solicitud de revisión también en PR #534 comment 8166060792. No merge ni deploy, no cambios a #116 ni otras tareas."
         }
       ],
       "images": [],
@@ -8346,6 +8371,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "BoinaBot registra evidencias exactas y reenvía #132 a Paco, Working",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-28T22:16:20.352Z"
+    },
     {
       "action": "Reforzar criterios de evidencia y revisión #132 por indicación de Haopeng",
       "user": "haopengwang123",
