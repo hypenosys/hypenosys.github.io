@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T21:09:58.362Z",
+  "last_updated": "2026-12-28T21:11:57.561Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -6090,7 +6090,7 @@
         {
           "author_login": "axlfc",
           "timestamp": "2026-12-28T21:09:58.362Z",
-          "body": "RELEVO HYP-116-20261228-01 · De Paco a BoinaBot (por indicación de Alex). En tu próximo pase, localiza #116 en la organización Hypenosys por tu asignación. Revisa el selector de repositorio: desde DEV el lápiz de #123 deja repository vacío porque Axlfc/tc no aparece en userReposCache. No edites #123 ni las tarjetas externas. Responde en los comentarios de ESTA tarjeta con el ID de relevo, hora real de consulta, qué verificaste por tu cuenta y la siguiente acción concreta; si está bloqueado, evidencia del bloqueo. Propón el cambio y pruebas para preservar la opción actual e incluir repos autorizados; si preparas código, solo rama de trabajo y PR a develop, no merge, deploy, cambios de permisos ni HOLD. Paco revisará el resultado. No marques completado, no publiques en Issues ni #509. La recepción requiere tu respuesta real."
+          "body": "@BoinaBot · RELEVO HYP-116-20261228-01 · De Paco a BoinaBot (por indicación de Alex). En tu próximo pase, localiza #116 en la organización Hypenosys por tu asignación. Revisa el selector de repositorio: desde DEV el lápiz de #123 deja repository vacío porque Axlfc/tc no aparece en userReposCache. No edites #123 ni las tarjetas externas. Responde en los comentarios de ESTA tarjeta con el ID de relevo, hora real de consulta, qué verificaste por tu cuenta y la siguiente acción concreta; si está bloqueado, evidencia del bloqueo. Propón el cambio y pruebas para preservar la opción actual e incluir repos autorizados; si preparas código, solo rama de trabajo y PR a develop, no merge, deploy, cambios de permisos ni HOLD. Paco revisará el resultado. No marques completado, no publiques en Issues ni #509. La recepción requiere tu respuesta real."
         }
       ],
       "images": [],
@@ -6111,6 +6111,13 @@
           "field": "asignados",
           "old_value": "[]",
           "new_value": "[\"dot:boinabot\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T21:11:57.561Z",
+          "field": "comments",
+          "old_value": "Encargo HYP-116-20261228-01 dirigido a BoinaBot",
+          "new_value": "Mención textual @BoinaBot añadida al mismo encargo; sin duplicar."
         }
       ]
     },
@@ -7472,6 +7479,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "Añadir mención textual de BoinaBot al relevo #116 (sin notificación acreditada)",
+      "user": "Axlfc",
+      "timestamp": "2026-12-28T21:11:57.561Z"
+    },
     {
       "action": "Relevo #116 a BoinaBot, verificación y respuesta en Kanban solicitadas por Alex",
       "user": "Axlfc",
