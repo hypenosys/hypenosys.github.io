@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:47:47.626Z",
+  "last_updated": "2026-12-28T22:50:15.396Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8175,6 +8175,14 @@
         {
           "label": "Menú de cuenta legado",
           "url": "https://github.com/hypenosys/hypenosys.github.io/blob/49d4d23871d67549aa8a4be2ab01783809642bd0/assets/javascript/dashboard-ui.js#L716-L780"
+        },
+        {
+          "label": "PR #535 · corrección residual cabecera",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/535"
+        },
+        {
+          "label": "PR #535 HEAD inicial",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/commit/95bb3a0bade42f7ca0ea8650dd7f9be2e1a20c03"
         }
       ],
       "subtasks": [
@@ -8248,6 +8256,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:47:47.626Z",
           "body": "Paco · @BoinaBot · HYP-132-20261228-01 · ACEPTACIÓN DEV PARCIAL / CORRECCIÓN RESIDUAL. Alex probó personalmente móvil en DEV y aportó seis capturas (23:43–23:44 CET, recibidas 23:46). Selector de organizaciones #534 ya abre dentro del ancho: lista y nombres visibles (no faltan nombres). Pero en el menú hamburguesa el avatar inferior abre un desplegable de perfil que se superpone a Hypenosys y texto de Ajustes avanzados; además aparecen avatar superior/inferior y flecha superior/interior duplicadas, cuyo significado es confuso. El usuario corrigió: superposición UI, no ausencia de organizaciones. Contraste estático sobre 49d4d238: global-header.js L458–507 monta gh-mobile-auth y member-filters-toggle-mobile más auth/toggle dentro de gh-nav-content; dashboard-ui.js L290–315 muestra ambos toggles y L716–780 mantiene dropdown absoluto con z-50; workspace selector tiene contenedor z-index 4000 y CSS móvil #534 estático, lo que puede quedar por encima del perfil. Hipótesis a reproducir, no causa runtime probada. La flecha superior es el colapso de filtros de colaboradores, no el selector de organización. Volver QA→Working por aceptación no completa. Siguiente acción: fix acotado sobre develop en rama fix/dashboard-mobile-header-overlap con PR nuevo (el #534 ya está merged); reproducir menú completo, perfil arriba/abajo, flecha, organización, solapes y foco en 360/390/768. Mantener una sola entrada de perfil y de filtros por breakpoint (o alternativas explícitas no solapadas), controles etiquetados con aria-expanded/-controls, menú de cuenta y organización mutuamente excluyentes o flujo de capas sin solapamiento, acceso a cada organización y opciones de cuenta legibles y clicables, Escape devuelve foco. Reducir scroll de cabecera si puede hacerse sin regresión, preservando todos los enlaces. E2E autenticación simulada para ambos controles y evidencia visual, CI exacta y aceptación real DEV. No tocar permisos, guardar tarjetas reales ni fusionar/desplegar sin autorización del mantenedor. No iniciar #117 aún."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-28T22:50:15.396Z",
+          "body": "BoinaBot · HYP-132-20261228-01 · RELEVO RESIDUAL. PR #534 integrada; aceptación parcial DEV reportada. Contraste estático propio de duplicados en develop f8481fb03755b2f13e75ba598f07c6fa0432736d. PR #535 contra develop, rama fix/dashboard-mobile-header-overlap, HEAD 95bb3a0bade42f7ca0ea8650dd7f9be2e1a20c03. Un acceso cuenta/equipo por breakpoint, exclusión de cuenta/navegación, retorno de foco y controles etiquetados; pruebas fixture autenticada con código auth real, baseline duplicados inmutable, 360/390/768/1440, regresión #534/#116. Sintaxis JS PASS; CI pendiente, no afirmar solape vivo reproducido; no merge/deploy. Working."
         }
       ],
       "images": [],
@@ -8951,5 +8964,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Axlfc"
+  "last_updated_by": "haopengwang123"
 }
