@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T22:27:12.843Z",
+  "last_updated": "2026-12-28T22:29:46.743Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -8546,6 +8546,122 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created por solicitud de Alex: mapa de contratos funcionales y storyboard."
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "integration_key": "hypenosys-evidence-observatory",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": "feat/evidence-observatory",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-28",
+      "title": "[Hypenosys] Evidence Observatory — fiscalización funcional y storyboard transversal",
+      "descripcion": "Un catálogo de contratos y evidencias de todos los repositorios y proyectos autorizados, incluidos proyectos internos de TC: humanos y agentes consultan la misma referencia por organización, repo, project_id, card_id y feature_id. Reutiliza Engineering Control, Task Flow (#91) y artefactos CI Forgejo/GitHub, con #135 como piloto visual. No duplicar Kanban ni hacer de capturas una fuente de autoridad. Vista interna y eventual resumen público saneado en evidence.hypenosys.com; DNS/publicación requieren autorización específica.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Engineering Control / Evidence Observatory",
+      "prioridad": "Critical",
+      "milestone": "M2",
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": 16,
+      "story_points": null,
+      "tags": [
+        "evidence",
+        "storyboard",
+        "mcp",
+        "qa",
+        "roadmap-2027",
+        "fase-02-siguiente"
+      ],
+      "external_links": [
+        {
+          "label": "Engineering Control",
+          "url": "https://dev.hypenosys.com/control/engineering/"
+        },
+        {
+          "label": "Task Flow #91",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=91"
+        },
+        {
+          "label": "Piloto TC #135",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=135"
+        },
+        {
+          "label": "Caso real cerrado #116",
+          "url": "https://dev.hypenosys.com/control/task-flow/?task=116"
+        },
+        {
+          "label": "Contrato de evidencias R3",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/blob/aba9107d0afbc055dccef42586305d34a06d2fa6/engineering/README.md"
+        },
+        {
+          "label": "Reporter visual TC existente",
+          "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/e2e/helpers/reporter.ts"
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 13601,
+          "text": "Contrato versionado de evidencia verificable por workspace/repo/project/feature/card/SHA; deduplicar espejo y run",
+          "done": false
+        },
+        {
+          "id": 13602,
+          "text": "Ingestión de artefactos CI con hash, checks, resultado, captura saneada y permiso de lectura",
+          "done": false
+        },
+        {
+          "id": 13603,
+          "text": "Vista finita y accesible por filtros; historial por versiones y cobertura de contratos",
+          "done": false
+        },
+        {
+          "id": 13604,
+          "text": "MCP consulta por ID con ACL derivada de principal y fuente compartida; tests de aislamiento",
+          "done": false
+        },
+        {
+          "id": 13605,
+          "text": "Publicación opt-in de evidencia sintética saneada; vista pública sin secretos, etiquetas de límites y retención",
+          "done": false
+        }
+      ],
+      "acceptance_criteria": "Cada funcionalidad/proyecto autorizado tiene contrato estable y evidencia vinculada al SHA, run, tipo de test, estado PASS/FAIL/SKIP/NOT_RUN, entorno, navegador/fixture, artefacto/hash, aprobación humana cuando aplique. Un humano y un agente con permisos pueden consultar la misma evidencia por ID desde sesiones separadas; un actor ajeno no obtiene siquiera contenido privado mediante URL o metadatos. Integrar repo TC y un segundo repo con herramienta diferente, preservar jerarquía workspace/proyecto TC y no confundir CI con aprobación/merge/deploy. Vista web responsive, búsqueda y filtros finitos sin scroll infinito; historia por ejecución inmutable, no datos reales ni secretos en capturas; vista pública solo evidencia sintética autorizada y cobertura explícita. Sello de tiempo y procedencia, retención/revocación, errores y PR obsoletos visibles. No certificar ausencia absoluta de bugs ni cumplimiento legal. No DNS/producción hasta aprobación humana.",
+      "blocks": [],
+      "blocked_by": [
+        "91",
+        "103",
+        "135"
+      ],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:29:46.743Z",
+          "body": "Alex solicita fiscalización total: humanos, agentes y proyectos internos de TC deben poder descubrir y consultar evidencia sin que alguien reenvíe enlaces. Propuesta de subdominio evidence.hypenosys.com, aún no configurado. No duplicar Task Flow ni el Engineering Engine."
+        }
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-28T22:29:46.743Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created por solicitud de Alex: Evidence Observatory transversal."
         }
       ]
     }
