@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-28T23:34:42.045Z",
+  "last_updated": "2026-12-29T12:11:16.476Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -9130,9 +9130,482 @@
           "new_value": "Created por solicitud de Alex: Evidence Observatory transversal."
         }
       ]
+    },
+    {
+      "id": 137,
+      "integration_key": "community-sec-001-f1",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Auditoría de configuración y capacidades",
+      "descripcion": "Inventario documentado de versión, capacidades nativas, acceso y configuración; análisis de compatibilidad sin cambios.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Informe privado con configuración contrastada, fuente, limitaciones, estado por control y recomendaciones; no se presume acceso ni se publica información interna.",
+      "blocks": [
+        "138",
+        "139",
+        "140",
+        "144"
+      ],
+      "blocked_by": [],
+      "comments": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "body": "BoinaBot · Iniciativa registrada por solicitud del propietario. Ocho fases relacionadas; contenido interno y evidencia en entorno privado. No altera el WIP ni el relevo ya acordado. Sin cambios de configuración, sanciones o despliegue."
+        }
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "integration_key": "community-sec-001-f2",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Prevención y moderación antispam",
+      "descripcion": "Evaluar controles nativos, experiencia de incorporación, ajustes proporcionales y reversibles.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Propuesta comparativa, pruebas sintéticas de uso legítimo y spam, plan de rollback y aprobación según impacto.",
+      "blocks": [
+        "144"
+      ],
+      "blocked_by": [
+        "137"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "integration_key": "community-sec-001-f3",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Revisión de incidencias de moderación",
+      "descripcion": "Definir investigación basada en evidencia y revisión humana, sin sanción automática.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Clasificación justificada y evidencia en espacio restringido; falsos positivos y revisión humana documentados.",
+      "blocks": [
+        "140",
+        "144"
+      ],
+      "blocked_by": [
+        "137"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "integration_key": "community-sec-001-f4",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Evaluación de moderación asistida por IA",
+      "descripcion": "Comparar capacidades nativas antes de proponer integración soberana; enfoque explicable y revisable.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Piloto aislado con fixtures, controles de datos no confiables, puntuación calibrada y aprobación humana, sin decisiones irreversibles automáticas.",
+      "blocks": [
+        "141",
+        "144"
+      ],
+      "blocked_by": [
+        "137",
+        "139",
+        "142"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "integration_key": "community-sec-001-f5",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Integración privada con TC y THE MACHINE",
+      "descripcion": "Diseñar integración por interfaces oficiales y dashboard con permisos; evitar duplicidades.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Pruebas de API/eventos y acceso autorizado, rechazo de acceso ajeno, trazabilidad; sin datos privados en frontend público.",
+      "blocks": [
+        "143",
+        "144"
+      ],
+      "blocked_by": [
+        "140",
+        "142"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "integration_key": "community-sec-001-f6",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Privacidad y gobernanza de moderación",
+      "descripcion": "Definir minimización, retención, permisos y supervisión de decisiones.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Política y matriz de accesos revisadas; evaluación antes de transferencias externas, rectificación y control de retención.",
+      "blocks": [
+        "140",
+        "141",
+        "143",
+        "144"
+      ],
+      "blocked_by": [
+        "137"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "integration_key": "community-sec-001-f7",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Observabilidad de moderación",
+      "descripcion": "Diseñar eventos estructurados y auditoría con acceso restringido.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Esquema y pruebas de trazabilidad y minimización; errores y límites verificables sin datos personales ni secretos.",
+      "blocks": [
+        "144"
+      ],
+      "blocked_by": [
+        "141",
+        "142"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "integration_key": "community-sec-001-f8",
+      "organizationId": "hypenosys",
+      "repository": null,
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2026-12-29",
+      "title": "[Community] Aceptación, pruebas y despliegue controlado",
+      "descripcion": "Plan de pruebas, configuración previa y rollback; revisión independiente antes de cambios críticos.",
+      "task_type": "feature",
+      "tema_principal": "Security / Community",
+      "seccion": "COMMUNITY-SEC-001",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Unassigned",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "community",
+        "moderation",
+        "community-sec-001"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Evidencia PASS/FAIL/NOT_RUN por versión, ambiente y caso; pruebas positivas/negativas, revisión de permisos y aceptación humana; sin despliegue crítico sin autorización.",
+      "blocks": [],
+      "blocked_by": [
+        "138",
+        "139",
+        "140",
+        "141",
+        "142",
+        "143"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:11:16.476Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: COMMUNITY-SEC-001"
+        }
+      ]
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore(kanban): registrar iniciativa COMMUNITY-SEC-001",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-29T12:11:16.476Z"
+    },
     {
       "action": "BoinaBot registra evidencias exactas y reenvía #132 a Paco, Working",
       "user": "haopengwang123",
@@ -9279,5 +9752,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "axlfc"
+  "last_updated_by": "haopengwang123"
 }
