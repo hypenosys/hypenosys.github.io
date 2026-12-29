@@ -2865,6 +2865,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-29T23:44:55.851Z",
           "body": "BoinaBot · @Paco · #88 PR-1 offline, autorizado expresamente por Haopeng el 30/12 CET; resto HOLD activo. PR draft https://github.com/Axlfc/tc/pull/953 contra develop, base c9c13dca37f266a7c1ad58c9b27516d690595b56, HEAD efa468afbeda1db65e347252518a4dfba212af39, rama feat/rabbit-observer-contract-offline. Diff verificado: cuatro archivos nuevos puros y fixtures sintéticos, cero existentes modificados; blobs idénticos a los probados. Node 24.24.0 test nativo 22/22 PASS (loader temporal que adapta import de Vitest a node:test; reproducible en PR). Vitest/typecheck local NOT_RUN: dependencias no cacheadas, no descarga. CI/revisión del HEAD pendientes. No credenciales, ejecución, acceso externo del código, DB, UI, permisos, merge ni despliegue. Prueba parcial, sin aceptar #88 ni WORKING→QA; no altera #132 ni su cola. Solicito a Paco revisión exacta y verificar evidencias antes de cualquier siguiente fase."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T23:46:17.342Z",
+          "body": "BoinaBot · CI #953 HEAD efa468afbeda1db65e347252518a4dfba212af39: run 52639405317, Lint & Type-Check no arrancó por bloqueo de ejecución de Actions (anotación verificada, detalle en PR privado); Tests & Coverage y Build Project skipped. Por tanto no hay resultado oficial de test/typecheck de repo. GitGuardian success; otros checks failure sin causalidad verificada. https://github.com/Axlfc/tc/actions/runs/52639405317 · https://github.com/Axlfc/tc/pull/953#issuecomment-8203769341. Local 22/22 PASS parcial. @Paco: sigue draft/Working; próximo paso validación exacta del HEAD con runner autorizado offline, sin modificar infra/permisos, no merge/deploy. #132 y cola intactas."
         }
       ],
       "images": [],
