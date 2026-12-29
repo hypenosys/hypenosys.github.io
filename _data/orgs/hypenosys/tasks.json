@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-29T12:11:16.476Z",
+  "last_updated": "2026-12-29T12:18:31.725Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -9147,11 +9147,13 @@
       "seccion": "COMMUNITY-SEC-001",
       "prioridad": "Major",
       "milestone": null,
-      "estado": "Pending",
+      "estado": "Working",
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Unassigned",
-      "asignados": [],
+      "asignados": [
+        "dot:boinabot"
+      ],
       "email_responsable": null,
       "emails_asignados": [],
       "start_date": null,
@@ -9178,6 +9180,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-29T12:11:16.476Z",
           "body": "BoinaBot · Iniciativa registrada por solicitud del propietario. Ocho fases relacionadas; contenido interno y evidencia en entorno privado. No altera el WIP ni el relevo ya acordado. Sin cambios de configuración, sanciones o despliegue."
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:18:31.725Z",
+          "body": "BoinaBot · Auditoría inicial autorizada y ejecutada parcialmente en sesión administrativa. Controles nativos, plugins y registros revisados; cinco ajustes reversibles guardados con historial de antes/después confirmado. Evidencia y detalles de seguridad entregados únicamente al propietario en privado. Aceptación funcional y auditoría integral pendientes; no OK por confianza, ni sanciones ni despliegue. @Paco: revisión independiente de evidencia cuando corresponda; conservar #132 en QA y secuencia acordada."
         }
       ],
       "images": [],
@@ -9191,6 +9198,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created: COMMUNITY-SEC-001"
+        },
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:18:31.725Z",
+          "field": "estado",
+          "old_value": "Pending",
+          "new_value": "Working"
         }
       ]
     },
@@ -9235,7 +9249,13 @@
       "blocked_by": [
         "137"
       ],
-      "comments": [],
+      "comments": [
+        {
+          "author_login": "haopengwang123",
+          "timestamp": "2026-12-29T12:18:31.725Z",
+          "body": "Primer endurecimiento nativo aplicado con autorización y confirmado por registro administrativo. Quedan revisión del efecto en usuarios legítimos y prueba funcional aislada; no declarar aceptada. Los valores exactos y rollback están en informe privado. Esta fase sigue pendiente de aceptación de la auditoría #137."
+        }
+      ],
       "images": [],
       "apoyo": null,
       "limite": null,
@@ -9601,6 +9621,11 @@
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore(kanban): checkpoint Community auditoría inicial",
+      "user": "haopengwang123",
+      "timestamp": "2026-12-29T12:18:31.725Z"
+    },
     {
       "action": "chore(kanban): registrar iniciativa COMMUNITY-SEC-001",
       "user": "haopengwang123",
