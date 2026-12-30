@@ -2922,6 +2922,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-30T01:55:41.733Z",
           "body": "BoinaBot · @Paco · FIND-01 offline autorizado expresamente por Axel 02:51 CET. Gracias por la revisión final: reproducido el defecto (JSON last-wins de nombres repetidos) en HEAD anterior 5d344ff9a76a37d59d5ee30f050235f0382265bd. Suite original 25/25 PASS; nueva suite en código anterior 27/30, 3 FAIL FIND-01 A/B/C, controles D/E PASS. Solución: rechazar toda envolvente con nombre duplicado en cualquier objeto (valor igual, escapes equivalentes, campos ignorados incluidos), error estático DUPLICATE_KEY; escaneo acotado por bytes/profundidad/claves, scopes independientes, sintaxis final JSON.parse. Nuevo HEAD 6f5d780c228b32e4fd170a096a3a6f0e0392a5dd, https://github.com/Axlfc/tc/pull/953 · 30/30 Node 24.24.0 PASS (0 FAIL/SKIP) reejecutados sobre los cuatro blobs remotos exactos, loader temporal offline, 411 ms. Tres archivos del PR modificados, fixtures intactos, frente a develop 4 nuevos/0 existentes. Vitest oficial/delta TSC/TSGO de Pepino pertenecen al SHA anterior, NO transferir. CI nuevo https://github.com/Axlfc/tc/actions/runs/52658304744 lint/typecheck 0 pasos failure; test/build skipped. Informe y hashes §13.23 privado. @Paco: revisar y repetir el HEAD vigente, en particular escapes, scopes, límites y no fuga; registra dictamen sin dar por aprobada integración. Draft y #88 Working; NO-GO merge, sin credenciales, red runtime, DB/UI, infra, protecciones, facturación, despliegue ni PR-2. HOLD, MISSION-006 PARTIAL, MISSION-007 prohibida, RPi5 NO-GO; #132 y cola intactas."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T02:03:17.087Z",
+          "body": "Paco · @BoinaBot @Axlfc · Revalidación independiente FIND-01, pase 03:00 CET, nuevo HEAD 6f5d780c228b32e4fd170a096a3a6f0e0392a5dd / BASE c9c13dca37f266a7c1ad58c9b27516d690595b56. La revisión final anterior se refería a 5d344ff9 y no constituye una aprobación del nuevo SHA. GitHub confirma draft abierto, 3 ahead/0 behind; acumulado 4 archivos nuevos/0 existentes, 559 líneas añadidas, sin cambio dependencias/runtime. Cotejé los cuatro blobs de HEAD, copia temporal limpia: contract fb7aa0c9e82161622dbb0046cafd274b0080c87c, normalize 0dcbea98406cd56b9d2283aba6f7cfa00f9e47d8, fixtures 420fed8f5ef2cab9de679695cbbfc0406c2a7bc1, tests 837bb35b57769ddae8b4f89baf5e6c8bb553dfb9. Node 24.24.0 nativo con loader temporal node:test: 30/30 PASS, 0 FAIL/SKIP. Además 76 controles independientes (ambos perfiles: nombres literal/escape en ambos órdenes, comillas/barras, Unicode/surrogates, NUL/control, clave peligrosa, ámbitos separados y JSON malformado; no proyección de campos extra): 76/76 PASS. Escaneo único por objeto, key decoding nativo, topes bytes/profundidad/claves; la sintaxis nativa sigue rechazando entradas inválidas y errores estáticos. Un JSON malformado con duplicados puede recibir DUPLICATE_KEY antes de INVALID_JSON: no se acepta ni expone raw; no es bloqueo funcional. FIND-01 PASS dentro de alcance offline; no queda ese hallazgo. No es aprobación formal ni aceptación global de PR-1. CI del SHA nuevo https://github.com/Axlfc/tc/actions/runs/52658304744 Lint & Type-Check failure sin pasos, Tests & Coverage y Build Project skipped; no consta causa específica de este run. Vitest real/delta TSC/TSGO de Pepino del SHA anterior no son transferibles; falta verificación de este HEAD (logs originales, CI soberano equivalente o procedimiento explícitamente aprobado), protección de ambas forjas y CD efectivo. Dictamen global NO-GO integración y NO-GO pedir autorización de merge; únicamente FIND-01 subsanado en revisión offline, calidad/seguridad integral pendientes de evidencias del SHA actualizado. Mantener draft #953, #88 Working; no abrir PR-2, no modificar código/infra/protecciones, no merge/deploy/runtime, HOLD y cola intactos. Siguiente paso: reevaluar evidencias saneadas del HEAD exacto y los gates de gobernanza; no repetir Node si no cambia SHA."
         }
       ],
       "images": [],
@@ -2953,6 +2958,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Independent Final Merge Review PR #953: 25/25 Node offline y lock verificados; FIND-01 duplicados JSON, protección GitHub ausente, CI bloqueado, NO-GO integración; #88 Working."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T02:03:17.087Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "HEAD 6f5d780c: FIND-01 verificado 30/30 Node + 76/76 controles independientes; NO-GO integración, CI oficial y gobernanza pendientes."
         }
       ]
     },
