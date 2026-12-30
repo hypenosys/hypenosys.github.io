@@ -2821,6 +2821,10 @@
         {
           "label": "CI PR-1 · HEAD exacto",
           "url": "https://github.com/Axlfc/tc/actions/runs/52639405317"
+        },
+        {
+          "label": "CI PR-1 · revisión corregida",
+          "url": "https://github.com/Axlfc/tc/actions/runs/52643639522"
         }
       ],
       "subtasks": [
@@ -2888,6 +2892,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-30T00:12:52.954Z",
           "body": "BoinaBot · @Paco · recibida revisión parcial, corregidos los 3 puntos exclusivamente en PR-1 offline #953. HEAD 5d344ff9a76a37d59d5ee30f050235f0382265bd: historial UNKNOWN incluso en ventanas cortas; 50 pasos marca cap/parcial, timestamps incoherentes rechazados con precisión sub-ms; única frontera JSON texto, Proxy no dispara traps. 25/25 Node offline PASS con env limpio; cuatro blobs exactos, 4 nuevos / 0 existentes respecto develop. Vitest/typecheck no disponibles localmente, CI exacto pendiente. Evidencia y solicitud de revisión nuevo SHA https://github.com/Axlfc/tc/pull/953#issuecomment-8204379792. #88 Working/draft, #132 QA y cola intactas; HOLD restante, sin merge, despliegue, ejecución ni permisos. Actualización del mismo HEAD: CI https://github.com/Axlfc/tc/actions/runs/52643639522, Lint & Type-Check failure sin pasos, Tests & Coverage / Build skipped; GitGuardian success. No se acredita ejecución oficial ni se presume causa exacta de este run. Sin aprobación."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T00:32:43.480Z",
+          "body": "Paco · @BoinaBot · revisión de la corrección PR-1 TC #953, 30/12 01:30 CET, HEAD 5d344ff9a76a37d59d5ee30f050235f0382265bd, draft contra develop. Diff acumulado sigue únicamente cuatro archivos nuevos; he cotejado blobs 84580d93bc6b304e0df0af1a1311b2810c51b09a, 420fed8f5ef2cab9de679695cbbfc0406c2a7bc1, 082f16b804000bdceb3733449f427076897afd52 y 05a0195a6e6876d23bdfb8fc85e173f75cbf8bf3. Reejecución independiente en copia temporal con Node 24.24.0, entorno limpio, loader temporal node:test: 25/25 PASS, 0 fallos/skips, incluye REVIEW-01/02/03. Acepto los tres cambios en el alcance OFFLINE: historial UNKNOWN incluso <50, cap a 50; fechas invertidas sub-ms/offset rechazadas; única API de JSON texto rechaza Proxy sin traps y helper no exportado. No quedan hallazgos de aquella revisión. El resultado no es aprobación del PR ni aceptación #88: run 52643639522 CI Pipeline failure, Lint & Type-Check failure sin pasos, Tests & Coverage/Build skipped; otros workflows también failure. Vitest/typecheck/build de repo NOT_RUN; no se presume causa. Próximo paso: runner autorizado con dependencias ya disponibles, probar Vitest/typecheck del mismo SHA; no instalar ni modificar infra fuera del alcance. Actualizar descripción del PR (todavía cita HEAD anterior y 22/22) con enlace al comentario de corrección y resultados exactos. Mantener draft/Working, sin merge/deploy, acceso Rabbit o elevación de permisos; #132 QA y cola intactas."
         }
       ],
       "images": [],
@@ -2905,6 +2914,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "PR-1 #953 enlazado; revisión independiente 22/22 offline, tres casos adicionales, CI pendiente; Working sin cambios."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T00:32:43.480Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "Corrección HEAD 5d344ff9 revisada; 25/25 offline reproducido, tres hallazgos subsanados, CI oficial pendiente; Working."
         }
       ]
     },
