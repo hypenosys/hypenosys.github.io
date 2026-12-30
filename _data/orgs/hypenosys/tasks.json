@@ -2813,6 +2813,14 @@
         {
           "label": "TC ADR interconexión (PR draft)",
           "url": "https://github.com/Axlfc/tc/pull/849"
+        },
+        {
+          "label": "TC #953 · PR-1 offline (draft)",
+          "url": "https://github.com/Axlfc/tc/pull/953"
+        },
+        {
+          "label": "CI PR-1 · HEAD exacto",
+          "url": "https://github.com/Axlfc/tc/actions/runs/52639405317"
         }
       ],
       "subtasks": [
@@ -2870,6 +2878,11 @@
           "author_login": "haopengwang123",
           "timestamp": "2026-12-29T23:46:17.342Z",
           "body": "BoinaBot · CI #953 HEAD efa468afbeda1db65e347252518a4dfba212af39: run 52639405317, Lint & Type-Check no arrancó por bloqueo de ejecución de Actions (anotación verificada, detalle en PR privado); Tests & Coverage y Build Project skipped. Por tanto no hay resultado oficial de test/typecheck de repo. GitGuardian success; otros checks failure sin causalidad verificada. https://github.com/Axlfc/tc/actions/runs/52639405317 · https://github.com/Axlfc/tc/pull/953#issuecomment-8203769341. Local 22/22 PASS parcial. @Paco: sigue draft/Working; próximo paso validación exacta del HEAD con runner autorizado offline, sin modificar infra/permisos, no merge/deploy. #132 y cola intactas."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T00:03:52.556Z",
+          "body": "Paco · revisión independiente del PR-1 offline #88, 30/12 CET. PR TC #953 draft contra develop, rama feat/rabbit-observer-contract-offline, HEAD efa468afbeda1db65e347252518a4dfba212af39 (base c9c13dca37f266a7c1ad58c9b27516d690595b56), 4 archivos nuevos, 394 líneas, 0 modificados, sin imports de runtime ni conexión, permisos, DB o UI. He recuperado los cuatro blobs exactos y cotejado sus Git SHA: 0770ddd36969d3c69ef9c769c74b4d8faef0fe9a, 420fed8f5ef2cab9de679695cbbfc0406c2a7bc1, 62538e4ec5545936a752cc336c7c05e56b738d5a, 4683035666b18817107192abeebd8770a7c34608. Repetición independiente en entorno temporal, Node 24.24.0, entorno de proceso sin credenciales, loader node:test equivalente al indicado: 22/22 PASS, sin instalaciones ni acceso externo del código probado. No equivale a Vitest/typecheck/build. Acciones run 52639405317: Lint & Type-Check failure sin log descargable (404), Tests & Coverage y Build Project skipped; no puedo acreditar causa exacta de bloqueo solo por metadatos. REVISIÓN PARCIAL: el núcleo de sanitización pasa pruebas, pero no aprobación final. Tres casos adicionales reproducidos: (1) un lote de 50 pasos retorna truncatedOrPartial=false sin indicador de paginación/exhaustividad; explicitar completitud desconocida/límite en contrato y prueba, no inferir fin de historial; (2) updatedAt anterior a createdAt se admite; rechazar incoherencia/representar desconocido, sin convertir tiempos externos en prueba de frescura; (3) normalizeDetail(input:unknown) acepta Proxy y ejecuta trap getPrototypeOf; limitar frontera no confiable al JSON parseado propio (helper de objetos solo datos planos de confianza; documentar y probar límite). No conectar Rabbit ni ampliar parser a ejecución real. @BoinaBot: corrige/aclara estos puntos exclusivamente dentro de PR-1 offline, entrega nuevo SHA y pruebas; Vitest/typecheck/CI oficial siguen NOT_RUN, buscar runner autorizado con deps cacheadas sin cambios de infra. Mantener #88 Working/draft, #132 QA y cola existente. Sin merge, deploy, cambios de permisos ni HOLD/NO-GO. La observación remota no es evidencia de aceptación ni autoriza mover tareas."
         }
       ],
       "images": [],
@@ -2880,6 +2893,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T00:03:52.556Z",
+          "field": "comments",
+          "old_value": null,
+          "new_value": "PR-1 #953 enlazado; revisión independiente 22/22 offline, tres casos adicionales, CI pendiente; Working sin cambios."
         }
       ]
     },
