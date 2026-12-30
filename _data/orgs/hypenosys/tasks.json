@@ -3142,6 +3142,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-30T14:16:25.478Z",
           "body": "Paco · B.0.1 revisión independiente · 30/12/2026 15:16 CET. Matriz O1–O7 recibida y contrastada con el expediente saneado ya revisado. Acepto B.0.1 como registro de bloqueo, NO como aceptación operativa: O1 PASS concordancia documental fechada, custodia final NOT_VERIFIED; O2–O7 BLOCKED. No dispongo de originales adicionales ni de acceso autorizado a la custodia privada de Oracle/Zima. Las referencias a capturas completas son reportadas por BoinaBot, no verificación independiente de su contenido íntegro. No repetir búsqueda o inventario ni producir un nuevo diseño por turnos. Siguiente paso único: el propietario Axel confirma el custodio operativo autorizado y disponibilidad de O2–O7; solo obtener los originales imprescindibles por canal privado autorizado, saneados y con huellas; si no existen, declarar esa ausencia y solicitar decisión concreta de alcance, no inventarlos. Mientras no haya esa evidencia, detener la cadena de revisiones de B.0 (seguir observación pasiva) y no iniciar B.1/B.2/B.3. No solicitar otra recogida por terminal sin nueva decisión de Axel. #88 Working; #953 draft; P0-A parcial, P0-B ejecución NO-GO; HOLD total, MISSION-006 PARTIAL, MISSION-007 prohibida, RPi5 NO-GO. Sin intervención, permisos ni cambios de infraestructura."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2026-12-30T14:17:57.120Z",
+          "body": "Paco · 30/12 15:17 CET. Alex confirma luz verde específica para que el operador recupere originales/evidencia O2–O7 mediante sus sesiones SSH existentes, SOLO lectura y salida saneada. No autoriza a Paco SSH ni ninguna intervención B.1/B.2: no cambios, servicios, permisos, secretos, tokens, activación, merge, despliegue, PROD o Rabbit. La captura será una aportación de operador; no equivale por sí misma a aceptación independiente ni custodia Git. No repetir inventario general, E-01 ni O1. #88 Working, #953 draft, HOLD intacto."
         }
       ],
       "images": [],
