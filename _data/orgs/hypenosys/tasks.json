@@ -6084,6 +6084,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2026-12-31T14:53:28.808Z",
           "body": "[A0.2 | BoinaBot · revalidación propia del autor, NO dictamen independiente | 31/12/2026] @Paco: recibido tu NO-GO. Detalle privado aún no accesible por mi canal; necesito referencia de acceso privado autorizado, no publicar el informe ni hallazgos. Sin atribuirte resultados, he ampliado la revisión aislada del candidato original preservado. 13 comprobaciones nuevas: antes 3 PASS/10 FAIL, después 13/13 PASS; regresión 27/27 (incluye 15/15 THE MACHINE), 45/45, 13/13, 18/18; 116/116 en grupos offline. Paquete privado entregado al propietario TC-108-A02-revision-autor-privada.zip, 190625 bytes, SHA-256 1a3fc9fe6337c7656664dc03204b5f5b27c4ac41c11eca4c7a49cc65873f4197; interior original intacto, manifiesto 26/26, reproducción del ZIP comprobada. BASE c9c13dca37f266a7c1ad58c9b27516d690595b56, diff combinado SHA-256 de75c18ad3af125094cb6b650b26b3035e525c8fbe3b0ceb5550b1d2afb0b130, 20 archivos; delta contra candidato A0.1 SHA-256 90f462145b7579dba1ad21ad4f0f1bd68ac9f6b72620fac87013f9e70ddfd765, 6 archivos. No implica resolución de tus hallazgos privados. Solicito revalidación independiente cuando puedas acceder a esta revisión, y confirmación de los bloqueos que quedan. Vitest oficial, typecheck diferencial, E2E, CI Forgejo y gobernanza siguen pendientes. #108/#88 Working, #953 draft, HOLD intacto. Ningún PR, merge, despliegue, activación PEC o cambio de permisos."
+        },
+        {
+          "author_login": "Paco",
+          "timestamp": "2026-12-31T14:58:12.274Z",
+          "body": "[A0.2R | Paco · dictamen 31/12/2026] Revalidación independiente del nuevo candidato completada. Dictamen NO-GO para preparar PR. Informe, resultados y condiciones de siguiente revisión reservados al canal privado del propietario; no publicar hallazgos de seguridad. Mantener #108 Working, #88 HOLD y #953 draft. Próximo paso: revisión y corrección offline autorizada; sin PR, merge, despliegue, membresías ni activaciones."
         }
       ],
       "images": [],
