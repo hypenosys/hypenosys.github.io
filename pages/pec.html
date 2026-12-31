@@ -1,0 +1,223 @@
+---
+layout: null
+permalink: /pec/
+title: PEC — Partido de Equilibrio Cívico
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172820">
+  <meta name="description" content="Partido de Equilibrio Cívico. Una organización política para renovar las instituciones, compartir responsabilidades y construir soluciones verificables.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PEC · Partido de Equilibrio Cívico">
+  <meta property="og:description" content="Una organización política para renovar las instituciones y poner lo público al servicio de la ciudadanía.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://hypenosys.com/pec/">
+  <meta property="og:site_name" content="Partido de Equilibrio Cívico">
+  <title>PEC · Partido de Equilibrio Cívico</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #172820;
+      --bg-soft: #1d3329;
+      --panel: #223a2f;
+      --panel-2: #294438;
+      --line: #405b4d;
+      --ink: #f5f0e5;
+      --muted: #c1cbbd;
+      --paper: #f1e8d5;
+      --green: #b7c9a9;
+      --terracotta: #d18468;
+      --gold: #d3b77b;
+      --shadow: 0 16px 42px #07120d55;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 82% -18%, #355744 0, transparent 48%), var(--bg);
+      color: var(--ink); font: 15px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--green); }
+    a:hover { color: #e2edda; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .shell { max-width: 1440px; margin: auto; padding: 20px clamp(14px, 3.2vw, 46px) 60px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; padding: 0 0 18px; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; }
+    .brand-mark { width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--gold); border-radius:12px; color:var(--gold); font-family:Georgia,serif; font-size:25px; font-weight:700; }
+    .brand strong { display:block; font-size:17px; letter-spacing:.09em; }
+    .brand small { display:block; color:var(--muted); font-size:10px; letter-spacing:.16em; }
+    .nav { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .nav a { color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:7px 11px; text-decoration:none; font-size:12px; }
+    .nav a:hover { color:var(--ink); border-color:var(--gold); }
+    .nav .nav-join { color:#172820; background:var(--gold); border-color:var(--gold); font-weight:750; }
+    .hero { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(250px,.75fr); align-items:stretch; gap:18px; margin:34px 0 20px; }
+    .hero-main { padding:clamp(25px,5vw,58px); border:1px solid #61745b; border-radius:18px; background:linear-gradient(135deg,#294437,#1c3027 72%); box-shadow:var(--shadow); }
+    .eyebrow { color:var(--gold); font-size:10px; letter-spacing:.2em; text-transform:uppercase; font-weight:800; }
+    h1 { margin:12px 0 18px; max-width:850px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(38px,6.2vw,76px); line-height:1.04; letter-spacing:-.045em; font-weight:500; }
+    h1 span { color:var(--gold); }
+    .hero-lead { max-width:740px; color:#e0e5d9; font-size:clamp(16px,2vw,20px); line-height:1.6; margin:0; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:27px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:44px; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:750; text-decoration:none; }
+    .button.primary { background:var(--gold); color:#1b2b21; border:1px solid var(--gold); }
+    .button.secondary { color:var(--ink); border:1px solid #738875; background:#17282055; }
+    .button:hover { filter:brightness(1.08); }
+    .hero-aside { display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:22px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,var(--panel),#1a2e24); }
+    .aside-top { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:10px; letter-spacing:.13em; }
+    .symbol { display:grid; place-items:center; min-height:112px; color:var(--gold); }
+    .symbol svg { width:min(100%,220px); height:auto; }
+    .hero-aside h2 { font:500 24px/1.2 Georgia,serif; margin:0; }
+    .hero-aside p { margin:0; color:var(--muted); font-size:13px; }
+    .status { display:inline-flex; align-items:center; gap:8px; width:fit-content; border:1px solid #6b7953; border-radius:30px; padding:6px 10px; color:#e5d7a8; background:#303c2c; font-size:10px; font-weight:750; letter-spacing:.08em; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--gold); }
+    .notice { margin:18px 0 27px; padding:13px 16px; border-left:3px solid var(--terracotta); border-radius:7px; background:#382e28; color:#f0dfd3; font-size:13px; }
+    .section { margin:36px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:15px; flex-wrap:wrap; margin-bottom:14px; }
+    .section-head h2 { margin:3px 0 0; font:500 clamp(25px,3vw,34px)/1.2 Georgia,"Times New Roman",serif; }
+    .section-head p { max-width:540px; margin:0; color:var(--muted); font-size:12px; }
+    .section-kicker { color:var(--gold); font-size:10px; letter-spacing:.17em; font-weight:800; }
+    .intro { max-width:850px; color:#dce4d8; font-size:16px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .card { min-width:0; padding:19px; border:1px solid var(--line); border-radius:13px; background:linear-gradient(145deg,var(--panel),#1d3328); }
+    .card .number { color:var(--gold); font-size:11px; letter-spacing:.12em; font-weight:800; }
+    .card h3 { margin:9px 0 7px; font:500 21px/1.25 Georgia,serif; }
+    .card p { margin:0; color:var(--muted); font-size:13px; }
+    .card .tag { display:inline-flex; margin-top:14px; border:1px solid #68775b; border-radius:30px; padding:4px 8px; color:#e4d7ae; font-size:10px; }
+    .method-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .method { padding:17px; border:1px solid var(--line); border-radius:11px; background:#1b3026; }
+    .method strong { display:block; margin-bottom:5px; color:var(--gold); font:500 18px Georgia,serif; }
+    .method span { color:var(--muted); font-size:12px; }
+    .proposal { display:grid; grid-template-columns:1.1fr 1fr; gap:18px; padding:22px; border:1px solid #68775b; border-radius:14px; background:linear-gradient(135deg,#2b4436,#20372b); }
+    .proposal h3 { margin:5px 0 8px; font:500 25px/1.2 Georgia,serif; }
+    .proposal p { margin:0; color:var(--muted); font-size:13px; }
+    .proposal-list { display:grid; gap:9px; }
+    .proposal-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#172b22; font-size:12px; }
+    .proposal-row span:last-child { color:var(--gold); font-size:10px; white-space:nowrap; }
+    .participate { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center; padding:clamp(20px,4vw,36px); border:1px solid #8a674e; border-radius:16px; background:linear-gradient(130deg,#49362d,#302c25); }
+    .participate h2 { margin:5px 0 9px; font:500 clamp(26px,3vw,36px)/1.2 Georgia,serif; }
+    .participate p { margin:0; color:#e4d5c8; font-size:13px; }
+    .participate-note { padding:15px; border:1px solid #8a674e; border-radius:10px; background:#2b2924; color:#e9ddc9; font-size:12px; }
+    .transparency { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .transparency a { display:block; padding:15px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:#1b3026; text-decoration:none; }
+    .transparency a:hover { border-color:var(--gold); }
+    .transparency strong { display:block; font-size:13px; }
+    .transparency small { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .footer { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    .footer a { color:var(--green); }
+    @media(max-width:980px) { .hero { grid-template-columns:1fr; } .method-grid,.transparency { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:700px) { .shell { padding:13px 11px 40px; } .grid { grid-template-columns:1fr; } .proposal,.participate { grid-template-columns:1fr; } .nav a { padding:6px 8px; } .hero { margin-top:22px; } .hero-main { padding:25px 20px; } }
+    @media(max-width:420px) { .method-grid,.transparency { grid-template-columns:1fr; } .brand strong { font-size:14px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="PEC, inicio">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span><strong>PARTIDO DE EQUILIBRIO CÍVICO</strong><small>PEC · ORGANIZACIÓN POLÍTICA</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#proyecto">El proyecto</a>
+        <a href="#principios">Principios</a>
+        <a href="#propuestas">Propuestas</a>
+        <a href="#transparencia">Transparencia</a>
+        <a class="nav-join" href="#participa">Participa</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <p class="eyebrow">Una organización política · Un compromiso público</p>
+          <h1 id="hero-title">La política debe volver a estar <span>a la altura de la ciudadanía.</span></h1>
+          <p class="hero-lead">El Partido de Equilibrio Cívico nace con una idea sencilla y exigente: renovar las instituciones, recuperar la responsabilidad pública y convertir los problemas reales en soluciones que puedan explicarse, medirse y revisarse.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#proyecto">Conoce el proyecto <span aria-hidden="true"> →</span></a>
+            <a class="button secondary" href="#propuestas">Explora nuestra forma de trabajar <span aria-hidden="true"> ↓</span></a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Identidad y estado del proyecto">
+          <div class="aside-top"><span>PLURALIDAD · RESPONSABILIDAD · FUTURO</span><span>PEC / 01</span></div>
+          <div class="symbol" aria-hidden="true">
+            <svg viewBox="0 0 220 104" fill="none">
+              <path d="M12 82 C42 82 48 24 83 24 C105 24 106 52 128 52 C151 52 159 14 207 14" stroke="#d3b77b" stroke-width="5" stroke-linecap="round"/>
+              <path d="M12 52 C42 52 54 80 82 80 C105 80 111 52 128 52 C153 52 161 82 207 82" stroke="#b7c9a9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M12 22 C45 22 54 52 82 52 C103 52 106 52 128 52 C151 52 162 42 207 42" stroke="#d18468" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="128" cy="52" r="8" fill="#f1e8d5"/>
+            </svg>
+          </div>
+          <h2>Distintas voces. Responsabilidad compartida.</h2>
+          <p>Una identidad plural, abierta al debate y comprometida con resultados que puedan comprobarse.</p>
+          <span class="status"><span class="status-dot"></span> PROYECTO EN CONSTRUCCIÓN PÚBLICA</span>
+        </aside>
+      </section>
+
+      <div class="notice"><strong>Una precisión importante:</strong> esta página presenta el proyecto y su método de trabajo. Las propuestas programáticas, los órganos, los estatutos y los compromisos formales deberán publicarse con su estado real de elaboración y aprobación. No presentamos como decidido lo que todavía está abierto.</div>
+
+      <section class="section" id="proyecto" aria-labelledby="project-title">
+        <div class="section-head"><div><p class="section-kicker">01 / EL PROYECTO</p><h2 id="project-title">Una organización para construir, no para administrar el desencanto.</h2></div><p>La democracia no termina al votar. Exige instituciones capaces de escuchar, decidir, rendir cuentas y corregir el rumbo.</p></div>
+        <p class="intro">El PEC quiere ser una organización política nacional, democrática y plural. Su razón de ser no es ocupar un espacio por ocuparlo, sino trabajar para que el poder público responda ante la ciudadanía y las decisiones colectivas se tomen con rigor, transparencia y perspectiva de futuro.</p>
+        <div class="grid">
+          <article class="card"><span class="number">01 · INSTITUCIONES</span><h3>Reglas claras y poder responsable</h3><p>Instituciones comprensibles, controles efectivos y responsabilidades identificables. Ningún cargo debe quedar por encima de la rendición de cuentas.</p></article>
+          <article class="card"><span class="number">02 · CIUDADANÍA</span><h3>Participar con consecuencias</h3><p>Escuchar no basta. La participación debe tener cauces, respuesta pública y trazabilidad: qué se recibe, qué se incorpora y por qué.</p></article>
+          <article class="card"><span class="number">03 · FUTURO</span><h3>Decidir más allá del ciclo electoral</h3><p>Evaluar costes, efectos y consecuencias a largo plazo. Gobernar también significa cuidar lo que heredarán quienes vienen detrás.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="principios" aria-labelledby="principles-title">
+        <div class="section-head"><div><p class="section-kicker">02 / PRINCIPIOS DE TRABAJO</p><h2>Un método antes que un eslogan.</h2></div><p>Estos principios son una base de trabajo pública. Su aprobación formal corresponde a los procedimientos democráticos que se establezcan.</p></div>
+        <div class="method-grid">
+          <div class="method"><strong>Pluralidad</strong><span>El desacuerdo se escucha y se debate; no se oculta ni se convierte en enemigo.</span></div>
+          <div class="method"><strong>Rigor</strong><span>Separar datos, hipótesis, opiniones y decisiones. Citar fuentes y reconocer límites.</span></div>
+          <div class="method"><strong>Transparencia</strong><span>Explicar quién decide, con qué recursos, bajo qué reglas y con qué resultados.</span></div>
+          <div class="method"><strong>Responsabilidad</strong><span>Asumir consecuencias, medir efectos y rectificar cuando la realidad desmienta una propuesta.</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="propuestas" aria-labelledby="proposals-title">
+        <div class="section-head"><div><p class="section-kicker">03 / PROPUESTAS Y PROGRAMA</p><h2>Las ideas deben poder pasar una prueba.</h2></div><p>No publicaremos cifras de coste, plazos ni promesas sin explicar sus supuestos y su grado de verificación.</p></div>
+        <div class="proposal">
+          <div><p class="section-kicker">FICHA PÚBLICA DE CADA PROPUESTA</p><h3>De un problema concreto a una medida evaluable.</h3><p>Cada propuesta deberá identificar el problema, la competencia administrativa, la medida, su financiación, los riesgos y los indicadores que permitirán evaluar si funciona. También conservará su historial de cambios.</p></div>
+          <div class="proposal-list" aria-label="Elementos de evaluación de propuestas">
+            <div class="proposal-row"><span>Problema y evidencia disponible</span><span>OBLIGATORIO</span></div>
+            <div class="proposal-row"><span>Medida y administración competente</span><span>OBLIGATORIO</span></div>
+            <div class="proposal-row"><span>Coste, financiación y alternativas</span><span>POR ESTUDIAR</span></div>
+            <div class="proposal-row"><span>Riesgos, plazos e indicadores</span><span>POR DEFINIR</span></div>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <article class="card"><span class="number">ÁREA 01</span><h3>Instituciones y democracia</h3><p>Calidad democrática, controles, representación, participación y funcionamiento de las administraciones.</p><span class="tag">Ámbito de trabajo</span></article>
+          <article class="card"><span class="number">ÁREA 02</span><h3>Economía y trabajo</h3><p>Productividad, empleo digno, actividad económica, fiscalidad y sostenibilidad de las cuentas públicas.</p><span class="tag">Ámbito de trabajo</span></article>
+          <article class="card"><span class="number">ÁREA 03</span><h3>Vivienda y territorio</h3><p>Acceso a la vivienda, equilibrio territorial, mundo rural, infraestructuras y servicios de proximidad.</p><span class="tag">Ámbito de trabajo</span></article>
+          <article class="card"><span class="number">ÁREA 04</span><h3>Agua, energía y medio ambiente</h3><p>Seguridad hídrica y energética, conservación, transición y resiliencia ante riesgos climáticos.</p><span class="tag">Ámbito de trabajo</span></article>
+          <article class="card"><span class="number">ÁREA 05</span><h3>Educación, ciencia y cultura</h3><p>Igualdad de oportunidades, conocimiento, investigación, patrimonio y creación cultural.</p><span class="tag">Ámbito de trabajo</span></article>
+          <article class="card"><span class="number">ÁREA 06</span><h3>Salud, cuidados y justicia</h3><p>Servicios públicos, protección social, acceso a la justicia, derechos y seguridad democrática.</p><span class="tag">Ámbito de trabajo</span></article>
+        </div>
+      </section>
+
+      <section class="section" id="transparencia" aria-labelledby="transparency-title">
+        <div class="section-head"><div><p class="section-kicker">04 / TRANSPARENCIA</p><h2>La confianza se acredita.</h2></div><p>La transparencia no será una página decorativa: deberá convertirse en una práctica sostenida y verificable.</p></div>
+        <div class="transparency">
+          <a href="#transparencia"><strong>Financiación y gastos</strong><small>Publicación de cuentas y criterios de gasto cuando existan datos aprobados.</small></a>
+          <a href="#transparencia"><strong>Organización y normas</strong><small>Estatutos, órganos, competencias y procedimientos tras su aprobación.</small></a>
+          <a href="#transparencia"><strong>Intereses y ética</strong><small>Reglas de incompatibilidad, conflictos de interés y canal de incidencias.</small></a>
+          <a href="#propuestas"><strong>Compromisos y resultados</strong><small>Seguimiento de medidas, indicadores, revisiones y explicación de desviaciones.</small></a>
+        </div>
+      </section>
+
+      <section class="section participate" id="participa" aria-labelledby="participate-title">
+        <div><p class="section-kicker">05 / PARTICIPACIÓN</p><h2 id="participate-title">Una organización política se construye con personas, reglas y trabajo.</h2><p>El PEC quiere abrir espacios para debatir, aportar propuestas y colaborar en grupos de trabajo. La participación pública, la afiliación y los procedimientos internos tendrán reglas diferenciadas y transparentes.</p></div>
+        <div class="participate-note"><strong>Estamos definiendo los cauces de participación.</strong><p>Antes de recoger datos personales o adhesiones, publicaremos las condiciones, la finalidad del tratamiento, las garantías de privacidad y los procedimientos aplicables. Esta página todavía no solicita información personal.</p><a class="button primary" href="#proyecto">Conocer el proyecto</a></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PARTIDO DE EQUILIBRIO CÍVICO · PEC</span>
+      <span>Proyecto en desarrollo · La información se actualizará conforme se apruebe formalmente.</span>
+      <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
