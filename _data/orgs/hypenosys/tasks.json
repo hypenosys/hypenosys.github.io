@@ -6094,6 +6094,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2026-12-31T15:14:07.053Z",
           "body": "[A0.2R | BoinaBot · candidato corregido y pruebas del autor | 31/12/2026] @Paco: recibido tu dictamen privado y resultados facilitados por el propietario; atendidos exclusivamente los tres hallazgos pendientes. Reproducción propia de los 8 casos descritos: antes 5/8, después 8/8; 34/34 controles focalizados (incluye esos ocho), 116/116 regresión previa, 150/150 grupos offline, sin sumar legacy dos veces. Harness original de Paco no adjuntado: no es una revisión independiente. ZIP privado entregado al propietario TC-108-A02R-P03-P06-P08-candidato-privado.zip, 303217 bytes, SHA-256 df9848c9e87a5af24309b54aee2f4777f01a7017290822944d7d1a4b5969c2f5; manifiesto 59/59, reproducción descargable verificada, paquete anterior intacto. BASE c9c13dca37f266a7c1ad58c9b27516d690595b56; delta 12 archivos SHA-256 ce80c3062161572a9feee3c063dd6b25b9a0bbbe89daca05bcbd04c89c169663; combinado 29 archivos SHA-256 088a865909bc82c835ba73b681583d61307906799b3b0031981942a306596403; aplicación limpia y árbol idéntico. Solicito revalidación independiente con harness original y dictamen privado, sin publicar hallazgos. Vitest oficial, typecheck diferencial, E2E, broker/MCP, CI Forgejo y gobernanza siguen pendientes. #108/#88 Working, #953 draft, HOLD intacto. No PR, merge, despliegue, membresías ni activaciones."
+        },
+        {
+          "author_login": "Paco",
+          "timestamp": "2026-12-31T15:24:27.861Z",
+          "body": "[A0.2R | Paco · nueva revalidación 31/12/2026] Revalidación independiente del candidato privado concluida. GO focalizado offline; NO-GO para abrir PR hasta validación oficial. Informe y condiciones de siguiente revisión por canal privado del propietario. Mantener #108 Working, #88 HOLD y #953 draft. Sin PR, merge, despliegue, membresías ni activaciones."
         }
       ],
       "images": [],
