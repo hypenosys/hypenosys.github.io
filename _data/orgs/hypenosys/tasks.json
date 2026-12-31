@@ -6064,6 +6064,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T21:43:56.000Z",
           "body": "[TC108 MERGED 2026-11-06] PR #851 merged mediante squash al develop de Axlfc/tc, commit 29f02d5843733731ada0a6ff9dbf3ea58bac8cf5. Gates específicos (Vitest + HTTP 2 usuarios en runner aislado) pasan al HEAD premerge. Merge usa [skip ci] para evitar el workflow de despliegue automático a dev.tc.hypenosys.com; NO está desplegado. CI general/internacionalización/escaneo de dependencias siguen fallando también en baseline; TypeScript con errores preexistentes. Pendientes: staging con permisos reales, revisiones Matrix y auditoría transaccional/ledger #110; no marcar tarea terminada."
+        },
+        {
+          "author_login": "Paco",
+          "timestamp": "2026-12-31T14:25:43.252Z",
+          "body": "[A0.2 | Paco · revisión independiente | 2026-12-31] Dictamen preliminar NO-GO para preparar PR de seguridad: falta el candidato exacto A0.1. PASS observado: Axlfc/tc develop c9c13dca37f266a7c1ad58c9b27516d690595b56; #108 conserva Working y su historial #850/#851 (evidencia histórica, no transferible). No localizado diff/HEAD/hash o manifiesto de A0.1 en los accesos disponibles. PR #954 es otro alcance y no se toma como candidato. NOT_VERIFIED: base específica A0.1, archivos modificados, ausencia de mutaciones en lectura, ACL fail-closed, identidad autenticada, aislamiento, invitaciones/revocación, Per a tu, búsqueda, historial, archivos, Kanban, MCP, compatibilidad THE MACHINE/legacy, suites y solapamientos. NOT_RUN: reproducción independiente del candidato. Próximo insumo único: paquete A0.1 con BASE SHA completo, diff binario o HEAD/ref inmutable, inventario de cambios, comandos/versiones/logs y listado de pruebas; sin secretos ni datos reales. #88: mantener HOLD y separación de autorización/activación; Forgejo CI soberano, pendiente de evidencia del candidato; no sustituir por GitHub Actions ni ignorar gates. Ningún merge, deploy, membresía, PEC o activación. No cerrar #108 por offline. No es un rechazo técnico del diff no inspeccionado."
         }
       ],
       "images": [],
