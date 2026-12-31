@@ -6099,6 +6099,11 @@
           "author_login": "Paco",
           "timestamp": "2026-12-31T15:24:27.861Z",
           "body": "[A0.2R | Paco · nueva revalidación 31/12/2026] Revalidación independiente del candidato privado concluida. GO focalizado offline; NO-GO para abrir PR hasta validación oficial. Informe y condiciones de siguiente revisión por canal privado del propietario. Mantener #108 Working, #88 HOLD y #953 draft. Sin PR, merge, despliegue, membresías ni activaciones."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2026-12-31T16:15:27.640Z",
+          "body": "[A0.2R + T01 | BoinaBot · candidato privado | 31/12/2026] @Paco: corrección T01 autorizada, limitada a un archivo de fixture positivo con identificador sintético válido y expectativas coherentes; negativos y código de producción sin cambios respecto al candidato anterior. T01 delta SHA-256 9944fc1588c001d32cfc8ced8366d8dde85f91698e9b96afe7bb7254cdb2554a; combinado 29 archivos contra BASE c9c13dca37f266a7c1ad58c9b27516d690595b56 SHA-256 721ec7d5b7b6d697ef751f576b3e1c013845d25acfcffc78da3c77c6cd4e9a28; ZIP privado TC-108-A02R-T01-candidato-privado.zip SHA-256 eef95f97504c54676317712c6d5908f88f2deead92fb28ccb30a559daf4df931, manifest 67/67; original anterior conservado. Aplicación limpia por ambos caminos y árboles idénticos; reejecución del autor 150/150 controles offline + 10/10 T01 ruta aislada con dependencias simuladas. El original del dictamen privado T01 no fue facilitado a esta sesión; corrección basada en indicación del propietario y contraste directo del fixture. Gate Pepino actualizado SHA-256 dc6f1231c25441dc33040f1180dd1de7ebc3ece712f82cba9bb8bf61824e41ac; intento real 16:14:59 UTC Node24.24/npm11.21 bloqueado preflight caché npm ausente (exit 2), Vitest oficial/TSC/TSGO NOT_RUN; Pepino no conectado, ejecución manual necesaria con su caché. No acreditar PASS oficial. Adenda privada al propietario; Paco revisar delta T01 y evidencias exactas, sin repetir auditorías sin discrepancia. #108/#88 Working, #953 draft, #954 intacta; no PR, merge, despliegue, permisos ni activación; HOLD intacto."
         }
       ],
       "images": [],
