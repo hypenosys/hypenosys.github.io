@@ -1,0 +1,92 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/",
+  "identifier": "LP-AX-001",
+  "name": "Construir per ser lliures",
+  "alternateName": "Del terminal a la sobirania digital",
+  "description": "Un assaig sobre l’autonomia tecnològica, la traçabilitat i els límits de l’automatització. Recorre projectes i articles públics d’Axlfc, des dels primers scripts de terminal fins a les infraestructures i les eines amb agents. Defensa que entendre, substituir, recuperar i verificar les eines permet respondre del seu funcionament.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "version": "1.0.0",
+  "bookEdition": "1.0.0",
+  "numberOfPages": 45,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.0.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). Construir per ser lliures: Del terminal a la sobirania digital (v1.0.0). La Pestaña. LP-AX-001. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/cover.png",
+  "keywords": [
+    "sobirania digital",
+    "infraestructura",
+    "programari",
+    "verificació",
+    "agents"
+  ],
+  "creditText": "Redacció i revisió documental amb assistència d’IA (Claude, Mia i Paco). Responsabilitat editorial d’Axlfc. Obra sobre la trajectòria d’Axlfc amb col·laboracions reconegudes als repositoris originals.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/text.md",
+      "contentSize": "52988 bytes",
+      "sha256": "1d6d0a62b01c74a7477f741f9eaf8c496278229f75cba55956aea890decfcc17"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/text.txt",
+      "contentSize": "53287 bytes",
+      "sha256": "037800b2b9ffe0aec791cf42dcff0985199c92c05ace960ffca63e14d0b36021"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/text.csv",
+      "contentSize": "53020 bytes",
+      "sha256": "c8582eb8ff3190e139916288531331f623f9250da182cc41f9f6f9b9c2d9a491"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/text.tex",
+      "contentSize": "64066 bytes",
+      "sha256": "02b760be30885202f76972c2f0cc8c2554de6e285a180e770404689a087987f2"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/text.pdf",
+      "contentSize": "209474 bytes",
+      "sha256": "6c4962f00804f6d632eb8d727b0e19f58afafb21201d5bb9bc08e0fff9df9f71"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/text.epub",
+      "contentSize": "87701 bytes",
+      "sha256": "165b1e8843524f5e2407d2d2ef4b407912e2ce4e20f5c30dc0a4e60b65afbbe2"
+    }
+  ]
+}

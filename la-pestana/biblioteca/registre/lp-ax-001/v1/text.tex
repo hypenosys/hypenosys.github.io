@@ -1,0 +1,1430 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  a5paper,
+]{book}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{catalan}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Construir per ser lliures},
+  pdfauthor={Axlfc},
+  pdflang={ca},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Construir per ser lliures}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Del terminal a la sobirania digital}
+\author{Axlfc}
+\date{2027-01-01}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\mainmatter
+\emph{La Pestaña d'Axlfc · Volum I · Edició 1.0.0 · Gener de 2027}
+
+\newpage
+
+\chapter*{Resum}\label{resum}
+\addcontentsline{toc}{chapter}{Resum}
+
+Aquest és un assaig sobre les eines amb què treballem i sobre la
+diferència entre fer-les servir i poder respondre'n.~Parteix d'un
+recorregut concret, el d'Axlfc, visible en repositoris i articles
+públics: uns quants scripts per parlar amb un model de llenguatge des
+del terminal, un editor que volia reunir massa coses, una pila de
+serveis en contenidors i uns agents que escriuen codi. Cap d'aquests
+projectes no es presenta aquí com una història d'èxit. Interessen perquè
+deixen rastre: es pot llegir el codi, veure quan va canviar i comprovar
+on la descripció i el comportament no coincideixen.
+
+La tesi és senzilla. L'autonomia tecnològica comença quan comprens allò
+que utilitzes. Es consolida quan pots substituir-ho, recuperar-ho i
+verificar-ho.
+
+\chapter*{Abans de començar}\label{abans-de-comenuxe7ar}
+\addcontentsline{toc}{chapter}{Abans de començar}
+
+No cal saber qui és Axlfc, ni què és Hypenosys, l'estudi independent amb
+què col·labora en part d'aquests projectes. Tampoc cal programar, tot i
+que hi ha uns quants fragments de codi. Tots són curts i tots
+s'expliquen.
+
+El llibre fa servir cinc etiquetes per dir quina força té cada afirmació
+tècnica:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Documentat:} ho diu un document, un article o un README.
+\item
+  \textbf{Observat:} s'ha llegit al codi o a l'historial.
+\item
+  \textbf{Verificat amb prova:} s'ha executat en condicions descrites i
+  s'ha vist el resultat.
+\item
+  \textbf{Proposat:} és un disseny o una intenció.
+\item
+  \textbf{No verificat:} no s'ha pogut comprovar.
+\end{itemize}
+
+Les etiquetes no són una jerarquia de mèrit. Un disseny pot ser
+excel·lent i no estar provat. Una prova pot ser impecable i demostrar
+molt poca cosa. Cada descripció porta, a més, la data o la revisió del
+codi a què correspon, perquè el programari es mou i els llibres
+no.\footnote{Data de consulta dels repositoris i pàgines: 1 de gener de
+  2027, llevat de còpies desades indicades pel cercador amb una data
+  anterior.}
+
+\chapter*{Índex}\label{uxedndex}
+\addcontentsline{toc}{chapter}{Índex}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El terminal com a escola
+\item
+  De l'script a l'eina
+\item
+  La intel·ligència abans de la màgia
+\item
+  Infraestructura pròpia i dependència
+\item
+  La memòria de les màquines
+\item
+  La llibertat necessita límits
+\item
+  Construir per alliberar temps
+\end{enumerate}
+
+Conclusió · Registre de verificació · Notes · Bibliografia · Crèdits
+
+\newpage
+
+\chapter{1. El terminal com a escola}\label{el-terminal-com-a-escola}
+
+\section{Una finestra que no fa res}\label{una-finestra-que-no-fa-res}
+
+Un terminal acabat d'obrir és una pantalla gairebé buida i un cursor que
+espera. No hi ha botons que suggereixin què es pot fer ni dibuixos que
+expliquin per on començar. Per a molta gent, aquest buit és hostil. I té
+raó: una interfície que obliga a recordar ordres exclou qui no les
+recorda.
+
+Però el mateix buit té una virtut. El que hi escrius és exactament el
+que demanes. L'ordre es pot copiar, guardar, repetir demà, enviar a una
+altra persona i posar dins d'un fitxer. En el moment que la poses dins
+d'un fitxer, has fet un script: una decisió que ja no depèn de la teva
+memòria.
+
+Aquesta és la primera escola. No ensenya informàtica en abstracte.
+Ensenya que una cosa que fas cada dia es pot descriure, i que
+descriure-la obliga a saber què fas. Quin fitxer llegeixes. Des de quina
+carpeta. Què passa si no hi és. Qui té la clau del servei que crides. La
+interfície gràfica sovint respon aquestes preguntes per tu. El terminal
+te les torna.
+
+\section{Desembre de 2022}\label{desembre-de-2022}
+
+El 30 de novembre de 2022, OpenAI va obrir al públic ChatGPT. Pocs dies
+després, el 3 de desembre, Axlfc publicava un article breu en anglès amb
+un títol que ho deia tot: com conversar, per text o de veu, amb ChatGPT
+al teu propi terminal.\footnote{Axlfc, «Conversate or talk with ChatGPT
+  in your own terminal», Medium, 3 de desembre de 2022.
+  \url{https://medium.com/@axelfernandezcurros/conversate-or-talk-with-chatgpt-in-your-own-terminal-63a07c0a52a1}}
+
+La recepta era curta. Clonar un repositori anomenat UE5-python, entrar a
+la carpeta del \emph{chatbot}, demanar una clau d'API, escriure-la en un
+fitxer de configuració i executar un script. Qui volgués podia afegir
+una funció a la configuració de l'intèrpret i, a partir d'aleshores,
+escriure només \texttt{chat}. L'article mostrava el resultat en un
+telèfon Android, dins l'aplicació Termux. Una variant de la mateixa guia
+oferia una instal·lació automatitzada a través de Linux-Auto-Customizer,
+un projecte d'una altra persona, AleixMT.\footnote{Versió de la guia
+  datada el 2 de desembre de 2022:
+  \url{https://nott-gaming.github.io/2022/12/02/Conversate-or-talk-with-ChatGPT-in-your-own-terminal.html}}
+
+Aquell text s'ha de llegir com un document històric. Les biblioteques,
+els noms dels models i la manera de cridar-los han canviat. Seguir-lo
+avui com si fos una guia seria un error.
+
+Com a document, en canvi, és molt bo, perquè permet fer una cosa que
+poques vegades es fa: comparar el títol amb el codi. En la revisió del 4
+de desembre de 2022, el mòdul que enviava les preguntes no cridava cap
+servei anomenat ChatGPT. Cridava l'interfície de compleció de textos amb
+un model concret, \texttt{text-davinci-003}.\footnote{\url{https://github.com/Axlfc/UE5-python},
+  fitxer \texttt{Content/Python/chatBot/bot.py}, revisió
+  \texttt{f2e49c7}.} L'essència era aquesta, reescrita aquí de manera
+abreujada:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{resposta }\OperatorTok{=}\NormalTok{ openai.Completion.create(}
+\NormalTok{    engine}\OperatorTok{=}\StringTok{"text{-}davinci{-}003"}\NormalTok{,}
+\NormalTok{    prompt}\OperatorTok{=}\NormalTok{pregunta,}
+\NormalTok{    max\_tokens}\OperatorTok{=}\DecValTok{1024}\NormalTok{,}
+\NormalTok{    temperature}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+L'accés per API al model de ChatGPT, \texttt{gpt-3.5-turbo}, no va
+arribar fins a l'1 de març de 2023.\footnote{OpenAI, «Introducing APIs
+  for GPT-3.5 Turbo and Whisper», 1 de març de 2023.
+  \url{https://openai.com/blog/introducing-chatgpt-and-whisper-apis}} El
+que el script oferia el desembre anterior era un model proper, de la
+mateixa casa, però no el producte del títol.
+
+Això no és una enxampada. El desembre de 2022 molta gent anomenava
+«ChatGPT» qualsevol conversa amb un model d'OpenAI, i el script feia el
+que prometia en un sentit pràctic: preguntaves i et responia. La
+diferència importa per una altra raó. El nom amb què parlem d'una eina i
+la peça que realment s'executa poden ser coses diferents, i només el
+codi ho aclareix.
+
+Hi ha un segon detall. La funció rebia una sola cadena de text, la
+pregunta del moment. No hi enviava les anteriors. Hi havia, doncs, un
+bucle que permetia preguntar moltes vegades, però el model no rebia el
+fil de la conversa. Allò que semblava memòria a la pantalla (les frases
+anteriors, encara visibles) només era memòria per a la persona.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ PERSONA              SCRIPT               SERVEI EXTERN}
+\NormalTok{ pregunta 1  ──────►  envia "1"   ──────►  respon a "1"}
+\NormalTok{ pregunta 2  ──────►  envia "2"   ──────►  respon a "2"}
+\NormalTok{                                           (no ha rebut "1")}
+\end{Highlighting}
+\end{Shaded}
+
+\section{El que l'script resol i el que
+no}\label{el-que-lscript-resol-i-el-que-no}
+
+La necessitat era real. Obrir el navegador, anar a una pàgina, esperar
+que carregués, escriure, copiar la resposta i tornar a la feina són uns
+quants passos. Si ja tens el terminal obert, una paraula els
+substitueix. L'automatització no fa el model més llest. Redueix la
+distància entre la pregunta i la resposta.
+
+La dependència, en canvi, quedava intacta. El script era local, i la
+capacitat era remota. Calia connexió, un compte, una clau, un servei
+disponible i un model que continués existint amb aquell nom. Canviar
+qualsevol d'aquestes coses podia deixar l'ordre \texttt{chat} muda sense
+que ningú hagués tocat ni una línia. Els noms de model es retiren, les
+biblioteques trenquen compatibilitat, els preus canvien.
+
+Aquí hi ha la distinció que travessa tot el llibre. Tenir el codi d'un
+client no és tenir la capacitat a què el client accedeix. És com tenir
+les claus d'un cotxe de lloguer.
+
+Tot i així, el client propi aporta alguna cosa que la pàgina web no
+donava. Es pot llegir. Es pot veure què s'envia i on. Es pot desar cada
+conversa en fitxers propis, cosa que versions posteriors del mateix
+projecte feien, amb una carpeta per dia. I es pot canviar la peça de
+darrere. El repositori va anar sumant altres models, alguns
+d'executables en local. No és sobirania completa. És la primera porta
+que es pot obrir per dins.
+
+\section{Un número dins d'un script}\label{un-nuxfamero-dins-dun-script}
+
+Entre els fitxers d'aquell \emph{chatbot} hi ha una línia que val una
+lliçó sencera. Per trobar la carpeta on desar les converses, el codi
+agafava la ruta del mateix fitxer i en retallava els últims catorze
+caràcters:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{os.path.abspath(}\VariableTok{\_\_file\_\_}\NormalTok{)[:}\OperatorTok{{-}}\DecValTok{14}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+Catorze és el que mesura \texttt{conversate.py} més la barra que el
+precedeix. Funciona. Deixa de funcionar el dia que algú canvia el nom
+del fitxer, i no avisa: simplement escriu en un altre lloc o falla amb
+un missatge que no parla de noms.
+
+La biblioteca estàndard de Python té una funció per demanar la carpeta
+d'un fitxer, \texttt{os.path.dirname}. La diferència entre les dues
+solucions no és d'elegància. Una diu què vol («la carpeta») i l'altra
+depèn d'una coincidència («catorze»). Gran part de l'aprenentatge al
+terminal consisteix a convertir coincidències en intencions explícites,
+normalment després que una coincidència deixi de complir-se.
+
+\section{Per endur}\label{per-endur}
+
+Un script és una decisió escrita. Et deixa repetir-la, llegir-la i
+corregir-la. No et fa propietari de tot allò que la decisió invoca:
+abans de dir «això és meu», dibuixa què passa quan desapareix la peça de
+fora.
+
+\newpage
+
+\chapter{2. De l'script a l'eina}\label{de-lscript-a-leina}
+
+\section{El cost de sortir}\label{el-cost-de-sortir}
+
+Imagina una correcció petita. Edites un script a l'editor. Vas al
+terminal per executar-lo. Falla. Copies l'error, obres el navegador, hi
+preguntes, tornes, modifiques, executes, obres un client de Git, mires
+què ha canviat, escrius el missatge. Cap pas és difícil. El que cansa és
+reconstruir cada vegada on eres.
+
+No cal una xifra per reconèixer-ho, i aquest llibre no n'inventarà cap.
+N'hi ha prou amb observar què s'ha de portar al cap d'una finestra a
+l'altra: la carpeta, la versió del fitxer, l'argument que has fet
+servir, la hipòtesi que estaves provant.
+
+RuneScript neix en aquest espai. És un editor escrit en Python, publicat
+sota llicència GPL-2.0, que vol reunir en una sola finestra l'escriptura
+de scripts, la seva execució, Git i l'assistència d'un model. El
+repositori públic mostra activitat des de juny de 2023, i la revisió
+consultada per a aquest llibre és del 7 de gener de 2026. La seva branca
+principal s'anomena \texttt{ancient}.\footnote{\url{https://github.com/Axlfc/RuneScript},
+  revisió \texttt{d0f6c65}.}
+
+\section{El que el README diu}\label{el-que-el-readme-diu}
+
+El README descriu un editor amb execució de scripts, arguments, temps
+límit i preparació de l'entorn; programació de tasques amb les eines del
+sistema; gestió de repositoris; un assistent que pot fer servir models
+locals o serveis externs; generació d'imatge i d'àudio; un tauler de
+tasques i un monitor del sistema. En una altra secció, separada, enumera
+coses previstes: desplegament amb un clic, coedició en temps real, un
+mercat de connectors.\footnote{README de RuneScript, seccions
+  \emph{Features} i \emph{Planned Features}.}
+
+La separació entre «fa» i «farà» és un bon costum. No n'hi ha prou. Una
+llista de funcions és una declaració. Per saber què passa quan es prem
+el botó cal, com a mínim, llegir el codi, i idealment executar-lo.
+
+L'historial ajuda a situar les coses. El 20 d'agost de 2023 hi consta
+l'execució programada de scripts. Al llarg de 2024 s'hi veu créixer una
+consola de Git: primer proves, després la llista de branques,
+l'historial amb colors, les diferències entre versions. Molts missatges
+de commit contenen la paraula \emph{testing}. És l'empremta d'algú que
+construeix provant, i també un recordatori: \emph{testing} en un
+missatge no és una prova automatitzada.
+
+\section{Un botó, tres preguntes}\label{un-botuxf3-tres-preguntes}
+
+Prenguem la funció que executa el script obert. En la revisió
+consultada, llegir-la mostra tres coses.\footnote{RuneScript,
+  \texttt{src/models/script\_operations.py}, funcions
+  \texttt{run\_script} i \texttt{run\_script\_with\_timeout}.}
+
+Primera: el comentari inicial diu que executa el text present a
+l'editor. El codi, en canvi, llança \texttt{bash} sobre el fitxer desat
+al disc. El text de l'editor es recull en una variable que després no
+s'utilitza. Si has modificat sense desar, el que veus i el que s'executa
+poden no coincidir.
+
+Segona: quan el procés acaba, la funció mostra un missatge d'execució
+correcta sense mirar el codi de sortida. Un script que falla i retorna
+un error arriba al mateix missatge que un que funciona.
+
+Tercera: hi ha una variant amb temps límit. La seva lògica és aquesta:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{proces }\OperatorTok{=}\NormalTok{ subprocess.Popen([}\StringTok{"bash"}\NormalTok{, script], ...)}
+\NormalTok{sleep(limit\_en\_segons)}
+\NormalTok{sortida, errors }\OperatorTok{=}\NormalTok{ proces.communicate()}
+\end{Highlighting}
+\end{Shaded}
+
+Llegida de pressa, sembla un temps límit. No ho és. \texttt{sleep} fa
+esperar el programa, i \texttt{communicate} continua esperant fins que
+el script acaba. Res no l'atura.
+
+Per no quedar-se en la lectura, s'ha reproduït aquesta lògica fora de
+l'editor, amb un script de prova que dorm tres segons i retorna error, i
+un límit d'un segon. Resultat: el procés va durar 3,0 segons i va acabar
+amb codi 1. La mateixa prova amb el paràmetre de temps límit de la
+biblioteca estàndard va interrompre l'execució i va llançar l'excepció
+corresponent.\footnote{Documentació del mòdul \texttt{subprocess}:
+  \url{https://docs.python.org/3/library/subprocess.html}}
+
+L'abast d'aquesta prova és estret. No s'ha executat la interfície
+gràfica de RuneScript, ni s'ha comprovat cada camí que porta a executar
+un script. S'ha verificat que la seqüència de crides no imposa un límit.
+És suficient per canviar l'etiqueta: «execució amb temps límit» és
+\textbf{documentada}, i en aquesta funció \textbf{no es compleix}.
+
+Una versió corregida, original d'aquest llibre i no incorporada al
+repositori, seria:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ executa(ruta, args, limit):}
+    \ControlFlowTok{try}\NormalTok{:}
+\NormalTok{        r }\OperatorTok{=}\NormalTok{ subprocess.run(}
+\NormalTok{            [}\StringTok{"bash"}\NormalTok{, ruta, }\OperatorTok{*}\NormalTok{args],}
+\NormalTok{            capture\_output}\OperatorTok{=}\VariableTok{True}\NormalTok{, text}\OperatorTok{=}\VariableTok{True}\NormalTok{,}
+\NormalTok{            timeout}\OperatorTok{=}\NormalTok{limit,}
+\NormalTok{        )}
+    \ControlFlowTok{except}\NormalTok{ subprocess.TimeoutExpired:}
+        \ControlFlowTok{return} \StringTok{"interromput"}\NormalTok{, }\VariableTok{None}
+\NormalTok{    estat }\OperatorTok{=} \StringTok{"correcte"} \ControlFlowTok{if}\NormalTok{ r.returncode }\OperatorTok{==} \DecValTok{0} \ControlFlowTok{else} \StringTok{"error"}
+    \ControlFlowTok{return}\NormalTok{ estat, r}
+\end{Highlighting}
+\end{Shaded}
+
+Distingeix tres finals: ha anat bé, ha anat malament, s'ha aturat.
+Encara deixa problemes oberts. Si el script engega altres processos,
+caldrà pensar com aturar-los. I mentre espera, una interfície gràfica
+quedarà bloquejada si la crida es fa al seu fil principal.
+
+\section{El cicle}\label{el-cicle}
+
+Aquest exemple dibuixa el cicle que converteix un script en una eina:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ PROBLEMA      "vull que no es quedi penjat"}
+\NormalTok{     │}
+\NormalTok{ HIPÒTESI      "si hi poso un límit, s’aturarà"}
+\NormalTok{     │}
+\NormalTok{ IMPLEMENTACIÓ  sleep + communicate}
+\NormalTok{     │}
+\NormalTok{ PROVA         script de 3 s, límit d’1 s  → dura 3 s}
+\NormalTok{     │}
+\NormalTok{ CORRECCIÓ     timeout real, i tornar a provar}
+\NormalTok{     └──────────────► si falla, nova hipòtesi}
+\end{Highlighting}
+\end{Shaded}
+
+El pas que més sovint falta és el quart, i en concret una prova que
+pugui fallar. Executar un script ràpid amb un límit generós hauria
+«funcionat» sempre. La prova útil és la que crea la situació que es vol
+controlar.
+
+\section{Git no és un botó de
+desfer}\label{git-no-uxe9s-un-botuxf3-de-desfer}
+
+Integrar Git dins l'editor redueix viatges. També pot amagar el que
+passa. Un commit és una fotografia del contingut preparat, amb un autor,
+una data, un missatge i un enllaç al commit anterior.\footnote{S. Chacon
+  i B. Straub, \emph{Pro Git}, capítol sobre el funcionament intern i
+  les instantànies. \url{https://git-scm.com/book}} No demostra que allò
+funcionés. Demostra què hi havia.
+
+Una bona interfície de Git dins d'un editor hauria d'ensenyar tres coses
+abans de desar: quins fitxers entren, quines línies canvien i quins
+queden fora. Si l'eina estalvia temps ocultant aquestes respostes, el
+temps es pagarà més tard.
+
+I hi ha el risc de l'eina que ho vol ser tot. Editor, consola,
+assistent, imatge, àudio, tauler, monitor: cada peça afegida evita un
+canvi de finestra i suma dependències, configuració i llocs on
+trencar-se. El context que abans es perdia entre aplicacions pot acabar
+perdent-se entre menús. Una eina pròpia també necessita saber dir que
+no.
+
+\section{Per endur}\label{per-endur-1}
+
+Una funció no existeix perquè tingui un botó ni perquè surti al README.
+Escriu la prova que la faria quedar malament, i executa-la.
+
+\newpage
+
+\chapter{3. La intel·ligència abans de la
+màgia}\label{la-intelliguxe8ncia-abans-de-la-muxe0gia}
+
+\section{El mateix resultat, cada
+vegada}\label{el-mateix-resultat-cada-vegada}
+
+Una acció determinista és aquella que, amb la mateixa entrada i el
+mateix estat, fa el mateix. Canviar l'extensió d'uns fitxers, sumar una
+columna, comprovar si un enllaç respon, crear una carpeta amb la data
+del dia. La xarxa o el disc poden fallar, però el que s'ha decidit fer
+no varia segons com es formuli la petició.
+
+La paraula «determinista» no vol dir «correcta». Un programa pot
+equivocar-se sempre de la mateixa manera. Justament per això es pot
+depurar: reprodueixes l'error, canvies una cosa i tornes a mirar.
+
+Quan un problema admet aquesta forma, fer-hi intervenir un model de
+llenguatge sol ser un mal negoci. Afegeix latència, consum, dependències
+i una font de variació, a canvi d'una flexibilitat que ningú no ha
+demanat.
+
+\section{El motor de regles}\label{el-motor-de-regles}
+
+Entre l'ordre fixa i el model hi ha un territori ampli, el de les
+regles. Un motor de regles és, en essència, una llista de condicions i
+accions que es pot llegir:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{si l’ordre pot destruir dades del sistema → denega}
+\NormalTok{si l’ordre és delicada                    → demana aprovació}
+\NormalTok{si el projecte no és de confiança         → demana aprovació}
+\NormalTok{altrament                                 → permet}
+\end{Highlighting}
+\end{Shaded}
+
+No és un exemple inventat del tot. El repositori \texttt{connect-core},
+del qual parlarem més endavant, conté una política d'execució amb tres
+veredictes d'aquesta mena per a les ordres que un agent vol llançar.
+Carregant només aquest mòdul, en la revisió \texttt{2fd575f} (12 de
+novembre de 2026), s'han provat quatre casos: tornar enrere de manera
+forçada un repositori de confiança demana aprovació; llistar fitxers en
+un projecte sense confiança, també; un esborrat complet amb privilegis
+d'administrador es denega; i llistar fitxers en un projecte de confiança
+es permet.\footnote{\url{https://github.com/Axlfc/connect-core},
+  \texttt{very-simplified-stack/cognito-backend/app/core/exec\_policy.py}.}
+
+Quatre casos que surten bé demostren quatre casos. No demostren que la
+llista de patrons perillosos sigui completa, ni que tots els camins de
+l'agent passin per la política. El valor de les regles és un altre: quan
+fallen, es pot assenyalar quina ha fallat.
+
+\section{Què hi aporta un model}\label{quuxe8-hi-aporta-un-model}
+
+Un model de llenguatge és útil quan l'entrada és oberta i ambigua.
+«Troba on es tracta l'error de connexió.» «Resumeix què ha canviat.»
+«Escriu un primer esborrany del test.» No hi ha una llista de regles
+raonable que cobreixi totes les maneres de demanar aquestes coses.
+
+A canvi, la sortida s'ha de tractar com una proposta. El model pot
+produir un nom de funció que no existeix, una explicació fluïda i falsa
+o un codi que passa la vista i no passa la prova. La fluïdesa no és
+evidència.
+
+El mateix \emph{chatbot} del 2022 ofereix, en una versió posterior, una
+lliçó sobre on acaba el model i on comença el programa. Per extreure el
+text de la resposta, el codi convertia l'objecte rebut en una cadena i
+la tallava buscant-hi les paraules \texttt{content} i
+\texttt{role}.\footnote{UE5-python, \texttt{bot.py}, versió de la branca
+  principal (darrer commit del repositori: 1 de maig de 2023).} Si la
+resposta contenia una d'aquelles paraules, o si la biblioteca canviava
+la manera d'imprimir l'objecte, el resultat es podia malmetre. La
+biblioteca ja oferia el camp amb el text. El problema no era
+d'intel·ligència artificial. Era de tractar una estructura com si fos
+prosa.
+
+Val la pena retenir-ho: al voltant de cada model hi ha una quantitat
+considerable de programa ordinari, i allà les virtuts són les de sempre.
+
+\section{Una manera de decidir}\label{una-manera-de-decidir}
+
+Davant d'una tasca, quatre preguntes en ordre:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Es pot escriure la regla completa? Llavors, codi.
+\item
+  La variació és limitada i les decisions s'han de poder explicar?
+  Llavors, regles.
+\item
+  L'entrada és llenguatge obert i un error es pot detectar abans de fer
+  mal? Llavors, model amb comprovació.
+\item
+  Un error no es pot detectar ni desfer? Llavors, la decisió és d'una
+  persona, amb l'ajuda que calgui.
+\end{enumerate}
+
+Les categories es combinen. Un model pot triar quina eina cridar, una
+regla decidir si aquella crida està permesa, un codi determinista
+executar-la i una persona aprovar el que no es pot desfer.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ petició ─► MODEL ─► proposta ─► REGLES ─► CODI ─► resultat}
+\NormalTok{           (interpreta)          │ (actua)}
+\NormalTok{                                 └─► PERSONA (si cal)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{El truc i com es fa}\label{el-truc-i-com-es-fa}
+
+Hi ha eines que volen semblar màgiques. Dius una cosa, passa una altra,
+i el mecanisme queda amagat. És agradable mentre encerta. Quan no
+encerta, l'usuari no té per on agafar-se.
+
+Aquí hi proposem un altre ideal: \textbf{una interfície que faci el truc
+i que el pugui ensenyar quan se li demana}. Per defecte, discreta. No
+cal que cada acció vingui amb un informe. Però darrere d'un gest
+s'hauria de poder obtenir:
+
+\begin{itemize}
+\tightlist
+\item
+  què ha entès que volies;
+\item
+  quina ordre o quina crida ha preparat;
+\item
+  quines dades han sortit de la màquina, i cap a on;
+\item
+  què ha canviat, i com es desfà.
+\end{itemize}
+
+Fixa't que no demanem al model que «expliqui el seu raonament». Un text
+generat sobre per què s'ha fet una cosa és una altra sortida del model,
+i pot no correspondre al que ha passat. El que cal ensenyar és el
+registre de l'acció: l'ordre literal, els fitxers tocats, la resposta
+del sistema. Fets, no relat.
+
+Aquesta idea, aplicada a operacions reals de plataforma, continua sent
+\textbf{proposada}. Una demostració de desenvolupament n'ensenya una
+versió acotada.
+
+\section{Un truc que es pot obrir}\label{un-truc-que-es-pot-obrir}
+
+El primer dia de 2027, una versió de desenvolupament de La Pestaña va
+provar aquesta idea en petit. A la portada hi ha un assistent que no
+genera text ni necessita un model de llenguatge. Accepta un conjunt
+finit de peticions en català, entre elles obrir una secció del web i
+canviar una preferència de demostració. Les respostes es produeixen
+mitjançant regles i l'estat pertany només a la pàgina.\footnote{La
+  Pestaña, demostració de desenvolupament; codi i versió:
+  \url{https://github.com/hypenosys/hypenosys.github.io/pull/538};
+  portada \url{https://dev.hypenosys.com/la-pestana/}.}
+
+En una comprovació manual de la versió publicada de desenvolupament es
+va demanar que desactivés les notificacions del correu. L'interruptor
+local va passar d'actiu a desactivat. En prémer «Ensenya'm el truc», la
+pàgina va mostrar la intenció reconeguda, la regla que havia aplicat i
+els dos estats. L'ordre de desfer va tornar-lo a actiu. Tot plegat es va
+fer sobre una simulació, no sobre un compte de correu o una instal·lació
+real de TC.
+
+Aquesta restricció és la part més important de la prova. Una demostració
+honesta no ofereix permisos ficticis com si fossin reals. Si el gest es
+porta a un sistema compartit caldrà afegir una identitat comprovada, una
+política d'accés, una operació duradora i un registre que pugui
+consultar qui tingui permís. La confirmació d'una acció no es pot
+limitar a un text agradable. Si l'operació falla, ha de dir que ha
+fallat.
+
+Hi ha també un avantatge per a qui vol aprendre. La persona que pregunta
+no ha de conèixer les paraules «expressió regular» o «intèrpret
+d'intencions». Però quan vol saber què havia fet la màquina, pot llegir
+la regla. Això permet triar el grau de detall, sense convertir cada
+pregunta quotidiana en una classe d'informàtica ni cada resposta en un
+acte de confiança cega.
+
+\section{Per endur}\label{per-endur-2}
+
+Fes servir la peça menys misteriosa que resolgui el problema. Quan n'hi
+posis una de misteriosa, envolta-la de coses que es puguin llegir.
+
+\newpage
+
+\chapter{4. Infraestructura pròpia i
+dependència}\label{infraestructura-pruxf2pia-i-dependuxe8ncia}
+
+\section{Del meu ordinador als meus
+serveis}\label{del-meu-ordinador-als-meus-serveis}
+
+Arriba un moment en què els scripts volen estar sempre disponibles. Un
+flux automàtic que s'executa de nit. Un model que respon des del
+telèfon. Un lloc on guardar missatges. Llavors l'eina deixa de ser un
+programa i passa a ser un servei, i un servei necessita algú que el
+cuidi.
+
+\texttt{connect-core} és el repositori on Axlfc, juntament amb altres
+comptes col·laboradors i amb commits signats per Jules, un agent de
+programació de Google, explora aquest territori. El mateix repositori el
+presenta també com a \emph{cognito-stack}. El README el descriu com una
+pila en contenidors que connecta n8n (automatització de fluxos), Ollama
+(execució de models), ComfyUI (generació d'imatge), Matrix (missatgeria)
+i Qdrant (cerca per similitud), amb perfils per a processador sol o
+targetes gràfiques. La llicència és AGPL-3.0. I el mateix document
+adverteix que està en desenvolupament actiu i que no s'ha de posar en
+producció sense una auditoria de seguretat exhaustiva.\footnote{README i
+  fitxer de llicència de \texttt{connect-core}, revisió
+  \texttt{2fd575f}.}
+
+Tot això és \textbf{documentat}. Per a aquest llibre no s'ha arrencat la
+pila ni s'han provat els serveis.
+
+\section{Què vol dir un contenidor}\label{quuxe8-vol-dir-un-contenidor}
+
+Un contenidor és un procés empaquetat amb allò que necessita per córrer
+i separat, en bona part, de la resta de la màquina. Un fitxer de
+composició descriu quins contenidors hi ha, com es parlen i on guarden
+les dades.\footnote{Docker, documentació de Compose:
+  \url{https://docs.docker.com/compose/}}
+
+L'analogia útil és la d'una recepta amb els ingredients pesats. Permet
+tornar a cuinar el plat en una altra cuina. No garanteix que el forn
+escalfi igual, que el mercat continuï venent aquella farina ni que algú
+hagi tastat el resultat.
+
+Tres precisions eviten molts malentesos. El contenidor no és una màquina
+virtual: comparteix el nucli del sistema amb l'amfitrió, i una mala
+configuració pot obrir-li més del que es pretenia. La imatge d'un
+contenidor és programari d'algú altre, que s'ha d'actualitzar i de què
+cal saber l'origen. I les dades no viuen dins el contenidor, o no hi
+haurien de viure: viuen en volums, que són el que de debò no es pot
+perdre.
+
+\section{Les capes que no controles}\label{les-capes-que-no-controles}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ ┌───────────────────────────────────────┐}
+\NormalTok{ │ Els teus fluxos i les teves dades     │  teu}
+\NormalTok{ ├───────────────────────────────────────┤}
+\NormalTok{ │ Aplicacions, imatges, models          │  d’altres}
+\NormalTok{ ├───────────────────────────────────────┤}
+\NormalTok{ │ Sistema operatiu, controladors        │  d’altres}
+\NormalTok{ ├───────────────────────────────────────┤}
+\NormalTok{ │ Maquinari, electricitat, xarxa        │  compra o lloguer}
+\NormalTok{ ├───────────────────────────────────────┤}
+\NormalTok{ │ Dominis, certificats, registres       │  concedit}
+\NormalTok{ └───────────────────────────────────────┘}
+\end{Highlighting}
+\end{Shaded}
+
+Tenir un servidor a casa canvia quines dependències tens. No les
+elimina. El domini es renova pagant un registrador. El certificat l'emet
+una autoritat. Les imatges es descarreguen d'un registre. Els models
+tenen llicències pròpies, que no sempre permeten qualsevol ús, i
+descarregar-ne els pesos no vol dir disposar de les dades ni del procés
+amb què es van entrenar.\footnote{Les condicions s'han de llegir model
+  per model.} La targeta gràfica depèn dels controladors del fabricant.
+I la llum se'n pot anar.
+
+Per això «sobirania» no vol dir autarquia. Vol dir poder contestar, per
+a cada peça: què faig si demà no hi és? De vegades la resposta és «hi
+tinc una alternativa». De vegades, «m'espero». De vegades, «perdo les
+dades». Les tres són respostes. L'única mala és no saber quina toca.
+
+\section{Interoperar}\label{interoperar}
+
+La capacitat de substituir depèn menys de qui és l'amo de la màquina que
+de la forma de les dades. Si els missatges viatgen amb un protocol obert
+i documentat, com Matrix, es pot canviar de client o de servidor sense
+començar de zero, encara que la migració tingui feina.\footnote{Especificació
+  de Matrix: \url{https://spec.matrix.org/}} Si les notes són fitxers de
+text, qualsevol editor les obre. Si la base de dades admet un bolcat
+estàndard, es pot moure.
+
+Cal mirar-ho sense ingenuïtat. Exportar no és el mateix que importar. Un
+conjunt de vectors generats per un model no serveix tal qual per a un
+altre. Un flux dissenyat amb els nodes d'una eina no s'executa en una
+altra només perquè el fitxer sigui llegible. La prova
+d'interoperabilitat és fer el viatge: exportar, carregar en un lloc net
+i comprovar què falta.
+
+\section{El núvol dins de casa}\label{el-nuxfavol-dins-de-casa}
+
+Els motius per autoallotjar són bons. Les dades sensibles poden no
+sortir de la xarxa. El cost d'un ús intens pot ser previsible. Es pot
+aprendre com funciona allò que abans era una caixa tancada. Es pot
+reaprofitar maquinari.
+
+Els costos també són reals. Hi ha actualitzacions que trenquen coses,
+discos que fallen, contrasenyes que caduquen, serveis exposats per
+error, consum elèctric i vespres sencers dedicats a un certificat. Hi
+ha, sobretot, la persona única que sap com va tot plegat. Un sistema que
+només pot recuperar qui el va muntar ha canviat la dependència d'una
+empresa per la dependència d'un individu.
+
+I un servei local no és privat per naturalesa. Pot enviar telemetria,
+consultar una API externa dins d'un flux, deixar registres amb contingut
+personal o estar obert a internet. «El model corre a casa» respon una
+pregunta: on es fa el càlcul. No respon on van la resta de les dades.
+
+El README de \texttt{connect-core} parla de no dependre d'API externes
+de pagament i de mantenir models i dades locals. És un objectiu coherent
+amb l'arquitectura que descriu. Que es compleixi en una instal·lació
+concreta depèn de com s'hagi configurat i s'ha de comprovar allà.
+
+\section{Recuperar}\label{recuperar}
+
+El repositori inclou una guia de recuperació basada en Duplicati: com
+crear la còpia, xifrar-la, triar què s'hi desa i com
+restaurar-la.\footnote{\texttt{connect-core},
+  \texttt{DISASTER\_RECOVERY.md}.} És una bona pàgina per tenir. També
+és exactament el tipus de document que dona més tranquil·litat de la que
+justifica.
+
+Una còpia no és una recuperació. La recuperació es demostra restaurant
+en un entorn net, sense fer servir res de l'original, i obrint les
+dades. Fins aquell dia, el que hi ha és un procediment
+\textbf{documentat}. En un assaig de restauració convé anotar quant ha
+trigat, quina clau ha calgut, on era guardada aquella clau i què s'ha
+hagut de fer a mà perquè la guia no ho deia.
+
+\section{Per endur}\label{per-endur-3}
+
+No preguntis si una cosa és teva. Pregunta si la pots perdre i tornar a
+aixecar. I prova-ho abans que faci falta.
+
+\newpage
+
+\chapter{5. La memòria de les
+màquines}\label{la-memuxf2ria-de-les-muxe0quines}
+
+\section{Recordar no és acumular}\label{recordar-no-uxe9s-acumular}
+
+Un projecte de tres anys guarda fitxers, commits, converses, captures,
+notes, registres i una quantitat de decisions que ningú no va escriure.
+Quan alguna cosa es trenca, la pregunta no sol ser «què hi ha?», sinó
+«per què és així?».
+
+La memòria útil té capes, i cada capa contesta una pregunta diferent:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ codi        → què fa ara}
+\NormalTok{ historial   → què ha canviat, quan i qui ho va registrar}
+\NormalTok{ decisió     → per què s’ha triat, i què es va descartar}
+\NormalTok{ prova       → què s’ha comprovat, i en quines condicions}
+\NormalTok{ document    → com es fa servir i com es recupera}
+\end{Highlighting}
+\end{Shaded}
+
+\section{El que l'historial sap}\label{el-que-lhistorial-sap}
+
+Git conserva bé el què i el quan. El perquè només hi és si algú l'hi
+posa. Un missatge com «actualitzat fitxer» és veritat i no serveix de
+res sis mesos després.
+
+Tampoc l'autoria és tan simple com sembla. A l'historial de RuneScript
+la mateixa persona apareix amb diversos noms i adreces. A
+\texttt{connect-core} hi ha commits d'un compte automàtic, el de l'agent
+Jules. El nombre de commits no mesura el mèrit ni la responsabilitat: un
+pot moure mil línies generades i un altre, corregir-ne una que evita
+perdre dades. Qui respon d'una obra col·lectiva s'ha de dir
+explícitament.
+
+\section{La decisió}\label{la-decisiuxf3}
+
+Per a les decisions que costarà revertir n'hi ha prou amb una pàgina: la
+data, el problema, les opcions, la tria, el motiu i la condició que
+faria reobrir-la. Aquest format, conegut sovint com a registre de
+decisions d'arquitectura, és antic en el nostre ofici i poc
+practicat.\footnote{M. Nygard, «Documenting Architecture Decisions»,
+  2011.
+  \url{https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions}}
+
+El camp més valuós és l'últim. «Fem servir fitxers JSON com a base de
+dades mentre les escriptures simultànies siguin rares» envelleix molt
+millor que «fem servir fitxers JSON». La primera frase porta incorporada
+la seva data de revisió.
+
+\section{Captura, prova, afirmació}\label{captura-prova-afirmaciuxf3}
+
+Les tres coses es confonen cada dia.
+
+Una \textbf{captura} mostra el que hi havia en una pantalla en un
+moment. No diu quina versió era, què havia passat abans ni si les dades
+eren reals. El portafoli d'Axlfc en dona un bon exemple de com
+presentar-ne una: acompanya la imatge d'una interfície amb l'avís que és
+una captura de desenvolupament i no una demostració de l'estat
+actual.\footnote{Portafoli d'Axel Fernández Curros:
+  \url{https://axlfc.github.io/}}
+
+Una \textbf{prova} és un procediment que podia fallar, executat sobre
+una cosa identificada, amb un resultat observat.
+
+Una \textbf{afirmació verificable} és una frase prou concreta perquè
+algú altre pugui construir aquesta prova i, si cal, desmentir-la.
+
+«L'editor gestiona bé els temps límit» no és verificable: què és «bé»?
+«En la revisió X, un script de tres segons amb límit d'un s'interromp
+abans dels dos» ho és.
+
+\section{Un número amb cognoms}\label{un-nuxfamero-amb-cognoms}
+
+Un cas real i públic. En una proposta de canvi a \texttt{connect-core},
+fusionada el 30 d'octubre de 2026, la descripció diu que la càrrega
+d'una configuració passa a ser unes 670 vegades més ràpida, de 601 a
+0,89 mil·lisegons per mil repeticions, gràcies a guardar el resultat en
+memòria.\footnote{\url{https://github.com/Axlfc/connect-core/pull/113}}
+
+L'aritmètica és coherent. Per a aquest llibre no s'ha reproduït la
+mesura, de manera que és \textbf{documentada}. I encara que es
+reprodueixi, cal llegir-la amb els cognoms: mesura la càrrega d'una
+configuració repetida, no la resposta de l'agent. Si el temps d'una
+interacció el domina un model que tarda segons, estalviar mig
+mil·lisegon per càrrega pot ser correcte i alhora imperceptible. Una
+xifra gran sobre una part petita continua sent petita.
+
+Això no resta valor al canvi. Només en fixa l'abast.
+
+\section{Un exemple fictici}\label{un-exemple-fictici}
+
+\emph{El fragment següent és inventat per a aquest llibre. No correspon
+a cap projecte.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{AFIRMACIÓ   La còpia nocturna permet recuperar les notes.}
+\NormalTok{REVISIÓ     guió de còpia, versió 7 (fictícia)}
+\NormalTok{PROVA       restaurar en una màquina buida la còpia del dia 3}
+\NormalTok{ESPERAT     412 fitxers, amb el mateix resum criptogràfic}
+\NormalTok{OBSERVAT    410 fitxers; 2 no hi són}
+\NormalTok{CONCLUSIÓ   no verificada: els noms amb accent no es copien}
+\NormalTok{SEGÜENT     corregir, repetir la prova sencera}
+\end{Highlighting}
+\end{Shaded}
+
+És una fitxa avorrida i molt útil. Conserva el fracàs. Qui vingui
+després sabrà que els accents van ser un problema i podrà tornar a
+comprovar-ho. Una fitxa que només digués «còpies: fet» hauria esborrat
+precisament la informació que protegeix.
+
+\section{Documentació viva}\label{documentaciuxf3-viva}
+
+Un document és viu quan alguna cosa obliga a revisar-lo: una prova que
+executa els seus exemples, una comprovació automàtica en cada proposta
+de canvi, una persona responsable i una data visible. Sense això, és una
+fotografia amb to de present.
+
+Aquí la distinció es torna urgent, perquè els models generen
+documentació abundant, ben formada i immediata. \texttt{connect-core}
+conté un extens document d'auditoria interna que declara 34 troballes,
+30 de corregides i 4 de pendents, i que explica que es basa en la
+inspecció estàtica del codi.\footnote{\texttt{connect-core},
+  \texttt{AUDIT\_MASTER.md}.} És un mapa valuós: diu on mirar. No és el
+territori. Cada «corregit» continua necessitant la seva prova, i una
+auditoria del mateix projecte no és una revisió independent.
+
+\section{Una fitxa que es pot
+recuperar}\label{una-fitxa-que-es-pot-recuperar}
+
+Una altra manera de provar la idea és publicar un objecte que no sigui
+una tasca ni una ordre, sinó un text. La primera biblioteca de
+desenvolupament de La Pestaña inclou una edició de mostra amb
+identificador, data, versió, llicència, una citació i sis
+representacions: Markdown, text pla, CSV, LaTeX, PDF i EPUB. Hi ha un
+catàleg JSON llegible per programes i un manifest amb la mida i la suma
+criptogràfica de cada fitxer.\footnote{La Pestaña, registre editorial de
+  mostra LP-EX-001 v1 i contracte de formats:
+  \url{https://dev.hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/};
+  \url{https://github.com/hypenosys/hypenosys.github.io/pull/540}.}
+
+Una suma criptogràfica permet detectar que un fitxer ha canviat. No diu
+si el llibre és bo, si les afirmacions són certes o si la persona que
+l'ha publicat tenia dret a fer-ho. És una peça de l'evidència, no tota
+l'evidència. Per saber què llegim calen també autor, origen, edició,
+estat i drets.
+
+La recepta d'exportació va regenerar els sis formats amb coincidència de
+sumes. A la web de desenvolupament es van observar cinc descàrregues amb
+la mida esperada; la descàrrega de text pla no va quedar confirmada en
+aquella sessió. No hi ha vendes actives ni indexació pública confirmada.
+La mostra no és un llibre d'Axlfc ni una publicació científica revisada
+per parells. És un exemple modest d'una edició que es pot tornar a
+trobar i comprovar.
+
+Aquest detall fa visible com podrien funcionar uns metadats comuns. La
+informació mínima d'una edició, una tasca o una acció d'agent no ha de
+tenir exactament els mateixos camps. Però totes han de poder respondre
+preguntes compartides: què és, de quin projecte forma part, qui n'és
+responsable, de quina versió parlem, qui pot veure-ho i quina font ho
+acredita.
+
+La proposta és que el sistema que custodia els objectes exigeixi aquesta
+informació i la validi. Una aplicació externa no ha de copiar la base de
+dades sencera: pot lliurar una fitxa mitjançant un adaptador. Si la
+procedència o el permís no es poden comprovar, la peça no s'ha
+d'acceptar com si fos pròpia. Pot quedar fora o rebre una revisió
+explícita. Un índex útil respecta aquests límits també quan la resposta
+és que no hi ha res a mostrar.
+
+La diferència entre una fitxa rica i una fitxa fiable és la capacitat de
+demostrar com s'ha incorporat. Això lliga el catàleg amb el capítol
+següent: la llibertat de recuperar informació no concedeix el dret de
+revelar-la.
+
+\section{Per endur}\label{per-endur-4}
+
+Guarda el perquè, la condició de revisió i també el que va sortir
+malament. Una memòria que només conserva èxits no recorda: fa
+propaganda.
+
+\newpage
+
+\chapter{6. La llibertat necessita
+límits}\label{la-llibertat-necessita-luxedmits}
+
+\section{Quan l'eina actua}\label{quan-leina-actua}
+
+Un editor espera que teclegis. Un agent rep un objectiu, decideix
+passos, llegeix fitxers, executa ordres i proposa canvis. El salt no és
+que escrigui codi. És que actua amb els permisos d'algú.
+
+Per això la primera pregunta davant d'un agent no és què sap fer, sinó
+què li deixem tocar. Un error seu no necessita mala intenció. Només una
+instrucció ambigua, un text enganyós trobat dins d'un fitxer que
+llegeix\footnote{És el que s'anomena injecció indirecta d'instruccions.
+  Vegeu OWASP, Top 10 per a aplicacions amb models de llenguatge:
+  \url{https://genai.owasp.org/llm-top-10/}} o una conclusió equivocada
+presa amb seguretat.
+
+\section{Identitat i permisos}\label{identitat-i-permisos}
+
+Cada actor ha de tenir identitat pròpia. Si l'agent fa servir la clau
+d'una persona, l'historial dirà que ha estat la persona, i revocar-li
+l'accés voldrà dir revocar-lo a tothom.
+
+Els permisos s'haurien de donar per tasca: llegir aquest repositori,
+escriure en aquesta branca, executar aquestes proves. No hi ha cap raó
+perquè qui corregeix una errada d'un text pugui esborrar una base de
+dades. És l'antic principi del mínim privilegi, i s'aplica igual a
+persones, scripts i agents.\footnote{J. H. Saltzer i M. D. Schroeder,
+  «The Protection of Information in Computer Systems», \emph{Proceedings
+  of the IEEE}, 1975.}
+
+\section{Reversibilitat}\label{reversibilitat}
+
+No totes les accions pesen igual:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ llegir              → revisar després n’hi pot haver prou}
+\NormalTok{ canviar en una branca → es pot descartar}
+\NormalTok{ fusionar            → es pot revertir, amb cost}
+\NormalTok{ enviar, publicar    → difícil de desfer}
+\NormalTok{ esborrar sense còpia → no es desfà}
+\end{Highlighting}
+\end{Shaded}
+
+El control ha de créixer cap avall de la llista. Demanar confirmació per
+a tot és una manera de no controlar res: al cap de vint avisos, la
+persona aprova sense llegir.
+
+\section{Revisió independent}\label{revisiuxf3-independent}
+
+Qui fa un canvi no l'hauria de donar per bo tot sol. Això val encara més
+quan qui el fa pot redactar també un resum convincent del que ha fet.
+
+Revisar vol dir mirar la diferència real entre versions, no la
+descripció de la diferència. Executar les proves i llegir-ne la sortida.
+Comprovar que les proves no s'han afluixat perquè passin. Un segon model
+pot ajudar a trobar errors, però dos models poden compartir punts cecs.
+La responsabilitat és d'una persona amb capacitat per dir que no i temps
+per arribar a aquesta conclusió.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ AGENT proposa ─► EVIDÈNCIA (diff, proves, registres)}
+\NormalTok{                        │}
+\NormalTok{                  PERSONA revisa ── no ──► torna enrere}
+\NormalTok{                        │ sí}
+\NormalTok{                     FUSIÓ  (amb manera de revertir)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Dissenyat no és demostrat}\label{dissenyat-no-uxe9s-demostrat}
+
+El repositori \texttt{connect-core} conté fitxers de proves sobre
+aprovació humana, aïllament d'ordres, confiança de projectes i rutes
+protegides.\footnote{Carpeta
+  \texttt{very-simplified-stack/cognito-backend/tests/}.} És bon senyal
+que aquestes preocupacions tinguin proves escrites. Per a aquest llibre
+només s'ha executat la classificació de quatre ordres descrita al
+capítol tercer, no la suite.
+
+Per tant, cal separar quatre frases que sonen semblants:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Hi ha un disseny d'aprovació humana. (\textbf{proposat} o
+  \textbf{documentat})
+\item
+  Hi ha codi que l'implementa. (\textbf{observat})
+\item
+  Hi ha proves que passen. (\textbf{verificat}, en aquelles condicions)
+\item
+  Cap acció delicada no la pot esquivar. (molt més difícil de demostrar)
+\end{enumerate}
+
+Passar de la tercera a la quarta exigeix buscar els camins que no hi
+passen. Un exemple de pregunta: la mateixa política inclou una memòria
+d'aprovacions per sessió, de manera que una ordre ja aprovada es pot
+tornar a permetre sense preguntar. És còmode. Però la mateixa ordre pot
+tenir efectes diferents si entremig ha canviat la carpeta, la branca o
+el contingut. Aquesta és una decisió de disseny que convé discutir i
+provar, no una vulnerabilitat demostrada.\footnote{Classe
+  \texttt{SessionApprovalCache}, al mateix mòdul de la nota 11.
+  L'observació es basa en el codi i els seus comentaris.}
+
+Tampoc l'aïllament és absolut. Una capsa de proves redueix el que es pot
+tocar. Depèn del sistema, de la configuració i del que se li ha
+connectat per comoditat. Una capsa amb la xarxa oberta i les claus a
+dins és una habitació amb la porta pintada.
+
+\section{Accessibilitat: el límit que
+falta}\label{accessibilitat-el-luxedmit-que-falta}
+
+Un control que no es pot percebre o accionar no controla. Si l'avís de
+confirmació només distingeix «perillós» amb el color, si no es pot
+recórrer amb el teclat, si un lector de pantalla no l'anuncia o si
+apareix i desapareix massa de pressa, hi ha persones a qui se'ls ha tret
+la capacitat de decidir.
+
+Les pautes WCAG ofereixen criteris concrets per al web, com el contrast,
+l'ús amb teclat i la identificació d'errors.\footnote{W3C, \emph{Web
+  Content Accessibility Guidelines (WCAG) 2.2}.
+  \url{https://www.w3.org/TR/WCAG22/}} El terminal mereix la mateixa
+atenció: sortides llegibles sense dependre del color, missatges d'error
+que diguin què fer, i una alternativa per a qui no pot o no vol
+memoritzar ordres. La llibertat de modificar una eina val poc si abans
+no pots fer-la servir.
+
+\section{Per endur}\label{per-endur-5}
+
+Dona a cada actor només el que necessita, fes que el més greu sigui el
+més difícil, i no diguis que un control existeix fins que hagis intentat
+saltar-te'l.
+
+\newpage
+
+\chapter{7. Construir per alliberar
+temps}\label{construir-per-alliberar-temps}
+
+\section{El pendís}\label{el-penduxeds}
+
+Hi ha una trampa al final d'aquest camí. Comences automatitzant una
+molèstia de cinc minuts. Després cal mantenir l'automatització. Després,
+un servei per executar-la, un tauler per vigilar el servei i un agent
+per arreglar el tauler. Un dia descobreixes que treballes per a les
+teves eines.
+
+Construir no és un valor en si. Comprar, fer servir una cosa ja feta o
+continuar fent una tasca a mà poden ser decisions excel·lents. La
+sobirania inclou poder decidir no construir.
+
+\section{Quatre preguntes abans}\label{quatre-preguntes-abans}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Amb quina freqüència passa, i què costa quan surt malament?
+\item
+  Qui ho mantindrà quan jo no hi sigui o no en tingui ganes?
+\item
+  Com se n'assabenta algú si deixa de funcionar?
+\item
+  Com es torna a la manera manual?
+\end{enumerate}
+
+La quarta és la més oblidada. Una automatització sense camí manual
+converteix una fallada en una aturada.
+
+\section{Menys atenció}\label{menys-atenciuxf3}
+
+Moltes eines es mesuren per l'ús: com més hi tornes, millor. Una eina de
+treball s'hauria de mesurar al revés en molts casos. La còpia de
+seguretat perfecta no demana res fins que alguna cosa va malament, i
+llavors parla clar. El comprovador d'enllaços passa de nit i deixa una
+llista curta. L'agent acaba una tasca acotada i presenta l'evidència, en
+lloc de demanar que se'l miri treballar.
+
+El silenci, però, ha de ser fiable. Un sistema que calla perquè va bé i
+un que calla perquè s'ha mort es veuen iguals. Cal un senyal de vida
+discret i comprovable: la data de l'última execució correcta, per
+exemple.
+
+\section{Que l'altre pugui}\label{que-laltre-pugui}
+
+L'autonomia no és només la de qui construeix. Si l'eina la fa servir una
+altra persona, la pregunta és si aquesta persona pot entendre què fa,
+endur-se les seves dades, corregir un error i deixar-la sense demanar
+permís.
+
+El programari lliure n'és una base: la llibertat d'executar, estudiar,
+modificar i distribuir.\footnote{Free Software Foundation, «What is Free
+  Software?». \url{https://www.gnu.org/philosophy/free-sw.html}} La
+llicència dona el dret. No dona el temps, el coneixement ni la claredat
+per exercir-lo. Per això una bona documentació d'instal·lació i de
+sortida també és una forma de respecte.
+
+\section{Tornar al principi}\label{tornar-al-principi}
+
+Del script del 2022 a la pila de serveis hi ha molta distància tècnica.
+Les preguntes, en canvi, són les mateixes. Què s'envia i a on. Què passa
+si la peça de fora desapareix. Aquell límit atura de debò? Aquella còpia
+es restaura? Qui ha aprovat aquell canvi, i què va mirar?
+
+No cal haver-les contestat totes per treballar bé. Cal saber quines
+estan contestades.
+
+\section{Per endur}\label{per-endur-6}
+
+Una eina t'allibera quan pots deixar de mirar-la, tornar-hi quan cal i
+marxar-ne sense perdre el que és teu.
+
+\newpage
+
+\chapter*{Conclusió}\label{conclusiuxf3}
+\addcontentsline{toc}{chapter}{Conclusió}
+
+Aquest llibre ha seguit un recorregut amb versions antigues, línies
+fràgils i funcions que no fan tot el que el seu nom suggereix. Això no
+és una anomalia d'aquest recorregut. És l'aspecte normal del programari
+vist de prop, quan es publica i es pot llegir.
+
+La diferència útil no separa les eines perfectes de les defectuoses.
+Separa les que deixen trobar el defecte de les que no. Un número màgic
+es pot llegir. Un temps límit que no limita es pot reproduir. Una
+afirmació amb revisió i condicions es pot desmentir. Tot allò que es pot
+desmentir es pot millorar.
+
+La sobirania digital sol imaginar-se com un territori que es conquereix:
+un servidor, un model local, un domini. Potser és més semblant a un
+ofici que es practica. Comprendre una peça. Tenir una sortida. Provar la
+recuperació. Comprovar abans d'afirmar. Acceptar que continues depenent
+de moltes coses i saber de quines.
+
+Comença per una de petita. Tria una ordre que repeteixes, escriu-la en
+un fitxer, explica en una línia de què depèn i pensa la prova que la
+faria fallar. Ja ets dins.
+
+\newpage
+
+\chapter*{Registre de verificació i
+limitacions}\label{registre-de-verificaciuxf3-i-limitacions}
+\addcontentsline{toc}{chapter}{Registre de verificació i limitacions}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Afirmació principal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estat
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Base i abast
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+El 2022 es publica com conversar amb «ChatGPT» al terminal & Documentat
+& Article i entrada de blog \\
+El codi usava \texttt{text-davinci-003} & Observat & Revisió
+\texttt{f2e49c7} d'UE5-python \\
+No s'enviava el fil anterior & Observat & Signatura i crida de la
+mateixa revisió \\
+RuneScript descriu execució amb temps límit & Documentat & README \\
+La seqüència \texttt{sleep} i \texttt{communicate} no limita & Verificat
+amb prova & Lògica reproduïda, Python 3.12.3; sense interfície
+gràfica \\
+L'editor anuncia èxit sense mirar el codi de sortida & Observat &
+Revisió \texttt{d0f6c65} \\
+La política classifica quatre ordres com es diu & Verificat amb prova &
+Mòdul aïllat, revisió \texttt{2fd575f} \\
+Serveis i arquitectura de \texttt{connect-core} & Documentat & README;
+no s'ha desplegat \\
+La còpia es pot restaurar & No verificat & Només hi ha la guia \\
+Millora d'unes 670 vegades & Documentat & Descripció d'una proposta de
+canvi \\
+34 troballes d'auditoria, 30 corregides & Documentat & Document intern
+del projecte \\
+Assistent local de La Pestaña: canvi, truc i desfer & Observat & DEV,
+comprovació manual, sense accés a TC real \\
+Regeneració dels sis formats de la mostra & Documentat & PR \#540,
+contracte de sumes; cinc descàrregues DEV observades; TXT no
+confirmat \\
+\end{longtable}
+
+\textbf{Limitacions.} La primera redacció es va fer de manera
+independent de la investigació de Mia. La revisió editorial posterior ha
+comparat ambdues fonts de treball i ha incorporat el cas verificable de
+La Pestaña. La lectura de documentació històrica de TC no acredita
+l'estat operatiu actual; aquesta documentació es manté com a suport
+privat. Les proves declarades per la primera redacció no s'han reproduït
+íntegrament en la revisió posterior. No es descriu l'estat de cap
+aplicació privada del mateix ecosistema ni de la comunitat en línia de
+Hypenosys. Les observacions sobre codi valen per a la revisió indicada.
+Les proves són petites i no constitueixen una auditoria de seguretat.
+Les obres generals de la bibliografia se citen com a referència de
+conceptes establerts i no s'han tornat a consultar una per una per a
+aquesta versió.
+
+\chapter*{Notes}\label{notes}
+\addcontentsline{toc}{chapter}{Notes}
+
+\chapter*{Bibliografia}\label{bibliografia}
+\addcontentsline{toc}{chapter}{Bibliografia}
+
+\textbf{Fonts del recorregut}
+
+\begin{itemize}
+\tightlist
+\item
+  Axel Fernández Curros, portafoli. \url{https://axlfc.github.io/}
+\item
+  Axlfc, repositoris. \url{https://github.com/Axlfc}
+\item
+  Axlfc i col·laboradors, UE5-python.
+  \url{https://github.com/Axlfc/UE5-python}
+\item
+  Axlfc i col·laboradors, RuneScript (GPL-2.0).
+  \url{https://github.com/Axlfc/RuneScript}
+\item
+  Axlfc i col·laboradors, connect-core (AGPL-3.0).
+  \url{https://github.com/Axlfc/connect-core}
+\item
+  Axlfc, article de 2022 sobre ChatGPT al terminal (nota 2).
+\end{itemize}
+
+\textbf{Referències generals}
+
+\begin{itemize}
+\tightlist
+\item
+  Chacon, S. i Straub, B. \emph{Pro Git}. \url{https://git-scm.com/book}
+\item
+  Free Software Foundation, definició de programari lliure.
+  \url{https://www.gnu.org/philosophy/free-sw.html}
+\item
+  Kleppmann, M., Wiggins, A., van Hardenberg, P. i McGranaghan, M.
+  «Local-first software», 2019.
+  \url{https://www.inkandswitch.com/local-first/}
+\item
+  Nygard, M. «Documenting Architecture Decisions», 2011.
+\item
+  OWASP, Top 10 per a aplicacions amb models de llenguatge.
+  \url{https://genai.owasp.org/llm-top-10/}
+\item
+  Python Software Foundation, documentació de \texttt{subprocess}.
+\item
+  Saltzer, J. H. i Schroeder, M. D. «The Protection of Information in
+  Computer Systems», 1975.
+\item
+  W3C, WCAG 2.2. \url{https://www.w3.org/TR/WCAG22/}
+\end{itemize}
+
+\chapter*{Crèdits}\label{cruxe8dits}
+\addcontentsline{toc}{chapter}{Crèdits}
+
+Obra sobre la trajectòria d'Axlfc, construïda a partir de projectes en
+què també han intervingut altres persones i eines. L'autoria del codi
+citat és la que consta als repositoris.
+
+Redacció inicial amb assistència d'intel·ligència artificial (Claude,
+d'Anthropic); investigació forense independent amb assistència de Mia;
+revisió comparativa i ampliació editorial amb assistència de Paco. La
+responsabilitat editorial final correspon a Axlfc. La publicació
+d'aquesta edició ha estat autoritzada per Axlfc; l'obra no ha passat
+revisió per parells.
+
+Sense ISBN ni DOI. © 2027 Axlfc. Tots els drets reservats. Descàrrega
+gratuïta per a lectura personal. Els drets de les obres i els materials
+de tercers no es modifiquen.
+
+\backmatter
+\end{document}
