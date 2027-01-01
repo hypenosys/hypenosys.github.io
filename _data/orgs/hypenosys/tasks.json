@@ -10634,6 +10634,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T16:48:00.000Z",
           "body": "17:45 CET · Relevo #149: dictamen independiente #68 leído en PR Forgejo #10; V4 build oficial y PostgreSQL aislado PASS (15/15 huellas cotejadas). Candidato V5 WIP `0b707a0f49a40900d2cce7aec0267ac94497142c`, 12/12 blobs delta y 8/8 controles sintéticos. NIM directo, límites por propietario/modelo, cuota/duración/concurrencia, streaming upstream deshabilitado. Plan reversible y evidencias privadas en custodia `9ebeeb83`; acuse directo a Paco en https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-81. Pendientes: Vitest focalizado, Drizzle check sin DB, regresión diferencial proveedores (comando único Pepino), revisión de nueva migración/SQL y autorización independiente DEV. Los gates V4 no certifican V5. Sin clave real, merge, migración ni despliegue. Mantener Working y HOLD #88/#108."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T16:56:00.000Z",
+          "body": "17:56 CET · cierre focalizado V5 0b707a0f49: Vitest 12/12 y Drizzle check PASS sin BD real; regresión 0 fallos nuevos, 11/11 controles legacy comparados pasan en BASE y V5 tras corregir únicamente fixture de Ollama GET (dos comprobaciones individuales, sin repetir otros gates). Dos fallos iguales de BASE/deuda preexistente se conservan explícitamente. Custodia ebd56dd (11/11 huellas) y c81b2d7 (6/6 huellas). Paco dictamen #82 leído directamente: PASS documental del delta y subgates focalizados, NO-GO operativo. Acuse y resultado final https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-83. Queda preparar/autorizar gate diferencial SQL0015+cuota/concurrencia real y build exacto V5, comprobar límite de entrada HTTP preparse, revisión y autorización independiente DEV. Sin nueva clave, merge ni despliegue. Mantener Working y HOLD."
         }
       ],
       "images": [],
