@@ -10,7 +10,7 @@
   const emptyReset = document.getElementById('catalogo-vacio-restablecer');
   if (!controls || !search || !cards.length || !buttons.length || !status || !empty || !reset || !emptyReset) return;
   let category = 'all';
-  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('ca').trim();
   function render() {
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
@@ -22,7 +22,7 @@
     }
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.category === category));
     empty.hidden = shown !== 0;
-    status.textContent = shown + ' de ' + cards.length + ' lecturas';
+    status.textContent = shown + ' de ' + cards.length + ' lectures';
   }
   for (const button of buttons) button.addEventListener('click', () => { category = button.dataset.category; render(); });
   search.addEventListener('input', render);
