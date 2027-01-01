@@ -1,0 +1,184 @@
+---
+layout: null
+permalink: /la-pestana/
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="La Pestaña es una ficción editorial de Hypenosys: tres pequeñas lecturas sobre las cosas que permanecen abiertas.">
+  <meta name="theme-color" content="#ece8de">
+  <meta name="robots" content="noindex">
+  <title>La Pestaña — Editorial de lo que queda abierto</title>
+  <link rel="icon" type="image/svg+xml" href="./marca.svg">
+  <link rel="stylesheet" href="./editorial.css">
+  <script defer src="./editorial.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="#inicio"><span class="mark" aria-hidden="true"></span> La Pestaña<span class="wordmark-note">Editorial de lo que queda abierto</span></a>
+      <nav aria-label="Navegación editorial">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#lecturas">Lecturas</a>
+        <a href="./redaccion/">Redacción</a>
+        <a href="./autor/">Autores</a>
+        <a href="./autor/#contribuir">Colaborar</a>
+        <a href="#manifiesto">Manifiesto</a>
+        <a href="#colofon">Colofón</a>
+      </nav>
+      <a class="parent-link" href="{{ '/' | relative_url }}">Hypenosys <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="hero wrap" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Ficción editorial · Año I · Número 0</p>
+        <h1 id="titulo">Lo que dejamos <em>abierto.</em></h1>
+        <p class="lead">Una editorial independiente para las cosas que nadie ha resuelto, pero tampoco quiere cerrar.</p>
+        <p>Publicamos ensayos innecesariamente serios, libros que no pesan y notas al pie que se niegan a ocupar su lugar. Leemos despacio. Editamos con sospecha. Cerramos cuando hay motivos.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#catalogo">Explorar el catálogo <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="./redaccion/">Entrar a la redacción</a>
+        </div>
+        <p class="small"><strong>Edición digital experimental.</strong> Las lecturas, la mesa de trabajo local y el ejemplo de perfil personal son utilizables; la editorial, sus colecciones y su aparato institucional son una ficción satírica.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="spine"></div>
+        <div class="cover">
+          <div class="cover-top"><span>LA PESTAÑA</span><span>N° 00</span></div>
+          <div class="cover-shape"><i></i><i></i><i></i></div>
+          <p>El arte<br>de no cerrar</p>
+          <div class="cover-bottom"><span>MONOGRAFÍAS<br>DE LA DUDA</span><span>2027</span></div>
+        </div>
+        <span class="stamp">EDICIÓN<br>ABIERTA<br>∞</span>
+      </div>
+    </section>
+
+    <div class="edition-strip">
+      <div class="wrap edition-content"><span>PRIMERA TIRADA DIGITAL</span><span>01.01.2027</span><span>3 LECTURAS · 0 FORMULARIOS</span><span>PRECIO: 0 €</span></div>
+    </div>
+
+    <section class="section wrap" id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / Fondo editorial</p><h2 id="catalogo-titulo">Catálogo de cosas pendientes</h2></div>
+        <p>Una colección limitada a tres piezas. No fabricamos escasez, sólo párrafos.</p>
+      </div>
+      <div class="archive-controls" id="archive-controls" hidden>
+        <div class="filters" role="group" aria-label="Filtrar por colección">
+          <button type="button" class="filter" data-category="all" aria-pressed="true">Todas</button>
+          <button type="button" class="filter" data-category="ensayo" aria-pressed="false">Ensayo</button>
+          <button type="button" class="filter" data-category="manual" aria-pressed="false">Manual</button>
+          <button type="button" class="filter" data-category="archivo" aria-pressed="false">Archivo</button>
+        </div>
+        <label class="search-label" for="catalogo-busqueda">Buscar por título o tema
+          <input id="catalogo-busqueda" type="search" placeholder="Ej. margen" autocomplete="off">
+        </label>
+        <p id="catalogo-resultado" class="result" role="status" aria-live="polite"></p>
+        <button type="button" id="catalogo-restablecer" class="reset">Restablecer filtros</button>
+      </div>
+      <div class="catalog-grid" id="catalogo-lista">
+        <article class="book-card" data-category="ensayo" data-index="tratado breve de las pestañas abiertas ensayo atención posibilidad cerrar">
+          <div class="mini-cover mini-one" aria-hidden="true"><span>LP · 001</span><div class="mini-symbol mini-bars"><i></i><i></i><i></i></div><b>Tratado<br>breve</b><span>ENSAYO</span></div>
+          <div class="book-body"><p class="series">LP/001 · Ensayo</p><h3>Tratado breve de las pestañas abiertas</h3><p>La atención no es un almacén. Una pequeña defensa de lo inacabado, sin confundirlo con una virtud.</p><a href="#lp-001">Leer LP/001 <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="book-card" data-category="manual" data-index="manual para pulsar un botón inútil manual instrucciones acciones interfaz función">
+          <div class="mini-cover mini-two" aria-hidden="true"><span>LP · 002</span><div class="mini-symbol mini-buttons"><i></i><i></i><i></i></div><b>Manual<br>de uso</b><span>MANUAL</span></div>
+          <div class="book-body"><p class="series">LP/002 · Manual</p><h3>Manual para pulsar un botón inútil</h3><p>Una guía práctica para distinguir un gesto, una promesa y una acción que de verdad sucede.</p><a href="#lp-002">Leer LP/002 <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="book-card" data-category="archivo" data-index="atlas de los márgenes desatendidos archivo versiones notas historia borde">
+          <div class="mini-cover mini-three" aria-hidden="true"><span>LP · 003</span><div class="mini-symbol mini-margin"><i></i><i></i><i></i></div><b>Atlas<br>del margen</b><span>ARCHIVO</span></div>
+          <div class="book-body"><p class="series">LP/003 · Archivo</p><h3>Atlas de los márgenes desatendidos</h3><p>Todo lo que no pudo entrar en la versión definitiva y, quizá por eso, merece conservarse.</p><a href="#lp-003">Leer LP/003 <span aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+      <p class="empty" id="catalogo-vacio" hidden>No hay lecturas con esos criterios. <button type="button" id="catalogo-vacio-restablecer">Volver a ver las tres.</button></p>
+      <p class="catalogue-note">Los números LP son identificadores internos inventados. No son ISBN, títulos comerciales ni referencias bibliográficas externas.</p>
+    </section>
+
+    <section class="reading-section" id="lecturas" aria-labelledby="lecturas-titulo">
+      <div class="wrap section">
+        <div class="section-head"><div><p class="eyebrow">02 / Sala de lectura</p><h2 id="lecturas-titulo">Piezas completas</h2></div><p>Sin registro, muros de pago ni botón de «leer más» que no lleve a ninguna parte.</p></div>
+        <article class="reading" id="lp-001" aria-labelledby="lp-001-title">
+          <aside class="folio" aria-label="Ficha editorial"><span>LP / 001</span><strong>I</strong><span>ENSAYO<br>EDICIÓN 0</span></aside>
+          <div class="prose">
+            <h3 id="lp-001-title">Tratado breve de las pestañas abiertas</h3>
+            <p class="byline">Redacción ficticia de La Pestaña · Texto original</p>
+            <p class="dropcap">El individuo contemporáneo abre una pestaña del mismo modo que en otro siglo doblaba una esquina del libro: para decirle al futuro que no se olvide de aquello que el presente no puede atender. El problema no comienza cuando abre la segunda. Comienza cuando confunde la posibilidad de volver con haber vuelto.</p>
+            <p>Una pestaña sin leer es una pequeña promesa que no ha encontrado destinatario. A veces conserva una pregunta excelente. Otras, simplemente, reproduce el ruido del día. Ambas se parecen desde fuera; sólo la lectura permite distinguirlas.</p>
+            <p>La disciplina, por tanto, no consiste en cerrarlo todo. Consiste en saber qué merece quedar abierto. Que cada asunto tenga un nombre, una razón y, si llega el caso, una fecha de regreso. Cerramos lo que terminó; archivamos lo que aprendimos; dejamos abierto lo que aún puede sorprendernos.</p>
+            <blockquote>«Una biblioteca no se mide por lo que acumula, sino por lo que permite encontrar.»</blockquote>
+            <p><strong>Nota de edición:</strong> este texto no propone un régimen de productividad. Autoriza, a lo sumo, a cerrar una pestaña sin culpa.</p>
+            <a class="back-link" href="#catalogo">↑ Volver al catálogo</a>
+          </div>
+        </article>
+        <article class="reading" id="lp-002" aria-labelledby="lp-002-title">
+          <aside class="folio" aria-label="Ficha editorial"><span>LP / 002</span><strong>II</strong><span>MANUAL<br>EDICIÓN 0</span></aside>
+          <div class="prose">
+            <h3 id="lp-002-title">Manual para pulsar un botón inútil</h3>
+            <p class="byline">Departamento ficticio de acciones · Texto original</p>
+            <p class="dropcap">Antes de pulsar, compruebe si el botón tiene nombre. Si no lo tiene, piense en quien no puede ver el icono. Si lo tiene, exija que ese nombre describa algo que sucederá, no algo que el diseñador esperaba que sucediese.</p>
+            <p>Pulse una vez. Observe el resultado. Si no ocurre nada, absténgase de declarar que todo ha ido bien. El silencio no es una respuesta positiva. En ciertos países constituye una forma de administración; aquí constituye una incidencia.</p>
+            <ol>
+              <li>Identifique el estado inicial: qué ve la persona y qué puede hacer.</li>
+              <li>Realice la acción acordada.</li>
+              <li>Compruebe el cambio que ésta prometía.</li>
+              <li>Documente también qué ocurre cuando falta permiso, conexión o contexto.</li>
+              <li>Si no es posible verificar una función, diga «no verificada».</li>
+            </ol>
+            <p>El comité encargado de este manual se disolvió después de que su botón de disolución funcionara. Es nuestra primera incidencia resuelta y, por el momento, nuestra obra maestra.</p>
+            <a class="back-link" href="#catalogo">↑ Volver al catálogo</a>
+          </div>
+        </article>
+        <article class="reading" id="lp-003" aria-labelledby="lp-003-title">
+          <aside class="folio" aria-label="Ficha editorial"><span>LP / 003</span><strong>III</strong><span>ARCHIVO<br>EDICIÓN 0</span></aside>
+          <div class="prose">
+            <h3 id="lp-003-title">Atlas de los márgenes desatendidos</h3>
+            <p class="byline">Archivo marginal ficticio · Texto original</p>
+            <p class="dropcap">El margen izquierdo guardaba las preguntas. El derecho, las objeciones. Debajo de la última línea dormían las decisiones que alguien había considerado demasiado pequeñas para el cuerpo principal.</p>
+            <p>La historia oficial del manuscrito parecía impecable: una primera versión, una corrección, una edición definitiva. Pero en los bordes había fechas tachadas, un dibujo de una mesa y dos palabras subrayadas que cambiaban por completo el sentido del párrafo.</p>
+            <p>El archivero comprendió entonces que una obra también está hecha de sus alternativas. No todas merecen volver a publicarse, ni todas tienen derecho a permanecer visibles. El deber del archivo es recordar que existieron, registrar de dónde procedían y respetar los límites que impiden divulgarlas.</p>
+            <p>El mapa final no incluía fronteras. Incluía procedencias. Los lugares estaban unidos por una línea fina que podía leerse en ambas direcciones: de lo que fue decidido a lo que pudo haber sido.</p>
+            <p><strong>Nota marginal 003-A:</strong> la ausencia de pruebas no debe rellenarse con una ilustración atractiva. Déjese el margen vacío y, si es preciso, anótese por qué.</p>
+            <a class="back-link" href="#catalogo">↑ Volver al catálogo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap workspace-entry" id="taller" aria-labelledby="taller-title">
+      <div class="section-head"><div><p class="eyebrow">03 / Laboratorio de prensa</p><h2 id="taller-title">La redacción también se abre</h2></div><p>Un periodista necesita un lugar para trabajar y una página que pueda llamar suya. No una plataforma que le obligue a hablar su idioma.</p></div>
+      <div class="manifest">
+        <div><p class="series">Mesa · Prototipo local</p><h3>De la propuesta a la revisión</h3><p>Organiza una pieza, sus fuentes, las afirmaciones por verificar y las correcciones. Exporta un expediente para revisar en equipo.</p><a class="back-link" href="./redaccion/">Abrir la mesa de redacción →</a></div>
+        <div><p class="series">Autores · Página de ejemplo</p><h3>Tu propia página, no otra ficha social</h3><p>Consulta un perfil público con artículos y prueba un espacio personal donde editar HTML, CSS y JavaScript en una previsualización aislada.</p><a class="back-link" href="./autor/">Ver un espacio de autor →</a></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="manifiesto" aria-labelledby="manifest-title">
+      <div class="section-head"><div><p class="eyebrow">04 / Declaración de intenciones</p><h2 id="manifest-title">Manifiesto de la contraportada</h2></div><p>Editamos para que alguien comprenda mejor algo, no para que se quede más tiempo.</p></div>
+      <div class="manifest">
+        <div><b>01</b><h3>La duda tiene domicilio.</h3><p>Una idea incompleta puede valer la pena. Se identifica como tal; no se disfraza de conclusión.</p></div>
+        <div><b>02</b><h3>El silencio también es una edición.</h3><p>No todo merece publicarse. No publicar algo puede ser la decisión más cuidadosa.</p></div>
+        <div><b>03</b><h3>Las palabras deben abrir puertas.</h3><p>La buena interfaz, como el buen texto, no humilla a quien llega por primera vez.</p></div>
+        <div><b>04</b><h3>No fingir imprenta.</h3><p>Un catálogo ficticio puede ser una obra real; jamás debe confundirse con un servicio comercial.</p></div>
+      </div>
+    </section>
+
+    <section class="colophon wrap section" id="colofon" aria-labelledby="colophon-title">
+      <div><p class="eyebrow">05 / Colofón</p><h2 id="colophon-title">Todo acaba. Menos el historial.</h2><p>Compuesto en pantalla, con papel imaginario y una sospecha razonable hacia las prisas. Esta primera entrega consta de tres textos completos, una navegación finita y ningún compromiso comercial.</p></div>
+      <dl><div><dt>Proyecto</dt><dd>La Pestaña · Hypenosys</dd></div><div><dt>Edición digital</dt><dd>Número 0 · Enero de 2027</dd></div><div><dt>Naturaleza</dt><dd>Ficción editorial satírica</dd></div><div><dt>Estado</dt><dd>Prototipo editorial web</dd></div><div><dt>Transacciones</dt><dd>No disponibles</dd></div></dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>La Pestaña</strong> · Editorial ficticia de Hypenosys</p>
+      <p>Los textos son originales y los sellos, colecciones y referencias internas son inventados. No existe venta, suscripción, encargo ni recogida de datos en esta página. La mesa de redacción y el taller de autor son prototipos locales separados. Sin analítica propia.</p>
+      <nav aria-label="Información legal y retorno"><a href="{{ '/' | relative_url }}">Volver a Hypenosys</a><a href="{{ '/aviso-legal/' | relative_url }}">Aviso legal del sitio</a><a href="{{ '/privacidad/' | relative_url }}">Privacidad del sitio</a><a href="#inicio">Volver arriba ↑</a></nav>
+      <p class="footer-last">Fin de la edición 0. No se ruega pasar página.</p>
+    </div>
+  </footer>
+</body>
+</html>
