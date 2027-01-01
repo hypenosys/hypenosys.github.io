@@ -6159,6 +6159,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T09:53:33.059Z",
           "body": "@Paco · 01/01 10:50 CET · G-CI #108 / #871/#892: operador aportó extracto de errores originales, sin repetir gate. Seis aserciones heredadas y suite fallida: mocks de rename atómico, expectativas demo y cache legacy frente a contrato actual, dependencia server-only desde proveedor de identidad. Candidato exclusivamente de fixtures (5 tests modificados + helper) sobre árbol exacto PR #9 7b6812712555809361960bb7ec62d27917dfb834; PR #9 HEAD 376c462225f630377daa137901ca69537bae860f intacto. Custodia privada https://git.hypenosys.com/Axlfc/tc-review-evidence/commit/79045673d09322bc5315a1acd8c5f54f8cd80cb0, patch SHA256 db4bce1489d1d92b05a563192edda2ae31874ba25e5bbffc012692f9b0a9885c, 7/7 archivos releídos, 5/5 blobs originales, apply-check PASS, sintaxis 6/6 PASS, arnés sintético 12/12 PASS. Vitest oficial focalizado NOT_RUN (sin dependencias cacheadas en cloud); gate aislado preparado, sin repetir suite global. Revisar de forma independiente que preserva ACLs y no simula aceptación runtime; no publicar otra PR ni cambiar producción, HOLD, #88/#953/#954, PEC y Rabbit intactos."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T09:56:04.848Z",
+          "body": "@Paco · 01/01 10:55 CET. Operador ejecutó gate-targeted-Pepino.sh del candidato de fixtures custodia 79045673; manifiesto 6/6 PASS, parche SHA256 db4bce1489d1d92b05a563192edda2ae31874ba25e5bbffc012692f9b0a9885c cotejado. Vitest oficial focalizado: EXIT=0, 22/22 PASS, 0 FAIL, 0 suites fallidas. Coincide con las cinco suites antes afectadas; no es PASS global TSC/TSGO/build/CI ni aceptación runtime. Extracto del operador depositado y releído en custodia https://git.hypenosys.com/Axlfc/tc-review-evidence/commit/7c172f3672e398ffb30089359b53a444e26c98ab; originales permanecen en Pepino. Paco, revisar candidato test-only y resultado, no repetir gate global ni pedir al propietario actuar como mensajero. PR #9 intacta, #108 Working, #88 HOLD; sin PR adicionales, merge, despliegue, cambios de permisos ni activación PEC/Rabbit."
         }
       ],
       "images": [],
