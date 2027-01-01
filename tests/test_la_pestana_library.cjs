@@ -16,6 +16,7 @@ assert.equal(catalog.records[0].canonical,record['@id']);
 assert.equal(record.encoding.length,6);assert.equal(catalog.records[0].files.length,6);
 assert.deepEqual(new Set(catalog.records[0].files.map(x=>x.name)),new Set(['text.md','text.txt','text.csv','text.tex','text.pdf','text.epub']));
 for(const file of catalog.records[0].files){const bytes=b(version+file.name);assert.equal(bytes.length,file.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),file.sha256);assert.match(read(version+'SHA256SUMS.txt'),new RegExp(file.sha256+'  '+file.name.replace('.','\\.')));assert.ok(record.encoding.some(x=>x.sha256===file.sha256&&x.contentUrl.endsWith('/'+file.name)));}
+assert.match(read(lib+'.gitattributes'),/^\*\.pdf binary$/m);assert.match(read(lib+'.gitattributes'),/^\*\.epub binary$/m);
 assert.equal(b(version+'text.pdf').subarray(0,5).toString(),'%PDF-');
 assert.equal(b(version+'text.epub').subarray(0,4).toString('hex'),'504b0304');
 assert.match(read(version+'text.tex'),/\\begin\{document\}/);
