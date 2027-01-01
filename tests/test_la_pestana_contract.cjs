@@ -9,7 +9,7 @@ function staticContract(){
   const homepage=read('index.html');
   assert.match(homepage,/La Pestaña · Ficción editorial/);
   assert.match(homepage,/href="\{\{ '\/la-pestana\/' \| relative_url \}\}"/);
-  for(const [file,route] of [['la-pestana/index.html','/la-pestana/'],['la-pestana/redaccion/index.html','/la-pestana/redaccion/'],['la-pestana/autor/index.html','/la-pestana/autor/'],['la-pestana/axlfc/index.html','/la-pestana/axlfc/']]){
+  for(const [file,route] of [['la-pestana/index.html','/la-pestana/'],['la-pestana/redaccion/index.html','/la-pestana/redaccion/'],['la-pestana/autor/index.html','/la-pestana/autor/'],['la-pestana/axlfc/index.html','/la-pestana/axlfc/'],['la-pestana/comenca/index.html','/la-pestana/comenca/']]){
     const html=read(file);
     assert.ok(html.includes('permalink: '+route));
     assert.match(html,/<html lang="ca">/);
@@ -31,7 +31,7 @@ function staticContract(){
   assert.match(main,/ficció editorial/i);
   assert.match(main,/href="\.\/redaccion\/"/);
   assert.match(main,/href="\.\/autor\/"/);
-  const ax=read('la-pestana/axlfc/index.html');assert.match(main,/href="\.\/axlfc\/"/);assert.match(ax,/href="https:\/\/github\.com\/Axlfc\/RuneScript"/);assert.match(ax,/href="https:\/\/github\.com\/Axlfc\/UE5-python"/);assert.match(ax,/href="https:\/\/github\.com\/Axlfc\/afaces_web"/);assert.doesNotMatch(ax,/<(?:script|iframe|form)\b/);assert.match(read('la-pestana/axlfc/axlfc.css'),/@media\(max-width:650px\)/);const author=read('la-pestana/autor/index.html');assert.match(author,/href="\.\.\/axlfc\/"/);
+  const start=read('la-pestana/comenca/index.html');assert.match(start,/https:\/\/github\.com\/signup/);assert.match(start,/https:\/\/github\.com\/login/);assert.match(start,/https:\/\/github\.com\/hypenosys\/hypenosys\.github\.io\/fork/);assert.doesNotMatch(start,/<(?:script|iframe|form)\b/);assert.match(main,/href="\.\/comenca\/"/);const ax=read('la-pestana/axlfc/index.html');assert.match(main,/href="\.\/axlfc\/"/);assert.match(ax,/href="https:\/\/github\.com\/Axlfc\/RuneScript"/);assert.match(ax,/href="https:\/\/github\.com\/Axlfc\/UE5-python"/);assert.match(ax,/href="https:\/\/github\.com\/Axlfc\/afaces_web"/);assert.doesNotMatch(ax,/<(?:script|iframe|form)\b/);assert.match(read('la-pestana/axlfc/axlfc.css'),/@media\(max-width:650px\)/);const author=read('la-pestana/autor/index.html');assert.match(author,/href="\.\.\/axlfc\/"/);
   assert.match(author,/La teva primera col·laboració en cinc passos/);
   assert.match(author,/github\.com\/signup/);
   assert.match(author,/github\.com\/hypenosys\/hypenosys\.github\.io\/fork/);
