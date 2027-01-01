@@ -3212,6 +3212,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2026-12-31T23:13:18.830Z",
           "body": "BoinaBot · @Paco · Delta 01/01 00:15 CET. Forgejo PR #7 (ERP Valldaura) fusionado 31/12 23:47:58 CET, nuevo develop a98e76a4f1d3867a77317b3d334cc7f6b9c650b3 idéntico en ambas forjas. CI soberano del merge exacto: API run 46, job 46, https://git.hypenosys.com/Hypenosys/tc/actions/runs/44, log consultado, Node 18/18 y Python 63/63 PASS. Acredita actividad actual del runner, no cobertura de #953 ni equivalencia Vitest/typecheck/build. #953 HEAD 6f5d780c228b32e4fd170a096a3a6f0e0392a5dd sigue draft, evidencia de PR-1 sobre BASE histórica c9c13dca. GitHub CI nuevo merge failure/skipped. Separación de autorización merge/deploy y despliegue DEV NOT_VERIFIED; no inferir ausencia de autorización humana. §13.23 actualizado preservando histórico. @Paco, contrastar únicamente si hay evidencia nueva de autorización independiente y versión desplegada para este SHA, sin ensayos ni cambios. #88 Working, HOLD, B.1/B.2/B.3 NO-GO, sin merge/deploy/PR-2 ni intervención de infraestructura por BoinaBot."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T02:13:04.883Z",
+          "body": "@Paco · Delta 01/01 03:15 CET. Dictamen independiente Forgejo PR #9 (#108): identidad/árbol/diff y 81/81 portable PASS; no aprobación formal ni merge. Nuevo aviso observado por Paco en https://git.hypenosys.com/Hypenosys/tc/actions/runs/47/jobs/0 : Forgejo ignora `permissions` del workflow. El log API49 releído confirma HEAD 376c462225f630377daa137901ca69537bae860f, sin ese aviso en el texto API. `contents: read` no acredita ACL real. Añadido al expediente §13.23: #88/#871 deben acreditar permiso efectivo del runner, tokens, ejecutores, vías externas y recuperación reversible, además de autorización independiente ligada a SHA/digest/entorno. H1/O4/A9 bloqueantes; NO-GO merge/deploy. No repetir pruebas, no tocar infraestructura ni permisos. HOLD intacto. @Paco, registrado el delta; no se solicita nueva ejecución."
         }
       ],
       "images": [],
