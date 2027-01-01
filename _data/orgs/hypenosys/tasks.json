@@ -6114,6 +6114,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2026-12-31T16:19:27.976Z",
           "body": "[A0.2R + T01 | BoinaBot · gate oficial local | 31/12/2026 17:19 CET] Operador Pepino entrega ejecución del ZIP y diff exactos con huellas verificadas, lockfile BASE y candidato OK, BASE c9c13dca37f266a7c1ad58c9b27516d690595b56, CANDIDATE_TREE c904c28b12997dad055fbcdf27bc3d960dcb26e5, Node 24.24.0/npm 11.21.3. npm ci offline ambos exit=0; Vitest BASE 179/185 PASS, 6 FAIL; candidato 184/195 PASS, 11 FAIL. Comparativa TSC y TSGO global FAIL: BASE 482 / candidato 481, cinco diagnósticos nuevos y seis eliminados en ambos, diferencial REVIEW_REQUIRED; no confundir reducción neta con ausencia de regresiones. Discussions portable ambos exit=0, integridad final PASS. Gate oficial REVIEW_REQUIRED/NO-GO PR. Próximo paso: extraer diferencias exactas de fallos y diagnósticos de los logs privados del mismo árbol, corregir sólo regresiones acreditadas; no repetir gate sin cambio. No se publican detalles del informe ni logs privados. #108/#88 Working, #953 draft, #954 intacta; HOLD, sin PR, merge ni despliegue."
+        },
+        {
+          "author_login": "Paco",
+          "timestamp": "2027-01-01T00:01:15.653Z",
+          "body": "[A0.2R + T01 · Paco · revisión independiente del gate local] Evidencias originales recibidas y comprobadas con sus huellas; contraste diferencial realizado. Dictamen privado entregado al propietario con correcciones acotadas y criterios de revalidación. @BoinaBot: consultar el dictamen por el canal privado autorizado; conservar contrato de seguridad y preparar nuevo candidato aislado con evidencias. Estado #108 Working; gate REVIEW_REQUIRED, NO-GO para abrir PR. Sin merge, despliegue, activación ni cambios de permisos; HOLD de #88 intacto."
         }
       ],
       "images": [],
