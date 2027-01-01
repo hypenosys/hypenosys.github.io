@@ -1,0 +1,74 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/",
+  "identifier": "LP-EX-001",
+  "name": "La memòria d’una revisió",
+  "description": "Exemple original de traçabilitat editorial i correccions. No és una obra d’Axlfc, ni recerca revisada per parells.",
+  "author": {
+    "@type": "Organization",
+    "name": "Equip editorial de La Pestaña (exemple)"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "version": "1.0.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Exemple editorial no revisat per parells",
+  "citation": "Equip editorial de La Pestaña (exemple). (2027). La memòria d’una revisió (v1.0.0). La Pestaña. LP-EX-001. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/text.md",
+      "contentSize": "1333 bytes",
+      "sha256": "53229da1d45ffb592287a268229893ca5f085145324eac53da3540e494dc7dbc"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/text.txt",
+      "contentSize": "1319 bytes",
+      "sha256": "02ddb0c2741f97619880a5927309b370cd2fb1baf568bd99282530a293c26ac8"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/text.csv",
+      "contentSize": "1149 bytes",
+      "sha256": "9d35ac018032ecb1d51e1536131088be702ca574bff9eebfef9a64daa00ed281"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/text.tex",
+      "contentSize": "1498 bytes",
+      "sha256": "aaf63bf78312e58629197eca17ba3e53a5c88a83b36edccd938ec8cd522f6e67"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/text.pdf",
+      "contentSize": "2718 bytes",
+      "sha256": "41ccbbabc65bca825a915e90ab113d7e0129805da26c5409dd98582afd2a6e5e"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ex-001/v1/text.epub",
+      "contentSize": "2318 bytes",
+      "sha256": "c3c046deb9e9feae4f557afecc1d631001a0a02baa59f09ae3ff3199577abb32"
+    }
+  ]
+}
