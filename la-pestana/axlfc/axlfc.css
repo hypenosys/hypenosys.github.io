@@ -14,3 +14,7 @@
 @media(max-width:850px){.ax-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.ax-index,.ax-list article{flex-direction:column;align-items:flex-start;gap:.35rem}.ax-hero,.ax-grid,.ax-notes{grid-template-columns:1fr}.ax-mark{aspect-ratio:2.1}.ax-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-tabs a:nth-child(2){border-right:0}.ax-tabs a:nth-child(-n+2){border-bottom:1px solid #827d6d}.ax-list a{min-width:0}.ax-main{padding-top:1rem}.ax-art{height:8rem}}
 @media print{.ax-page{background:white;color:black}.ax-mark,.ax-art,.ax-tabs{display:none}.ax-hero,.ax-grid,.ax-notes{display:block}.ax-card,.ax-notes>div{break-inside:avoid}.ax-section{padding-top:1rem}}
+
+/* Edició 02: quatre fitxes llegibles i una nova biblioteca. */
+.ax-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-art-cc{background:#463c55;color:#f1e7cf}.ax-art-cc span{color:#e6bc7e}.ax-art-cc small{font-size:.5em;letter-spacing:0}@media(max-width:650px){.ax-grid-four{grid-template-columns:1fr}}
+.ax-notes-extra{margin-top:1rem}

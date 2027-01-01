@@ -23,7 +23,7 @@ assert.equal(read(version+'text.csv').split('\n').filter(Boolean).length,5);
 for(const file of ['index.html','cursos/index.html','publicar/index.html','registre/lp-ex-001/v1/index.html']){
  const html=read(lib+file);assert.match(html,/<html lang="ca">/);assert.match(html,/sitemap: false/);assert.match(html,/<meta name="robots" content="noindex">/);assert.match(html,/<link rel="canonical" href="https:\/\/hypenosys\.com\/la-pestana\/biblioteca\//);assert.match(html,/<main id="contenido" tabindex="-1">/);assert.doesNotMatch(html,/<(?:iframe|form)\b|<script[^>]+src="https?:/);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(anchor),file+': '+anchor);
 }
-assert.match(read('la-pestana/axlfc/index.html'),/href="\.\.\/biblioteca\/"/);assert.match(read('la-pestana/index.html'),/href="\.\/biblioteca\/"/);
+assert.match(read('la-pestana/axlfc/index.html'),/https:\/\/github\.com\/Axlfc\/connect-core/);assert.match(read('la-pestana/axlfc/index.html'),/https:\/\/axlfc\.github\.io\//);assert.match(read('la-pestana/axlfc/index.html'),/https:\/\/dev\.to\/axlfc/);assert.match(read('la-pestana/axlfc/index.html'),/href="\.\.\/biblioteca\/"/);assert.match(read('la-pestana/index.html'),/href="\.\/biblioteca\/"/);
 assert.match(read(lib+'registre/lp-ex-001/v1/index.html'),/application\/ld\+json/);
 assert.match(read(lib+'index.html'),/id="payment-link" class="primary" hidden/);
 assert.equal(approvedPayment(paymentConfig,'hypenosys.com'),null);
