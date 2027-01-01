@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **La Pestaña · LP-C-AX-001:** primer curso de infraestructura digital de Axlfc, ocho módulos, laboratorio sintético local, rúbrica y material descargable. Previsualización DEV sin indexación, certificación ni comercio; no cambia TC ni infraestructura.
+
 - **AFACES Music Lab:** workspace de lectura de incidencias privadas, con identificadores LAB estables, prioridades, dependencias, criterios de aceptación y filtros de Paco y BoinaBot. No se publican los cuerpos de las tareas ni se conceden permisos nuevos a los agentes.
 
 - **Engineering Control:** paneles R5–R7 con capturas CI reales, filtros de lecciones, recomendaciones sin asignación, benchmark propio y doce checks del piloto.
