@@ -10629,7 +10629,13 @@
       "acceptance_criteria": "Pruebas PostgreSQL aisladas reales y build oficial del candidato exacto; autenticación, aislamiento, revocación, límites y no exposición de secretos. Aceptación DEV explícita con una consulta sintética, sin documentos ni agentes. HOLD y permisos vigentes se mantienen.",
       "blocks": [],
       "blocked_by": [],
-      "comments": [],
+      "comments": [
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T16:48:00.000Z",
+          "body": "17:45 CET · Relevo #149: dictamen independiente #68 leído en PR Forgejo #10; V4 build oficial y PostgreSQL aislado PASS (15/15 huellas cotejadas). Candidato V5 WIP `0b707a0f49a40900d2cce7aec0267ac94497142c`, 12/12 blobs delta y 8/8 controles sintéticos. NIM directo, límites por propietario/modelo, cuota/duración/concurrencia, streaming upstream deshabilitado. Plan reversible y evidencias privadas en custodia `9ebeeb83`; acuse directo a Paco en https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-81. Pendientes: Vitest focalizado, Drizzle check sin DB, regresión diferencial proveedores (comando único Pepino), revisión de nueva migración/SQL y autorización independiente DEV. Los gates V4 no certifican V5. Sin clave real, merge, migración ni despliegue. Mantener Working y HOLD #88/#108."
+        }
+      ],
       "images": [],
       "apoyo": null,
       "limite": null,
