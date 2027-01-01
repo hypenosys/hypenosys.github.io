@@ -34,3 +34,4 @@ exclude:
   # Immutable editorial source downloads: copied byte-exactly after Jekyll by the DEV build.
   - la-pestana/biblioteca/registre/lp-ax-001/v1/text.md
   - la-pestana/biblioteca/registre/lp-ax-002/v1/text.md
+  - la-pestana/biblioteca/registre/lp-ax-003/v1/text.md

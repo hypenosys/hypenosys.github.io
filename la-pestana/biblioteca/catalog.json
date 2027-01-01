@@ -171,6 +171,62 @@
           "mediaType": "application/epub+zip"
         }
       ]
+    },
+    {
+      "id": "LP-AX-003",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "El que deixem enrere",
+      "subtitle": "Intel·ligència, llegat i continuïtat",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1/",
+      "date": "2027-01-01",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 66,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 86572,
+          "sha256": "afee3f8de148a8dbb89a71c1bb7987032571a221bd75d5f6541f460bd5e82797",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 89371,
+          "sha256": "c2c39dac421cd5407ae89fb6a42d3a779849040d4b0c0d4dae0591f3eab5bca2",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 86602,
+          "sha256": "898266b7c077809d8cebb8f5857f35d36dd5263fe6ebc181f5d7c8221d292198",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 95349,
+          "sha256": "38c6dedb1144d0a597f5a2e013db115c14de10eb7afa1de44a7934dfd084d321",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 259775,
+          "sha256": "2e2ae69c5faec74eab1d601afbda2f5672b2b580bffe4a46e775d0c8f12b5022",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 94951,
+          "sha256": "8a5f60546ae58aec3f61212694bd97b803b39e16864568dbd86577c3659fc271",
+          "mediaType": "application/epub+zip"
+        }
+      ]
     }
   ],
   "courses": [

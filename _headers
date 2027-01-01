@@ -6,7 +6,7 @@
 /assets/javascript/*.js
   Content-Type: application/javascript; charset=utf-8
 
-# Exact static book source responses; only these four URLs force downloads.
+# Exact static book source responses; only these six URLs force downloads.
 /la-pestana/biblioteca/registre/lp-ax-001/v1/text.md
   Content-Type: text/markdown; charset=utf-8
   Content-Disposition: attachment; filename="lp-ax-001-v1.0.0.md"
@@ -25,4 +25,14 @@
 /la-pestana/biblioteca/registre/lp-ax-002/v1/text.txt
   Content-Type: text/plain; charset=utf-8
   Content-Disposition: attachment; filename="lp-ax-002-v1.0.0.txt"
+  X-Robots-Tag: noindex
+
+/la-pestana/biblioteca/registre/lp-ax-003/v1/text.md
+  Content-Type: text/markdown; charset=utf-8
+  Content-Disposition: attachment; filename="lp-ax-003-v1.0.0.md"
+  X-Robots-Tag: noindex
+
+/la-pestana/biblioteca/registre/lp-ax-003/v1/text.txt
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="lp-ax-003-v1.0.0.txt"
   X-Robots-Tag: noindex
