@@ -10,6 +10,8 @@
   },
   "scripts": {
     "test:hais-terminal": "playwright test tests/verify_hais_terminal.spec.js",
-    "test:site-audit": "node tests/test_public_site_contract.cjs"
+    "test:site-audit": "node tests/test_public_site_contract.cjs && node tests/test_la_pestana_contract.cjs",
+    "test:la-pestana": "node tests/test_la_pestana_contract.cjs",
+    "test:la-pestana:e2e": "playwright test tests/verify_la_pestana.spec.js"
   }
 }

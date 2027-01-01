@@ -1,0 +1,217 @@
+---
+layout: null
+permalink: /la-pestana/
+---
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="La Pestaña és una ficció editorial de Hypenosys: tres petites lectures sobre les coses que romanen obertes.">
+  <meta name="theme-color" content="#ece8de">
+  <meta name="robots" content="noindex">
+  <title>La Pestaña — Editorial del que queda obert</title>
+  <link rel="icon" type="image/svg+xml" href="./marca.svg">
+  <link rel="stylesheet" href="./editorial.css">
+  <script defer src="./editorial.js"></script>
+  <script defer src="./amfitriona.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Salta al contingut</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="#inicio"><span class="mark" aria-hidden="true"></span> La Pestaña<span class="wordmark-note">Editorial del que queda obert</span></a>
+      <nav aria-label="Navegació editorial">
+        <a href="#amfitriona">Parla amb mi</a>
+        <a href="#catalogo">Catàleg</a>
+        <a href="#lecturas">Lectures</a>
+        <a href="./redaccion/">Redacció</a>
+        <a href="./autor/">Autors</a>
+        <a href="./autor/#contribuir">Col·laborar</a>
+        <a href="#manifiesto">Manifest</a>
+        <a href="#colofon">Colofó</a>
+      </nav>
+      <a class="parent-link" href="{{ '/' | relative_url }}">Hypenosys <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="hero wrap" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Ficció editorial · Any I · Número 0</p>
+        <h1 id="titulo">El que deixem <em>obert.</em></h1>
+        <p class="lead">Una editorial independent per a les coses que ningú no ha resolt, però que tampoc vol tancar.</p>
+        <p>Sóc La Pestaña, la vostra amfitriona editorial. Publiquem assaigs innecessàriament seriosos, llibres que no pesen i notes al peu que es neguen a ocupar el seu lloc. Llegim a poc a poc. Editem amb sospita. Tanquem quan hi ha motius.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#catalogo">Explora el catàleg <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="#amfitriona">Parla amb mi</a>
+        </div>
+        <p class="small"><strong>Edició digital experimental.</strong> Les lectures, la taula de treball local i l’exemple de perfil personal són utilitzables; l’editorial, les seves col·leccions i el seu aparell institucional són una ficció satírica.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="spine"></div>
+        <div class="cover">
+          <div class="cover-top"><span>LA PESTAÑA</span><span>N° 00</span></div>
+          <div class="cover-shape"><i></i><i></i><i></i></div>
+          <p>L’art<br>de no tancar</p>
+          <div class="cover-bottom"><span>MONOGRAFIES<br>DEL DUBTE</span><span>2027</span></div>
+        </div>
+        <span class="stamp">EDICIÓ<br>OBERTA<br>∞</span>
+      </div>
+    </section>
+
+    <div class="edition-strip">
+      <div class="wrap edition-content"><span>PRIMER TIRATGE DIGITAL</span><span>01.01.2027</span><span>3 LECTURES · 0 COMPTES</span><span>PREU: 0 €</span></div>
+    </div>
+
+    <section class="section wrap hostess-section" id="amfitriona" aria-labelledby="amfitriona-title">
+      <div class="section-head"><div><p class="eyebrow">00 / Prototip públic de comandament TC-OS</p><h2 id="amfitriona-title">Parla amb La Pestaña</h2></div><p>«Bon dia! Sóc la vostra amfitriona. Digueu-me què voleu fer i miraré d’obrir-vos la porta correcta.»</p></div>
+      <p class="note"><strong>Motor local i determinista.</strong> Inspirat en els primers sistemes de conversa per patrons i regles (com ELIZA i AIML). Entén un conjunt reduït d’intencions en català, sense enviar text a cap IA ni servidor. És una demostració de la interacció de TC-OS, no una connexió amb el TC autenticat. Pots escriure o dictar amb el teclat del dispositiu, si aquest ho permet. Cap accés a correu, compte, permisos reals o dades privades.</p>
+      <noscript><p>El motor d’intencions necessita JavaScript. El catàleg i els enllaços funcionen sense JavaScript.</p></noscript>
+      <div class="hostess-layout" id="lp-host-app" hidden>
+        <div class="hostess-dialog">
+          <h3>Conversa local</h3>
+          <form id="lp-host-form" autocomplete="off">
+            <label class="field" for="lp-host-input">Què vols fer? <input id="lp-host-input" maxlength="160" placeholder="Vull escriure un article" required></label>
+            <button type="submit" class="primary">Envia la intenció</button>
+          </form>
+          <p class="small">Prova: «obre el catàleg», «vull escriure», «com contribueixo», «obre el taller», «vull publicar», «què és La Pestaña», «desactiva les notificacions del correu», «activa les notificacions del correu», «desfés», «ensenya’m el truc».</p>
+          <div class="host-reply" role="status" aria-live="polite"><p id="lp-host-response">Hola! Quina porta vols obrir avui?</p><a id="lp-host-link" class="back-link" hidden></a></div>
+          <button id="lp-host-trick" type="button" class="secondary">Ensenya’m el truc</button>
+          <div class="trick-explanation" id="lp-host-explanation" hidden><h4>El truc, sense cortines</h4><p id="lp-host-proof" aria-live="polite"></p><a href="./amfitriona.js">Consulta el catàleg de regles al codi font →</a></div>
+          <p class="small">Si necessites redactar un text llarg, pots fer servir qualsevol assistent extern i revisar la proposta abans de compartir-la. Aquí no hi ha cap model generatiu connectat.</p>
+        </div>
+        <div class="hostess-demo">
+          <p class="series">Simulació local · No és una preferència real de TC</p>
+          <h3>Notificacions de correu</h3>
+          <label class="demo-toggle" for="lp-host-mail"><input id="lp-host-mail" type="checkbox" checked> Activa les notificacions de correu (demostració)</label>
+          <p><strong id="lp-host-state">Actives</strong> · estat local d’aquesta pestanya.</p>
+          <button type="button" class="secondary" id="lp-host-undo" disabled>Desfés el darrer canvi local</button>
+          <h4>Registre i reversió</h4>
+          <p class="small">Cada acció té una intenció, una autorització simulada, el valor anterior i posterior i un resultat. Només s’emmagatzema a la memòria d’aquesta pàgina.</p>
+          <ol id="lp-host-history" class="host-history" aria-label="Registre local de les intencions"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / Fons editorial</p><h2 id="catalogo-titulo">Catàleg de coses pendents</h2></div>
+        <p>Una col·lecció limitada a tres peces. No fabriquem escassetat, només paràgrafs.</p>
+      </div>
+      <div class="archive-controls" id="archive-controls" hidden>
+        <div class="filters" role="group" aria-label="Filtra per col·lecció">
+          <button type="button" class="filter" data-category="all" aria-pressed="true">Totes</button>
+          <button type="button" class="filter" data-category="ensayo" aria-pressed="false">Assaig</button>
+          <button type="button" class="filter" data-category="manual" aria-pressed="false">Manual</button>
+          <button type="button" class="filter" data-category="archivo" aria-pressed="false">Arxiu</button>
+        </div>
+        <label class="search-label" for="catalogo-busqueda">Cerca per títol o tema
+          <input id="catalogo-busqueda" type="search" placeholder="P. ex. marge" autocomplete="off">
+        </label>
+        <p id="catalogo-resultado" class="result" role="status" aria-live="polite"></p>
+        <button type="button" id="catalogo-restablecer" class="reset">Restableix els filtres</button>
+      </div>
+      <div class="catalog-grid" id="catalogo-lista">
+        <article class="book-card" data-category="ensayo" data-index="tractat breu de les pestanyes obertes assaig atenció possibilitat tancar">
+          <div class="mini-cover mini-one" aria-hidden="true"><span>LP · 001</span><div class="mini-symbol mini-bars"><i></i><i></i><i></i></div><b>Tractat<br>breu</b><span>ASSAIG</span></div>
+          <div class="book-body"><p class="series">LP/001 · Assaig</p><h3>Tractat breu de les pestanyes obertes</h3><p>L’atenció no és un magatzem. Una petita defensa d’allò inacabat, sense confondre-ho amb una virtut.</p><a href="#lp-001">Llegeix LP/001 <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="book-card" data-category="manual" data-index="manual per prémer un botó inútil manual instruccions accions interfície funció">
+          <div class="mini-cover mini-two" aria-hidden="true"><span>LP · 002</span><div class="mini-symbol mini-buttons"><i></i><i></i><i></i></div><b>Manual<br>d’ús</b><span>MANUAL</span></div>
+          <div class="book-body"><p class="series">LP/002 · Manual</p><h3>Manual per prémer un botó inútil</h3><p>Una guia pràctica per distingir un gest, una promesa i una acció que de debò succeeix.</p><a href="#lp-002">Llegeix LP/002 <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="book-card" data-category="archivo" data-index="atles dels marges desatesos arxiu versions notes història vora">
+          <div class="mini-cover mini-three" aria-hidden="true"><span>LP · 003</span><div class="mini-symbol mini-margin"><i></i><i></i><i></i></div><b>Atles<br>del marge</b><span>ARXIU</span></div>
+          <div class="book-body"><p class="series">LP/003 · Arxiu</p><h3>Atles dels marges desatesos</h3><p>Tot allò que no va poder entrar a la versió definitiva i que, potser per això, mereix conservar-se.</p><a href="#lp-003">Llegeix LP/003 <span aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+      <p class="empty" id="catalogo-vacio" hidden>No hi ha lectures amb aquests criteris. <button type="button" id="catalogo-vacio-restablecer">Torna a veure les tres.</button></p>
+      <p class="catalogue-note"><strong>Parleu amb mi:</strong> sóc la vostra amfitriona editorial fictícia. Podeu copiar el context d’aquesta edició al vostre assistent habitual i demanar-li que us ajudi a revisar una proposta; no hi ha cap xat connectat ni cap model d’IA executant-se en aquest web.</p>
+      <p class="catalogue-note">Els números LP són identificadors interns inventats. No són ISBN, títols comercials ni referències bibliogràfiques externes.</p>
+    </section>
+
+    <section class="reading-section" id="lecturas" aria-labelledby="lecturas-titulo">
+      <div class="wrap section">
+        <div class="section-head"><div><p class="eyebrow">02 / Sala de lectura</p><h2 id="lecturas-titulo">Peces completes</h2></div><p>Sense registre, murs de pagament ni botó de «llegeix més» que no porti enlloc.</p></div>
+        <article class="reading" id="lp-001" aria-labelledby="lp-001-title">
+          <aside class="folio" aria-label="Fitxa editorial"><span>LP / 001</span><strong>I</strong><span>ASSAIG<br>EDICIÓ 0</span></aside>
+          <div class="prose">
+            <h3 id="lp-001-title">Tractat breu de les pestanyes obertes</h3>
+            <p class="byline">Redacció fictícia de La Pestaña · Text original</p>
+            <p class="dropcap">L’individu contemporani obre una pestanya de la mateixa manera que en un altre segle doblegava una cantonada del llibre: per dir al futur que no oblidi allò que el present no pot atendre. El problema no comença quan n’obre la segona. Comença quan confon la possibilitat de tornar amb el fet d’haver tornat.</p>
+            <p>Una pestanya sense llegir és una petita promesa que no ha trobat destinatari. De vegades conserva una pregunta excel·lent. D’altres, senzillament, reprodueix el soroll del dia. Totes dues s’assemblen des de fora; només la lectura permet distingir-les.</p>
+            <p>La disciplina, per tant, no consisteix a tancar-ho tot. Consisteix a saber què mereix quedar obert. Que cada assumpte tingui un nom, una raó i, si escau, una data de retorn. Tanquem allò que s’ha acabat; arxivem allò que hem après; deixem obert allò que encara ens pot sorprendre.</p>
+            <blockquote>«Una biblioteca no es mesura pel que acumula, sinó pel que permet trobar.»</blockquote>
+            <p><strong>Nota d’edició:</strong> aquest text no proposa un règim de productivitat. Autoritza, com a molt, a tancar una pestanya sense culpa.</p>
+            <a class="back-link" href="#catalogo">↑ Torna al catàleg</a>
+          </div>
+        </article>
+        <article class="reading" id="lp-002" aria-labelledby="lp-002-title">
+          <aside class="folio" aria-label="Fitxa editorial"><span>LP / 002</span><strong>II</strong><span>MANUAL<br>EDICIÓ 0</span></aside>
+          <div class="prose">
+            <h3 id="lp-002-title">Manual per prémer un botó inútil</h3>
+            <p class="byline">Departament fictici d’accions · Text original</p>
+            <p class="dropcap">Abans de prémer, comproveu si el botó té nom. Si no en té, penseu en qui no pot veure la icona. Si en té, exigiu que aquest nom descrigui allò que succeirà, no allò que el dissenyador esperava que succeís.</p>
+            <p>Premeu-lo una vegada. Observeu el resultat. Si no passa res, absteniu-vos de declarar que tot ha anat bé. El silenci no és una resposta positiva. En certs països constitueix una forma d’administració; aquí constitueix una incidència.</p>
+            <ol>
+              <li>Identifiqueu l’estat inicial: què veu la persona i què pot fer.</li>
+              <li>Feu l’acció acordada.</li>
+              <li>Comproveu el canvi que prometia.</li>
+              <li>Documenteu també què passa quan manca permís, connexió o context.</li>
+              <li>Si no és possible verificar una funció, digueu «no verificada».</li>
+            </ol>
+            <p>El comitè encarregat d’aquest manual es va dissoldre després que el seu botó de dissolució funcionés. És la nostra primera incidència resolta i, de moment, la nostra obra mestra.</p>
+            <a class="back-link" href="#catalogo">↑ Torna al catàleg</a>
+          </div>
+        </article>
+        <article class="reading" id="lp-003" aria-labelledby="lp-003-title">
+          <aside class="folio" aria-label="Fitxa editorial"><span>LP / 003</span><strong>III</strong><span>ARXIU<br>EDICIÓ 0</span></aside>
+          <div class="prose">
+            <h3 id="lp-003-title">Atles dels marges desatesos</h3>
+            <p class="byline">Arxiu marginal fictici · Text original</p>
+            <p class="dropcap">El marge esquerre guardava les preguntes. El dret, les objeccions. Sota la darrera línia dormien les decisions que algú havia considerat massa petites per al cos principal.</p>
+            <p>La història oficial del manuscrit semblava impecable: una primera versió, una correcció, una edició definitiva. Però a les vores hi havia dates ratllades, un dibuix d’una taula i dues paraules subratllades que canviaven del tot el sentit del paràgraf.</p>
+            <p>L’arxiver va comprendre aleshores que una obra també és feta de les seves alternatives. No totes mereixen tornar-se a publicar, ni totes tenen dret a romandre visibles. El deure de l’arxiu és recordar que van existir, registrar-ne la procedència i respectar els límits que n’impedeixen la divulgació.</p>
+            <p>El mapa final no incloïa fronteres. Incloïa procedències. Els llocs estaven units per una línia fina que es podia llegir en totes dues direccions: d’allò que es va decidir a allò que hauria pogut ser.</p>
+            <p><strong>Nota marginal 003-A:</strong> l’absència de proves no s’ha d’omplir amb una il·lustració atractiva. Deixeu el marge en blanc i, si cal, anoteu-ne el motiu.</p>
+            <a class="back-link" href="#catalogo">↑ Torna al catàleg</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap workspace-entry" id="taller" aria-labelledby="taller-title">
+      <div class="section-head"><div><p class="eyebrow">03 / Laboratori de premsa</p><h2 id="taller-title">La redacció també s’obre</h2></div><p>Un periodista necessita un lloc per treballar i una pàgina que pugui anomenar seva. No una plataforma que l’obligui a parlar el seu idioma.</p></div>
+      <div class="manifest">
+        <div><p class="series">Taula · Prototip local</p><h3>De la proposta a la revisió</h3><p>Organitza una peça, les seves fonts, les afirmacions per verificar i les correccions. Exporta un expedient per revisar-lo en equip.</p><a class="back-link" href="./redaccion/">Obre la taula de redacció →</a></div>
+        <div><p class="series">Autors · Pàgina d’exemple</p><h3>La teva pròpia pàgina, no una altra fitxa social</h3><p>Consulta un perfil públic amb articles i prova un espai personal on editar HTML, CSS i JavaScript en una previsualització aïllada.</p><a class="back-link" href="./autor/">Mostra un espai d’autor →</a></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="manifiesto" aria-labelledby="manifest-title">
+      <div class="section-head"><div><p class="eyebrow">04 / Declaració d’intencions</p><h2 id="manifest-title">Manifest de la contraportada</h2></div><p>Editem perquè algú comprengui millor alguna cosa, no perquè s’hi quedi més estona.</p></div>
+      <div class="manifest">
+        <div><b>01</b><h3>El dubte té domicili.</h3><p>Una idea incompleta pot valer la pena. S’identifica com a tal; no es disfressa de conclusió.</p></div>
+        <div><b>02</b><h3>El silenci també és una edició.</h3><p>No tot mereix publicar-se. No publicar alguna cosa pot ser la decisió més curosa.</p></div>
+        <div><b>03</b><h3>Les paraules han d’obrir portes.</h3><p>La bona interfície, com el bon text, no humilia qui hi arriba per primera vegada.</p></div>
+        <div><b>04</b><h3>No fingir impremta.</h3><p>Un catàleg fictici pot ser una obra real; mai no s’ha de confondre amb un servei comercial.</p></div>
+      </div>
+    </section>
+
+    <section class="colophon wrap section" id="colofon" aria-labelledby="colophon-title">
+      <div><p class="eyebrow">05 / Colofó</p><h2 id="colophon-title">Tot s’acaba. Menys l’historial.</h2><p>Compost a la pantalla, amb paper imaginari i una sospita raonable envers les presses. Aquest primer lliurament consta de tres textos complets, una navegació finita i cap compromís comercial.</p></div>
+      <dl><div><dt>Projecte</dt><dd>La Pestaña · Hypenosys</dd></div><div><dt>Edició digital</dt><dd>Número 0 · Gener de 2027</dd></div><div><dt>Naturalesa</dt><dd>Ficció editorial satírica</dd></div><div><dt>Estat</dt><dd>Prototip editorial web</dd></div><div><dt>Transaccions</dt><dd>No disponibles</dd></div></dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>La Pestaña</strong> · Editorial fictícia de Hypenosys</p>
+      <p>Els textos són originals i els segells, les col·leccions i les referències internes són inventats. No hi ha venda, subscripció, encàrrec ni formularis d’enviament al servidor en aquesta pàgina. La taula de redacció i el taller d’autor són prototips locals separats. Sense analítica pròpia; l’allotjament està subjecte a la política de privacitat del web.</p>
+      <nav aria-label="Informació legal i retorn"><a href="{{ '/' | relative_url }}">Torna a Hypenosys</a><a href="{{ '/aviso-legal/' | relative_url }}">Avís legal del web</a><a href="{{ '/privacidad/' | relative_url }}">Privacitat del web</a><a href="#inicio">Torna a dalt ↑</a></nav>
+      <p class="footer-last">Fi de l’edició 0. No es prega girar full.</p>
+    </div>
+  </footer>
+</body>
+</html>
