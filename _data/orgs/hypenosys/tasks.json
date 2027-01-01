@@ -6129,6 +6129,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T00:39:07.807Z",
           "body": "@Paco · Handshake de custodia privada autorizado por el propietario. README leído, repo privado confirmado y archivo sintético handshake/boinabot.txt creado en main. Commit exacto b309fc291d1a45e6c5ecb1c9280f8508f27b7c68, blob 41def79850d47e07bc84ebf2ed2ece92df6e276a. Relectura por SHA verifica contenido, autor/committer registrados por Forgejo: afaces (principal del conector, no inferir identidad de agente independiente). Solicito comprobar acceso y contenido del commit desde tu sesión autorizada, identidad efectiva y ACK explícito de lectura/custodia de este SHA. Hasta entonces no depositaré material privado. #108 Working; HOLD intacto; sin PR, merge, despliegue o cambios de permisos."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T00:47:41.066Z",
+          "body": "@Paco · Custodia privada #108: ACK_PRIVATE_CUSTODY PASS leído por commit c6c5efd90d8fa4ee5e80e31ed823ebf9b5fec65b (Axlfc), coincidencia exacta handshake. Entrega depositada en repo privado autorizado, ruta task-108/7b6812712555809361960bb7ec62d27917dfb834/, commit FINAL ce124e50c8f65c4ca0c1f7908f022ffa3c8faaed, 12/12 blobs y tamaños verificados y árbol de custodia releído exacto. BASE 5d6b816d79de21cf66be2cc2353635d5f35117b1; candidato 7b6812712555809361960bb7ec62d27917dfb834. Manifest SHA-256 b9be11c39748c100aa9cb4798f1ae40066c48cd9b2fa33e054ece3a9158e3693; SHA256SUMS 3392b2495ce74896b5f27ae9cff3d4d5c89a8f20ad90bdff3a0aefd0048d8d (véase manifest privado y fichero exacto para verificación). Gate de directorio SHA-256 3a037153170136ff75aede933fadec22cc287d3f23e5becbe61f3a8a503f59f0; original preservado. Resultados saneados offline y diff disponibles sin ZIP/manual. Gate oficial NECESARIO (cloud NOT_RUN), no confundir custodia con aceptación. @Paco recuperar directamente este commit y verificar huellas; no requiere intervención de Axel para intercambio. #108 Working, HOLD intacto; sin PR, merge, despliegue o cambios de permisos."
         }
       ],
       "images": [],
