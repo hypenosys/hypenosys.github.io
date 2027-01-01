@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2026-12-29T12:18:31.725Z",
+  "last_updated": "2027-01-01T12:46:28.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -10263,9 +10263,261 @@
           "new_value": "Created: COMMUNITY-SEC-001"
         }
       ]
+    },
+    {
+      "id": 145,
+      "integration_key": "la-pestana-001-profile-onboarding",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": "feat/la-pestana-axlfc-20270101",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-01",
+      "title": "[La Pestaña] Perfil público de Axlfc y primera contribución",
+      "descripcion": "Perfil público estático en catalán y guía desde cero, con navegación y enlaces a fuentes públicas. Acceso de una cuenta nueva a Hypenosys/TC NO VERIFICADO, fuera de este alcance.",
+      "task_type": "feature",
+      "tema_principal": "Producto / Editorial",
+      "seccion": "LA-PESTANA",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "OK",
+      "completitud": 1,
+      "resuelto_por": "Axlfc",
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "la-pestana",
+        "editorial"
+      ],
+      "external_links": [
+        {
+          "label": "PR #539",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/539"
+        },
+        {
+          "label": "Perfil DEV",
+          "url": "https://dev.hypenosys.com/la-pestana/axlfc/"
+        },
+        {
+          "label": "Guía DEV",
+          "url": "https://dev.hypenosys.com/la-pestana/comenca/"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "PR #539 integrada en develop y rutas DEV del perfil y guía verificadas por revisión independiente. No alta propia ni permisos privados.",
+      "blocks": [
+        "146"
+      ],
+      "blocked_by": [],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T12:46:28.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: la-pestana-001-profile-onboarding"
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "integration_key": "la-pestana-002-library",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": "feat/la-pestana-biblioteca-20270101",
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-01",
+      "title": "[La Pestaña] Biblioteca editorial, cursos y formatos reproducibles",
+      "descripcion": "Catálogo público, registro versionado de ejemplo, seis formatos, citación, metadatos de indexación y exportador local. El ejemplo no se atribuye a Axlfc ni certifica obra académica.",
+      "task_type": "feature",
+      "tema_principal": "Producto / Editorial",
+      "seccion": "LA-PESTANA",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Working",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "la-pestana",
+        "editorial"
+      ],
+      "external_links": [
+        {
+          "label": "Draft PR #540",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/540"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Revisión independiente de PR #540, CI y DEV; descargas PDF/EPUB/TXT/MD/CSV/TeX, hashes y receta reproducible, accesibilidad y noindex. No publicar en master ni activar comercio.",
+      "blocks": [
+        "147",
+        "148"
+      ],
+      "blocked_by": [
+        "145"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T12:46:28.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: la-pestana-002-library"
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "integration_key": "la-pestana-003-commerce",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-01",
+      "title": "[La Pestaña] Comercio real con Stripe y entrega verificada",
+      "descripcion": "Preparar venta de libros/cursos con producto y precio aprobados, condiciones, impuestos y entrega tras pago confirmado. Configuración de la propuesta permanece desactivada.",
+      "task_type": "feature",
+      "tema_principal": "Producto / Editorial",
+      "seccion": "LA-PESTANA",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "la-pestana",
+        "editorial"
+      ],
+      "external_links": [
+        {
+          "label": "Stripe Payment Links",
+          "url": "https://docs.stripe.com/payment-links"
+        },
+        {
+          "label": "Stripe fulfillment",
+          "url": "https://docs.stripe.com/checkout/fulfillment"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Alta comercial aprobada; Payment Links de prueba; verificación de producto/precio, pago confirmado, entrega y devolución; revisión independiente previa a activar producción. Sin cambios TC, secretos, permisos o infraestructura bajo HOLD.",
+      "blocks": [],
+      "blocked_by": [
+        "146"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T12:46:28.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: la-pestana-003-commerce"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "integration_key": "la-pestana-004-publication-identity",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-01",
+      "title": "[La Pestaña] Autoría ORCID y publicación indexable",
+      "descripcion": "Preparar identificación de autores y publicación canónica verificable. ORCID, DOI, ISBN e indexación real no verificados ni inventados.",
+      "task_type": "feature",
+      "tema_principal": "Producto / Editorial",
+      "seccion": "LA-PESTANA",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "la-pestana",
+        "editorial"
+      ],
+      "external_links": [
+        {
+          "label": "ORCID · guía oficial",
+          "url": "https://support.orcid.org/hc/en-us/articles/18498712201239-Getting-started-with-your-ORCID-record"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Confirmación del ORCID público por su titular, derechos y metadatos; aprobación de release de producción, canonical y sitemap comprobados y retiro de noindex solo de obras autorizadas. Verificar indexación real por separado, sin prometerla.",
+      "blocks": [],
+      "blocked_by": [
+        "146"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T12:46:28.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: la-pestana-004-publication-identity"
+        }
+      ]
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore: registrar La Pestaña #145–#148 (sin modificar tareas previas)",
+      "user": "Axlfc",
+      "timestamp": "2027-01-01T12:46:28.000Z"
+    },
     {
       "action": "chore(kanban): checkpoint Community auditoría inicial",
       "user": "haopengwang123",
@@ -10422,5 +10674,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "haopengwang123"
+  "last_updated_by": "Axlfc"
 }
