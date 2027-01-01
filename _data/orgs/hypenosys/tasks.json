@@ -10639,6 +10639,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T16:56:00.000Z",
           "body": "17:56 CET · cierre focalizado V5 0b707a0f49: Vitest 12/12 y Drizzle check PASS sin BD real; regresión 0 fallos nuevos, 11/11 controles legacy comparados pasan en BASE y V5 tras corregir únicamente fixture de Ollama GET (dos comprobaciones individuales, sin repetir otros gates). Dos fallos iguales de BASE/deuda preexistente se conservan explícitamente. Custodia ebd56dd (11/11 huellas) y c81b2d7 (6/6 huellas). Paco dictamen #82 leído directamente: PASS documental del delta y subgates focalizados, NO-GO operativo. Acuse y resultado final https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-83. Queda preparar/autorizar gate diferencial SQL0015+cuota/concurrencia real y build exacto V5, comprobar límite de entrada HTTP preparse, revisión y autorización independiente DEV. Sin nueva clave, merge ni despliegue. Mantener Working y HOLD."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T17:11:00.000Z",
+          "body": "18:11 CET · Axel autorizó ajuste mínimo + gate final. V6 WIP c8233e27: delta 5 archivos, 5/5 blobs, 13/13 controles sintéticos PASS. Entrada NIM acotada y autenticada, sin cambios de permisos ni migraciones adicionales. Gate final único en Pepino preparado; evidencias y revisión pendiente. Relevo directo a Paco https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-92. #149 Working, HOLD intacto; no merge, despliegue ni clave real."
         }
       ],
       "images": [],
