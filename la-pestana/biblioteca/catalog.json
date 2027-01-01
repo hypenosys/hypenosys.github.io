@@ -67,7 +67,18 @@
       "title": "Com citar una decisió",
       "type": "sample lesson",
       "status": "editorial-example",
-      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/"
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/#mostra"
+    },
+    {
+      "id": "LP-C-AX-001",
+      "title": "Construeix la teva pròpia infraestructura digital",
+      "type": "course",
+      "status": "dev-preview-noindex",
+      "version": "0.1.0",
+      "estimatedHours": 34,
+      "moduleCount": 8,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/course.json"
     }
   ]
 }

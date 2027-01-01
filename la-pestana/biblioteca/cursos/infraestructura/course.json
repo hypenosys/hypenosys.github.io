@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "LP-C-AX-001",
+  "title": "Construeix la teva pròpia infraestructura digital",
+  "subtitle": "Del primer servidor a un ecosistema autònom amb IA",
+  "language": "ca",
+  "authorProfile": "Axlfc",
+  "version": "0.1.0",
+  "status": "dev-preview-noindex",
+  "estimatedHours": 34,
+  "license": null,
+  "price": null,
+  "certification": false,
+  "orcid": null,
+  "aiAssistance": true,
+  "modules": [
+    {
+      "id": "M1",
+      "title": "El mapa del teu sistema",
+      "hours": 3,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-1/",
+      "objective": "Inventariar recursos, distingir servei, màquina i dependència i crear un laboratori que no posi en risc l’equip habitual.",
+      "evidence": "PLAN.md: diagrama, dependències, versions, riscos i instantània inicial. No hi afegeixis IP públiques ni claus."
+    },
+    {
+      "id": "M2",
+      "title": "Linux, xarxa i accés",
+      "hours": 4,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-2/",
+      "objective": "Entendre adreces, ports, clients i servidors; provar una connexió local i planificar accés remot sense exposar interfaces d’administració.",
+      "evidence": "Resposta health, port local i resultat després d’aturar el procés. No publiquis IPs ni claus."
+    },
+    {
+      "id": "M3",
+      "title": "Contenidors i serveis",
+      "hours": 5,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-3/",
+      "objective": "Crear una pila declarativa amb Docker Compose, bind local, dades independents i una versió identificable.",
+      "evidence": "compose config redactat, digest, resposta HTTP, prova del marcador abans/després. Si Docker no està disponible, no marques la prova de contenidor com feta."
+    },
+    {
+      "id": "M4",
+      "title": "Identitat, permisos i seguretat",
+      "hours": 4,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-4/",
+      "objective": "Dissenyar una matriu d'autoritat, provar una operació denegada i separar el manteniment de l’ús habitual.",
+      "evidence": "Matriu d’accions, proves positives i negatives, identificació explícita de la demo com a política local."
+    },
+    {
+      "id": "M5",
+      "title": "Git, forja i desplegament",
+      "hours": 5,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-5/",
+      "objective": "Versionar el laboratori, fer una proposta revisable, generar evidència i distingir integració de desplegament.",
+      "evidence": "SHA de la branca, diff, sortida de tests i estat de revisió; cap merge o deploy que no hagis fet."
+    },
+    {
+      "id": "M6",
+      "title": "Dades, còpies i recuperació",
+      "hours": 4,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-6/",
+      "objective": "Crear una còpia verificable i demostrar una restauració separada sense sobreescriure l’original.",
+      "evidence": "Suma, compara còpia i restauració, temps mesurat i RPO/RTO com a objectius explícits."
+    },
+    {
+      "id": "M7",
+      "title": "IA local, agents i automatització",
+      "hours": 4,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-7/",
+      "objective": "Distingir un motor determinista d’un model generatiu i dissenyar un agent amb autoritat mínima, sense dades reals.",
+      "evidence": "Dos rebuts de prova (acceptat i denegat), matriu d’eines i una alternativa sense LLM."
+    },
+    {
+      "id": "M8",
+      "title": "Operació, monitoratge i projecte final",
+      "hours": 5,
+      "url": "https://hypenosys.com/la-pestana/biblioteca/cursos/infraestructura/modul-8/",
+      "objective": "Demostrar una pila pròpia recuperable, registrar què està provat i presentar una evidència comprensible a una altra persona.",
+      "evidence": "Projecte final: inventari, git SHA, prova HTTP, tests, matriu ACL, còpia verificada, RPO/RTO mesurats, decisions i límits."
+    }
+  ],
+  "assessment": {
+    "threshold": 80,
+    "required": [
+      "restore",
+      "deny"
+    ],
+    "independentReviewRecommended": true
+  },
+  "sampleLesson": "LP-C-EX-001"
+}
