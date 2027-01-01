@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2027-01-01T12:46:28.000Z",
+  "last_updated": "2027-01-01T16:01:00.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -4085,7 +4085,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada.",
+      "acceptance_criteria": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -4121,6 +4121,13 @@
           "field": "tags",
           "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"agents\",\"m2\"]",
           "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"agents\",\"m2\",\"fase-03-consolidar\"]"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada.",
+          "new_value": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización."
         }
       ]
     },
@@ -10356,8 +10363,8 @@
       "seccion": "LA-PESTANA",
       "prioridad": "Major",
       "milestone": null,
-      "estado": "Working",
-      "completitud": 0,
+      "estado": "In Review",
+      "completitud": 0.9,
       "resuelto_por": null,
       "detectado_por": "Axlfc",
       "asignados": [],
@@ -10373,8 +10380,24 @@
       ],
       "external_links": [
         {
-          "label": "Draft PR #540",
+          "label": "PR #540",
           "url": "https://github.com/hypenosys/hypenosys.github.io/pull/540"
+        },
+        {
+          "label": "Curso #541",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/541"
+        },
+        {
+          "label": "Dos libros #542",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/542"
+        },
+        {
+          "label": "Descargas exactas #543",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/543"
+        },
+        {
+          "label": "DEV · biblioteca",
+          "url": "https://dev.hypenosys.com/la-pestana/biblioteca/"
         }
       ],
       "subtasks": [],
@@ -10390,7 +10413,7 @@
       "images": [],
       "apoyo": null,
       "limite": null,
-      "comentario": "",
+      "comentario": "Los dos volúmenes v1.0.0 y el curso insignia están publicados en DEV. 12/12 descargas de libros verificadas por SHA-256; noindex y comercio desactivado. Resta revisión completa de accesibilidad y responsive, no certificada.",
       "change_log": [
         {
           "author_login": "Axlfc",
@@ -10398,6 +10421,34 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created: la-pestana-002-library"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "estado",
+          "old_value": "Working",
+          "new_value": "In Review"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "completitud",
+          "old_value": "0",
+          "new_value": "0.9"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "comentario",
+          "old_value": "",
+          "new_value": "Los dos volúmenes v1.0.0 y el curso insignia están publicados en DEV. 12/12 descargas de libros verificadas por SHA-256; noindex y comercio desactivado. Resta revisión completa de accesibilidad y responsive, no certificada."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "external_links",
+          "old_value": "[{\"label\":\"Draft PR #540\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/540\"}]",
+          "new_value": "[{\"label\":\"PR #540\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/540\"},{\"label\":\"Curso #541\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/541\"},{\"label\":\"Dos libros #542\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/542\"},{\"label\":\"Descargas exactas #543\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/543\"},{\"label\":\"DEV · biblioteca\",\"url\":\"https://dev.hypenosys.com/la-pestana/biblioteca/\"}]"
         }
       ]
     },
@@ -10411,7 +10462,7 @@
       "ver": true,
       "fecha": "2027-01-01",
       "title": "[La Pestaña] Comercio real con Stripe y entrega verificada",
-      "descripcion": "Preparar venta de libros/cursos con producto y precio aprobados, condiciones, impuestos y entrega tras pago confirmado. Configuración de la propuesta permanece desactivada.",
+      "descripcion": "Preparar venta de libros/cursos con producto y precio aprobados, condiciones, impuestos y entrega tras pago confirmado. Configuración de la propuesta permanece desactivada. Aportaciones voluntarias independientes de ventas; titular, condiciones, privacidad, cookies, fiscalidad, devoluciones y modo de prueba antes del cobro. Proveedores adicionales y cripto son estudio separado, no métodos activos.",
       "task_type": "feature",
       "tema_principal": "Producto / Editorial",
       "seccion": "LA-PESTANA",
@@ -10443,7 +10494,7 @@
         }
       ],
       "subtasks": [],
-      "acceptance_criteria": "Alta comercial aprobada; Payment Links de prueba; verificación de producto/precio, pago confirmado, entrega y devolución; revisión independiente previa a activar producción. Sin cambios TC, secretos, permisos o infraestructura bajo HOLD.",
+      "acceptance_criteria": "Alta comercial aprobada; Payment Links de prueba; verificación de producto/precio, pago confirmado, entrega y devolución; revisión independiente previa a activar producción. Sin cambios TC, secretos, permisos o infraestructura bajo HOLD. Identidad comercial y política de aportaciones/ventas aprobadas, conciliación y recibos, no afirmar desgravación no acreditada.",
       "blocks": [],
       "blocked_by": [
         "146"
@@ -10460,6 +10511,20 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created: la-pestana-003-commerce"
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "descripcion",
+          "old_value": "Preparar venta de libros/cursos con producto y precio aprobados, condiciones, impuestos y entrega tras pago confirmado. Configuración de la propuesta permanece desactivada.",
+          "new_value": "Preparar venta de libros/cursos con producto y precio aprobados, condiciones, impuestos y entrega tras pago confirmado. Configuración de la propuesta permanece desactivada. Aportaciones voluntarias independientes de ventas; titular, condiciones, privacidad, cookies, fiscalidad, devoluciones y modo de prueba antes del cobro. Proveedores adicionales y cripto son estudio separado, no métodos activos."
+        },
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Alta comercial aprobada; Payment Links de prueba; verificación de producto/precio, pago confirmado, entrega y devolución; revisión independiente previa a activar producción. Sin cambios TC, secretos, permisos o infraestructura bajo HOLD.",
+          "new_value": "Alta comercial aprobada; Payment Links de prueba; verificación de producto/precio, pago confirmado, entrega y devolución; revisión independiente previa a activar producción. Sin cambios TC, secretos, permisos o infraestructura bajo HOLD. Identidad comercial y política de aportaciones/ventas aprobadas, conciliación y recibos, no afirmar desgravación no acreditada."
         }
       ]
     },
@@ -10520,9 +10585,136 @@
           "new_value": "Created: la-pestana-004-publication-identity"
         }
       ]
+    },
+    {
+      "id": 149,
+      "integration_key": "tc-nim-private-provider",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-01",
+      "title": "[TC] NVIDIA NIM — conexión web, custodia segura y piloto DEV",
+      "descripcion": "Piloto mínimo de conexión NVIDIA NIM por propietario autorizado; formulario web, estado seguro, persistencia, selección de modelo y revocación. Candidato en revisión privada; implementación y pruebas aisladas no autorizan despliegue. Agent Studio completo separado.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ecosystem 2.0",
+      "prioridad": "Critical",
+      "milestone": null,
+      "estado": "Working",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "nim",
+        "security",
+        "provider"
+      ],
+      "external_links": [
+        {
+          "label": "NVIDIA NIM · referencia oficial",
+          "url": "https://docs.nvidia.com/nim/large-language-models/reference/api-reference"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Pruebas PostgreSQL aisladas reales y build oficial del candidato exacto; autenticación, aislamiento, revocación, límites y no exposición de secretos. Aceptación DEV explícita con una consulta sintética, sin documentos ni agentes. HOLD y permisos vigentes se mantienen.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: tc-nim-private-provider"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "integration_key": "la-pestana-005-history-artist",
+      "organizationId": "hypenosys",
+      "repository": "hypenosys/hypenosys.github.io",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-01",
+      "title": "[La Pestaña] Historial, histograma y archivo creativo de Axlfc",
+      "descripcion": "Ampliar perfil con cronología citable e histograma de hitos por año y tipo (artículos, código, libros, música, juegos y campañas), fuentes públicas, y sección EL AFACES con catálogo y enlaces de escucha. Sin copiar audio ni crear datos históricos ficticios.",
+      "task_type": "feature",
+      "tema_principal": "Producto / Editorial",
+      "seccion": "LA-PESTANA",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "la-pestana",
+        "editorial",
+        "history",
+        "afaces"
+      ],
+      "external_links": [
+        {
+          "label": "Perfil Axlfc DEV",
+          "url": "https://dev.hypenosys.com/la-pestana/axlfc/"
+        },
+        {
+          "label": "Catálogo fuente AFACES",
+          "url": "https://github.com/Axlfc/afaces_web"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Eventos únicos con fecha, categoría, fuente y estado; histogramas accesibles y filtros; fichas y vínculos a los dos libros y curso; discografía, videoclips y campañas explícitamente distinguidos de pistas alojadas/metricas no verificadas. Revisión y DEV; no tocar integraciones TC bloqueadas.",
+      "blocks": [],
+      "blocked_by": [
+        "145"
+      ],
+      "comments": [],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "Axlfc",
+          "timestamp": "2027-01-01T16:01:00.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: la-pestana-005-history-artist"
+        }
+      ]
     }
   ],
   "_audit_log": [
+    {
+      "action": "chore(product): actualizar biblioteca y registrar deltas NIM e histórico editorial; precisar criterios de Agent Studio y comercio",
+      "user": "Axlfc",
+      "timestamp": "2027-01-01T16:01:00.000Z"
+    },
     {
       "action": "chore: registrar La Pestaña #145–#148 (sin modificar tareas previas)",
       "user": "Axlfc",
