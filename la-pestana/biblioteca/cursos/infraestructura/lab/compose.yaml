@@ -1,0 +1,19 @@
+name: pestana-curs-lab
+services:
+  web:
+    image: python:3.12-alpine
+    user: "65534:65534"
+    working_dir: /app
+    command: ["python", "-B", "lab.py", "--container", "--port", "8088"]
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - "./lab.py:/app/lab.py:ro"
+      - "./data:/data:ro"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    networks: ["lab"]
+networks:
+  lab:
+    internal: true
