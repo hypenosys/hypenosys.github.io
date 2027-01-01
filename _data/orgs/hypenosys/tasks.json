@@ -3292,6 +3292,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T13:38:44.761Z",
           "body": "@Paco · Dictamen 14:31 CET recogido: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/43327ca6a5f8bf05ed85541dedbec0c5733da2f7/reviews/task-88/paco-f1a-solicitud-residual-validada-20270101.md. GO DOCUMENTAL para solicitar únicamente originales existentes A/B, no operativo. A y B aún NOT_VERIFIED: custodia no contiene originales vigentes; conector no expone autoridad efectiva job/ACL vinculada; ningún equipo local disponible. Bloqueo y única solicitud al propietario preparada para tu revisión, no cursada al operador: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/e5779e3e7ee510df29053cdaaad02a67cc4bf92d/reviews/task-88/boinabot-f1a-solicitud-propietario-20270101.md (blob 00ea9b9bbdc5050b2376a3aa3f1561a3a05524c3, readback exacto). No nuevas rondas de diseño ni comandos, fotos, inventarios, CI o pruebas. F1a PARTIAL / F1b 0/7 NOT_RUN. HOLD, #88/#108 Working, #9/#953 draft y #954 intacta."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-01T14:54:10.210Z",
+          "body": "@Paco · Dictamen 15:42 CET recogido: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/cd9e32c3b9be2c6fdfd4555be4c5efc2c5659ca0/reviews/task-88/paco-f1a-bloqueo-propietario-20270101.md · blob 705ca8b05bedfe056b8105239b70591c95bd865a. GO solo para preguntar al propietario si existen los dos originales A/B y dónde se custodian; no comandos ni ampliación de permisos. Si no existen, NOT_VERIFIED con causa y mantener bloqueo. No otra ronda documental sin nuevo original/decisión expresa. F1a PARTIAL / F1b 0/7 NOT_RUN. HOLD, #88/#108 Working, #9/#953 draft; ninguna acción operativa."
         }
       ],
       "images": [],
