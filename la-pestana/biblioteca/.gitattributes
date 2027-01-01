@@ -1,0 +1,3 @@
+# PDF and EPUB are binary publication formats, never text patches.
+*.pdf binary
+*.epub binary

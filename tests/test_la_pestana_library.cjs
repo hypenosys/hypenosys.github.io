@@ -1,0 +1,36 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),lib='la-pestana/biblioteca/',version=lib+'registre/lp-ex-001/v1/';
+const b=file=>fs.readFileSync(path.join(root,file)),read=file=>b(file).toString('utf8');
+const {approvedPayment,paymentConfig}=require('../'+lib+'payment.js');
+const catalog=JSON.parse(read(lib+'catalog.json')),record=JSON.parse(read(version+'metadata.json'));
+assert.equal(catalog.orcid,null);
+assert.equal(catalog.publicationStatus,'dev-preview-noindex');
+assert.equal(catalog.records[0].id,'LP-EX-001');
+assert.equal(catalog.records[0].version,'1.0.0');
+assert.equal(catalog.records[0].reviewStatus,'not-peer-reviewed');
+assert.equal(record['@type'],'CreativeWork');
+assert.equal(record.identifier,'LP-EX-001');
+assert.equal(record.isAccessibleForFree,true);
+assert.equal(catalog.records[0].canonical,record['@id']);
+assert.equal(record.encoding.length,6);assert.equal(catalog.records[0].files.length,6);
+assert.deepEqual(new Set(catalog.records[0].files.map(x=>x.name)),new Set(['text.md','text.txt','text.csv','text.tex','text.pdf','text.epub']));
+for(const file of catalog.records[0].files){const bytes=b(version+file.name);assert.equal(bytes.length,file.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),file.sha256);assert.match(read(version+'SHA256SUMS.txt'),new RegExp(file.sha256+'  '+file.name.replace('.','\\.')));assert.ok(record.encoding.some(x=>x.sha256===file.sha256&&x.contentUrl.endsWith('/'+file.name)));}
+assert.match(read(lib+'.gitattributes'),/^\*\.pdf binary$/m);assert.match(read(lib+'.gitattributes'),/^\*\.epub binary$/m);
+assert.equal(b(version+'text.pdf').subarray(0,5).toString(),'%PDF-');
+assert.equal(b(version+'text.epub').subarray(0,4).toString('hex'),'504b0304');
+assert.match(read(version+'text.tex'),/\\begin\{document\}/);
+assert.equal(read(version+'text.csv').split('\n').filter(Boolean).length,5);
+for(const file of ['index.html','cursos/index.html','publicar/index.html','registre/lp-ex-001/v1/index.html']){
+ const html=read(lib+file);assert.match(html,/<html lang="ca">/);assert.match(html,/sitemap: false/);assert.match(html,/<meta name="robots" content="noindex">/);assert.match(html,/<link rel="canonical" href="https:\/\/hypenosys\.com\/la-pestana\/biblioteca\//);assert.match(html,/<main id="contenido" tabindex="-1">/);assert.doesNotMatch(html,/<(?:iframe|form)\b|<script[^>]+src="https?:/);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(anchor),file+': '+anchor);
+}
+assert.match(read('la-pestana/axlfc/index.html'),/https:\/\/github\.com\/Axlfc\/connect-core/);assert.match(read('la-pestana/axlfc/index.html'),/https:\/\/axlfc\.github\.io\//);assert.match(read('la-pestana/axlfc/index.html'),/https:\/\/dev\.to\/axlfc/);assert.match(read('la-pestana/axlfc/index.html'),/href="\.\.\/biblioteca\/"/);assert.match(read('la-pestana/index.html'),/href="\.\/biblioteca\/"/);
+assert.match(read(lib+'registre/lp-ex-001/v1/index.html'),/application\/ld\+json/);
+assert.match(read(lib+'index.html'),/id="payment-link" class="primary" hidden/);
+assert.equal(approvedPayment(paymentConfig,'hypenosys.com'),null);
+const sample={enabled:true,releaseApproved:true,productId:'LP-BOOK-001',label:'Exemple test',currency:'EUR',amountMinor:1000,url:'https://buy.stripe.com/abc123'};
+assert.ok(approvedPayment(sample,'hypenosys.com'));assert.equal(approvedPayment(sample,'dev.hypenosys.com'),null);
+for(const url of ['http://buy.stripe.com/abc123','https://buy.stripe.com.evil.example/q','https://evil.example/?x=buy.stripe.com','https://buy.stripe.com:444/abc','https://buy.stripe.com/test_abc','https://buy.stripe.com/abc?x=y','https://user@buy.stripe.com/abc','https://buy.stripe.com/abc#x'])assert.equal(approvedPayment({...sample,url},'hypenosys.com'),null,url);
+for(const partial of [{releaseApproved:false},{enabled:false},{amountMinor:0},{amountMinor:1.5},{currency:'USD'},{label:''},{productId:null}])assert.equal(approvedPayment({...sample,...partial},'hypenosys.com'),null);
+assert.doesNotMatch(read(lib+'payment.js'),/\b(?:fetch|XMLHttpRequest|document\.cookie|localStorage|sk_live_|sk_test_)\b/);
+console.log('PASS library: 6 exact format hashes, index metadata, public entry points, DEV noindex, Stripe fail-closed');
