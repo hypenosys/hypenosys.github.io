@@ -10659,6 +10659,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-02T11:04:06.027Z",
           "body": "02/01 · Dictámenes #97/#98 recogidos directamente: https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-97 y https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-98 . GO documental A–D, #98 prioriza preflight único y piloto alternativo aislado si DEV no puede acreditarse. HEAD c8233e27 / BASE 5d6b816d exactos, WIP; V6 técnico cerrado, sin rerun. Preflight: barrera efectiva de despliegue exclusivo DEV, parada y rollback/backup compatibles NOT_VERIFIED; no nuevos originales #88. Bloqueo único: no está acreditada una intervención independiente sin alcance a activos ajenos. Alternativa: reutilizar build exacto en Pepino, instancia desechable local con identidades/DB sintéticas, egress real denegado, sin clave real, pendiente autorización específica y disponibilidad. No merge/deploy, ni cambios de infraestructura; #88/#108 HOLD, #149 Working."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-02T11:12:48.362Z",
+          "body": "02/01 12:05 CET · Axel autorizó explícitamente piloto local aislado en Pepino, sin conexión NVIDIA real, sin merge, Oracle ni HOLD. Paquete PREPARED: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/5100d35643a9b96cb00b801e72b98c597549ab4a/reviews/tc-nim/20270101-private-session/v6-task149/browser-pilot-20270102 ; 5/5 archivos remotos cotejados, bash -n y node --check PASS; ejecución Pepino NOT_RUN (sin acceso directo). Reutiliza standalone exacto V6, PG nuevo --network none, bwrap red loopback, fixture explícito, HTTPS local y guard de clave sintética, sin acceso a activos privados. Un único comando entregado al operador. No atribuir aceptación de navegador ni DEV; no repetir gate. #149 Working, PR10 WIP, #88/#108 HOLD."
         }
       ],
       "images": [],
