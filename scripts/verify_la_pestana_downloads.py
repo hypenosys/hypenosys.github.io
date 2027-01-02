@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 import sys
 
-BOOKS = ("LP-AX-001", "LP-AX-002", "LP-AX-003")
+BOOKS = ("LP-AX-001", "LP-AX-002", "LP-AX-003", "LP-AX-004", "LP-AX-005", "LP-AX-006")
 FILES = ("text.md", "text.txt", "text.csv", "text.tex", "text.pdf", "text.epub")
 LIB = Path("la-pestana/biblioteca")
 
@@ -45,7 +45,7 @@ def preserve(source, destination):
             if e["name"] != "text.md":
                 check(destination / relative, e)
             expected.append((relative, e))
-    # Only the three explicitly excluded front-matter documents are copied.
+    # Only the six explicitly excluded front-matter documents are copied.
     # Their paths and published hashes are unchanged; no other output is modified.
     for relative, _ in expected:
         if relative.name == "text.md":

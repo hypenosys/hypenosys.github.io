@@ -35,11 +35,11 @@ for(const partial of [{releaseApproved:false},{enabled:false},{amountMinor:0},{a
 assert.doesNotMatch(read(lib+'payment.js'),/\b(?:fetch|XMLHttpRequest|document\.cookie|localStorage|sk_live_|sk_test_)\b/);
 console.log('PASS library: 6 exact format hashes, index metadata, public entry points, DEV noindex, Stripe fail-closed');
 
-// Preserve the historical example and verify all three accepted book records.
-assert.equal(catalog.records.length,4);
+// Preserve the historical example and verify all six accepted book records.
+assert.equal(catalog.records.length,7);
 const books=catalog.records.filter(x=>x.type==='book');
-assert.deepEqual(books.map(x=>x.id),['LP-AX-001','LP-AX-002','LP-AX-003']);
-assert.deepEqual(books.map(x=>x.pagesA5),[45,44,66]);
+assert.deepEqual(books.map(x=>x.id),['LP-AX-001','LP-AX-002','LP-AX-003','LP-AX-004','LP-AX-005','LP-AX-006']);
+assert.deepEqual(books.map(x=>x.pagesA5),[45,44,66,51,57,62]);
 for(const book of books){
  const bookdir=lib+'registre/'+book.id.toLowerCase()+'/v1/';
  const metadata=JSON.parse(read(bookdir+'metadata.json')),html=read(bookdir+'index.html');
@@ -53,8 +53,10 @@ for(const book of books){
  assert.ok(read(lib+'index.html').includes('./registre/'+book.id.toLowerCase()+'/v1/'));assert.ok(read('la-pestana/axlfc/index.html').includes('../biblioteca/registre/'+book.id.toLowerCase()+'/v1/'));
 }
 assert.match(read(lib+'registre/lp-ax-002/v1/text.md'),/obra d’equip presentada per Axlfc/);
-console.log('PASS books: three release records, 18 exact hashes, covers, rights, team credits, citations, accessible links and DEV noindex');
+console.log('PASS books: six release records, 36 exact hashes, covers, rights, team credits, citations, accessible links and DEV noindex');
 
 assert.match(read(lib+'registre/lp-ax-003/v1/text.md'),/OBSERVACIÓ HISTÒRICA DECLARADA/);
 assert.match(read(lib+'registre/lp-ax-003/v1/text.md'),/Mia va escriure l'assaig/);
 assert.doesNotMatch(read(lib+'registre/lp-ax-003/v1/text.md'),/0270a771|rabbit-agent|\/home\/|\/root\/|haopengwang123/i);
+
+for(const suffix of ['004','005','006']){assert.doesNotMatch(read(lib+'registre/lp-ax-'+suffix+'/v1/text.md'),/0270a771|rabbit-agent|\/home\/(?:axel|agent)\/|\/root\/|git\.hypenosys\.com|haopengwang123/i);}

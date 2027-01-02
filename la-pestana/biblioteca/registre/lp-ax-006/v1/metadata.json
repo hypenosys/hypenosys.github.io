@@ -1,0 +1,93 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/",
+  "identifier": "LP-AX-006",
+  "name": "La bellesa de l’error",
+  "alternateName": "Soroll, imperfecció i creació",
+  "description": "Un assaig en cinc moviments sobre la diferència entre l’error, la imperfecció assumida i la negligència. Explora el soroll, el caràcter de les màquines, la fallada digital, la correcció i el mercat de l’autenticitat. Les referències a música i EL AFACES són documentals i de metadades: no s’han escoltat enregistraments.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.0.0",
+  "bookEdition": "1.0.0",
+  "numberOfPages": 62,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.0.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). La bellesa de l’error: Soroll, imperfecció i creació (v1.0.0). La Pestaña. LP-AX-006. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/cover.png",
+  "keywords": [
+    "soroll",
+    "imperfecció",
+    "creació",
+    "glitch",
+    "música",
+    "correcció"
+  ],
+  "creditText": "Assaig i investigació de Mia (assistència d’IA); revisió editorial independent de Paco (assistència d’IA); responsabilitat editorial d’Axlfc. Edició no revisada per parells.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/text.md",
+      "contentSize": "93249 bytes",
+      "sha256": "fbd7cab0b163a5b098be6b8bc41ecf232d8e0898c460ac29df287920899c4c40"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/text.txt",
+      "contentSize": "99867 bytes",
+      "sha256": "7b28e8b2b7de8fc05529054a080e60e63030e660074f313e1b9498813f1eb480"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/text.csv",
+      "contentSize": "93449 bytes",
+      "sha256": "5b4a6af91f41fc0122e752dfc33bdc9f53b46a08b09c3d1a019a2de97f871558"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/text.tex",
+      "contentSize": "103959 bytes",
+      "sha256": "a0fb4029c6f8233bc036adbbea1105bf2ce4351a75ae970270867c721413d2d9"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/text.pdf",
+      "contentSize": "241500 bytes",
+      "sha256": "9c7372386e1c45ec938e267e525f08fc72afcdea8a67b68fad12b6a890bdbf6f"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/text.epub",
+      "contentSize": "106984 bytes",
+      "sha256": "6744f35f6e7ebde2dd56105bf2b6878449677504b61f56d025de42cb71ec256c"
+    }
+  ]
+}
