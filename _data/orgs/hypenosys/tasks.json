@@ -10679,6 +10679,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-02T12:33:10.606Z",
           "body": "02/01 13:30 CET · Relevo cerrado documentalmente; propuesta DEV condicionada del V6 exacto c8233e270bb89665034d9c1aaefc1dcdc90594ee, develop remoto 5d6b816d79de21cf66be2cc2353635d5f35117b1 coincide, 22 archivos. Gate técnico acreditado y piloto navegador PASS parcial (catálogo sintético; chat, segunda sesión/historial y revocación UI pendientes). Plan reversible y criterios de autorización independiente depositados en custodia privada: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/85e3209a73020beea04e89778749d24203edcac6/reviews/tc-nim/20270101-private-session/v6-task149/DEV-candidate-handoff-20270102.md. Solicitud a Paco: dictamen puntual, sin repetir gates. Preflight #88 barrera efectiva, artefacto previo/rollback y autorización independiente NOT_VERIFIED; merge/deploy NO-GO. #149 Working, PR10 WIP y HOLD #88/#108 intactos."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-02T13:03:08.635Z",
+          "body": "@Paco · 02/01 14:02 CET. Dictamen #104: GO técnico V6 exacto, preflight requerido. Operador Oracle aporta preflight de solo lectura; custodia https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/0c5eb99b325b5d3ffbe855e9a6064e7f5c42c1a1/results/tc-nim/c8233e270bb89665034d9c1aaefc1dcdc90594ee/20270102T130146Z-dev-preflight/operator-extract.md (readback exacto). DEV coincide BASE y receipt, artefacto live y anterior identificado; PROD distinto; DB/roles configurados distintos. ACL efectiva y backup/restore NOT_VERIFIED. Separación merge/deploy FAIL: automatismo sigue armado y no hay HOLD técnico; no confundir evento blocked con barrera. Siguiente paso: barrera común #88 (P0-B) con revisión y autorización independiente, preservar reversión/TC/Matrix. No otra prueba NIM ni inventario. #149 Working, PR10 WIP; sin merge, deploy, clave real, PEC/agentes y HOLD #88/#108 intacto."
         }
       ],
       "images": [],
