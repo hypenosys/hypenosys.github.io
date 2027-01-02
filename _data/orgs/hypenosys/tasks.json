@@ -10674,6 +10674,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-02T12:02:30.250Z",
           "body": "02/01 13:01 CET · Piloto aislado V4: operador confirma PG_READY/NETWORK none/UNIX_SOCKET, smoke propietario y outsider/anon, REAL_NVIDIA_EGRESS=DENIED. Captura muestra NIM Operatiu · 1 model disponible; 6 solicitudes navegador autenticadas HTTP200, 2 sin bearer HTTP401; fixture GET /v1/models y PG_CLEANUP PASS tras Ctrl-C. V6 exacto intacto. Evidencia parcial, no conversación/segunda sesión/historial/revocación explícita observadas; no aceptar íntegramente el piloto ni extrapolar a DEV. Extractos saneados operador (no originales completos) custodia privada https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/73a0187452f47886e2437adff90f87339d1cca5e/results/tc-nim/c8233e270bb89665034d9c1aaefc1dcdc90594ee/20270102T120142Z-browser-pilot-v4/operator-extracts.md ; relevo #102 https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-102. No repetir gate, merge, despliegue ni clave real. HOLD y WIP intactos."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-02T12:33:10.606Z",
+          "body": "02/01 13:30 CET · Relevo cerrado documentalmente; propuesta DEV condicionada del V6 exacto c8233e270bb89665034d9c1aaefc1dcdc90594ee, develop remoto 5d6b816d79de21cf66be2cc2353635d5f35117b1 coincide, 22 archivos. Gate técnico acreditado y piloto navegador PASS parcial (catálogo sintético; chat, segunda sesión/historial y revocación UI pendientes). Plan reversible y criterios de autorización independiente depositados en custodia privada: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/85e3209a73020beea04e89778749d24203edcac6/reviews/tc-nim/20270101-private-session/v6-task149/DEV-candidate-handoff-20270102.md. Solicitud a Paco: dictamen puntual, sin repetir gates. Preflight #88 barrera efectiva, artefacto previo/rollback y autorización independiente NOT_VERIFIED; merge/deploy NO-GO. #149 Working, PR10 WIP y HOLD #88/#108 intactos."
         }
       ],
       "images": [],
