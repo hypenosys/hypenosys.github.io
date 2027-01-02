@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/",
+  "identifier": "LP-AX-008",
+  "name": "Contra l'especialització",
+  "alternateName": "En defensa del generalista",
+  "description": "Assaig sobre el generalisme, els límits de l’especialització i l’aprenentatge transversal.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.0.0",
+  "bookEdition": "1.0.0",
+  "numberOfPages": 61,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.0.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). Contra l'especialització: En defensa del generalista (v1.0.0). La Pestaña. LP-AX-008. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/cover.png",
+  "keywords": [
+    "generalisme",
+    "especialització",
+    "aprenentatge"
+  ],
+  "creditText": "Assaig i investigació amb assistència d’IA de Mia; revisió editorial amb assistència d’IA de Paco; responsabilitat editorial d’Axlfc. Edició no revisada per parells.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/text.md",
+      "contentSize": "87317 bytes",
+      "sha256": "c946191b8b578ac9e9eb77cfd0698bd7820c50a08f4e5f3a313fb4efb3f2141a"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/text.txt",
+      "contentSize": "90485 bytes",
+      "sha256": "e9311fdcb06947baae255df9ec52bc076248f0e33e7dc1d4f0ac02f911d3a975"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/text.csv",
+      "contentSize": "87572 bytes",
+      "sha256": "46ab651a8703c38c4c5300afb1c8736e1c38842b61e0375c680d7fbb5d2fefdf"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/text.tex",
+      "contentSize": "97815 bytes",
+      "sha256": "54955e0ce4761c0542069bf16d44e9ddabbacb5aca47f7e4c7bcb4f392582ffd"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/text.pdf",
+      "contentSize": "234874 bytes",
+      "sha256": "4a9190977cb02bab66b44952152d3bc7593b3e82bff4ced01b7967c8cebbf1a3"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/text.epub",
+      "contentSize": "104200 bytes",
+      "sha256": "da75d50ac3b9d81ac007cb92e604f72f0ae6753cf96ac35bcb908cdc46b35859"
+    }
+  ]
+}

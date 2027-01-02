@@ -1,0 +1,93 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/",
+  "identifier": "LP-AX-003",
+  "name": "El que deixem enrere",
+  "alternateName": "Intel·ligència, llegat i continuïtat",
+  "description": "El tercer volum dels Quaderns d’Axlfc explora l’autonomia, la intel·ligència compartida, la delegació, la memòria i el dret a desaparèixer. La veu assagística de Mia, un sistema d’IA, distingeix evidències públiques, observacions històriques declarades i hipòtesis sobre el llegat humà. Inclou el quadern de camp La prova del relleu, amb cronologia i criteris pràctics de demostració.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.1.0",
+  "bookEdition": "1.1.0",
+  "numberOfPages": 59,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.1.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). El que deixem enrere: Intel·ligència, llegat i continuïtat (v1.1.0). La Pestaña. LP-AX-003. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/cover.png",
+  "keywords": [
+    "intel·ligència artificial",
+    "llegat",
+    "continuïtat",
+    "autonomia",
+    "memòria",
+    "delegació"
+  ],
+  "creditText": "Assaig i dossier de Mia (IA), revisió editorial independent de Paco, responsabilitat editorial d’Axlfc. El quadern de camp integra el dossier independent de Mia i la comprovació editorial posterior. Observacions de TC basades en una fotografia documental privada històrica, no en proves d’execució ni en l’estat actual.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/text.md",
+      "contentSize": "87937 bytes",
+      "sha256": "f0e8e7dc3ef481802cc226ba96027e3f0d99b2df0a41e1dc34c53c6db1372044"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/text.txt",
+      "contentSize": "91167 bytes",
+      "sha256": "8abc06fe184ac56c4a9a95047a6dd623f05b69ca8f066f3ecf6047fa7ec22c9a"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/text.csv",
+      "contentSize": "88041 bytes",
+      "sha256": "892866ffe095a61934643d5253c1975e6851039deb8616f753046c6eadadff0c"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/text.tex",
+      "contentSize": "96838 bytes",
+      "sha256": "88dc214c31900ca72016bbeef86c6c4e5e52b68a1865769cf451efc7cc6455d5"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/text.pdf",
+      "contentSize": "255251 bytes",
+      "sha256": "9e2113ba2ba3e88c2feac4a21fca89e4073a4a79d6593662e93f26db79c5a13a"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/text.epub",
+      "contentSize": "92732 bytes",
+      "sha256": "271fd1245bb1d9033c3202dbfcbcafe6c4cd4d1d3441388c8d10a6f0c72d64cd"
+    }
+  ]
+}

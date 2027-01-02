@@ -28,14 +28,16 @@ def preserve(source, destination):
     if (source / catalog_path).read_bytes() != (destination / catalog_path).read_bytes():
         raise ValueError("Built editorial catalog is not byte-exact")
     expected = []
-    for book in BOOKS:
-        records = [r for r in catalog["records"] if r["id"] == book and r["version"] == "1.0.0"]
-        if len(records) != 1:
-            raise ValueError(f"Expected one immutable v1 record for {book}")
-        entries = records[0]["files"]
-        if len(entries) != len(FILES) or {e["name"] for e in entries} != set(FILES):
-            raise ValueError(f"Wrong format set for {book}")
-        directory = LIB / "registre" / book.lower() / "v1"
+    books=[r for r in catalog["records"] if r["type"]=="book"]
+    assert len(books)==15 and len({(r["id"],r["version"]) for r in books})==15
+    for book in books:
+        entries=book["files"]
+        if len(entries)!=len(FILES) or {e["name"] for e in entries}!=set(FILES):
+            raise ValueError(f"Wrong format set for {book['id']}")
+        expected_path="v1.1" if book["version"]=="1.1.0" else "v1"
+        directory=LIB / "registre" / book["id"].lower() / expected_path
+        if book["canonical"]!="https://hypenosys.com/"+str(directory)+"/":
+            raise ValueError("Unexpected canonical path")
         # Excluded from Jekyll; an HTML shadow must never be published.
         if (destination / directory / "text.html").exists() or (destination / directory / "text" / "index.html").exists():
             raise ValueError(f"Unexpected rendered Markdown for {book}")
@@ -45,7 +47,7 @@ def preserve(source, destination):
             if e["name"] != "text.md":
                 check(destination / relative, e)
             expected.append((relative, e))
-    # Only the six explicitly excluded front-matter documents are copied.
+    # Only the explicitly excluded front-matter documents are copied.
     # Their paths and published hashes are unchanged; no other output is modified.
     for relative, _ in expected:
         if relative.name == "text.md":

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/",
+  "identifier": "LP-AX-007",
+  "name": "Internet abans del soroll",
+  "alternateName": "De la xarxa lliure a l'economia de l'atenció",
+  "description": "Assaig sobre l’evolució d’Internet i l’economia de l’atenció.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.0.0",
+  "bookEdition": "1.0.0",
+  "numberOfPages": 63,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.0.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). Internet abans del soroll: De la xarxa lliure a l'economia de l'atenció (v1.0.0). La Pestaña. LP-AX-007. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/cover.png",
+  "keywords": [
+    "Internet",
+    "atenció",
+    "xarxes"
+  ],
+  "creditText": "Assaig i investigació amb assistència d’IA de Mia; revisió editorial amb assistència d’IA de Paco; responsabilitat editorial d’Axlfc. Edició no revisada per parells.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/text.md",
+      "contentSize": "89511 bytes",
+      "sha256": "9326d774c7304f7399c4e7d88f6c04a29e0538da97cfb59c11f6d0cbac553ffd"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/text.txt",
+      "contentSize": "97325 bytes",
+      "sha256": "e6c9ea1564f1ff09688e194d54ae77ebcec13badba03273d0faccf0cb12edbf6"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/text.csv",
+      "contentSize": "89765 bytes",
+      "sha256": "107bdb9a88dc87b3bc9c71c89bbc03670625e6e792a229ccb4e38a3ca84e1b55"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/text.tex",
+      "contentSize": "100265 bytes",
+      "sha256": "6b1a2343ff509f63562f20932a7e8c43c80540752674d86149d258ef990e5cf8"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/text.pdf",
+      "contentSize": "259622 bytes",
+      "sha256": "a8ab16b9b538cc8f4e9c83c6e6db920098f9397818cbe56ac9444128083ffb23"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/text.epub",
+      "contentSize": "107025 bytes",
+      "sha256": "9694242ce3d6c0d634d799590ca1e293dfe2fe1368fe6ee279bc180c7e1fce6a"
+    }
+  ]
+}

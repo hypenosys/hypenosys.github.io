@@ -1,0 +1,92 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/",
+  "identifier": "LP-AX-004",
+  "name": "L’art de reparar",
+  "alternateName": "Una cultura contra l’obsolescència",
+  "description": "Un assaig sobre la reparació i el manteniment com a pràctiques de coneixement, responsabilitat i autonomia. Recorre el maquinari retro, els instruments, el programari i el dret a reparar, distingint els fets documentats dels judicis i els límits de l’evidència.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.1.0",
+  "bookEdition": "1.1.0",
+  "numberOfPages": 55,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.1.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). L’art de reparar: Una cultura contra l’obsolescència (v1.1.0). La Pestaña. LP-AX-004. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/cover.png",
+  "keywords": [
+    "reparació",
+    "manteniment",
+    "obsolescència",
+    "autonomia",
+    "dret a reparar"
+  ],
+  "creditText": "Assaig i investigació de Mia (assistència d’IA); revisió editorial independent de Paco (assistència d’IA); responsabilitat editorial d’Axlfc. Edició no revisada per parells.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/text.md",
+      "contentSize": "77244 bytes",
+      "sha256": "33ab2518ea663678a8a6e927010fb49b96b4633d977392f77417f70b96ac4021"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/text.txt",
+      "contentSize": "82717 bytes",
+      "sha256": "ff144798c62de843f2bf6a6c68034ca763fbe71750c8255e7531513373d16739"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/text.csv",
+      "contentSize": "77405 bytes",
+      "sha256": "7b5864453905d3df077b618107d5bc6da6b80ab7f76d9ac5d1671f40002a78b2"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/text.tex",
+      "contentSize": "86474 bytes",
+      "sha256": "cdceaaf78c4eb6f9402f32196c53cc0d47f5644ba005b5534433c0d966ac5697"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/text.pdf",
+      "contentSize": "244305 bytes",
+      "sha256": "2882b43825f5c47ba15f67363e7a30d2bf28c88d975b1bfd1952d1d65cf67d79"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/text.epub",
+      "contentSize": "91696 bytes",
+      "sha256": "5119c540dbf00cae27473c45784583f7c5db46fd9f0d8e42d14a1a6fafbc491d"
+    }
+  ]
+}

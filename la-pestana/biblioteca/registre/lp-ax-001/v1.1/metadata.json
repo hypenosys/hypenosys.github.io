@@ -1,0 +1,92 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/",
+  "identifier": "LP-AX-001",
+  "name": "Construir per ser lliures",
+  "alternateName": "Del terminal a la sobirania digital",
+  "description": "Un assaig sobre l’autonomia tecnològica, la traçabilitat i els límits de l’automatització. Recorre projectes i articles públics d’Axlfc, des dels primers scripts de terminal fins a les infraestructures i les eines amb agents. Defensa que entendre, substituir, recuperar i verificar les eines permet respondre del seu funcionament.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.1.0",
+  "bookEdition": "1.1.0",
+  "numberOfPages": 39,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.1.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). Construir per ser lliures: Del terminal a la sobirania digital (v1.1.0). La Pestaña. LP-AX-001. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/cover.png",
+  "keywords": [
+    "sobirania digital",
+    "infraestructura",
+    "programari",
+    "verificació",
+    "agents"
+  ],
+  "creditText": "Redacció i revisió documental amb assistència d’IA (Claude, Mia i Paco). Responsabilitat editorial d’Axlfc. Obra sobre la trajectòria d’Axlfc amb col·laboracions reconegudes als repositoris originals.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/text.md",
+      "contentSize": "54347 bytes",
+      "sha256": "6a28bfb17ce23b665b0047705693ac7cc6cca90a6cb14f05244d3ead15dbc003"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/text.txt",
+      "contentSize": "54963 bytes",
+      "sha256": "194d6c82e7dd4f1b342bc4be3860ca107d029e7b5aabc1e5ec2691c3670fc25a"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/text.csv",
+      "contentSize": "54474 bytes",
+      "sha256": "7e1a0d025006d41281cd57dd6f5284b4db9878d5dcafda7dad88e8cb2346d5bc"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/text.tex",
+      "contentSize": "65530 bytes",
+      "sha256": "72a418eb292f85ad1b2f3d3646f9b9749f95ec035c71b5c89d00d4678f00dd32"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/text.pdf",
+      "contentSize": "205486 bytes",
+      "sha256": "9acacca8aa965f6493af52ae8982e4f777161f1ffd8709a8a56957043d7a8d74"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/text.epub",
+      "contentSize": "86479 bytes",
+      "sha256": "42677bff162d48569c2269fb9662888b1a7599a2f6049f96e1935e2f8fefb597"
+    }
+  ]
+}

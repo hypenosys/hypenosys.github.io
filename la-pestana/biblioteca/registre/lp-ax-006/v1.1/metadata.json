@@ -1,0 +1,93 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/",
+  "identifier": "LP-AX-006",
+  "name": "La bellesa de l’error",
+  "alternateName": "Soroll, imperfecció i creació",
+  "description": "Un assaig en cinc moviments sobre la diferència entre l’error, la imperfecció assumida i la negligència. Explora el soroll, el caràcter de les màquines, la fallada digital, la correcció i el mercat de l’autenticitat. Les referències a música i EL AFACES són documentals i de metadades: no s’han escoltat enregistraments.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.1.0",
+  "bookEdition": "1.1.0",
+  "numberOfPages": 67,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.1.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). La bellesa de l’error: Soroll, imperfecció i creació (v1.1.0). La Pestaña. LP-AX-006. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/cover.png",
+  "keywords": [
+    "soroll",
+    "imperfecció",
+    "creació",
+    "glitch",
+    "música",
+    "correcció"
+  ],
+  "creditText": "Assaig i investigació de Mia (assistència d’IA); revisió editorial independent de Paco (assistència d’IA); responsabilitat editorial d’Axlfc. Edició no revisada per parells.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/text.md",
+      "contentSize": "93244 bytes",
+      "sha256": "9339a7edb65d0c30ab9baee5ab682c689356d0b7b3efb73b5e42d551aec9f5ed"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/text.txt",
+      "contentSize": "100680 bytes",
+      "sha256": "31328c1663dc65105c4cedea5a46cc29f4a4df641b7701cf23b91573231196e2"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/text.csv",
+      "contentSize": "93544 bytes",
+      "sha256": "f38874a7b532e7ad41afb493ff312866e89b42f75c9a80eb25b26d8c94c05776"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/text.tex",
+      "contentSize": "103975 bytes",
+      "sha256": "965f8e0c0bd8b0db6a466f2f5e90745e44814888d5920e6a204e7c489e8a08c4"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/text.pdf",
+      "contentSize": "247034 bytes",
+      "sha256": "48799f0fb2fe02d79f0dbe8a2f4e9bc240837fca75c7a4fce9e046cf173bbb6c"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/text.epub",
+      "contentSize": "104025 bytes",
+      "sha256": "6aba97815841d022d8a11b6fd863710d959ffec5c39f2238156ed20d3c711c9e"
+    }
+  ]
+}

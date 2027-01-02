@@ -36,12 +36,15 @@ assert.doesNotMatch(read(lib+'payment.js'),/\b(?:fetch|XMLHttpRequest|document\.
 console.log('PASS library: 6 exact format hashes, index metadata, public entry points, DEV noindex, Stripe fail-closed');
 
 // Preserve the historical example and verify all six accepted book records.
-assert.equal(catalog.records.length,7);
+assert.equal(catalog.records.length,16);
 const books=catalog.records.filter(x=>x.type==='book');
-assert.deepEqual(books.map(x=>x.id),['LP-AX-001','LP-AX-002','LP-AX-003','LP-AX-004','LP-AX-005','LP-AX-006']);
-assert.deepEqual(books.map(x=>x.pagesA5),[45,44,66,51,57,62]);
+const previous=books.filter(x=>x.version==='1.0.0'&&Number(x.id.slice(-3))<=6);
+const latest=books.filter(x=>x.version==='1.1.0'||Number(x.id.slice(-3))>=7);
+assert.equal(books.length,15);assert.equal(latest.length,9);assert.equal(new Set(books.map(x=>x.id+':'+x.version)).size,15);
+assert.deepEqual(previous.map(x=>x.id),['LP-AX-001','LP-AX-002','LP-AX-003','LP-AX-004','LP-AX-005','LP-AX-006']);
+assert.deepEqual(previous.map(x=>x.pagesA5),[45,44,66,51,57,62]);
 for(const book of books){
- const bookdir=lib+'registre/'+book.id.toLowerCase()+'/v1/';
+ const bookdir=new URL(book.canonical).pathname.slice(1);
  const metadata=JSON.parse(read(bookdir+'metadata.json')),html=read(bookdir+'index.html');
  assert.equal(metadata['@type'],'Book');assert.equal(metadata.identifier,book.id);assert.equal(metadata.author.name,'Axlfc');assert.equal(metadata['@id'],book.canonical);assert.equal(metadata.isAccessibleForFree,true);assert.equal(book.license,'all-rights-reserved');assert.equal(metadata.license,book.licenseUrl);assert.equal(metadata.numberOfPages,book.pagesA5);assert.match(metadata.copyrightNotice,/Tots els drets reservats/);assert.match(metadata.creativeWorkStatus,/no revisada per parells/);
  assert.equal(book.files.length,6);assert.deepEqual(new Set(book.files.map(x=>x.name)),new Set(['text.md','text.txt','text.csv','text.tex','text.pdf','text.epub']));assert.equal(metadata.encoding.length,6);
@@ -50,10 +53,10 @@ for(const book of books){
  assert.match(read(bookdir+'text.tex'),/\\begin\{document\}/);assert.match(read(bookdir+'text.csv'),/record_id,version,section_number,section_title,markdown/);assert.match(read(bookdir+'text.csv'),/Tots els drets reservats/);assert.match(read(bookdir+'text.md'),/Tots els drets reservats/);assert.match(read(bookdir+'text.txt'),/Tots els drets reservats/);assert.doesNotMatch(read(bookdir+'text.md'),/Manuscrit candidat|pendent de decisió editorial/);
  assert.ok(read(bookdir+'citation.bib').includes(book.canonical));assert.match(html,/sitemap: false/);assert.match(html,/<meta name="robots" content="noindex">/);assert.match(html,/<main id="contenido" tabindex="-1">/);assert.match(html,/<html lang="ca">/);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);assert.doesNotMatch(html,/<(?:iframe|form)\b|<script[^>]+src="https?:/);assert.deepEqual(JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]),metadata);
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(anchor),book.id+': '+anchor);
- assert.ok(read(lib+'index.html').includes('./registre/'+book.id.toLowerCase()+'/v1/'));assert.ok(read('la-pestana/axlfc/index.html').includes('../biblioteca/registre/'+book.id.toLowerCase()+'/v1/'));
+ if(latest.includes(book)){const rel=bookdir.slice(lib.length);assert.ok(read(lib+'index.html').includes('./'+rel));assert.ok(read('la-pestana/axlfc/index.html').includes('../biblioteca/'+rel));if(book.previousVersion)assert.ok(html.includes(new URL(book.previousVersion).pathname));}
 }
 assert.match(read(lib+'registre/lp-ax-002/v1/text.md'),/obra d’equip presentada per Axlfc/);
-console.log('PASS books: six release records, 36 exact hashes, covers, rights, team credits, citations, accessible links and DEV noindex');
+console.log('PASS books: 15 immutable release records (nine latest), 90 exact hashes, covers, rights, team credits, citations, accessible links and DEV noindex');
 
 assert.match(read(lib+'registre/lp-ax-003/v1/text.md'),/OBSERVACIÓ HISTÒRICA DECLARADA/);
 assert.match(read(lib+'registre/lp-ax-003/v1/text.md'),/Mia va escriure l'assaig/);
