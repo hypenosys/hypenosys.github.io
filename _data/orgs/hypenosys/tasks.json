@@ -10644,6 +10644,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T17:11:00.000Z",
           "body": "18:11 CET · Axel autorizó ajuste mínimo + gate final. V6 WIP c8233e27: delta 5 archivos, 5/5 blobs, 13/13 controles sintéticos PASS. Entrada NIM acotada y autenticada, sin cambios de permisos ni migraciones adicionales. Gate final único en Pepino preparado; evidencias y revisión pendiente. Relevo directo a Paco https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-92. #149 Working, HOLD intacto; no merge, despliegue ni clave real."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-02T09:23:00.125Z",
+          "body": "02/01 · V6 c8233e27 gate Pepino ejecutado: Vitest 17/17, regresión 11/11, PostgreSQL real y build PASS; rutas sintéticas 9/9 exit 0. El resumen FAIL procede exclusivamente del formato del reporter, confirmado con el log original; 13/13 huellas de custodia cotejadas. Evidencias conservadas, sin rerun. Dictamen independiente solicitado en https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-94. #149 Working, WIP/HOLD intactos; DEV y clave real siguen pendientes de autorización."
         }
       ],
       "images": [],
