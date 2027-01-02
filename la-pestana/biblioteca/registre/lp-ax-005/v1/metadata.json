@@ -1,0 +1,92 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/",
+  "identifier": "LP-AX-005",
+  "name": "Aprendre sense permís",
+  "alternateName": "Autodidactisme, curiositat i experimentació",
+  "description": "Un assaig sobre aprendre amb curiositat, contrastar les fonts i experimentar de manera responsable. Examina les credencials, l’educació formal, els projectes autodidactes i les eines d’intel·ligència artificial, i proposa un contracte d’aprenentatge verificable.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.0.0",
+  "bookEdition": "1.0.0",
+  "numberOfPages": 57,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.0.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). Aprendre sense permís: Autodidactisme, curiositat i experimentació (v1.0.0). La Pestaña. LP-AX-005. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/cover.png",
+  "keywords": [
+    "aprenentatge",
+    "autodidactisme",
+    "curiositat",
+    "experimentació",
+    "intel·ligència artificial"
+  ],
+  "creditText": "Assaig i investigació de Mia (assistència d’IA); revisió editorial independent de Paco (assistència d’IA); responsabilitat editorial d’Axlfc. Edició no revisada per parells.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/text.md",
+      "contentSize": "87082 bytes",
+      "sha256": "63ed679f8ebd155278fb0b23a21c3b7f98b42a2d4816fb669cb958300474a042"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/text.txt",
+      "contentSize": "92850 bytes",
+      "sha256": "22bb73888c5f81fbe18d2ea3bf5d18cecb5871fc06fcbcaec8f6be5f201532fa"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/text.csv",
+      "contentSize": "87179 bytes",
+      "sha256": "d934acdfaec5e4bb05b069c8029bac88fb12ae7a94379cadb2c7061158111315"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/text.tex",
+      "contentSize": "97157 bytes",
+      "sha256": "0deacce1be3ceadc03d1b609213a38a770244e2c75fc2cb5dc82f3682f780329"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/text.pdf",
+      "contentSize": "249730 bytes",
+      "sha256": "f8b7184f36d4e39aa1c57ed6b2f58e44d05f49a690acbf3c28a3cab30bfdf44f"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/text.epub",
+      "contentSize": "107046 bytes",
+      "sha256": "28417f96902c850442a9c812362ed480e5756a0cd2dd30eecf239cd897a7b951"
+    }
+  ]
+}

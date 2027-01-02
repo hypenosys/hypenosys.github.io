@@ -227,6 +227,174 @@
           "mediaType": "application/epub+zip"
         }
       ]
+    },
+    {
+      "id": "LP-AX-004",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "L’art de reparar",
+      "subtitle": "Una cultura contra l’obsolescència",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 51,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 76669,
+          "sha256": "61e796ccebdef798f3d4436d993bac5b8618d90c94c2d8d0a2e7a3c382245f7e",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 81875,
+          "sha256": "b755f805143c06c5f5f2f81e962b7915c225f8876ea27bae0b9b8ffd2dec2abd",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 76753,
+          "sha256": "238fe94dd2283b716938e89c7ad8247cb10624cecaac3b0e3a57318b21bcaa48",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 85840,
+          "sha256": "953c6be5796ac9ac2146c5b9f3bbd191da87ceff6a2856d65cc451914ec805c9",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 239101,
+          "sha256": "14942eba82026f4d4555e3344a10f03d2afb2b4c8cd8dcda0c5c4d10bc9853bf",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 92402,
+          "sha256": "b84ab73e11a62e2195ca556d43b486b5ce862ec7fa2e2ce03dbd204eca50cad9",
+          "mediaType": "application/epub+zip"
+        }
+      ]
+    },
+    {
+      "id": "LP-AX-005",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "Aprendre sense permís",
+      "subtitle": "Autodidactisme, curiositat i experimentació",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 57,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 87082,
+          "sha256": "63ed679f8ebd155278fb0b23a21c3b7f98b42a2d4816fb669cb958300474a042",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 92850,
+          "sha256": "22bb73888c5f81fbe18d2ea3bf5d18cecb5871fc06fcbcaec8f6be5f201532fa",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 87179,
+          "sha256": "d934acdfaec5e4bb05b069c8029bac88fb12ae7a94379cadb2c7061158111315",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 97157,
+          "sha256": "0deacce1be3ceadc03d1b609213a38a770244e2c75fc2cb5dc82f3682f780329",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 249730,
+          "sha256": "f8b7184f36d4e39aa1c57ed6b2f58e44d05f49a690acbf3c28a3cab30bfdf44f",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 107046,
+          "sha256": "28417f96902c850442a9c812362ed480e5756a0cd2dd30eecf239cd897a7b951",
+          "mediaType": "application/epub+zip"
+        }
+      ]
+    },
+    {
+      "id": "LP-AX-006",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "La bellesa de l’error",
+      "subtitle": "Soroll, imperfecció i creació",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 62,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 93249,
+          "sha256": "fbd7cab0b163a5b098be6b8bc41ecf232d8e0898c460ac29df287920899c4c40",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 99867,
+          "sha256": "7b28e8b2b7de8fc05529054a080e60e63030e660074f313e1b9498813f1eb480",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 93449,
+          "sha256": "5b4a6af91f41fc0122e752dfc33bdc9f53b46a08b09c3d1a019a2de97f871558",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 103959,
+          "sha256": "a0fb4029c6f8233bc036adbbea1105bf2ce4351a75ae970270867c721413d2d9",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 241500,
+          "sha256": "9c7372386e1c45ec938e267e525f08fc72afcdea8a67b68fad12b6a890bdbf6f",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 106984,
+          "sha256": "6744f35f6e7ebde2dd56105bf2b6878449677504b61f56d025de42cb71ec256c",
+          "mediaType": "application/epub+zip"
+        }
+      ]
     }
   ],
   "courses": [
