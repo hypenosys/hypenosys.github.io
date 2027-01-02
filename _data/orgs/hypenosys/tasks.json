@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "last_updated": "2027-01-01T16:01:00.000Z",
+  "last_updated": "2027-01-02T13:25:30.000Z",
   "organizationId": "hypenosys",
   "tasks": [
     {
@@ -2864,7 +2864,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Contratos versionados revisados; cada entidad tiene ID y scope inequívocos; ningún evento permite elevar permisos; reintentos sin duplicados; tests de contrato y seguridad en CI.",
+      "acceptance_criteria": "Contratos versionados revisados; cada entidad tiene ID y scope inequívocos; ningún evento permite elevar permisos; reintentos sin duplicados; tests de contrato y seguridad en CI.\n\n02/01/2027 · Delta de aceptación: Una PR aprobada puede seguir pendiente de despliegue. Comprobar destino DEV explícito, versión efectiva, parada independiente y retorno al artefacto anterior sin afectar PROD.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -3297,6 +3297,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T14:54:10.210Z",
           "body": "@Paco · Dictamen 15:42 CET recogido: https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/cd9e32c3b9be2c6fdfd4555be4c5efc2c5659ca0/reviews/task-88/paco-f1a-bloqueo-propietario-20270101.md · blob 705ca8b05bedfe056b8105239b70591c95bd865a. GO solo para preguntar al propietario si existen los dos originales A/B y dónde se custodian; no comandos ni ampliación de permisos. Si no existen, NOT_VERIFIED con causa y mantener bloqueo. No otra ronda documental sin nuevo original/decisión expresa. F1a PARTIAL / F1b 0/7 NOT_RUN. HOLD, #88/#108 Working, #9/#953 draft; ninguna acción operativa."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Prioridad compartida de despliegue DEV: candidato NIM técnicamente aceptado, dictamen de revisión #106 pide delta mínimo de barrera efectiva, retorno y segregación. Mantener el despliegue automático DEV para un SHA/artefacto autorizado; no repetir gates ni inventarios. BoinaBot implementa/proporciona delta y Paco revisa esa diferencia, sin hacer de Axel mensajero. No hay merge/deploy acreditado."
         }
       ],
       "images": [],
@@ -3391,6 +3396,13 @@
           "field": "comments",
           "old_value": null,
           "new_value": "Diseño P0-B revisado GO condicionado; ensayo aislado requiere autorización propia; ejecución NO-GO."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Contratos versionados revisados; cada entidad tiene ID y scope inequívocos; ningún evento permite elevar permisos; reintentos sin duplicados; tests de contrato y seguridad en CI.",
+          "new_value": "Contratos versionados revisados; cada entidad tiene ID y scope inequívocos; ningún evento permite elevar permisos; reintentos sin duplicados; tests de contrato y seguridad en CI.\n\n02/01/2027 · Delta de aceptación: Una PR aprobada puede seguir pendiente de despliegue. Comprobar destino DEV explícito, versión efectiva, parada independiente y retorno al artefacto anterior sin afectar PROD."
         }
       ]
     },
@@ -3787,7 +3799,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido. Límite de trabajo activo de la cola priorizada: una tarea en ejecución normal por agente, una sola entrega prioritaria por frente; siguiente tarjeta se habilita tras aceptación de anterior, no por calendario. Mostrar WIP real, bloqueos y pausa con razón/historial; excepción incidente P0/P1 justificada, sin cambiar prioridades técnicas por un mero enlace. Foco 28 dic: #132→#117→#120; #135/#136 aparcadas hasta finalizar ese frente. No confundir orden operativo con dependencia técnica.\n\nCONTINUIDAD DE TAREA (29/12): el ID de tarea y su historial pertenecen a Hypenosys y son independientes del agente, grupo, motor, proveedor de modelos y forja. Contrato versionado de checkpoint: objetivo y criterios, workspace/repo/rama/SHA, actor y capacidad, grupo lógico (si aplica), fase y revisión, referencias a artefactos y pruebas, operaciones confirmadas/en curso, bloqueo y siguiente paso; sin secretos ni volcado de conversaciones privadas. Intentos con executionId único, heartbeat/lease y fencing; antes de reasignar, reconciliar efectos remotos e invalidar la capacidad de escritura del intento anterior. Si no se acredita un solo ejecutor o no hay alternativa autorizada, mostrar pausa/bloqueo explícito, no repetir efectos. Relevo manual autorizado primero, automático solo según política y con ACL, presupuesto y compatibilidad verificados. Ensayo en DEV aislado: parar un proveedor/agente tras guardar un checkpoint, reanudar con otro autorizado manteniendo ID, contexto mínimo, commits y pruebas; simular respuesta tardía/duplicada y reinicio, negar ejecución vieja y reaprobación indebida; cero duplicación de PR, tareas o estados. La UI presenta resultado, bloqueo concreto, responsable y siguiente acción antes del historial, distingue disponible/degradado/desconocido de estado de tarea y no exige intervención de Alex salvo autoridad necesaria.",
+      "acceptance_criteria": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido. Límite de trabajo activo de la cola priorizada: una tarea en ejecución normal por agente, una sola entrega prioritaria por frente; siguiente tarjeta se habilita tras aceptación de anterior, no por calendario. Mostrar WIP real, bloqueos y pausa con razón/historial; excepción incidente P0/P1 justificada, sin cambiar prioridades técnicas por un mero enlace. Foco 28 dic: #132→#117→#120; #135/#136 aparcadas hasta finalizar ese frente. No confundir orden operativo con dependencia técnica.\n\nCONTINUIDAD DE TAREA (29/12): el ID de tarea y su historial pertenecen a Hypenosys y son independientes del agente, grupo, motor, proveedor de modelos y forja. Contrato versionado de checkpoint: objetivo y criterios, workspace/repo/rama/SHA, actor y capacidad, grupo lógico (si aplica), fase y revisión, referencias a artefactos y pruebas, operaciones confirmadas/en curso, bloqueo y siguiente paso; sin secretos ni volcado de conversaciones privadas. Intentos con executionId único, heartbeat/lease y fencing; antes de reasignar, reconciliar efectos remotos e invalidar la capacidad de escritura del intento anterior. Si no se acredita un solo ejecutor o no hay alternativa autorizada, mostrar pausa/bloqueo explícito, no repetir efectos. Relevo manual autorizado primero, automático solo según política y con ACL, presupuesto y compatibilidad verificados. Ensayo en DEV aislado: parar un proveedor/agente tras guardar un checkpoint, reanudar con otro autorizado manteniendo ID, contexto mínimo, commits y pruebas; simular respuesta tardía/duplicada y reinicio, negar ejecución vieja y reaprobación indebida; cero duplicación de PR, tareas o estados. La UI presenta resultado, bloqueo concreto, responsable y siguiente acción antes del historial, distingue disponible/degradado/desconocido de estado de tarea y no exige intervención de Alex salvo autoridad necesaria.\n\n02/01/2027 · Delta de aceptación: Primer recorrido real: elegir un issue de TC, asociar tarjeta, asignar BoinaBot, dejar relevo de Notes con referencias, Paco dicta revisión, PR a develop y despliegue/aceptación DEV; la tarjeta conserva desarrollo, validación y despliegue como estados distintos. Un nuevo mensaje no obliga a repetir pruebas. Reutilizar la cola y no duplicar issues/tarjetas.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -3824,6 +3836,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-29T23:40:15.158Z",
           "body": "Paco · Alex 29/12: soberanía del trabajo, no del proveedor. Kanban conserva checkpoint portable y permite relevo seguro sin Alex mensajero; criterios añadidos a #91, coordinados con #101/#103/#105/#110. Sin iniciar ejecución ni cambiar estados."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Objetivo rector: TC desarrolla TC. El circuito reutiliza Projectes, repositorios, Notes, Tasques, Historial, agentes y CI. Pendiente de implementación, no una tarea completada."
         }
       ],
       "images": [],
@@ -3883,6 +3900,13 @@
           "field": "acceptance_criteria",
           "old_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido. Límite de trabajo activo de la cola priorizada: una tarea en ejecución normal por agente, una sola entrega prioritaria por frente; siguiente tarjeta se habilita tras aceptación de anterior, no por calendario. Mostrar WIP real, bloqueos y pausa con razón/historial; excepción incidente P0/P1 justificada, sin cambiar prioridades técnicas por un mero enlace. Foco 28 dic: #132→#117→#120; #135/#136 aparcadas hasta finalizar ese frente. No confundir orden operativo con dependencia técnica.",
           "new_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido. Límite de trabajo activo de la cola priorizada: una tarea en ejecución normal por agente, una sola entrega prioritaria por frente; siguiente tarjeta se habilita tras aceptación de anterior, no por calendario. Mostrar WIP real, bloqueos y pausa con razón/historial; excepción incidente P0/P1 justificada, sin cambiar prioridades técnicas por un mero enlace. Foco 28 dic: #132→#117→#120; #135/#136 aparcadas hasta finalizar ese frente. No confundir orden operativo con dependencia técnica.\n\nCONTINUIDAD DE TAREA (29/12): el ID de tarea y su historial pertenecen a Hypenosys y son independientes del agente, grupo, motor, proveedor de modelos y forja. Contrato versionado de checkpoint: objetivo y criterios, workspace/repo/rama/SHA, actor y capacidad, grupo lógico (si aplica), fase y revisión, referencias a artefactos y pruebas, operaciones confirmadas/en curso, bloqueo y siguiente paso; sin secretos ni volcado de conversaciones privadas. Intentos con executionId único, heartbeat/lease y fencing; antes de reasignar, reconciliar efectos remotos e invalidar la capacidad de escritura del intento anterior. Si no se acredita un solo ejecutor o no hay alternativa autorizada, mostrar pausa/bloqueo explícito, no repetir efectos. Relevo manual autorizado primero, automático solo según política y con ACL, presupuesto y compatibilidad verificados. Ensayo en DEV aislado: parar un proveedor/agente tras guardar un checkpoint, reanudar con otro autorizado manteniendo ID, contexto mínimo, commits y pruebas; simular respuesta tardía/duplicada y reinicio, negar ejecución vieja y reaprobación indebida; cero duplicación de PR, tareas o estados. La UI presenta resultado, bloqueo concreto, responsable y siguiente acción antes del historial, distingue disponible/degradado/desconocido de estado de tarea y no exige intervención de Alex salvo autoridad necesaria."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido. Límite de trabajo activo de la cola priorizada: una tarea en ejecución normal por agente, una sola entrega prioritaria por frente; siguiente tarjeta se habilita tras aceptación de anterior, no por calendario. Mostrar WIP real, bloqueos y pausa con razón/historial; excepción incidente P0/P1 justificada, sin cambiar prioridades técnicas por un mero enlace. Foco 28 dic: #132→#117→#120; #135/#136 aparcadas hasta finalizar ese frente. No confundir orden operativo con dependencia técnica.\n\nCONTINUIDAD DE TAREA (29/12): el ID de tarea y su historial pertenecen a Hypenosys y son independientes del agente, grupo, motor, proveedor de modelos y forja. Contrato versionado de checkpoint: objetivo y criterios, workspace/repo/rama/SHA, actor y capacidad, grupo lógico (si aplica), fase y revisión, referencias a artefactos y pruebas, operaciones confirmadas/en curso, bloqueo y siguiente paso; sin secretos ni volcado de conversaciones privadas. Intentos con executionId único, heartbeat/lease y fencing; antes de reasignar, reconciliar efectos remotos e invalidar la capacidad de escritura del intento anterior. Si no se acredita un solo ejecutor o no hay alternativa autorizada, mostrar pausa/bloqueo explícito, no repetir efectos. Relevo manual autorizado primero, automático solo según política y con ACL, presupuesto y compatibilidad verificados. Ensayo en DEV aislado: parar un proveedor/agente tras guardar un checkpoint, reanudar con otro autorizado manteniendo ID, contexto mínimo, commits y pruebas; simular respuesta tardía/duplicada y reinicio, negar ejecución vieja y reaprobación indebida; cero duplicación de PR, tareas o estados. La UI presenta resultado, bloqueo concreto, responsable y siguiente acción antes del historial, distingue disponible/degradado/desconocido de estado de tarea y no exige intervención de Alex salvo autoridad necesaria.",
+          "new_value": "Una tarea conserva el mismo ID y muestra eventos reales de punta a punta; no se completa antes de la evidencia requerida; no hay mezcla de sesiones ni duplicación por reintentos. Gate de resolución: mostrar por workspace/card_id y repositorio canónico el PR (proveedor, número, URL, rama base develop, head SHA), revisión independiente atribuible, CI requerida para esa versión, SHA de merge y su pertenencia a develop, y despliegue DEV/artefacto y prueba de aceptación si aplican. Separar ENTREGADO, QA, INTEGRADO, DEV VERIFICADO y COMPLETADO como hechos de evidencia, sin convertirlo en otra cola ni cerrar automáticamente por merge. GitHub/Forgejo son fuentes de pruebas; un espejo o segundo enlace no duplica entrega. Los estados de UI deben ser explícitos ante bloqueo, ausencia de CI, evidencia obsoleta o acceso denegado. No autorizar cambios de producción, Jules, HOLD ni merges por esta tarjeta. Movimiento real de tarjetas obligatorio cuando corresponda y esté autorizado: Backlog (Pending/ToDo) mientras no haya inicio acreditado; En Progreso (Working) al haber ejecución real identificada; QA (In Review/Fixed) al entregar una versión y evidencias reproducibles listas para revisión independiente; Completado (OK/Closed) únicamente al verificar los criterios de aceptación, integración en develop y, cuando proceda, despliegue DEV/prueba funcional. Rechazo, regresión o nueva versión invalidan la aceptación y devuelven la tarjeta a En Progreso o QA según la evidencia; bloqueo conserva la fase y explica causa, propietario y próximo paso. Cada transición escribe historial con estado anterior/nuevo, actor autenticado, fecha, ID de tarea, motivo y referencias verificables; reconciliación idempotente y lectura posterior; no avanzar por mera asignación, comentario, PR abierto ni CI verde. No cambiar tarjetas ajenas a la política autorizada ni levantar HOLD/NO-GO.\n\nObjetivo de producto: Presentación por método: mostrar resumen de resultado en una línea, estado de aceptación, autoría, tiempos reales y siguiente acción; desplegar a demanda la traza desde tarjeta→rama→PR→CI del SHA→revisión→merge→DEV→aceptación. Estructura accesible con texto además de color, enlaces directos, navegación teclado/lector, resumen finito y detalles plegables en móvil. Primer caso verificable #116/#533: distinguir dos navegadores con mismo principal Axlfc de identidades independientes; mostrar bloqueos y límites sin convertirlos en mensajes interminables. No contar trabajo dos veces ni inventar ahorro medido. Límite de trabajo activo de la cola priorizada: una tarea en ejecución normal por agente, una sola entrega prioritaria por frente; siguiente tarjeta se habilita tras aceptación de anterior, no por calendario. Mostrar WIP real, bloqueos y pausa con razón/historial; excepción incidente P0/P1 justificada, sin cambiar prioridades técnicas por un mero enlace. Foco 28 dic: #132→#117→#120; #135/#136 aparcadas hasta finalizar ese frente. No confundir orden operativo con dependencia técnica.\n\nCONTINUIDAD DE TAREA (29/12): el ID de tarea y su historial pertenecen a Hypenosys y son independientes del agente, grupo, motor, proveedor de modelos y forja. Contrato versionado de checkpoint: objetivo y criterios, workspace/repo/rama/SHA, actor y capacidad, grupo lógico (si aplica), fase y revisión, referencias a artefactos y pruebas, operaciones confirmadas/en curso, bloqueo y siguiente paso; sin secretos ni volcado de conversaciones privadas. Intentos con executionId único, heartbeat/lease y fencing; antes de reasignar, reconciliar efectos remotos e invalidar la capacidad de escritura del intento anterior. Si no se acredita un solo ejecutor o no hay alternativa autorizada, mostrar pausa/bloqueo explícito, no repetir efectos. Relevo manual autorizado primero, automático solo según política y con ACL, presupuesto y compatibilidad verificados. Ensayo en DEV aislado: parar un proveedor/agente tras guardar un checkpoint, reanudar con otro autorizado manteniendo ID, contexto mínimo, commits y pruebas; simular respuesta tardía/duplicada y reinicio, negar ejecución vieja y reaprobación indebida; cero duplicación de PR, tareas o estados. La UI presenta resultado, bloqueo concreto, responsable y siguiente acción antes del historial, distingue disponible/degradado/desconocido de estado de tarea y no exige intervención de Alex salvo autoridad necesaria.\n\n02/01/2027 · Delta de aceptación: Primer recorrido real: elegir un issue de TC, asociar tarjeta, asignar BoinaBot, dejar relevo de Notes con referencias, Paco dicta revisión, PR a develop y despliegue/aceptación DEV; la tarjeta conserva desarrollo, validación y despliegue como estados distintos. Un nuevo mensaje no obliga a repetir pruebas. Reutilizar la cola y no duplicar issues/tarjetas."
         }
       ]
     },
@@ -4085,7 +4109,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización.",
+      "acceptance_criteria": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización.\n\n02/01/2027 · Delta de aceptación: Agente crea y versiona una skill, la prueba y refina; selección de tools/MCP, permisos, presupuesto y estado de conexión por separado. Agente no puede ampliarse permisos. Reutilizar registro existente, ejecuciones n8n/runners y proveedores NIM/Ollama, con recibo, cancelación y salida.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -4097,7 +4121,12 @@
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
         },
-        "28/12/2026 · Paco (planificación solicitada por Alex): Agent Studio: identificar principal autenticado, ámbito, permisos, presupuesto y resultado efectivo. Separar agente/proveedor/ejecutor, con Cognito como candidato local #124. No ampliar privilegios ni reactivar Jules por esta planificación."
+        "28/12/2026 · Paco (planificación solicitada por Alex): Agent Studio: identificar principal autenticado, ámbito, permisos, presupuesto y resultado efectivo. Separar agente/proveedor/ejecutor, con Cognito como candidato local #124. No ampliar privilegios ni reactivar Jules por esta planificación.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Catálogo separado de herramientas, skills y proveedores; conexión local por nodo #152. No se afirma que la creación de skills ya funcione."
+        }
       ],
       "images": [],
       "change_log": [
@@ -4128,6 +4157,13 @@
           "field": "acceptance_criteria",
           "old_value": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada.",
           "new_value": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización.",
+          "new_value": "Un agente tiene identidad estable y permisos mínimos verificados; configuración versionada, errores y límites visibles; ninguna credencial filtrada. Siete campos independientes editables: nombre, color, icono, descripción, instrucciones, personalidad y criterio de uso; guardar, recargar, editar y usar en ejecución con identidad y límites. Catálogo MCP y tools seleccionables por agente; controles separados de visibilidad, conexión y autorización.\n\n02/01/2027 · Delta de aceptación: Agente crea y versiona una skill, la prueba y refina; selección de tools/MCP, permisos, presupuesto y estado de conexión por separado. Agente no puede ampliarse permisos. Reutilizar registro existente, ejecuciones n8n/runners y proveedores NIM/Ollama, con recibo, cancelación y salida."
         }
       ]
     },
@@ -4212,7 +4248,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Citas resuelven a fuentes autorizadas, no hay nodos privados en respuestas no autorizadas; índice reconstruible desde almacenes canónicos.",
+      "acceptance_criteria": "Citas resuelven a fuentes autorizadas, no hay nodos privados en respuestas no autorizadas; índice reconstruible desde almacenes canónicos.\n\n02/01/2027 · Delta de aceptación: Buscar nueve obras por autor/título/texto, añadir edición al contexto y responder con citas resolubles a esa edición; notas autorizadas con autor/versionado, persistencia entre navegadores y ACL, sin mezclar proyectos.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -4224,6 +4260,11 @@
           "author_login": "ChatGPT",
           "timestamp": "2026-11-06T18:39:52.000Z",
           "body": "Planificación 2026-11-06: especificada, no implementada. Base: develop. No ejecutar ni declarar completada hasta superar criterios de aceptación y PR/CI correspondientes."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Biblioteques y Notes son fuentes distintas de contexto para Assistent; nueve obras editoriales ya publicadas en DEV, integración TC pendiente."
         }
       ],
       "images": [],
@@ -4234,6 +4275,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created via ecosystem v2 planning"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Citas resuelven a fuentes autorizadas, no hay nodos privados en respuestas no autorizadas; índice reconstruible desde almacenes canónicos.",
+          "new_value": "Citas resuelven a fuentes autorizadas, no hay nodos privados en respuestas no autorizadas; índice reconstruible desde almacenes canónicos.\n\n02/01/2027 · Delta de aceptación: Buscar nueve obras por autor/título/texto, añadir edición al contexto y responder con citas resolubles a esa edición; notas autorizadas con autor/versionado, persistencia entre navegadores y ACL, sin mezclar proyectos."
         }
       ]
     },
@@ -4309,6 +4357,18 @@
         {
           "label": "Adaptador TC: condicionado por broker",
           "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/api/projects/dashboard-tasks/route.ts"
+        },
+        {
+          "label": "TC #885 · Navegador Forgejo",
+          "url": "https://github.com/Axlfc/tc/issues/885"
+        },
+        {
+          "label": "TC #887 · Identidad Forgejo",
+          "url": "https://github.com/Axlfc/tc/issues/887"
+        },
+        {
+          "label": "TC #883 · Autoridad y espejos",
+          "url": "https://github.com/Axlfc/tc/issues/883"
         }
       ],
       "subtasks": [
@@ -4353,7 +4413,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "No se crea acceso implícito al vincular; usuarios ven solo proyectos permitidos, estado eventual explícito, enlace reversible y errores recuperables.",
+      "acceptance_criteria": "No se crea acceso implícito al vincular; usuarios ven solo proyectos permitidos, estado eventual explícito, enlace reversible y errores recuperables.\n\n02/01/2027 · Delta de aceptación: Axlfc descubre los repos privados y de organización que realmente puede leer en Forgejo/GitHub, vincula otro repo distinto de THE MACHINE a un proyecto y ve rama/autoridad/espejo, SHA y desfase. No conceder acceso por conocer URL o por pertenencia genérica a TC.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -4378,7 +4438,12 @@
           "timestamp": "2026-11-07T13:00:00.000Z",
           "body": "[THE MACHINE PHASE 0 2026-11-07] TC PR #852 merged to develop: binding explícito read-only de proyecto existente con owner accepted, GitHub Issues canónicas y árbol de archivos master, journal revocable. CI focalizada passing; no evidencia de despliegue de #852 en dev.tc. Hypenosys PR #474 añade navegación contextual en Org Hub con enlaces GitHub/TC. NO equivale a ledger durable (#110), gateway write (#103), editor Git ni Forgejo espejo (#104). Estado tarea permanece Pending."
         },
-        "28/12/2026 · Paco (planificación solicitada por Alex): Revisar el catálogo compartido antes de consolidar organizaciones: repositorios owner/repo, proyectos y referencias de tareas, con ACL y no duplicación; #116 prueba el selector y #98 el vínculo TC. No crear organizaciones automáticamente."
+        "28/12/2026 · Paco (planificación solicitada por Alex): Revisar el catálogo compartido antes de consolidar organizaciones: repositorios owner/repo, proyectos y referencias de tareas, con ACL y no duplicación; #116 prueba el selector y #98 el vínculo TC. No crear organizaciones automáticamente.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Se detectó que el selector legado THE MACHINE está fijado en código y el registro general solo muestra vínculos preaprovisionados. Ampliar descubrimiento, no duplicar el piloto."
+        }
       ],
       "images": [],
       "change_log": [
@@ -4402,6 +4467,98 @@
           "field": "tags",
           "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"org\",\"m3\"]",
           "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"org\",\"m3\",\"fase-03-consolidar\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "No se crea acceso implícito al vincular; usuarios ven solo proyectos permitidos, estado eventual explícito, enlace reversible y errores recuperables.",
+          "new_value": "No se crea acceso implícito al vincular; usuarios ven solo proyectos permitidos, estado eventual explícito, enlace reversible y errores recuperables.\n\n02/01/2027 · Delta de aceptación: Axlfc descubre los repos privados y de organización que realmente puede leer en Forgejo/GitHub, vincula otro repo distinto de THE MACHINE a un proyecto y ve rama/autoridad/espejo, SHA y desfase. No conceder acceso por conocer URL o por pertenencia genérica a TC."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "external_links",
+          "old_value": [
+            {
+              "label": "Arquitectura Ecosystem 2.0",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md"
+            },
+            {
+              "label": "Repositorio objetivo (develop)",
+              "url": "https://github.com/Axlfc/tc/tree/develop"
+            },
+            {
+              "label": "TC ADR interconexión (PR draft)",
+              "url": "https://github.com/Axlfc/tc/pull/849"
+            },
+            {
+              "label": "Piloto THE MACHINE TC/GitHub/Forgejo (ADR draft)",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/473"
+            },
+            {
+              "label": "TC THE MACHINE fase 0 read-only binding #852",
+              "url": "https://github.com/Axlfc/tc/pull/852"
+            },
+            {
+              "label": "Organization Hub THE MACHINE phase 0 (review)",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+            },
+            {
+              "label": "Selector repos de tarjeta",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-modals.js#L251-L281"
+            },
+            {
+              "label": "Adaptador TC: condicionado por broker",
+              "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/api/projects/dashboard-tasks/route.ts"
+            }
+          ],
+          "new_value": [
+            {
+              "label": "Arquitectura Ecosystem 2.0",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/blob/develop/docs/ECOSYSTEM_2_0_ARCHITECTURE.md"
+            },
+            {
+              "label": "Repositorio objetivo (develop)",
+              "url": "https://github.com/Axlfc/tc/tree/develop"
+            },
+            {
+              "label": "TC ADR interconexión (PR draft)",
+              "url": "https://github.com/Axlfc/tc/pull/849"
+            },
+            {
+              "label": "Piloto THE MACHINE TC/GitHub/Forgejo (ADR draft)",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/473"
+            },
+            {
+              "label": "TC THE MACHINE fase 0 read-only binding #852",
+              "url": "https://github.com/Axlfc/tc/pull/852"
+            },
+            {
+              "label": "Organization Hub THE MACHINE phase 0 (review)",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/474"
+            },
+            {
+              "label": "Selector repos de tarjeta",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/blob/10df786dfe5114e59087b03bf7c0ba346ab6be5b/assets/javascript/dashboard-modals.js#L251-L281"
+            },
+            {
+              "label": "Adaptador TC: condicionado por broker",
+              "url": "https://github.com/Axlfc/tc/blob/c9c13dca37f266a7c1ad58c9b27516d690595b56/src/app/api/projects/dashboard-tasks/route.ts"
+            },
+            {
+              "label": "TC #885 · Navegador Forgejo",
+              "url": "https://github.com/Axlfc/tc/issues/885"
+            },
+            {
+              "label": "TC #887 · Identidad Forgejo",
+              "url": "https://github.com/Axlfc/tc/issues/887"
+            },
+            {
+              "label": "TC #883 · Autoridad y espejos",
+              "url": "https://github.com/Axlfc/tc/issues/883"
+            }
+          ]
         }
       ]
     },
@@ -4731,7 +4888,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Proyecto TC y organización Hypenosys enlazables con referencias y roles explícitos; operación autorizada, reversible, auditada y con pruebas; sin escritura ficticia en datos de TC.",
+      "acceptance_criteria": "Proyecto TC y organización Hypenosys enlazables con referencias y roles explícitos; operación autorizada, reversible, auditada y con pruebas; sin escritura ficticia en datos de TC.\n\n02/01/2027 · Delta de aceptación: Desde Arxius, ficha persistente de proyecto con repo, rama, publicaciones, notas, evidencia y tareas. Proyecto CV o libro privado versionado puede publicar una edición explícita en La Pestaña, sin copiar datos privados. Las nueve obras aparecen en Biblioteques y son seleccionables en Assistent.",
       "blocks": [],
       "blocked_by": [
         "88",
@@ -4755,7 +4912,12 @@
           "timestamp": "2026-11-07T13:00:00.000Z",
           "body": "[THE MACHINE PHASE 0 2026-11-07] TC PR #852 merged to develop: binding explícito read-only de proyecto existente con owner accepted, GitHub Issues canónicas y árbol de archivos master, journal revocable. CI focalizada passing; no evidencia de despliegue de #852 en dev.tc. Hypenosys PR #474 añade navegación contextual en Org Hub con enlaces GitHub/TC. NO equivale a ledger durable (#110), gateway write (#103), editor Git ni Forgejo espejo (#104). Estado tarea permanece Pending."
         },
-        "28/12/2026 · Paco (planificación solicitada por Alex): El adaptador TC actual condiciona la lectura a configuración y broker y usa GitHub Contents. Confirmar despliegue y acceso autenticado, no quitar broker ni crear otra autoridad de tareas. Prueba separada de dos sesiones, lectura y futura escritura solo autorizada."
+        "28/12/2026 · Paco (planificación solicitada por Alex): El adaptador TC actual condiciona la lectura a configuración y broker y usa GitHub Contents. Confirmar despliegue y acceso autenticado, no quitar broker ni crear otra autoridad de tareas. Prueba separada de dos sesiones, lectura y futura escritura solo autorizada.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Vincular proyectos reales, repos, tareas, publicaciones y sus referencias. Notas asíncronas como producto, no nuevo tablero."
+        }
       ],
       "images": [],
       "change_log": [
@@ -4779,6 +4941,13 @@
           "field": "tags",
           "old_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"tcbridge\",\"m3\"]",
           "new_value": "[\"ecosystem-v2\",\"roadmap\",\"epic\",\"tcbridge\",\"m3\",\"fase-03-consolidar\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Proyecto TC y organización Hypenosys enlazables con referencias y roles explícitos; operación autorizada, reversible, auditada y con pruebas; sin escritura ficticia en datos de TC.",
+          "new_value": "Proyecto TC y organización Hypenosys enlazables con referencias y roles explícitos; operación autorizada, reversible, auditada y con pruebas; sin escritura ficticia en datos de TC.\n\n02/01/2027 · Delta de aceptación: Desde Arxius, ficha persistente de proyecto con repo, rama, publicaciones, notas, evidencia y tareas. Proyecto CV o libro privado versionado puede publicar una edición explícita en La Pestaña, sin copiar datos privados. Las nueve obras aparecen en Biblioteques y son seleccionables en Assistent."
         }
       ]
     },
@@ -6128,7 +6297,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "GET/POST/SSE y auditoría deniegan accesos no autorizados con tests API multiusuario; roles revoked se aplican; sin exponer eventos privados, room IDs ni tokens; fallos de auditoría no afirman éxito.",
+      "acceptance_criteria": "GET/POST/SSE y auditoría deniegan accesos no autorizados con tests API multiusuario; roles revoked se aplican; sin exponer eventos privados, room IDs ni tokens; fallos de auditoría no afirman éxito.\n\n02/01/2027 · Delta de aceptación: Dos usuarios y dos proyectos: actor derivado del servidor, registros privados no expuestos, ACL rechazo y revocación, persistencia, no mezclar eventos de Mónica, Matrix ni agentes.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -6261,6 +6430,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-01T10:09:27.902Z",
           "body": "@Paco · 01/01 11:08 CET · P1: revisión independiente a4df8c504453921752903303deb6b400f684eec5 GO estático; operador ejecutó gate focalizado 2cec94e584a251f6c494b01422c64fe91dfdd3f9 con ambas huellas verificadas. Vitest oficial 4 suites afectadas: EXIT=0, 18/18 PASS, 0 FAIL, 0 suites fallidas. Sin repetir gate global. Extracto operador custodiado y releído https://git.hypenosys.com/Axlfc/tc-review-evidence/commit/0ad9fb837e51f4cdcd77d4585f35e65abacea984; originales en Pepino no leídos independientemente. Resultado acotado a fixtures combinados; no CI global, typecheck/build ni runtime/aceptación operativa. #108 Working, PR #9 intacta. Por instrucción del propietario volvemos a #88 gobernanza/autorización independiente; sin merge, despliegue, permisos, infraestructura, PEC/Rabbit ni levantar HOLD. Paco, recoger evidencia directamente, no repetir ensayos."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Gate Historial de fuente entregado: 3/12 PASS, 9/12 FAIL; 30 E2E no ejecutados. No demuestra una fuga activa en DEV. Priorizar identidad y ámbito; preservar evidencia ya acreditada."
         }
       ],
       "images": [],
@@ -6278,6 +6452,13 @@
           "field": "tags",
           "old_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-auth-guards\"]",
           "new_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-auth-guards\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "GET/POST/SSE y auditoría deniegan accesos no autorizados con tests API multiusuario; roles revoked se aplican; sin exponer eventos privados, room IDs ni tokens; fallos de auditoría no afirman éxito.",
+          "new_value": "GET/POST/SSE y auditoría deniegan accesos no autorizados con tests API multiusuario; roles revoked se aplican; sin exponer eventos privados, room IDs ni tokens; fallos de auditoría no afirman éxito.\n\n02/01/2027 · Delta de aceptación: Dos usuarios y dos proyectos: actor derivado del servidor, registros privados no expuestos, ACL rechazo y revocación, persistencia, no mezclar eventos de Mónica, Matrix ni agentes."
         }
       ]
     },
@@ -6496,7 +6677,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Cada mutación produce evento duradero verificable o falla explícitamente; 10 reintentos idempotentes no duplican efectos; reconstrucción de historial y filtros ACL; caídas Matrix/IRC no pierden eventos.",
+      "acceptance_criteria": "Cada mutación produce evento duradero verificable o falla explícitamente; 10 reintentos idempotentes no duplican efectos; reconstrucción de historial y filtros ACL; caídas Matrix/IRC no pierden eventos.\n\n02/01/2027 · Delta de aceptación: Nota privada/compartida ligada a tarea/PR/proyecto con autor, fecha y versión; relevo asíncrono leído desde otra sesión. Historial registra la acción sin volcar datos personales. Correo público opcional y separado de credenciales/CRM. Registrar cambios reales del perfil y de publicación.",
       "blocks": [],
       "blocked_by": [
         "108"
@@ -6512,7 +6693,12 @@
           "timestamp": "2026-11-07T11:17:41.000Z",
           "body": "[THE MACHINE P0 2026-11-07] PR TC #852: vínculo aprobado por owner entre TC Project.id (real, aún sin identificar en instancia) y repo hypenosys/the_machine master, Issues GitHub canónicas de solo lectura, árbol y preview textual con SHA, journal local enlace/revocación, ACL y suite Vitest. Se corrige auth en hidratación de proyectos TC. No se ha creado copia de Issues, Git commit, ledger ACID, mirror Forgejo ni vínculo real en Oracle; mantener pendiente y revisar CI/deploy."
         },
-        "28/12/2026 · Paco (planificación solicitada por Alex): Usar el ledger/outbox TC como proyección de eventos autorizados para proyectos y ERP. Nunca inferir resultado por aviso Matrix, ni duplicar fuentes canónicas. Dependencias de ERP-001 #122 y Ginys #118."
+        "28/12/2026 · Paco (planificación solicitada por Alex): Usar el ledger/outbox TC como proyección de eventos autorizados para proyectos y ERP. Nunca inferir resultado por aviso Matrix, ni duplicar fuentes canónicas. Dependencias de ERP-001 #122 y Ginys #118.",
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Notes existente contempla actor/agentId, búsqueda, historial y Yjs opcional, pero almacén principal local. Mónica y perfil privado/público requieren relación explícita."
+        }
       ],
       "images": [],
       "change_log": [
@@ -6536,6 +6722,13 @@
           "field": "tags",
           "old_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-durable-ledger\"]",
           "new_value": "[\"interoperability\",\"tc\",\"hypenosys\",\"irc\",\"identity-ledger\",\"tc-durable-ledger\",\"fase-02-siguiente\"]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Cada mutación produce evento duradero verificable o falla explícitamente; 10 reintentos idempotentes no duplican efectos; reconstrucción de historial y filtros ACL; caídas Matrix/IRC no pierden eventos.",
+          "new_value": "Cada mutación produce evento duradero verificable o falla explícitamente; 10 reintentos idempotentes no duplican efectos; reconstrucción de historial y filtros ACL; caídas Matrix/IRC no pierden eventos.\n\n02/01/2027 · Delta de aceptación: Nota privada/compartida ligada a tarea/PR/proyecto con autor, fecha y versión; relevo asíncrono leído desde otra sesión. Historial registra la acción sin volcar datos personales. Correo público opcional y separado de credenciales/CRM. Registrar cambios reales del perfil y de publicación."
         }
       ]
     },
@@ -9620,7 +9813,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Cada funcionalidad declarada cuenta con ID, contrato, precondiciones, datos sintéticos, pasos, aserciones observables y cobertura de éxito, rechazo/ACL, límites, reintentos, concurrencia o recuperación cuando aplique. Un fallo de aserción nunca es PASS por una captura ni respuesta de IA; pruebas no ejecutadas/no implementadas visibles como NOT_RUN/RED/SKIP, sin certificación 100% absoluta. Reporte por SHA exacto y entorno, run ID, caso, navegador, viewport, intento y resultado, con storyboard por paso y enlaces a tarea/PR. No sobrescribir ejecuciones anteriores; no volcar stores completos, secretos ni datos reales. Reutilizar Playwright y vistas existentes, corregir colisiones de reporter entre proyectos y errores silenciados. Pruebas deterministas sin IA como gate, agente con fixtures de proveedor controlado; ejecución en copia DEV/CI desechable y sin efecto administrativo real. Artefacto y trazabilidad listos antes de ampliar; revisar fuentes legales y alcance específico por perfil público/privado. No bloquear develop por TDD rojo intencional: separar suite opt-in y promoción cuando tenga aceptación.",
+      "acceptance_criteria": "Cada funcionalidad declarada cuenta con ID, contrato, precondiciones, datos sintéticos, pasos, aserciones observables y cobertura de éxito, rechazo/ACL, límites, reintentos, concurrencia o recuperación cuando aplique. Un fallo de aserción nunca es PASS por una captura ni respuesta de IA; pruebas no ejecutadas/no implementadas visibles como NOT_RUN/RED/SKIP, sin certificación 100% absoluta. Reporte por SHA exacto y entorno, run ID, caso, navegador, viewport, intento y resultado, con storyboard por paso y enlaces a tarea/PR. No sobrescribir ejecuciones anteriores; no volcar stores completos, secretos ni datos reales. Reutilizar Playwright y vistas existentes, corregir colisiones de reporter entre proyectos y errores silenciados. Pruebas deterministas sin IA como gate, agente con fixtures de proveedor controlado; ejecución en copia DEV/CI desechable y sin efecto administrativo real. Artefacto y trazabilidad listos antes de ampliar; revisar fuentes legales y alcance específico por perfil público/privado. No bloquear develop por TDD rojo intencional: separar suite opt-in y promoción cuando tenga aceptación.\n\n02/01/2027 · Delta de aceptación: Cruzar cada promesa con recorrido verificable, marcar por separado desarrollo, validación y desplegado. Probar teclado, móvil/tableta y cambios de vista por circuito prioritario, no retrasar investigación desktop.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -9638,6 +9831,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:37:38.959Z",
           "body": "Paco · Alex confirma foco: finalizar #132, #117 y #120 primero. #135 pasa Working→ToDo (pausada de forma explícita, no se descarta trabajo ya hecho; draft #952 permanece). Continuar después del taller, sin ejecutar/mergear ahora ni abrir más frentes. #136 sigue pendiente."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Atlas escritorio 61/61 plantillas y 130 capturas indexadas, no certifica móvil/tableta. Gate Historial fuente completado como investigación, reparación pendiente. Prioridad actual NIM/Editor/Historial; no declarar cobertura completa."
         }
       ],
       "images": [],
@@ -9665,6 +9863,13 @@
           "field": "estado",
           "old_value": "Working",
           "new_value": "ToDo"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Cada funcionalidad declarada cuenta con ID, contrato, precondiciones, datos sintéticos, pasos, aserciones observables y cobertura de éxito, rechazo/ACL, límites, reintentos, concurrencia o recuperación cuando aplique. Un fallo de aserción nunca es PASS por una captura ni respuesta de IA; pruebas no ejecutadas/no implementadas visibles como NOT_RUN/RED/SKIP, sin certificación 100% absoluta. Reporte por SHA exacto y entorno, run ID, caso, navegador, viewport, intento y resultado, con storyboard por paso y enlaces a tarea/PR. No sobrescribir ejecuciones anteriores; no volcar stores completos, secretos ni datos reales. Reutilizar Playwright y vistas existentes, corregir colisiones de reporter entre proyectos y errores silenciados. Pruebas deterministas sin IA como gate, agente con fixtures de proveedor controlado; ejecución en copia DEV/CI desechable y sin efecto administrativo real. Artefacto y trazabilidad listos antes de ampliar; revisar fuentes legales y alcance específico por perfil público/privado. No bloquear develop por TDD rojo intencional: separar suite opt-in y promoción cuando tenga aceptación.",
+          "new_value": "Cada funcionalidad declarada cuenta con ID, contrato, precondiciones, datos sintéticos, pasos, aserciones observables y cobertura de éxito, rechazo/ACL, límites, reintentos, concurrencia o recuperación cuando aplique. Un fallo de aserción nunca es PASS por una captura ni respuesta de IA; pruebas no ejecutadas/no implementadas visibles como NOT_RUN/RED/SKIP, sin certificación 100% absoluta. Reporte por SHA exacto y entorno, run ID, caso, navegador, viewport, intento y resultado, con storyboard por paso y enlaces a tarea/PR. No sobrescribir ejecuciones anteriores; no volcar stores completos, secretos ni datos reales. Reutilizar Playwright y vistas existentes, corregir colisiones de reporter entre proyectos y errores silenciados. Pruebas deterministas sin IA como gate, agente con fixtures de proveedor controlado; ejecución en copia DEV/CI desechable y sin efecto administrativo real. Artefacto y trazabilidad listos antes de ampliar; revisar fuentes legales y alcance específico por perfil público/privado. No bloquear develop por TDD rojo intencional: separar suite opt-in y promoción cuando tenga aceptación.\n\n02/01/2027 · Delta de aceptación: Cruzar cada promesa con recorrido verificable, marcar por separado desarrollo, validación y desplegado. Probar teclado, móvil/tableta y cambios de vista por circuito prioritario, no retrasar investigación desktop."
         }
       ]
     },
@@ -9760,7 +9965,7 @@
           "done": false
         }
       ],
-      "acceptance_criteria": "Cada funcionalidad/proyecto autorizado tiene contrato estable y evidencia vinculada al SHA, run, tipo de test, estado PASS/FAIL/SKIP/NOT_RUN, entorno, navegador/fixture, artefacto/hash, aprobación humana cuando aplique. Un humano y un agente con permisos pueden consultar la misma evidencia por ID desde sesiones separadas; un actor ajeno no obtiene siquiera contenido privado mediante URL o metadatos. Integrar repo TC y un segundo repo con herramienta diferente, preservar jerarquía workspace/proyecto TC y no confundir CI con aprobación/merge/deploy. Vista web responsive, búsqueda y filtros finitos sin scroll infinito; historia por ejecución inmutable, no datos reales ni secretos en capturas; vista pública solo evidencia sintética autorizada y cobertura explícita. Sello de tiempo y procedencia, retención/revocación, errores y PR obsoletos visibles. No certificar ausencia absoluta de bugs ni cumplimiento legal. No DNS/producción hasta aprobación humana.",
+      "acceptance_criteria": "Cada funcionalidad/proyecto autorizado tiene contrato estable y evidencia vinculada al SHA, run, tipo de test, estado PASS/FAIL/SKIP/NOT_RUN, entorno, navegador/fixture, artefacto/hash, aprobación humana cuando aplique. Un humano y un agente con permisos pueden consultar la misma evidencia por ID desde sesiones separadas; un actor ajeno no obtiene siquiera contenido privado mediante URL o metadatos. Integrar repo TC y un segundo repo con herramienta diferente, preservar jerarquía workspace/proyecto TC y no confundir CI con aprobación/merge/deploy. Vista web responsive, búsqueda y filtros finitos sin scroll infinito; historia por ejecución inmutable, no datos reales ni secretos en capturas; vista pública solo evidencia sintética autorizada y cobertura explícita. Sello de tiempo y procedencia, retención/revocación, errores y PR obsoletos visibles. No certificar ausencia absoluta de bugs ni cumplimiento legal. No DNS/producción hasta aprobación humana.\n\n02/01/2027 · Delta de aceptación: Catálogo de promesas/contratos con enlace a tarea, PR, revisión, SHA, estado DEV observado y próximo delta; distinguir simulación, candidato o despliegue. El observatorio permite seguir el primer issue de TC gestionado desde TC.",
       "blocks": [],
       "blocked_by": [
         "91",
@@ -9777,6 +9982,11 @@
           "author_login": "axlfc",
           "timestamp": "2026-12-28T22:31:42.148Z",
           "body": "Ruta propuesta /control/evidence/ en HypenOS, con eventual vista pública evidence.hypenosys.com solo saneada/autorizada. Piloto de formato por SHA/run y catálogo en TC #952 (draft); aún no hay ingestión ni página. Tratar proyectos TC y workspaces como límites de ACL; consultar por ID en MCP. No modificar DNS ni publicar informes."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Esquemática de producto de 20 conexiones definida. El observatorio debe representar las relaciones, no crear estados imaginarios. La evidencia privada se mantiene en custodia autorizada."
         }
       ],
       "images": [],
@@ -9790,6 +10000,13 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created por solicitud de Alex: Evidence Observatory transversal."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Cada funcionalidad/proyecto autorizado tiene contrato estable y evidencia vinculada al SHA, run, tipo de test, estado PASS/FAIL/SKIP/NOT_RUN, entorno, navegador/fixture, artefacto/hash, aprobación humana cuando aplique. Un humano y un agente con permisos pueden consultar la misma evidencia por ID desde sesiones separadas; un actor ajeno no obtiene siquiera contenido privado mediante URL o metadatos. Integrar repo TC y un segundo repo con herramienta diferente, preservar jerarquía workspace/proyecto TC y no confundir CI con aprobación/merge/deploy. Vista web responsive, búsqueda y filtros finitos sin scroll infinito; historia por ejecución inmutable, no datos reales ni secretos en capturas; vista pública solo evidencia sintética autorizada y cobertura explícita. Sello de tiempo y procedencia, retención/revocación, errores y PR obsoletos visibles. No certificar ausencia absoluta de bugs ni cumplimiento legal. No DNS/producción hasta aprobación humana.",
+          "new_value": "Cada funcionalidad/proyecto autorizado tiene contrato estable y evidencia vinculada al SHA, run, tipo de test, estado PASS/FAIL/SKIP/NOT_RUN, entorno, navegador/fixture, artefacto/hash, aprobación humana cuando aplique. Un humano y un agente con permisos pueden consultar la misma evidencia por ID desde sesiones separadas; un actor ajeno no obtiene siquiera contenido privado mediante URL o metadatos. Integrar repo TC y un segundo repo con herramienta diferente, preservar jerarquía workspace/proyecto TC y no confundir CI con aprobación/merge/deploy. Vista web responsive, búsqueda y filtros finitos sin scroll infinito; historia por ejecución inmutable, no datos reales ni secretos en capturas; vista pública solo evidencia sintética autorizada y cobertura explícita. Sello de tiempo y procedencia, retención/revocación, errores y PR obsoletos visibles. No certificar ausencia absoluta de bugs ni cumplimiento legal. No DNS/producción hasta aprobación humana.\n\n02/01/2027 · Delta de aceptación: Catálogo de promesas/contratos con enlace a tarea, PR, revisión, SHA, estado DEV observado y próximo delta; distinguir simulación, candidato o despliegue. El observatorio permite seguir el primer issue de TC gestionado desde TC."
         }
       ]
     },
@@ -10398,10 +10615,14 @@
         {
           "label": "DEV · biblioteca",
           "url": "https://dev.hypenosys.com/la-pestana/biblioteca/"
+        },
+        {
+          "label": "PR editorial #547",
+          "url": "https://github.com/hypenosys/hypenosys.github.io/pull/547"
         }
       ],
       "subtasks": [],
-      "acceptance_criteria": "Revisión independiente de PR #540, CI y DEV; descargas PDF/EPUB/TXT/MD/CSV/TeX, hashes y receta reproducible, accesibilidad y noindex. No publicar en master ni activar comercio.",
+      "acceptance_criteria": "Revisión independiente de PR #540, CI y DEV; descargas PDF/EPUB/TXT/MD/CSV/TeX, hashes y receta reproducible, accesibilidad y noindex. No publicar en master ni activar comercio.\n\n02/01/2027 · Delta de aceptación: No confundir catálogo estático publicado con búsqueda y citas nativas de TC: probar selección de nueve obras, acceso por edición y citas exactas. Reutilizar fuente Markdown/exportador para todas las ediciones.",
       "blocks": [
         "147",
         "148"
@@ -10409,11 +10630,17 @@
       "blocked_by": [
         "145"
       ],
-      "comments": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Actualización editorial: nueve obras vigentes publicadas en DEV, 54/54 descargas vigentes y 36/36 históricas verificadas, seis formatos por obra. PR #547 fusionada a develop. Accesibilidad completa y TC Biblioteques pendientes; conservar In Review."
+        }
+      ],
       "images": [],
       "apoyo": null,
       "limite": null,
-      "comentario": "Los dos volúmenes v1.0.0 y el curso insignia están publicados en DEV. 12/12 descargas de libros verificadas por SHA-256; noindex y comercio desactivado. Resta revisión completa de accesibilidad y responsive, no certificada.",
+      "comentario": "Nueve obras y 90 descargas vigentes/históricas verificadas en DEV; PR #547 fusionada. Accesibilidad responsive y Biblioteques/Assistent TC no acreditados; comercio desactivado.",
       "change_log": [
         {
           "author_login": "Axlfc",
@@ -10449,6 +10676,73 @@
           "field": "external_links",
           "old_value": "[{\"label\":\"Draft PR #540\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/540\"}]",
           "new_value": "[{\"label\":\"PR #540\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/540\"},{\"label\":\"Curso #541\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/541\"},{\"label\":\"Dos libros #542\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/542\"},{\"label\":\"Descargas exactas #543\",\"url\":\"https://github.com/hypenosys/hypenosys.github.io/pull/543\"},{\"label\":\"DEV · biblioteca\",\"url\":\"https://dev.hypenosys.com/la-pestana/biblioteca/\"}]"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Revisión independiente de PR #540, CI y DEV; descargas PDF/EPUB/TXT/MD/CSV/TeX, hashes y receta reproducible, accesibilidad y noindex. No publicar en master ni activar comercio.",
+          "new_value": "Revisión independiente de PR #540, CI y DEV; descargas PDF/EPUB/TXT/MD/CSV/TeX, hashes y receta reproducible, accesibilidad y noindex. No publicar en master ni activar comercio.\n\n02/01/2027 · Delta de aceptación: No confundir catálogo estático publicado con búsqueda y citas nativas de TC: probar selección de nueve obras, acceso por edición y citas exactas. Reutilizar fuente Markdown/exportador para todas las ediciones."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "external_links",
+          "old_value": [
+            {
+              "label": "PR #540",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/540"
+            },
+            {
+              "label": "Curso #541",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/541"
+            },
+            {
+              "label": "Dos libros #542",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/542"
+            },
+            {
+              "label": "Descargas exactas #543",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/543"
+            },
+            {
+              "label": "DEV · biblioteca",
+              "url": "https://dev.hypenosys.com/la-pestana/biblioteca/"
+            }
+          ],
+          "new_value": [
+            {
+              "label": "PR #540",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/540"
+            },
+            {
+              "label": "Curso #541",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/541"
+            },
+            {
+              "label": "Dos libros #542",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/542"
+            },
+            {
+              "label": "Descargas exactas #543",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/543"
+            },
+            {
+              "label": "DEV · biblioteca",
+              "url": "https://dev.hypenosys.com/la-pestana/biblioteca/"
+            },
+            {
+              "label": "PR editorial #547",
+              "url": "https://github.com/hypenosys/hypenosys.github.io/pull/547"
+            }
+          ]
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "comentario",
+          "old_value": "Los dos volúmenes v1.0.0 y el curso insignia están publicados en DEV. 12/12 descargas de libros verificadas por SHA-256; noindex y comercio desactivado. Resta revisión completa de accesibilidad y responsive, no certificada.",
+          "new_value": "Nueve obras y 90 descargas vigentes/históricas verificadas en DEV; PR #547 fusionada. Accesibilidad responsive y Biblioteques/Assistent TC no acreditados; comercio desactivado."
         }
       ]
     },
@@ -10606,7 +10900,10 @@
       "completitud": 0,
       "resuelto_por": null,
       "detectado_por": "Axlfc",
-      "asignados": [],
+      "asignados": [
+        "dot:boinabot",
+        "dot:paco"
+      ],
       "email_responsable": null,
       "emails_asignados": [],
       "start_date": null,
@@ -10626,7 +10923,7 @@
         }
       ],
       "subtasks": [],
-      "acceptance_criteria": "Pruebas PostgreSQL aisladas reales y build oficial del candidato exacto; autenticación, aislamiento, revocación, límites y no exposición de secretos. Aceptación DEV explícita con una consulta sintética, sin documentos ni agentes. HOLD y permisos vigentes se mantienen.",
+      "acceptance_criteria": "Pruebas PostgreSQL aisladas reales y build oficial del candidato exacto; autenticación, aislamiento, revocación, límites y no exposición de secretos. Aceptación DEV explícita con una consulta sintética, sin documentos ni agentes. HOLD y permisos vigentes se mantienen.\n\n02/01/2027 · Delta de aceptación: Una vez desplegado el candidato exacto en DEV: propietario Axlfc conecta por HTTPS, lista modelos y conversa; reapertura desde otro navegador mantiene configuración/historial y revocación efectiva. Sin publicar secretos; no afirmar éxito por catálogo simulado.",
       "blocks": [],
       "blocked_by": [],
       "comments": [
@@ -10684,6 +10981,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-02T13:03:08.635Z",
           "body": "@Paco · 02/01 14:02 CET. Dictamen #104: GO técnico V6 exacto, preflight requerido. Operador Oracle aporta preflight de solo lectura; custodia https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/0c5eb99b325b5d3ffbe855e9a6064e7f5c42c1a1/results/tc-nim/c8233e270bb89665034d9c1aaefc1dcdc90594ee/20270102T130146Z-dev-preflight/operator-extract.md (readback exacto). DEV coincide BASE y receipt, artefacto live y anterior identificado; PROD distinto; DB/roles configurados distintos. ACL efectiva y backup/restore NOT_VERIFIED. Separación merge/deploy FAIL: automatismo sigue armado y no hay HOLD técnico; no confundir evento blocked con barrera. Siguiente paso: barrera común #88 (P0-B) con revisión y autorización independiente, preservar reversión/TC/Matrix. No otra prueba NIM ni inventario. #149 Working, PR10 WIP; sin merge, deploy, clave real, PEC/agentes y HOLD #88/#108 intacto."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Revisión #106 publicada tras preflight: V6 técnicamente aceptado, ruta DEV y retorno requieren delta de #88; no repetir piloto local. BoinaBot prepara ese delta y Paco revisa. Pendiente aceptación navegador DEV, sin clave real todavía."
         }
       ],
       "images": [],
@@ -10697,6 +10999,23 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created: tc-nim-private-provider"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Pruebas PostgreSQL aisladas reales y build oficial del candidato exacto; autenticación, aislamiento, revocación, límites y no exposición de secretos. Aceptación DEV explícita con una consulta sintética, sin documentos ni agentes. HOLD y permisos vigentes se mantienen.",
+          "new_value": "Pruebas PostgreSQL aisladas reales y build oficial del candidato exacto; autenticación, aislamiento, revocación, límites y no exposición de secretos. Aceptación DEV explícita con una consulta sintética, sin documentos ni agentes. HOLD y permisos vigentes se mantienen.\n\n02/01/2027 · Delta de aceptación: Una vez desplegado el candidato exacto en DEV: propietario Axlfc conecta por HTTPS, lista modelos y conversa; reapertura desde otro navegador mantiene configuración/historial y revocación efectiva. Sin publicar secretos; no afirmar éxito por catálogo simulado."
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "asignados",
+          "old_value": [],
+          "new_value": [
+            "dot:boinabot",
+            "dot:paco"
+          ]
         }
       ]
     },
@@ -10744,12 +11063,18 @@
         }
       ],
       "subtasks": [],
-      "acceptance_criteria": "Eventos únicos con fecha, categoría, fuente y estado; histogramas accesibles y filtros; fichas y vínculos a los dos libros y curso; discografía, videoclips y campañas explícitamente distinguidos de pistas alojadas/metricas no verificadas. Revisión y DEV; no tocar integraciones TC bloqueadas.",
+      "acceptance_criteria": "Eventos únicos con fecha, categoría, fuente y estado; histogramas accesibles y filtros; fichas y vínculos a los dos libros y curso; discografía, videoclips y campañas explícitamente distinguidos de pistas alojadas/metricas no verificadas. Revisión y DEV; no tocar integraciones TC bloqueadas.\n\n02/01/2027 · Delta de aceptación: Cronología de obras, publicaciones y campañas; CV compilado aprobado visible y revocable; espacio con HTML/CSS/JS mantenible, local/privado/público según permiso y origen aislado; versionado, dominio opcional y exportación. No publicar datos privados ni código arbitrario en el origen autenticado de TC.",
       "blocks": [],
       "blocked_by": [
         "145"
       ],
-      "comments": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01/2027 · Extender el perfil de La Pestaña sin cambiar el alcance cerrado de #145. Espai web personal reutiliza Arxius y editor, y el CV profesional vincula una edición aprobada de datos seleccionados de Mónica."
+        }
+      ],
       "images": [],
       "apoyo": null,
       "limite": null,
@@ -10761,6 +11086,211 @@
           "field": "id",
           "old_value": null,
           "new_value": "Created: la-pestana-005-history-artist"
+        },
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "acceptance_criteria",
+          "old_value": "Eventos únicos con fecha, categoría, fuente y estado; histogramas accesibles y filtros; fichas y vínculos a los dos libros y curso; discografía, videoclips y campañas explícitamente distinguidos de pistas alojadas/metricas no verificadas. Revisión y DEV; no tocar integraciones TC bloqueadas.",
+          "new_value": "Eventos únicos con fecha, categoría, fuente y estado; histogramas accesibles y filtros; fichas y vínculos a los dos libros y curso; discografía, videoclips y campañas explícitamente distinguidos de pistas alojadas/metricas no verificadas. Revisión y DEV; no tocar integraciones TC bloqueadas.\n\n02/01/2027 · Delta de aceptación: Cronología de obras, publicaciones y campañas; CV compilado aprobado visible y revocable; espacio con HTML/CSS/JS mantenible, local/privado/público según permiso y origen aislado; versionado, dominio opcional y exportación. No publicar datos privados ni código arbitrario en el origen autenticado de TC."
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "integration_key": "tc-issue4-editor-latex",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-02",
+      "title": "[TC #4] Editor — LaTeX, bibliografía y previsualización real",
+      "descripcion": "PR #955 contra develop existente. Compilador aislado y UI incorporados; último delta de test 76bb3cce. Falta CI focal, runtime OCI y aceptación DEV. HTML/CSS/JS y espacio web serán deltas independientes del mismo issue.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ecosystem 2.0",
+      "prioridad": "Critical",
+      "milestone": null,
+      "estado": "Working",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [
+        "dot:paco"
+      ],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "editor",
+        "latex",
+        "acceptance-dev"
+      ],
+      "external_links": [
+        {
+          "label": "Issue #4",
+          "url": "https://github.com/Axlfc/tc/issues/4"
+        },
+        {
+          "label": "PR #955",
+          "url": "https://github.com/Axlfc/tc/pull/955"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Abrir archivo .tex y asociaciones .bib/.sty/.cls; editar, guardar, compilar y ver PDF real con bibliografía, errores y resize; reabrir sesión y descargar. Corresponde a PR #955, no abrir duplicada. Verificar despliegue DEV; no cerrar issue por PR abierta. Siguiente delta HTML/CSS/JS con previsualización aislada, no ejecutar código de usuarios en origen de TC.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01 · Alcance y criterio de aceptación acordados; no representa funcionalidad operativa sin evidencia."
+        }
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: tc-issue4-editor-latex"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "integration_key": "tc-owner-private-nodes",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-02",
+      "title": "[TC] Nodes de la xarxa — instancia local y proveedores privados",
+      "descripcion": "Registrar instalación TC local de propietario auténtico, asociar capacidades Ollama/embeddings, MCP Hypenosys y nodo conectado. Reutilizar registro existente; no ampliar proxy a todo el rango Tailscale. Pepino es el caso piloto, no se afirma que funcione en DEV.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ecosystem 2.0",
+      "prioridad": "Critical",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "nodes",
+        "ollama",
+        "mcp",
+        "local-first"
+      ],
+      "external_links": [],
+      "subtasks": [],
+      "acceptance_criteria": "Axlfc inicia sesión desde otro navegador, vincula un nodo propio con consentimiento, ve estado y modelos, conversa y genera embedding a través del destino autorizado; desconexión deshabilita ejecución sin perder historial, un tercero no puede usar el nodo, revocación efectiva. Probar sin exponer endpoint público ni claves.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01 · Alcance y criterio de aceptación acordados; no representa funcionalidad operativa sin evidencia."
+        }
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: tc-owner-private-nodes"
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "integration_key": "tc-portable-data-lifecycle",
+      "organizationId": "hypenosys",
+      "repository": "Axlfc/tc",
+      "rama": null,
+      "rama2": null,
+      "ver": true,
+      "fecha": "2027-01-02",
+      "title": "[TC] Portabilidad, exportación, retención y borrado verificable",
+      "descripcion": "Unificar issues históricos #32/#66 del repositorio en una sola tarea de producto. Exportar cuenta/proyecto/local instance, restaurar, retener y borrar según política; diferenciar datos y caché. No hay certificación de portabilidad integral.",
+      "task_type": "feature",
+      "tema_principal": "Programación / Engine",
+      "seccion": "Ecosystem 2.0",
+      "prioridad": "Major",
+      "milestone": null,
+      "estado": "Pending",
+      "completitud": 0,
+      "resuelto_por": null,
+      "detectado_por": "Axlfc",
+      "asignados": [],
+      "email_responsable": null,
+      "emails_asignados": [],
+      "start_date": null,
+      "due_date": null,
+      "estimated_hours": null,
+      "story_points": null,
+      "tags": [
+        "tc",
+        "export",
+        "retention",
+        "local-first"
+      ],
+      "external_links": [
+        {
+          "label": "Issue #32",
+          "url": "https://github.com/Axlfc/tc/issues/32"
+        },
+        {
+          "label": "Issue #66",
+          "url": "https://github.com/Axlfc/tc/issues/66"
+        }
+      ],
+      "subtasks": [],
+      "acceptance_criteria": "Exportar datos autorizados con manifiesto y hashes, restaurar en una instancia limpia y comprobar relaciones/ACL; retención, borrado verificable y revocación sin afectar otros proyectos; diferenciar datos públicos, privados y secretos. Diseñar política de criptografía ágil y protección futura sin prometer postcuántica ya implementada.",
+      "blocks": [],
+      "blocked_by": [],
+      "comments": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "body": "Paco · 02/01 · Alcance y criterio de aceptación acordados; no representa funcionalidad operativa sin evidencia."
+        }
+      ],
+      "images": [],
+      "apoyo": null,
+      "limite": null,
+      "comentario": "",
+      "change_log": [
+        {
+          "author_login": "axlfc",
+          "timestamp": "2027-01-02T13:25:30.000Z",
+          "field": "id",
+          "old_value": null,
+          "new_value": "Created: tc-portable-data-lifecycle"
         }
       ]
     }
@@ -10932,5 +11462,5 @@
       "timestamp": "2026-09-13T06:26:21.846Z"
     }
   ],
-  "last_updated_by": "Axlfc"
+  "last_updated_by": "axlfc"
 }
