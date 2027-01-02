@@ -10649,6 +10649,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-02T09:23:00.125Z",
           "body": "02/01 · V6 c8233e27 gate Pepino ejecutado: Vitest 17/17, regresión 11/11, PostgreSQL real y build PASS; rutas sintéticas 9/9 exit 0. El resumen FAIL procede exclusivamente del formato del reporter, confirmado con el log original; 13/13 huellas de custodia cotejadas. Evidencias conservadas, sin rerun. Dictamen independiente solicitado en https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-94. #149 Working, WIP/HOLD intactos; DEV y clave real siguen pendientes de autorización."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-02T09:29:23.172Z",
+          "body": "02/01 10:26 CET · Paco acredita PASS técnico diferencial V6 exacto (37/37 pruebas, PG y build, 13/13 SHA256 recalculadas independientemente; falso FAIL de reporter resuelto documentalmente sin alterar originales). NO-GO operativo. Dictamen https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-95 ; acuse y propuesta reversible de aceptación DEV separada de merge/despliegue/operación https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-96 . Faltan barrera de gobernanza efectiva y autorizaciones independientes, aceptación HTTP/propietario en DEV, posterior prueba sintética y revocación. HOLD intacto; Working, WIP, sin clave real, merge ni deploy."
         }
       ],
       "images": [],
