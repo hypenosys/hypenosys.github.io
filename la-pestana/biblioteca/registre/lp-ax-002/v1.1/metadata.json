@@ -1,0 +1,93 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/",
+  "identifier": "LP-AX-002",
+  "name": "Màquines que recorden",
+  "alternateName": "Música, videojocs i memòria creativa",
+  "description": "Un assaig sobre la memòria creativa a partir del catàleg d’AFACES, els tallers de maquinari i programari i el joc RETURN. Explora dates, versions, límits i buits com a rastres d’allò que canvia. Les màquines conserven; recordar demana interpretar i reconèixer qui participa en una obra.",
+  "author": {
+    "@type": "Person",
+    "name": "Axlfc",
+    "url": "https://axlfc.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "La Pestaña"
+  },
+  "inLanguage": "ca",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "version": "1.1.0",
+  "bookEdition": "1.1.0",
+  "numberOfPages": 36,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Axlfc"
+  },
+  "copyrightNotice": "© 2027 Axlfc. Tots els drets reservats. Descàrrega gratuïta per a lectura personal. Els drets de les obres i els materials de tercers no es modifiquen.",
+  "license": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/#drets",
+  "creativeWorkStatus": "Edició editorial v1.1.0 en previsualització DEV, no revisada per parells",
+  "citation": "Axlfc. (2027). Màquines que recorden: Música, videojocs i memòria creativa (v1.1.0). La Pestaña. LP-AX-002. https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/",
+  "image": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/cover.png",
+  "keywords": [
+    "memòria creativa",
+    "música",
+    "videojocs",
+    "arxiu digital",
+    "AFACES",
+    "RETURN"
+  ],
+  "creditText": "Redacció i revisió documental amb assistència d’IA (Claude, Mia i Paco). Responsabilitat editorial d’Axlfc. RETURN és una obra d’equip presentada per Axlfc a la tranki jam #1. Vegeu els crèdits originals del joc; no s’atribueixen rols individuals no verificats.",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "text.md",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/text.md",
+      "contentSize": "50276 bytes",
+      "sha256": "b0f697d2bfaaccfb5526cdde43b7614f695cb6d67eb10c07111814aab55be584"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.txt",
+      "encodingFormat": "text/plain",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/text.txt",
+      "contentSize": "52572 bytes",
+      "sha256": "91ccaec2b03ec5ed52b86598ece59dc016334fff734ffa9ac10ff55958b2c1ab"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/text.csv",
+      "contentSize": "50363 bytes",
+      "sha256": "7cc442a5510bbacfa9c04c7920f9b4aabd7060186d1652d43ccf16ddf03d18d4"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.tex",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/text.tex",
+      "contentSize": "58328 bytes",
+      "sha256": "92743c903c5afb5a8cca7c0d2854fe1beeb578b1dabc780daef043c3d46b5e06"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.pdf",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/text.pdf",
+      "contentSize": "201202 bytes",
+      "sha256": "3db0c647a06efdaf595442ee9301606b0b50ac9d5c7b41178ff2cd9ee80cb0aa"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "text.epub",
+      "encodingFormat": "application/epub+zip",
+      "contentUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/text.epub",
+      "contentSize": "83065 bytes",
+      "sha256": "e303c21a60cc52ef070aebcd9f23dc88dc233da0b4f2076a7d47d19af033a0e6"
+    }
+  ]
+}

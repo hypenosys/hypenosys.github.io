@@ -395,6 +395,516 @@
           "mediaType": "application/epub+zip"
         }
       ]
+    },
+    {
+      "id": "LP-AX-001",
+      "version": "1.1.0",
+      "type": "book",
+      "title": "Construir per ser lliures",
+      "subtitle": "Del terminal a la sobirania digital",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 39,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1.1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 54347,
+          "sha256": "6a28bfb17ce23b665b0047705693ac7cc6cca90a6cb14f05244d3ead15dbc003",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 54963,
+          "sha256": "194d6c82e7dd4f1b342bc4be3860ca107d029e7b5aabc1e5ec2691c3670fc25a",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 54474,
+          "sha256": "7e1a0d025006d41281cd57dd6f5284b4db9878d5dcafda7dad88e8cb2346d5bc",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 65530,
+          "sha256": "72a418eb292f85ad1b2f3d3646f9b9749f95ec035c71b5c89d00d4678f00dd32",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 205486,
+          "sha256": "9acacca8aa965f6493af52ae8982e4f777161f1ffd8709a8a56957043d7a8d74",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 86479,
+          "sha256": "42677bff162d48569c2269fb9662888b1a7599a2f6049f96e1935e2f8fefb597",
+          "mediaType": "application/epub+zip"
+        }
+      ],
+      "previousVersion": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-001/v1/"
+    },
+    {
+      "id": "LP-AX-002",
+      "version": "1.1.0",
+      "type": "book",
+      "title": "Màquines que recorden",
+      "subtitle": "Música, videojocs i memòria creativa",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 36,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1.1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 50276,
+          "sha256": "b0f697d2bfaaccfb5526cdde43b7614f695cb6d67eb10c07111814aab55be584",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 52572,
+          "sha256": "91ccaec2b03ec5ed52b86598ece59dc016334fff734ffa9ac10ff55958b2c1ab",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 50363,
+          "sha256": "7cc442a5510bbacfa9c04c7920f9b4aabd7060186d1652d43ccf16ddf03d18d4",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 58328,
+          "sha256": "92743c903c5afb5a8cca7c0d2854fe1beeb578b1dabc780daef043c3d46b5e06",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 201202,
+          "sha256": "3db0c647a06efdaf595442ee9301606b0b50ac9d5c7b41178ff2cd9ee80cb0aa",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 83065,
+          "sha256": "e303c21a60cc52ef070aebcd9f23dc88dc233da0b4f2076a7d47d19af033a0e6",
+          "mediaType": "application/epub+zip"
+        }
+      ],
+      "previousVersion": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-002/v1/"
+    },
+    {
+      "id": "LP-AX-003",
+      "version": "1.1.0",
+      "type": "book",
+      "title": "El que deixem enrere",
+      "subtitle": "Intel·ligència, llegat i continuïtat",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 59,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1.1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 87937,
+          "sha256": "f0e8e7dc3ef481802cc226ba96027e3f0d99b2df0a41e1dc34c53c6db1372044",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 91167,
+          "sha256": "8abc06fe184ac56c4a9a95047a6dd623f05b69ca8f066f3ecf6047fa7ec22c9a",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 88041,
+          "sha256": "892866ffe095a61934643d5253c1975e6851039deb8616f753046c6eadadff0c",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 96838,
+          "sha256": "88dc214c31900ca72016bbeef86c6c4e5e52b68a1865769cf451efc7cc6455d5",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 255251,
+          "sha256": "9e2113ba2ba3e88c2feac4a21fca89e4073a4a79d6593662e93f26db79c5a13a",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 92732,
+          "sha256": "271fd1245bb1d9033c3202dbfcbcafe6c4cd4d1d3441388c8d10a6f0c72d64cd",
+          "mediaType": "application/epub+zip"
+        }
+      ],
+      "previousVersion": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-003/v1/"
+    },
+    {
+      "id": "LP-AX-004",
+      "version": "1.1.0",
+      "type": "book",
+      "title": "L’art de reparar",
+      "subtitle": "Una cultura contra l’obsolescència",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 55,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1.1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 77244,
+          "sha256": "33ab2518ea663678a8a6e927010fb49b96b4633d977392f77417f70b96ac4021",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 82717,
+          "sha256": "ff144798c62de843f2bf6a6c68034ca763fbe71750c8255e7531513373d16739",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 77405,
+          "sha256": "7b5864453905d3df077b618107d5bc6da6b80ab7f76d9ac5d1671f40002a78b2",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 86474,
+          "sha256": "cdceaaf78c4eb6f9402f32196c53cc0d47f5644ba005b5534433c0d966ac5697",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 244305,
+          "sha256": "2882b43825f5c47ba15f67363e7a30d2bf28c88d975b1bfd1952d1d65cf67d79",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 91696,
+          "sha256": "5119c540dbf00cae27473c45784583f7c5db46fd9f0d8e42d14a1a6fafbc491d",
+          "mediaType": "application/epub+zip"
+        }
+      ],
+      "previousVersion": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-004/v1/"
+    },
+    {
+      "id": "LP-AX-005",
+      "version": "1.1.0",
+      "type": "book",
+      "title": "Aprendre sense permís",
+      "subtitle": "Autodidactisme, curiositat i experimentació",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1.1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1.1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 60,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1.1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1.1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 86324,
+          "sha256": "b28e7ca1f14af0a9889a0d890155d097b501ec2019e6a9d8035e18c3353f5788",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 92916,
+          "sha256": "b84ac44d447f174be70398d2b3dde8dfe6fdf81d78203e9f4d50021948f77a3b",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 86500,
+          "sha256": "d40a916aa151c7d43f4593a30780e0ff423f367160c28adff9f0db613ca553f0",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 96441,
+          "sha256": "dcc111c2fd4807eac1f190d89cb93fbfc45f305be0db8dee65380907ee496b73",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 252567,
+          "sha256": "26dfa5d22be38a6fa58ea3739be5fe0d95da60be681396bff92ad79f78bfbf79",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 104092,
+          "sha256": "e704a2a8722345eef64f5b6a117f380d289ea1e5a441274636bf9be097f83cf1",
+          "mediaType": "application/epub+zip"
+        }
+      ],
+      "previousVersion": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-005/v1/"
+    },
+    {
+      "id": "LP-AX-006",
+      "version": "1.1.0",
+      "type": "book",
+      "title": "La bellesa de l’error",
+      "subtitle": "Soroll, imperfecció i creació",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 67,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1.1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 93244,
+          "sha256": "9339a7edb65d0c30ab9baee5ab682c689356d0b7b3efb73b5e42d551aec9f5ed",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 100680,
+          "sha256": "31328c1663dc65105c4cedea5a46cc29f4a4df641b7701cf23b91573231196e2",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 93544,
+          "sha256": "f38874a7b532e7ad41afb493ff312866e89b42f75c9a80eb25b26d8c94c05776",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 103975,
+          "sha256": "965f8e0c0bd8b0db6a466f2f5e90745e44814888d5920e6a204e7c489e8a08c4",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 247034,
+          "sha256": "48799f0fb2fe02d79f0dbe8a2f4e9bc240837fca75c7a4fce9e046cf173bbb6c",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 104025,
+          "sha256": "6aba97815841d022d8a11b6fd863710d959ffec5c39f2238156ed20d3c711c9e",
+          "mediaType": "application/epub+zip"
+        }
+      ],
+      "previousVersion": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-006/v1/"
+    },
+    {
+      "id": "LP-AX-007",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "Internet abans del soroll",
+      "subtitle": "De la xarxa lliure a l'economia de l'atenció",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 63,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-007/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 89511,
+          "sha256": "9326d774c7304f7399c4e7d88f6c04a29e0538da97cfb59c11f6d0cbac553ffd",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 97325,
+          "sha256": "e6c9ea1564f1ff09688e194d54ae77ebcec13badba03273d0faccf0cb12edbf6",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 89765,
+          "sha256": "107bdb9a88dc87b3bc9c71c89bbc03670625e6e792a229ccb4e38a3ca84e1b55",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 100265,
+          "sha256": "6b1a2343ff509f63562f20932a7e8c43c80540752674d86149d258ef990e5cf8",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 259622,
+          "sha256": "a8ab16b9b538cc8f4e9c83c6e6db920098f9397818cbe56ac9444128083ffb23",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 107025,
+          "sha256": "9694242ce3d6c0d634d799590ca1e293dfe2fe1368fe6ee279bc180c7e1fce6a",
+          "mediaType": "application/epub+zip"
+        }
+      ]
+    },
+    {
+      "id": "LP-AX-008",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "Contra l'especialització",
+      "subtitle": "En defensa del generalista",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 61,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-008/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 87317,
+          "sha256": "c946191b8b578ac9e9eb77cfd0698bd7820c50a08f4e5f3a313fb4efb3f2141a",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 90485,
+          "sha256": "e9311fdcb06947baae255df9ec52bc076248f0e33e7dc1d4f0ac02f911d3a975",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 87572,
+          "sha256": "46ab651a8703c38c4c5300afb1c8736e1c38842b61e0375c680d7fbb5d2fefdf",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 97815,
+          "sha256": "54955e0ce4761c0542069bf16d44e9ddabbacb5aca47f7e4c7bcb4f392582ffd",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 234874,
+          "sha256": "4a9190977cb02bab66b44952152d3bc7593b3e82bff4ced01b7967c8cebbf1a3",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 104200,
+          "sha256": "da75d50ac3b9d81ac007cb92e604f72f0ae6753cf96ac35bcb908cdc46b35859",
+          "mediaType": "application/epub+zip"
+        }
+      ]
+    },
+    {
+      "id": "LP-AX-009",
+      "version": "1.0.0",
+      "type": "book",
+      "title": "El cementiri dels projectes",
+      "subtitle": "Una arqueologia del fracàs",
+      "author": "Axlfc",
+      "canonical": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-009/v1/",
+      "date": "2027-01-02",
+      "license": "all-rights-reserved",
+      "licenseUrl": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-009/v1/#drets",
+      "reviewStatus": "not-peer-reviewed",
+      "commercialStatus": "free",
+      "pagesA5": 38,
+      "language": "ca",
+      "metadata": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-009/v1/metadata.json",
+      "cover": "https://hypenosys.com/la-pestana/biblioteca/registre/lp-ax-009/v1/cover.png",
+      "files": [
+        {
+          "name": "text.md",
+          "bytes": 39606,
+          "sha256": "c4c13f082bd11944e05625514e0c774034b285e3b202126fb35762da0f632a29",
+          "mediaType": "text/markdown"
+        },
+        {
+          "name": "text.txt",
+          "bytes": 44367,
+          "sha256": "d63f8cea3b0626bc46cccacb2c7b10d7831aeede937ee51ddec6db6b9f9172a3",
+          "mediaType": "text/plain"
+        },
+        {
+          "name": "text.csv",
+          "bytes": 39924,
+          "sha256": "cb97c6860b9607baf77813cd9f933ab296fb5de58189cbbbca28629b24e300d8",
+          "mediaType": "text/csv"
+        },
+        {
+          "name": "text.tex",
+          "bytes": 50729,
+          "sha256": "70420ff2c3ce07dd0c8074df4a662d2ad0da82ef5aa4af0dceac2c950e670af8",
+          "mediaType": "application/x-tex"
+        },
+        {
+          "name": "text.pdf",
+          "bytes": 180746,
+          "sha256": "60816a26e4400c8c397e7f242a4226aa0b7c9a1992ff8ea92cb0cf738dd531b3",
+          "mediaType": "application/pdf"
+        },
+        {
+          "name": "text.epub",
+          "bytes": 85798,
+          "sha256": "497804649b655cbdbb554e731ad929550e0b0659a47f3fad6eb7339cb14ad20a",
+          "mediaType": "application/epub+zip"
+        }
+      ]
     }
   ],
   "courses": [
