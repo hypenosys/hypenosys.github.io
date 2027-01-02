@@ -10669,6 +10669,11 @@
           "author_login": "BoinaBot",
           "timestamp": "2027-01-02T11:15:36.573Z",
           "body": "02/01 12:13 CET · Operador: piloto V1 4/4 huellas coinciden, PILOT_BLOCKED=BUILD_SYMLINK_OUTSIDE_ARTIFACT, parada antes de PG/app. Relevo Paco https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-100 . V2 sólo corrige materialización del enlace de dependencias del build mediante cadena V6→V5→V4 exacta (lock y archivos tracked comprobados), no acepta rutas arbitrarias del host; sandbox y relay idénticos. Custodia https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/d86841117a5eb9242eae0c76c56a7ff5deb0aad1/reviews/tc-nim/20270101-private-session/v6-task149/browser-pilot-20270102-copy-v2 ; 5/5 byte-exact y sintaxis PASS. Comando V2 entregado, piloto aún NOT_RUN en navegador, sin rerun V6 ni clave real. HOLD y WIP intactos."
+        },
+        {
+          "author_login": "BoinaBot",
+          "timestamp": "2027-01-02T12:02:30.250Z",
+          "body": "02/01 13:01 CET · Piloto aislado V4: operador confirma PG_READY/NETWORK none/UNIX_SOCKET, smoke propietario y outsider/anon, REAL_NVIDIA_EGRESS=DENIED. Captura muestra NIM Operatiu · 1 model disponible; 6 solicitudes navegador autenticadas HTTP200, 2 sin bearer HTTP401; fixture GET /v1/models y PG_CLEANUP PASS tras Ctrl-C. V6 exacto intacto. Evidencia parcial, no conversación/segunda sesión/historial/revocación explícita observadas; no aceptar íntegramente el piloto ni extrapolar a DEV. Extractos saneados operador (no originales completos) custodia privada https://git.hypenosys.com/Axlfc/tc-review-evidence/src/commit/73a0187452f47886e2437adff90f87339d1cca5e/results/tc-nim/c8233e270bb89665034d9c1aaefc1dcdc90594ee/20270102T120142Z-browser-pilot-v4/operator-extracts.md ; relevo #102 https://git.hypenosys.com/Hypenosys/tc/pulls/10#issuecomment-102. No repetir gate, merge, despliegue ni clave real. HOLD y WIP intactos."
         }
       ],
       "images": [],
